@@ -15,13 +15,17 @@ Phạm vi nhóm: **Nhóm A — Logic ứng dụng & truy cập dữ liệu** (A0
 ## Cấu trúc thư mục
 
 ```
-docs/        Tài liệu: Đề bài, proposal, khảo sát & phân tích lỗ hổng
-report/      Báo cáo seminar (Markdown + PDF)
-slides/      Slide (Markdown + PPTX/PDF)
-scripts/     Custom Semgrep rules, PoC, prompt template AI
-demo/        Link video demo + tóm tắt
-activity/    Activity_Worksheet (False-Positive Triage Sprint)
-admin/       AI Usage Declaration, Git Commit Log, Weekly Report, contribution
+docs/
+  de-bai/     Tài liệu môn (đề bài, briefing, spec T09)
+  khao-sat/   Khảo sát & phân tích lỗ hổng của nhóm
+  Group05_Tool_Survey_Proposal.*   Proposal Lần 1 (đã nộp)
+report/       User_Guide.md (báo cáo chính) + PDF
+slides/       Seminar_Slides (≤15, nền trắng chữ đen)
+scripts/      Custom Semgrep rules, PoC, prompt template AI
+demo/         Link video demo + tóm tắt
+activity/     Activity_Worksheet (False-Positive Triage Sprint)
+admin/        Phan_cong, Roadmap, quy ước; weekly/W<ID>/ = gói nộp tuần
+draft/        File cũ/nháp (không lên git)
 ```
 
 > `eshop-sut/` là mã nguồn SUT do môn cung cấp (clone riêng từ repo gốc), **không commit** vào repo này.

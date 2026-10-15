@@ -25,9 +25,9 @@ Giai đoạn: Khảo sát & lập kế hoạch (chưa chạy công cụ, chưa q
 ## 3. Sản phẩm (trong repo)
 
 - `docs/Group05_Tool_Survey_Proposal.md` / `.pdf` — proposal Lần 1.
-- `docs/Tong_hop_lo_hong_OWASP_EShop.md` — khảo sát & tổng hợp lỗ hổng.
-- `docs/EShop_Danh_sach_loi_gop_nhom.md` / `.xlsx` — bảng gộp danh sách lỗi + feasibility.
-- `docs/Ke_hoach_chia_viec_T09.md`, `admin/Phan_cong.md` — kế hoạch & phân công.
+- `docs/khao-sat/Tong_hop_lo_hong_OWASP_EShop.md` — khảo sát & tổng hợp lỗ hổng.
+- `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md` / `.xlsx` — bảng gộp danh sách lỗi + feasibility.
+- `docs/khao-sat/Ke_hoach_chia_viec_T09.md`, `admin/Phan_cong.md` — kế hoạch & phân công.
 - `README.md`, `CONTRIBUTING.md` — tổ chức repo.
 
 ## 4. Minh chứng

@@ -10,9 +10,9 @@ Phạm vi báo cáo: Tuần thực hành 4 (Thứ Hai 12/10 → Thứ Sáu 16/10
 
 | MSSV | Họ tên | Công cụ AI đã dùng | Cấp độ AI (1–5) | Chat log |
 | --- | --- | --- | --- | --- |
-| 23120017 | Trần Thanh An | `[điền]` | `[điền]` | `prompt_log_an.md` |
-| 23120046 | Hồ Thùy Hương | `[điền]` | `[điền]` | `prompt_log_huong.md` |
-| 23120061 | Nguyễn Thị Ánh Ngọc | Claude Code (Anthropic) | Cấp 4 – AI hỗ trợ sản xuất | `prompt_log_ngoc.md` |
+| 23120017 | Trần Thanh An | `[điền]` | `[điền]` | `23120017_prompt_log.md` |
+| 23120046 | Hồ Thùy Hương | `[điền]` | `[điền]` | `23120046_prompt_log.md` |
+| 23120061 | Nguyễn Thị Ánh Ngọc | Claude Code (Anthropic) | Cấp 4 – AI hỗ trợ sản xuất | `23120061_prompt_log.md` |
 
 ---
 

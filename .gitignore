@@ -19,8 +19,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# docs — rác / trùng / output / ghi chú riêng (không commit)
-docs/Group05_7Zip.zip
-docs/*_backup.pdf
-docs/Nhom05_Danh_sach_loi_EShop.xlsx
-docs/notethamkhao.txt
+# Thư mục nháp — file cũ / trùng / output / ghi chú riêng (chỉ dùng local, không nộp)
+draft/
