@@ -25,10 +25,9 @@ scripts/      Custom Semgrep rules, PoC, prompt template AI
 demo/         Link video demo + tóm tắt
 activity/     Activity_Worksheet (False-Positive Triage Sprint)
 admin/        Phan_cong, Roadmap, quy ước; weekly/W<ID>/ = gói nộp tuần
-draft/        File cũ/nháp (không lên git)
 ```
 
-> `eshop-sut/` là mã nguồn SUT do môn cung cấp (clone riêng từ repo gốc), **không commit** vào repo này.
+> Không nằm trong repo (gitignore, chỉ có ở máy local): `eshop-sut/` (mã nguồn SUT, clone riêng từ repo gốc) và `draft/` (file cũ/nháp cá nhân).
 
 ## Tiến độ
 
