@@ -4,6 +4,8 @@
 **Nguồn:** OWASP Top 10 **2021**, OWASP Top 10 **2025**, OWASP **API Security** Top 10 **2023**; danh sách CVE thực tế (thành viên 1); danh sách lỗi trên EShop (thành viên 2, file `EShop_Vulnerability_List.md`).<br>
 **Cập nhật:** 2026-10-06 — **Hạn chốt chia việc:** 06/10/2026.
 
+> ✅ **Đã chốt 06/10/2026 với nhóm kia:** Group05 nhận **Nhóm A — Logic ứng dụng & truy cập dữ liệu** (A01, A05, A06, A10, A09, SSRF), theo [eshop_vuln_feasibility_vi.md](eshop_vuln_feasibility_vi.md). Cách chia "Phần A / Phần B" 8–8 ở mục 2–3 là bản đề xuất ban đầu, giữ lại để lưu vết; phần khảo sát từng loại lỗ hổng vẫn dùng được.
+
 > ⚠️ Lỗi trên EShop được đối chiếu bằng **đọc mã nguồn** và **`npm audit`**, chưa chạy Semgrep / ZAP. Cần xác minh lại bằng tool. Số dòng code có thể lệch nếu EShop được cập nhật.
 
 ---
@@ -149,7 +151,7 @@ Các CVE này là lỗi của **sản phẩm khác** (Fortinet, Ivanti, PHP…).
 
 ## 7. Việc cần làm
 
-- [ ] Hai nhóm thống nhất nhận Phần A / Phần B.
+- [x] Hai nhóm thống nhất nhận Phần A / Phần B. → Đã chốt 06/10: Group05 nhận Nhóm A (xem ghi chú đầu file).
 - [ ] Mỗi nhóm tự chọn loại nào để demo trên EShop.
 - [ ] Thống nhất bộ công cụ (có thêm Gitleaks / Postman… hay không).
 - [ ] Chạy Semgrep `p/owasp-top-ten` và ZAP baseline để xác nhận mức 🟢 / 🟡.

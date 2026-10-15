@@ -5,6 +5,8 @@
 **Trạng thái:** Bản đề xuất — hai nhóm cần thống nhất các mục đánh dấu *(cần chốt)*.<br>
 **Hạn chốt danh sách lỗ hổng & chia việc:** 06/10/2026.
 
+> ✅ **Đã chốt 06/10/2026 với nhóm kia:** Group05 nhận **Nhóm A — Logic ứng dụng & truy cập dữ liệu** (A01, A05, A06, A10, A09, SSRF), theo [eshop_vuln_feasibility_vi.md](eshop_vuln_feasibility_vi.md). Phương án chia "Phần A / Phần B" 8–8 ở mục 3 là bản đề xuất ban đầu, giữ lại để lưu vết. Phân công trong nhóm: Xem [admin/Phan_cong.md](../../admin/Phan_cong.md).
+
 ---
 
 ## 1. Nguyên tắc chung (theo góp ý của thầy)
@@ -103,7 +105,7 @@ Mỗi video ghi theo mẫu: **Tên — Link — Thời lượng — Tóm tắt 2
 
 ## 8. Việc cần hai nhóm chốt
 
-- [ ] **(06/10)** Nhóm nào nhận Phần A / Phần B.
+- [x] **(06/10)** Nhóm nào nhận Phần A / Phần B. → Đã chốt: Group05 nhận Nhóm A (xem ghi chú đầu file).
 - [ ] Mỗi nhóm tự chọn loại nào để demo trên EShop.
 - [ ] Hai nhóm trình bày cùng buổi hay khác buổi (quyết định ai nói lý thuyết cơ bản).
 - [ ] Ai viết hướng dẫn Semgrep, ai viết ZAP.
