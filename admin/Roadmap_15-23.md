@@ -6,7 +6,10 @@ Người: **An** (Injection/A05 + A10 + Semgrep) · **Hương** (Access Control/
 > Nguyên tắc: làm tới đâu commit tới đó; cuối tuần này vẫn nộp weekly dù chưa xong hết.
 
 ## Bảng tổng (deliverable cần cho Lần 2)
-Báo cáo (md+pdf) · Slide (md+pptx/pdf, ≤15) · Video demo (5–8') · Scripts/source (rule Semgrep, PoC, prompt AI) · Activity Worksheet · Seminar contribution (Google Sheet) · Git log (md) · AI Usage Declaration (md+pdf).
+**User_Guide.md** (báo cáo chính — ≥6 mục: Introduction · Install · First Test · Advanced Usage · Troubleshooting · References, + **Failure Modes**) + PDF · Slide (md+pptx/pdf, ≤15) · Video demo (5–8') · Scripts/source (rule Semgrep, PoC, prompt AI) · Activity Worksheet (+answer key) · Seminar contribution (Google Sheet) · Git log (md) · AI Usage Declaration (md+pdf).
+
+> **Thuật ngữ theo bài giảng thầy (S11.1):** Gọi đúng **SAST** (Semgrep) · **DAST** (ZAP) · **SCA** (npm audit/Snyk) · nhắc **IAST**; mở đầu nêu 6 nguyên lý (Confidentiality, Integrity, Authentication, Authorization, Availability, Non-repudiation). Lỗ hổng Nhóm A trình bày theo các nhóm test-case thầy nêu: Authentication / Input Validation / App & Business Logic / Other.
+> **Sau seminar (S8, không thuộc 90%):** [AI-02] Audit (≥600 từ) · [AI-03] Disclosure (ký per member) · [AI-04]/Final_Reflection (300 từ) · Peer_Review.md (2 nhóm bạn) · Audience_Feedback.
 
 ## Lịch theo ngày
 
