@@ -8,9 +8,9 @@ Phạm vi nhóm: **Nhóm A — Logic ứng dụng & truy cập dữ liệu** (A0
 
 | MSSV | Họ tên | Git username | Vai trò |
 | --- | --- | --- | --- |
-| 23120017 | Trần Thanh An | Gaaus56 | Injection (A05) + SAST / Semgrep |
+| 23120017 | Trần Thanh An | Gaaus56 | Injection (A05) + A10 + SAST / Semgrep |
 | 23120046 | Hồ Thùy Hương | thhuon | Access Control (A01) + DAST / ZAP·Burp |
-| 23120061 | Nguyễn Thị Ánh Ngọc | angquoc | Insecure Design (A06) + A10/A09/SSRF + AI + Điều phối |
+| 23120061 | Nguyễn Thị Ánh Ngọc | angquoc | Insecure Design (A06) + A09 + SSRF + AI + Điều phối |
 
 ## Cấu trúc thư mục
 

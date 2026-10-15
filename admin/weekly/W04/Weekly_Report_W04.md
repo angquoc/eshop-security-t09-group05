@@ -9,9 +9,9 @@ Giai đoạn: Khảo sát & lập kế hoạch (chưa chạy công cụ, chưa q
 
 | MSSV | Họ tên | Git username | Mảng phụ trách |
 | --- | --- | --- | --- |
-| 23120017 | Trần Thanh An | Gaaus56 | Injection (A05) + SAST / Semgrep |
+| 23120017 | Trần Thanh An | Gaaus56 | Injection (A05) + A10 + SAST / Semgrep |
 | 23120046 | Hồ Thùy Hương | thhuon | Access Control (A01) + DAST / ZAP·Burp |
-| 23120061 | Nguyễn Thị Ánh Ngọc | angquoc | Insecure Design (A06) + A10/A09/SSRF + AI + điều phối |
+| 23120061 | Nguyễn Thị Ánh Ngọc | angquoc | Insecure Design (A06) + A09 + SSRF + AI + điều phối |
 
 ## 2. Công việc đã làm trong tuần
 
@@ -42,7 +42,7 @@ Giai đoạn: Khảo sát & lập kế hoạch (chưa chạy công cụ, chưa q
 | --- | --- |
 | An | Cài Semgrep, chạy `p/owasp-top-ten` trên EShop, thu output cho mảng Injection (A05) |
 | Hương | Cài ZAP, chạy baseline scan trên EShop đang chạy, bắt đầu mảng Access Control (A01) |
-| Ánh Ngọc | Dựng prompt template AI chung; khung báo cáo + slide; mảng A06/A10/A09 |
+| Ánh Ngọc | Dựng prompt template AI chung; khung báo cáo + slide; mảng A06/A09/SSRF |
 
 ## 6. Khó khăn & lưu ý
 
