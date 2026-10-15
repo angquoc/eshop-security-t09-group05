@@ -1,0 +1,26 @@
+# SUT do môn cung cấp — clone riêng, không commit
+eshop-sut/
+
+# Thư mục tạm
+scratchpad/
+*.tmp
+
+# Node
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# SQLite dump
+*.sqlite
+
+# OS
+.DS_Store
+Thumbs.db
+
+# docs — rác / trùng / output / ghi chú riêng (không commit)
+docs/Group05_7Zip.zip
+docs/*_backup.pdf
+docs/Nhom05_Danh_sach_loi_EShop.xlsx
+docs/notethamkhao.txt
