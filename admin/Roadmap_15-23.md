@@ -8,6 +8,7 @@ Người: **An** (Injection/A05 + A10 + Semgrep) · **Hương** (Access Control/
 ## Bảng tổng (deliverable cần cho Lần 2)
 **User_Guide.md** (báo cáo chính — ≥6 mục: Introduction · Install · First Test · Advanced Usage · Troubleshooting · References, + **Failure Modes**) + PDF · Slide (md+pptx/pdf, ≤15) · Video demo (5–8') · Scripts/source (rule Semgrep, PoC, prompt AI) · Activity Worksheet (+answer key) · Seminar contribution (Google Sheet) · Git log (md) · AI Usage Declaration (md+pdf).
 
+> **Note bổ sung của thầy (16/10) — BỔ SUNG, không thay thế T09 brief:** Mỗi lỗ hổng cần đủ: là gì · ví dụ (CVE) · **cách detect thủ công** · cách detect bằng tool · **research paper rank ≥ B (CORE/CCF), ≤5 năm** về cách detect. Cả gói = security audit. → Khung đầy đủ ở `admin/Phan_cong.md`. Research paper để ở mục **References** của User_Guide.
 > **Thuật ngữ theo bài giảng thầy (S11.1):** Gọi đúng **SAST** (Semgrep) · **DAST** (ZAP) · **SCA** (npm audit/Snyk) · nhắc **IAST**; mở đầu nêu 6 nguyên lý (Confidentiality, Integrity, Authentication, Authorization, Availability, Non-repudiation). Lỗ hổng Nhóm A trình bày theo các nhóm test-case thầy nêu: Authentication / Input Validation / App & Business Logic / Other.
 > **Sau seminar (S8, không thuộc 90%):** [AI-02] Audit (≥600 từ) · [AI-03] Disclosure (ký per member) · [AI-04]/Final_Reflection (300 từ) · Peer_Review.md (2 nhóm bạn) · Audience_Feedback.
 
@@ -30,6 +31,8 @@ Người: **An** (Injection/A05 + A10 + Semgrep) · **Hương** (Access Control/
 - [ ] Có đủ **3 phần**: Record & Playback / Data-driven / Checkpoints.
 - [ ] Tái hiện **≥ 2 PoC** thật (SQLi + XSS), có so **fix AI vs fix thật**.
 - [ ] User guide/báo cáo có mục **Failure Modes** (≥ 3 cách tool đánh lừa).
+- [ ] Mỗi lỗ hổng có đủ **là gì · ví dụ CVE · detect thủ công · detect bằng tool** (note bổ sung của thầy).
+- [ ] Có **research paper rank ≥ B (CORE/CCF), ≤5 năm** cho cách detect, trích IEEE ở References.
 - [ ] **Activity Worksheet** làm được trong ≤ 25 phút.
 - [ ] Slide ≤ 15, **nền trắng chữ đen**; video 5–8', có thuyết minh.
 - [ ] Git log đủ **3 người**; AI Usage Declaration đầy đủ.

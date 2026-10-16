@@ -25,9 +25,14 @@ Nguyên tắc: Mỗi người **sở hữu một mảng lỗ hổng + một côn
 
 ## Khung trình bày mỗi lỗ hổng (thống nhất)
 
-1. Cách hoạt động (1 câu).
-2. Cách tool tìm ra (Semgrep / ZAP).
-3. Cách AI tìm (prompt + kết quả).
-4. PoC trên EShop.
-5. Cách sửa (AI vs thật).
-6. Công cụ nào bỏ sót / báo sai.
+Gộp yêu cầu T09 brief + note bổ sung của thầy (16/10) + bài giảng S11.1:
+
+1. **Là gì** (1–2 câu) + nguyên lý bị vi phạm (trong 6 nguyên lý: Confidentiality/Integrity/Authentication/Authorization/Availability/Non-repudiation).
+2. **Ví dụ thực tế** — CVE trong ≤5 năm (lấy từ danh sách CVE của nhóm).
+3. **Cách detect thủ công** (đọc code / gửi request bằng tay).
+4. **Cách detect bằng tool** — Semgrep (SAST) / ZAP (DAST) / AI → thể hiện ghép **1 truyền thống + 1 AI** (rule of pairing).
+5. **Research paper** (venue rank ≥ B theo CORE/CCF, trong ≤5 năm) về phương pháp phát hiện lỗ hổng này — trích dẫn IEEE.
+6. **PoC trên EShop** + **cách sửa** (fix AI vs fix thật).
+7. **Failure modes** — tool nào bỏ sót / báo sai.
+
+> Cả gói = một **security audit**. Research paper + manual detect là phần **note bổ sung** mới, đừng bỏ sót.
