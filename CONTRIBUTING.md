@@ -13,6 +13,9 @@
   - `ngoc/design`, `ngoc/ai`, `ngoc/report`
 - Xong một phần → tạo **Pull Request** vào `main` → một người khác xem rồi **merge**.
 
+**Ngoại lệ — commit thẳng lên `main`:** Việc **điều phối** của coordinator (Ánh Ngọc): Sắp xếp thư mục, README/CONTRIBUTING, phân công, roadmap, file tổng hợp weekly trong `admin/`.
+**Luôn đi qua nhánh + PR:** Mọi việc trong phân công (lỗ hổng, công cụ, PoC, rule Semgrep, prompt AI, báo cáo, slide, demo, activity) — kể cả phần của coordinator.
+
 ## Thông điệp commit (commit message)
 
 Viết **bằng tiếng Anh**. Dạng: `[<mã OWASP hoặc khu vực>] <short description>`, ví dụ:
