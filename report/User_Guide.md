@@ -4,7 +4,7 @@
 **Topic:** T09 Security Testing (DAST / SAST) · **Team:** Group05
 **SUT:** [EShop](https://github.com/ttbhanh/eshop-sut) (Node + Express + SQLite / React + Vite)
 **Scope:** Group A — A01, A05, A06, A10, A09, SSRF (split agreed with the other T09 team on 06/10/2026)
-**Version:** Draft 0.1 (skeleton) · Last updated: 2026-10-15
+**Version:** Draft 0.1 (skeleton) · Last updated: 2026-10-16
 
 | Student ID | Name | Owns |
 | --- | --- | --- |
