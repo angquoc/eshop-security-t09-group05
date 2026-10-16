@@ -21,3 +21,6 @@ Thumbs.db
 
 # Thư mục nháp — file cũ / trùng / output / ghi chú riêng (chỉ dùng local, không nộp)
 draft/
+
+# File nén để nộp weekly — tạo lại từ nội dung repo, không commit
+Group05-*.zip
