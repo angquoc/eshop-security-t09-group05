@@ -132,9 +132,9 @@ TODO(Ngọc): Feed a small set of findings into the prompt template; show classi
 TODO(all): How each of the 3 parts is demonstrated (required by course spec):
 | Part | Tool / feature | Where in this guide |
 | --- | --- | --- |
-| Record & Playback | TODO | TODO |
-| Data-driven | TODO | TODO |
-| Checkpoints | TODO | TODO |
+| Record & Playback | TODO · (huong) ZAP Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`) | TODO · (huong) §4.3 |
+| Data-driven | TODO · (huong) planned: ZAP Fuzzer over order ids 1…50 (BOLA enumeration) | TODO · (huong) §4.3 |
+| Checkpoints | TODO · (huong) `responseCode` expected per request; mismatch = finding; positive control `GET /api/users/me` → 200 | TODO · (huong) §4.3, §4.5.2 |
 
 ### 4.2 Custom Semgrep rules
 TODO(An): Rule file in `scripts/`, what it catches on EShop, before/after.

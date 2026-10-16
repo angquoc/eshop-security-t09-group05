@@ -110,14 +110,16 @@ TODO(An):
 
 ## 7. A01 Broken Access Control: BFLA, BOLA, BOPLA
 
-TODO(Hương):
-- Violated principle, CVE example
-- Detection: Manual vs ZAP/Burp vs AI
-- PoC result (screenshot)
-- Fix
-- Paper citation [n]
+- **Authorization** broken: user token → admin APIs, no login → product writes, any order by id, `role` self-set, `password` returned (CVE-2025-29927, Next.js)
+- **Detection:** code reading finds 5/5 · ZAP baseline **0/5** · ZAP Automation Framework checkpoints + custom rule **5/5**
+- **PoC:** 6 checkpoints answer 200 instead of 401/403/404/400; test user becomes `admin`
+- **Fix:** `requireAdmin` + ownership query + reject `role` + no `password` → all checkpoints pass
+- **Papers:** BACScan [CCS'25], BolaRay [CCS'24], mass assignment [ICSE'23]
 
-<!-- Source: User_Guide §4.5.2 -->
+![h:230](../report/img/a01/01_zap_a01_checkpoints.png)
+
+<!-- Owner: Hương (huong). Source: User_Guide §3.2, §4.3, §4.5.2 -->
+
 
 ---
 
