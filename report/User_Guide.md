@@ -92,8 +92,14 @@ TODO(Hương)
 TODO(Ngọc): Prompt template, agent comparison (same prompt, different AI), AI fix vs real fix.
 
 ### 4.5 Vulnerability walkthroughs (Group A)
-Each vulnerability uses the same 6-step frame:
-1. How it works (1 sentence) · 2. How the tool finds it (Semgrep / ZAP) · 3. How AI finds it (prompt + result) · 4. PoC on EShop · 5. Fix (AI vs real) · 6. Which tool missed it / reported it wrongly
+Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
+1. What it is (1–2 sentences) + violated principle (Confidentiality / Integrity / Authentication / Authorization / Availability / Non-repudiation)
+2. Real-world example — CVE from the last 5 years
+3. Manual detection (code reading / hand-crafted requests)
+4. Tool detection — Semgrep (SAST) / ZAP (DAST) / AI — pair 1 traditional + 1 AI feature
+5. Research paper on detecting it (venue CORE/CCF rank ≥ B, last 5 years) — cite in §7
+6. PoC on EShop + fix (AI fix vs real fix)
+7. Failure modes — which tool missed it / reported it wrongly
 
 **PoC commitment:** At least 2 reproduced findings — SQL Injection + XSS.
 
@@ -136,6 +142,12 @@ TODO(Ngọc): Theory only — no SSRF flow found in EShop (item #6); illustrate 
 
 ## 7. References
 TODO(all): IEEE style. Original sources only (OWASP Top 10 2025, OWASP WSTG v4.2, CWE, Semgrep docs, ZAP docs, EShop repo).
+
+### 7.1 Research papers (step 5 of the audit frame)
+TODO(all): ≥ 1 paper per vulnerability area — venue CORE/CCF rank ≥ B, published in the last 5 years; note the venue and its rank next to each entry.
+
+### 7.2 CVE examples (step 2 of the audit frame)
+TODO(all): CVE ID · product · year · link to cve.org / NVD.
 
 ---
 
