@@ -1,0 +1,98 @@
+# ZAP Automation Framework plan — A01 Broken Access Control checks on EShop (local only).
+# Owner: Hương (23120046). Run via scripts/zap/run_a01.sh, which seeds the DB and exports the tokens.
+#
+# Each request states the response code a SECURE server should return (responseCode).
+# ZAP prints a warning when the real code differs -> that mismatch is the finding (checkpoint).
+env:
+  contexts:
+    - name: eshop-api
+      urls:
+        - http://localhost:3000
+  parameters:
+    failOnError: false
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  # Custom passive rule: flag JSON responses that contain a "password" field (STT 5).
+  - type: script
+    parameters:
+      action: add
+      type: passive
+      engine: "ECMAScript : Graal.js"
+      name: eshop-password-in-response
+      file: /zap/wrk/password_in_response.js
+
+  - type: requestor
+    name: a01-checkpoints
+    requests:
+      # STT 1 — BFLA: admin API called with a normal user's token (secure: 403)
+      - name: STT1 admin users list with user token
+        url: http://localhost:3000/api/admin/users
+        method: GET
+        headers:
+          - "Authorization:Bearer ${USER_TOKEN}"
+        responseCode: 403
+      - name: STT1 admin orders list with user token
+        url: http://localhost:3000/api/admin/orders
+        method: GET
+        headers:
+          - "Authorization:Bearer ${USER_TOKEN}"
+        responseCode: 403
+
+      # STT 2 — BFLA: product write API without any token (secure: 401)
+      - name: STT2 create product without token
+        url: http://localhost:3000/api/products
+        method: POST
+        headers:
+          - "Content-Type:application/json"
+        data: '{"name":"ZAP test product","price":1,"description":"a01 check","imageUrl":"","category_id":1}'
+        responseCode: 401
+
+      # STT 3 — BOLA: read an order that belongs to the admin, without a token (secure: 401)
+      - name: STT3 read admin order without token
+        url: http://localhost:3000/api/orders/${ADMIN_ORDER_ID}
+        method: GET
+        responseCode: 401
+      # STT 3 — BOLA: same order with the normal user's token (secure: 403/404)
+      - name: STT3 read admin order with user token
+        url: http://localhost:3000/api/orders/${ADMIN_ORDER_ID}
+        method: GET
+        headers:
+          - "Authorization:Bearer ${USER_TOKEN}"
+        responseCode: 404
+
+      # STT 4 — BOPLA: profile update carrying a "role" property (secure: 400/403, role ignored)
+      - name: STT4 profile update with role property
+        url: http://localhost:3000/api/users/me
+        method: PUT
+        headers:
+          - "Authorization:Bearer ${USER_TOKEN}"
+          - "Content-Type:application/json"
+        data: '{"name":"Test User","shipping_address":"","phone":"","role":"admin"}'
+        responseCode: 400
+
+      # STT 5 — BOPLA: profile read; the passive script raises an alert if "password" is returned
+      - name: STT5 read own profile
+        url: http://localhost:3000/api/users/me
+        method: GET
+        headers:
+          - "Authorization:Bearer ${USER_TOKEN}"
+        responseCode: 200
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 1
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk/out
+      reportFile: zap_a01_report.html
+      reportTitle: EShop A01 access control checks
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk/out
+      reportFile: zap_a01_report.json
+      reportTitle: EShop A01 access control checks

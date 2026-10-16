@@ -1,0 +1,82 @@
+Found Java version 17.0.20.1
+Available memory: 15385 MB
+Using JVM args: -Xmx3846m
+392 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+481 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+481 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+481 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+481 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Oct 16, 2026 5:59:07 AM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.
+Job script set action = add
+Job script set type = passive
+Job script set engine = ECMAScript : Graal.js
+Job script set name = eshop-password-in-response
+Job script set file = /zap/wrk/password_in_response.js
+Job a01-checkpoints set name = STT1 admin users list with user token
+Job a01-checkpoints set url = http://localhost:3000/api/admin/users
+Job a01-checkpoints set method = GET
+Job a01-checkpoints set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-checkpoints set responseCode = 403
+Job a01-checkpoints set name = STT1 admin orders list with user token
+Job a01-checkpoints set url = http://localhost:3000/api/admin/orders
+Job a01-checkpoints set method = GET
+Job a01-checkpoints set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-checkpoints set responseCode = 403
+Job a01-checkpoints set name = STT2 create product without token
+Job a01-checkpoints set url = http://localhost:3000/api/products
+Job a01-checkpoints set method = POST
+Job a01-checkpoints set headers = [Content-Type:application/json]
+Job a01-checkpoints set data = {"name":"ZAP test product","price":1,"description":"a01 check","imageUrl":"","category_id":1}
+Job a01-checkpoints set responseCode = 401
+Job a01-checkpoints set name = STT3 read admin order without token
+Job a01-checkpoints set url = http://localhost:3000/api/orders/1
+Job a01-checkpoints set method = GET
+Job a01-checkpoints set responseCode = 401
+Job a01-checkpoints set name = STT3 read admin order with user token
+Job a01-checkpoints set url = http://localhost:3000/api/orders/1
+Job a01-checkpoints set method = GET
+Job a01-checkpoints set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-checkpoints set responseCode = 404
+Job a01-checkpoints set name = STT4 profile update with role property
+Job a01-checkpoints set url = http://localhost:3000/api/users/me
+Job a01-checkpoints set method = PUT
+Job a01-checkpoints set headers = [Authorization:Bearer <JWT redacted>, Content-Type:application/json]
+Job a01-checkpoints set data = {"name":"Test User","shipping_address":"","phone":"","role":"admin"}
+Job a01-checkpoints set responseCode = 400
+Job a01-checkpoints set name = STT5 read own profile
+Job a01-checkpoints set url = http://localhost:3000/api/users/me
+Job a01-checkpoints set method = GET
+Job a01-checkpoints set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-checkpoints set responseCode = 200
+Job passiveScan-wait set maxDuration = 1
+Job report set template = traditional-html
+Job report set reportDir = /zap/wrk/out
+Job report set reportFile = zap_a01_report.html
+Job report set reportTitle = EShop A01 access control checks
+Job report set template = traditional-json
+Job report set reportDir = /zap/wrk/out
+Job report set reportFile = zap_a01_report.json
+Job report set reportTitle = EShop A01 access control checks
+Job script started
+Job: script Start action: add
+Job script finished, time taken: 00:00:00
+Job requestor started
+Job a01-checkpoints requesting URL http://localhost:3000/api/admin/users
+Job a01-checkpoints requesting URL http://localhost:3000/api/admin/orders
+Job a01-checkpoints requesting URL http://localhost:3000/api/products
+Job a01-checkpoints requesting URL http://localhost:3000/api/orders/1
+Job a01-checkpoints requesting URL http://localhost:3000/api/orders/1
+Job a01-checkpoints requesting URL http://localhost:3000/api/users/me
+Job a01-checkpoints requesting URL http://localhost:3000/api/users/me
+Job requestor finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:03
+Job report started
+Job report generated report /zap/wrk/out/zap_a01_report.html
+Job report finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/out/zap_a01_report.json
+Job report finished, time taken: 00:00:00
+Automation plan succeeded!
+role = user
