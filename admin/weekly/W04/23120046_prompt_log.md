@@ -1,85 +1,8 @@
 # Prompt Log — Hồ Thùy Hương (23120046) — Tuần W04
 
-Nguyên văn phiên làm việc với Claude Code (giờ VN). Chỉ gồm prompt THẬT do SV gõ + phần trả lời dạng text của Claude; đã bỏ message hệ thống, thông báo tác vụ nền, ngữ cảnh IDE và nội dung tool (lệnh chạy, output).
+Nguyên văn phiên làm việc với Claude Code (giờ VN). Chỉ gồm prompt THẬT do SV gõ + phần trả lời dạng text của Claude; đã bỏ message hệ thống, thông báo tác vụ nền, ngữ cảnh IDE và nội dung tool (lệnh chạy, output). Chỉ giữ các prompt liên quan trực tiếp tới công việc seminar; đã bỏ prompt cài đặt repo/tài khoản git, đặt tên PR, cập nhật log và review PR của thành viên khác.
 
-## Prompt 1 — 01:42 16/10/2026
-
-```text
-clone repo này và đặt bên trong folder này git@github.com:angquoc/eshop-security-t09-group05.git, đọc file CONTRIBUTING.md để commit đúng (tóm tắt lại cho tôi nội dung của file này)
-```
-
-**Claude:**
-
-Mình chưa clone được repo, nên cũng chưa đọc được CONTRIBUTING.md.
-
-**Lỗi:** `ERROR: Repository not found.`
-
-**Những gì mình đã kiểm tra:**
-- SSH vào GitHub vẫn chạy bình thường, máy đang đăng nhập bằng tài khoản **`hg-wk`**.
-- `gh` cũng không tìm thấy `angquoc/eshop-security-t09-group05`.
-- Tài khoản `hg-wk` chỉ thấy 6 repo public của `angquoc` (se-ticketbox, smart-restaurant, demo-test-ci-main, …), trong đó không có repo eshop.
-- Không có lời mời cộng tác (invitation) nào đang chờ chấp nhận.
-
-**Nguyên nhân có thể:** repo này là private và `hg-wk` chưa được thêm vào làm collaborator. Cũng có thể tên repo hoặc owner bị gõ sai.
-
-**Cách xử lý:**
-1. Nhờ `angquoc` vào **Settings → Collaborators** của repo và mời tài khoản `hg-wk`. Sau đó bạn chấp nhận lời mời qua email hoặc tại https://github.com/notifications.
-2. Nếu bạn được mời bằng một tài khoản GitHub khác, chuyển sang tài khoản đó bằng `gh auth switch` hoặc cấu hình lại SSH key cho đúng tài khoản.
-3. Kiểm tra lại URL repo với nhóm.
-
-Khi có quyền truy cập, bạn báo mình để mình clone vào `/home/hg/source/software-testing/seminar/` và tóm tắt CONTRIBUTING.md.
-
-## Prompt 2 — 01:47 16/10/2026
-
-```text
-set lại đăng nhập bằng username thhuon và email thuyhuongac12@gmaiil.com
-```
-
-**Claude:**
-
-Key `id_ed25519_github_home` (alias `github-home`) thuộc tài khoản **thhuon**. Mình clone lại bằng alias đó.
-
-**Claude:**
-
-Repo đã được clone vào `/home/hg/source/software-testing/seminar/eshop-security-t09-group05/`, và repo này đã được cấu hình đăng nhập bằng tài khoản thhuon.
-
-**Những gì mình đã thiết lập:**
-- **Remote:** `git@github-home:angquoc/eshop-security-t09-group05.git`. Remote này dùng SSH key `id_ed25519_github_home` của tài khoản **thhuon**. Lần clone trước bị lỗi vì máy dùng key mặc định của `hg-wk`, tài khoản không có quyền vào repo.
-- **Git identity** (chỉ áp dụng cho repo này, không đổi cấu hình global): `user.name = thhuon`, `user.email = thuyhuongac12@gmail.com`.
-
-⚠️ **Email:** bạn gõ `gmaiil.com`, mình nghĩ là lỗi gõ nên đã đặt thành `gmail.com`. Nếu không đúng thì báo mình sửa lại. Email này cũng phải được thêm vào tài khoản GitHub thhuon thì commit mới hiện đúng tên bạn.
-
-⚠️ **`gh` CLI vẫn đang đăng nhập bằng `hg-wk`.** Nếu tạo Pull Request bằng `gh pr create`, PR sẽ mang tên `hg-wk`. Muốn đổi thì bạn tự chạy `gh auth login` vì bước này cần đăng nhập qua trình duyệt. Cách khác là mở PR trên web bằng tài khoản thhuon.
-
-## Tóm tắt CONTRIBUTING.md
-
-**Nguyên tắc chung**
-- Mỗi người tự commit phần việc của mình bằng tài khoản GitHub của chính mình.
-- Không commit hộ người khác, không backdate (sửa lùi ngày commit).
-
-**Nhánh (branch)**
-- `main` luôn phải ở trạng thái chạy được và nộp được.
-- Mỗi người làm trên nhánh riêng theo mảng việc. Nhánh của Hương là **`huong/access-control`** và **`huong/zap`**. Của An là `an/injection` và `an/semgrep`. Của Ngọc là `ngoc/design`, `ngoc/ai` và `ngoc/report`.
-- Làm xong một phần thì mở Pull Request vào `main`. Một người khác review rồi mới merge.
-
-**Commit message**
-- Viết bằng tiếng Anh, theo dạng `[<mã OWASP hoặc khu vực>] <mô tả ngắn>`.
-- Ví dụ: `[A01] add IDOR PoC on order detail`, `[zap] add baseline scan config`, `[admin] add weekly report week 4`.
-
-**Nhịp commit**
-- Commit nhiều lần nhỏ thay vì một lần lớn, để weekly report có dữ liệu rõ ràng.
-- Trước khi push, chạy `git pull --rebase origin main` để tránh xung đột.
-
-**Quy trình**
-```bash
-git checkout -b huong/access-control
-# sửa file...
-git add . && git commit -m "[A01] ..."
-git push -u origin huong/access-control
-# rồi mở Pull Request trên GitHub
-```
-
-## Prompt 3 — 01:51 16/10/2026
+## Prompt 1 — 01:51 16/10/2026
 
 ```text
 thực hiện rebase với main rồi checkout branch đầu tiên của hương
@@ -113,7 +36,7 @@ Mình đã rebase với `main`, tạo và chuyển sang nhánh `huong/access-con
 
 Nếu bạn còn một bản `EShop_Vulnerability_List.md` riêng do chính bạn làm (khác bản của An), hãy gửi đường dẫn file đó, mình sẽ commit thêm.
 
-## Prompt 4 — 01:55 16/10/2026
+## Prompt 2 — 01:55 16/10/2026
 
 ```text
 không cần tách thành 2 file riêng vì task đó đã cũ, chỉ cần add -p EShop_Vulnerability_List.md trong file  phần của tôi là được
@@ -123,7 +46,7 @@ không cần tách thành 2 file riêng vì task đó đã cũ, chỉ cần add 
 
 Mình sẽ bỏ commit tách file. Trước đó mình xem lại cấu trúc file của An để xác định phần nào là của bạn.
 
-## Prompt 5 — 01:59 16/10/2026
+## Prompt 3 — 01:59 16/10/2026
 
 ```text
 [Trả lời câu hỏi của Claude] "Trong EShop_Vulnerability_List.md, những phần nào là do bạn làm (để mình chỉ stage các đoạn đó)?"="file Tool servey là file mà tôi đã thực hiện, hãy dựa vào đó và xác định phần ôcng việc của tôi", "Commit vào đường dẫn nào?"="docs/khao-sat/EShop_Vulnerability_List.md (Recommended)"
@@ -160,7 +83,7 @@ Những phần mình không đưa vào: các lỗi 05–12 và 16–24, mục 2 
 
 Nếu bạn đồng ý, mình sẽ chạy `git push -u origin huong/access-control`. Sau đó bạn mở Pull Request vào `main`.
 
-## Prompt 6 — 02:02 16/10/2026
+## Prompt 4 — 02:02 16/10/2026
 
 ```text
 -  Tạo 2 file trong admin/weekly/W04/ bằng MSSV của mình để ghi log AI (có quy định trong đó)
@@ -283,14 +206,7 @@ Mình chỉ thêm file trong `admin/weekly/W04/` mang MSSV của bạn. Các fil
 - Hạn nộp weekly là **16h hôm nay**. Nếu bạn đồng ý, mình sẽ chạy `git push origin huong/access-control` rồi bạn mở Pull Request vào `main`.
 - EShop vẫn đang chạy nền để dùng cho việc ngày 17–18/10: tái hiện BFLA và BOLA bằng ZAP Requester với token user. Nếu bạn muốn tắt thì báo mình.
 
-## Prompt 7 — 12:46 16/10/2026
-
-```text
-việc bạn cài zap cụ thể được dùng cho mục đích gì, cài đặt và sử dụng như thế nào cho ứng dụng sut?
-tôi đồng ý với phần công việc bạn đã thực hiện, tiếp tục phàn cho ngày 17-18
-```
-
-## Prompt 8 — 12:47 16/10/2026
+## Prompt 5 — 12:47 16/10/2026
 
 ```text
 việc bạn cài zap cụ thể được dùng cho mục đích gì, cài đặt và sử dụng như thế nào cho ứng dụng sut?
@@ -331,7 +247,7 @@ Bạn xác nhận giúp mình 2 điểm trước khi làm tiếp ngày 17–18/1
 1. Mình viết phần của bạn vào một file riêng trên nhánh của bạn, ví dụ `report/parts/23120046_ZAP_A01.md`, để Ngọc ghép vào ngày 19/10. Bạn có đồng ý không?
 2. Các PoC chỉ chạy trên EShop local, và mình sẽ seed lại database sau mỗi lần chạy. Bạn có đồng ý không?
 
-## Prompt 9 — 12:51 16/10/2026
+## Prompt 6 — 12:51 16/10/2026
 
 ```text
 viết phần báo cáo vào file báo cáo hiện có, chỉ cần chú thích ở tiltle đó là mục do tôi đảm nhiệm bằng (huong)
@@ -346,7 +262,7 @@ Mình sẽ viết thẳng vào `report/User_Guide.md`, gắn `(huong)` vào tiê
 
 `User_Guide.md` hiện chỉ có trên nhánh `ngoc/report`. Vì vậy mình tạo nhánh thứ hai của bạn, `huong/zap`, từ `ngoc/report` để sửa file mà không bị conflict.
 
-## Prompt 10 — 12:53 16/10/2026
+## Prompt 7 — 12:53 16/10/2026
 
 ```text
 tiép tục
@@ -433,43 +349,3 @@ Sources:
 - [BACScan — CCS 2025 (Fudan SecSys)](https://secsys.fudan.edu.cn/publications/content/2025-12-10-003) · [PDF (CUHK)](https://seclab.cse.cuhk.edu.hk/papers/ccs25-BACScan.pdf)
 - [BolaRay — CCS 2024 (citation via arXiv)](https://arxiv.org/html/2507.15984v1)
 - [Mass assignment testing — ICSE 2023 (researchr)](https://conf.researchr.org/details/icse-2023/icse-2023-technical-track/97/Automated-Black-box-Testing-of-Mass-Assignment-Vulnerabilities-in-RESTful-APIs) · [arXiv:2301.01261](https://arxiv.org/pdf/2301.01261)
-
-## Prompt 11 — 13:12 16/10/2026
-
-```text
-gợi ý title của PR nhưu các PR hiện tại đang được mở
-```
-
-**Claude:**
-
-Mình cần xem tiêu đề các PR đang mở. Tài khoản `gh` trên máy (`hg-wk`) không có quyền vào repo này, nên mình thử lấy thông tin PR qua git bằng SSH key của thhuon.
-
-**Claude:**
-
-Mình không đọc được tiêu đề các PR đang mở. Repo là private, tài khoản `gh` trên máy (`hg-wk`) không có quyền truy cập, còn qua git chỉ thấy commit chứ không có tiêu đề. Vì vậy gợi ý dưới đây dựa theo quy ước commit trong CONTRIBUTING (`[<khu vực>] <mô tả tiếng Anh>`), là quy ước cả nhóm đang dùng.
-
-**Gợi ý tiêu đề PR cho nhánh `huong/zap`:**
-1. `[A01] Add ZAP access-control checks, fix patch and report sections (huong)` (mình chọn cái này)
-2. `[zap] Add A01 automation plan and User_Guide sections 2.1/2.3/3.2/4.3/4.5.2`
-3. `[report] Write EShop setup, ZAP and A01 Broken Access Control sections`
-
-Mình chọn cái số 1 vì `[A01]` là mã OWASP, đúng dạng mà CONTRIBUTING lấy làm ví dụ đầu tiên. Tiêu đề cũng nêu đủ 3 phần của PR (script ZAP, patch, báo cáo) và có `(huong)` giống tiêu đề các mục trong báo cáo.
-
-**Lưu ý khi mở PR:**
-- Cả 4 PR hiện có (#1 `ngoc/report`, #2 `ngoc/ai`, #3 `an/injection`, #4 `huong/access-control`) đều trỏ vào `main`.
-- `huong/zap` được tạo từ `ngoc/report`, nên chưa thể trỏ vào `main` ngay. Nếu trỏ vào `main` lúc này, PR sẽ kéo theo cả commit của Ngọc. Bạn có thể:
-  - **Đợi PR #1 merge xong** rồi mở PR vào `main` (mình khuyên cách này), hoặc
-  - Mở PR vào `ngoc/report` ngay bây giờ.
-- Nhánh `huong/zap` **chưa được push**.
-
-Nếu bạn dán tiêu đề của các PR #1–#4, mình sẽ chỉnh gợi ý cho khớp đúng kiểu đang dùng. Hoặc bạn cho mình biết là push được rồi thì mình sẽ push nhánh này.
-
-## Prompt 12 — 13:43 16/10/2026
-
-```text
-switch sang branch acccess control đẻ update AI log và tôi sẽ review
-```
-
-**Claude:**
-
-Mình chuyển sang nhánh `huong/access-control` rồi xuất lại prompt log từ transcript, để log có thêm các prompt từ sau lần commit trước.
