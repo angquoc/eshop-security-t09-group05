@@ -36,6 +36,6 @@ GV đọc **slide trước** → slide phải đầy đủ, tự đứng đượ
 
 ## 4. Không thuộc Lần 2 (để sau, đừng quên)
 
-- **Weekly W05** (19–23/10): Gom từ `admin/weekly/W05/`, nộp trước khi thầy check Thứ Bảy 25/10.
+- **Weekly W05: Không nộp** (tuần đã nộp seminar thì không nộp weekly). Ghi chú + log trong `admin/weekly/W05/` vẫn dùng để gộp vào gói này.
 - **In-class activity deck**: Template môn `Seminars/InClass-Activities(...)/T09_Security_Testing_(DAST_-_SAST)_InClass.pptx` ("Need to be updated by Seminar Group"), cập nhật trước buổi seminar.
 - Sau seminar (S8): [AI-02] Audit (≥ 600 từ), [AI-03] Disclosure (ký từng người), [AI-04] / Final_Reflection (300 từ), Peer_Review.md, Audience_Feedback_Aggregated.md.
