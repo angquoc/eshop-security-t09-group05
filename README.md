@@ -24,7 +24,9 @@ slides/       Seminar_Slides (≤15, nền trắng chữ đen)
 scripts/      Custom Semgrep rules, PoC, prompt template AI
 demo/         Link video demo + tóm tắt
 activity/     Activity_Worksheet (False-Positive Triage Sprint)
-admin/        Phan_cong, Roadmap, quy ước; weekly/W<ID>/ = gói nộp tuần
+admin/        Phan_cong, Roadmap, quy ước
+  weekly/W<ID>/   Ghi chú + AI log từng người theo tuần; gói nộp weekly
+  seminar/<đợt>/  Gói nộp seminar tổng hợp (Lan2/, Final/): checklist, git log, AI declaration, contribution
 ```
 
 > Không nằm trong repo (gitignore, chỉ có ở máy local): `eshop-sut/` (mã nguồn SUT, clone riêng từ repo gốc) và `draft/` (file cũ/nháp cá nhân).

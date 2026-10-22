@@ -24,3 +24,5 @@ draft/
 
 # File nén để nộp weekly — tạo lại từ nội dung repo, không commit
 Group05-*.zip
+# File nén nộp seminar (Group05_<ZipTool>.zip) — cũng tạo lại từ repo
+Group05_*.zip

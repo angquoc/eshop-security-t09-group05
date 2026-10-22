@@ -28,6 +28,10 @@ admin/weekly/W04/23120017/                ← screenshot/output (nếu có)
 
 > Cả gói nộp tuần nằm gọn trong `admin/weekly/W<ID>/` → lúc nộp chỉ cần nén đúng thư mục đó thành `Group05-<WeekID>.zip`.
 
+## Gói nộp seminar (GV Lâm Quang Vũ) — `admin/seminar/<đợt>/`
+
+Khác weekly: Mỗi đợt seminar (`Lan2/` hạn 00h 24/10, `Final/` Tuần 12) là **bản tổng hợp từ đầu dự án tới lúc nộp** — AI declaration gộp mọi `weekly/W*/`, git log lấy toàn bộ lịch sử, kèm Seminar contribution (xlsx). Slide/báo cáo/demo/scripts vẫn ở thư mục riêng của chúng. Chi tiết: `admin/seminar/README.md`; trạng thái: `admin/seminar/<đợt>/Checklist.md`.
+
 ## Quy trình gọn mỗi tuần
 1. Mỗi người: Làm việc → commit (message tiếng Anh) → bỏ `weekly/W<ID>/<MSSV>.md` + `<MSSV>_prompt_log.md`.
 2. Coordinator: Gộp → `AI_Usage_Declaration` + `Weekly_Report`; sinh `Git_Commit_Log_Total`; xuất PDF; đóng gói `Group05-<WeekID>.zip`; nộp form.

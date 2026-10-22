@@ -14,9 +14,9 @@ GV đọc **slide trước** → slide phải đầy đủ, tự đứng đượ
 | 2 | **Báo cáo** (User_Guide, EN, ≥ 6 mục + Failure Modes) | `report/User_Guide.md` | `report/User_Guide.pdf` | 🟨 khung | Kèm `activity/Activity_Worksheet.md` (+ answer key) — deliverable riêng của T09. |
 | 3 | **Demo video links** | `demo/Demo_Videos.md` | — | ⬜ | Mẫu: Tên — Link YouTube — Thời lượng — Tóm tắt. Video 5–8', thuyết minh EN, nền trắng. |
 | 4 | **Scripts / source** | `scripts/` | — | 🟨 | Có: `ai_prompt_template.md` (khung). Cần: custom Semgrep rule, PoC SQLi/XSS, output triage AI. |
-| 5 | **Seminar contribution** | — | `admin/lan2/Group05-Project_Contribution.xlsx` | ⬜ | Từ template môn `Seminars/2022-2023-HK2-GroupXX-Project Contribution.xlsx`. |
-| 6 | **Git commit log** | `admin/lan2/Git_Commit_Log_Total.md` | — | ⬜ | Sinh từ `git log --all` sau khi cả 3 đã commit xong. |
-| 7 | **AI usage declaration** | `admin/lan2/AI_Usage_Declaration.md` | `admin/lan2/AI_Usage_Declaration.pdf` | ⬜ | Gộp mục "AI usage" của 3 người cho giai đoạn seminar. |
+| 5 | **Seminar contribution** | — | `admin/seminar/Lan2/Group05-Project_Contribution.xlsx` | ⬜ | Từ template môn `Seminars/2022-2023-HK2-GroupXX-Project Contribution.xlsx`. |
+| 6 | **Git commit log** | `admin/seminar/Lan2/Git_Commit_Log_Total.md` | — | ⬜ | Toàn bộ lịch sử (`git log --all`), sinh sau khi cả 3 đã commit xong W05. |
+| 7 | **AI usage declaration** | `admin/seminar/Lan2/AI_Usage_Declaration.md` | `admin/seminar/Lan2/AI_Usage_Declaration.pdf` | ⬜ | Tổng hợp **W04 + W05** (`admin/weekly/W*/<MSSV>.md`) + giai đoạn proposal Lần 1 (W03). |
 
 ## 2. Yêu cầu nội dung phải có trước khi nộp (đề T09 + Seminar_Guide + note thầy 16/10)
 
@@ -36,6 +36,6 @@ GV đọc **slide trước** → slide phải đầy đủ, tự đứng đượ
 
 ## 4. Không thuộc Lần 2 (để sau, đừng quên)
 
-- **Weekly W05** (19–23/10) — nộp trước khi thầy check Thứ Bảy 25/10.
+- **Weekly W05** (19–23/10) — gom từ `admin/weekly/W05/`, nộp trước khi thầy check Thứ Bảy 25/10.
 - **In-class activity deck**: Template môn `Seminars/InClass-Activities(...)/T09_Security_Testing_(DAST_-_SAST)_InClass.pptx` ("Need to be updated by Seminar Group") — cập nhật trước buổi seminar.
 - Sau seminar (S8): [AI-02] Audit (≥ 600 từ) · [AI-03] Disclosure (ký từng người) · [AI-04] / Final_Reflection (300 từ) · Peer_Review.md · Audience_Feedback_Aggregated.md.
