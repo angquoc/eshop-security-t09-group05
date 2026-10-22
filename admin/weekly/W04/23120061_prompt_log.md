@@ -1,10 +1,10 @@
-# Prompt Log — Nguyễn Thị Ánh Ngọc (23120061)
+# Prompt Log: Nguyễn Thị Ánh Ngọc (23120061)
 
 Gộp 3 phiên làm việc với Claude Code (giờ VN), nhóm theo phiên. Chỉ gồm prompt THẬT do SV gõ + phần trả lời dạng text của Claude; đã bỏ message hệ thống, marker ngắt, ngữ cảnh IDE và nội dung tool.
 
-## Phiên 1 — 22:59 01/10/2026 → 20:23 16/10/2026  (session `e7be2706`)
+## Phiên 1: 22:59 01/10/2026 → 20:23 16/10/2026  (session `e7be2706`)
 
-### Prompt 1.1 — 22:59 01/10/2026
+### Prompt 1.1 (22:59 01/10/2026)
 
 ```text
 Đọc các nội dung, thông tin trong docs. Sau đó đọc code trong eshop-sut để hiểu luồng, các tính năng. Sau đó cần phải nói cho tôi biết Seminar - Lần 1 - Nộp nội dung chuẩn bị seminar sẽ là gì. Chúng ta sẽ lên kế hoạch thôi, chưa đi quá sâu vào. Cần xác định các công cụ dự kiến sẽ tìm hiểu và chức năng dự kiến demo trong ứng dụng dùng để thử nghiệm (SUT)
@@ -103,7 +103,7 @@ Mỗi công cụ cần đủ 3 phần theo yêu cầu khóa học (Record & Play
 
 **Hai điểm cần bạn quyết để tôi cụ thể hóa bước tiếp theo:**
 
-### Prompt 1.2 — 23:16 01/10/2026
+### Prompt 1.2 (23:16 01/10/2026)
 
 ```text
 Yêu cầu bắt buộc của khóa: mỗi demo phải ghép 1 công cụ truyền thống + 1 công cụ AI (rule of pairing).
@@ -128,7 +128,7 @@ Yêu cầu này **không** lấy từ notethamkhao.txt — nó đến từ 2 ngu
 
 Về thứ tự ưu tiên như bạn nhắc: notethamkhao.txt là ghi chú thấp nhất — và đúng là nó **không mâu thuẫn** ở điểm này, chỉ nói "2 công cụ (1 truyền thống 1 AI)" và lưu ý "nếu sợ không kịp thì chọn 1 cái". Lưu ý đó là về **phạm vi/khối lượng demo** khi trình bày trực tiếp, không phải phủ nhận rule pairing của tài liệu chính thức. Nếu có xung đột thực sự, ta ưu tiên: **PDF Briefing / T09 docx > FITHCMUS requirements > notethamkhao**.
 
-### Prompt 1.3 — 23:25 01/10/2026
+### Prompt 1.3 (23:25 01/10/2026)
 
 ```text
 Cặp công cụ demo nào bạn muốn chốt để mình soạn chi tiết bản Tool Survey?
@@ -174,7 +174,7 @@ Phương án mạnh hơn nếu đủ người/thời gian: **lấy A làm trục
 
 Bạn muốn chốt **A (trục chính)**, hay **A + ZAP phụ**? Chốt xong tôi soạn chi tiết `Tool_Survey_Proposal` (ma trận 5 tiêu chí + chọn + lý do + AI Disclosure).
 
-### Prompt 1.4 — 23:32 01/10/2026
+### Prompt 1.4 (23:32 01/10/2026)
 
 ```text
 Tôi chọn A làm trục chính. Nhưng hình như phải đáp ứng yêu cầu At least three candidate tools: 1 traditional, 1 AI-augmented, 1 backup.
@@ -219,7 +219,7 @@ Các hàng = {Semgrep, Semgrep Assistant, ZAP, Snyk Code, Burp Community, nuclei
 
 Xác nhận giúp tôi 1 điểm rồi tôi viết full `Tool_Survey_Proposal`: **AI slot** bạn muốn lấy **Semgrep Assistant** làm chính (Claude dự phòng), hay để **Claude/ChatGPT** làm AI chính luôn cho chắc (khỏi lo free-tier)? Tôi nghiêng về **Semgrep Assistant chính + Claude dự phòng** vì pairing đẹp hơn khi chấm.
 
-### Prompt 1.5 — 23:36 01/10/2026
+### Prompt 1.5 (23:36 01/10/2026)
 
 ```text
 Semgrep Assistant chính + Claude dự phòng vì pairing đẹp hơn khi chấm nghĩa là sao?
@@ -259,7 +259,7 @@ Người chấm thấy ngay "trước AI vs sau AI" trên cùng một bộ dữ 
 
 Chốt theo hướng này nhé? Nếu ok tôi soạn `Tool_Survey_Proposal` hoàn chỉnh.
 
-### Prompt 1.6 — 23:39 01/10/2026
+### Prompt 1.6 (23:39 01/10/2026)
 
 ```text
 Ok, bạn còn cần confirm gì nữa trước khi viết không? Nếu có hãy hỏi hết rồi mới viết, nếu không thì viết ở dạng md.
@@ -284,7 +284,7 @@ Trước khi viết, tôi cần chốt vài thứ. Tôi để sẵn **đề xu�
 
 Bạn trả lời (hoặc nói "dùng default") là tôi viết.
 
-### Prompt 1.7 — 23:43 01/10/2026
+### Prompt 1.7 (23:43 01/10/2026)
 
 ```text
 1. Nhóm 05
@@ -322,7 +322,7 @@ Vài điểm bạn nên rà trước khi nộp:
 - **Mục 4 pitfall:** bản Markdown này đáp ứng S1; khi xuất PDF nộp Moodle nhớ giữ **≤ 1–2 trang**.
 - Nếu muốn, tôi có thể **xuất sẵn PDF** từ file này, hoặc thêm cột "nguồn/link" trong ma trận để chặt hơn về AI Disclosure. Bạn cần không?
 
-### Prompt 1.8 — 00:22 02/10/2026
+### Prompt 1.8 (00:22 02/10/2026)
 
 ```text
 SAST nhẹ, ruleset p/owasp-top-ten, chạy trực tiếp trên repo EShop (Node/React)
@@ -370,7 +370,7 @@ Semgrep sẽ áp từng rule lên code EShop và báo ra các finding, ví dụ 
 
 Bạn có muốn tôi thêm một chú thích ngắn giải thích 2 khái niệm này ngay trong file proposal (dạng footnote) để lúc nộp thầy đọc hiểu luôn không?
 
-### Prompt 1.9 — 00:36 02/10/2026
+### Prompt 1.9 (00:36 02/10/2026)
 
 ```text
 dùng khi cần pivot sang góc động hoặc khi Assistant hết hạn mức free tier
@@ -408,7 +408,7 @@ Nếu điều này xảy ra **đúng lúc đang chuẩn bị demo**, nhóm vẫn
 
 Đây là tư duy chuẩn khi chọn tool: luôn có đường lui để bài demo không chết giữa chừng. Bạn muốn tôi diễn đạt lại câu này trong proposal cho dễ hiểu hơn (vì bản hiện tại hơi súc tích) không?
 
-### Prompt 1.10 — 00:39 02/10/2026
+### Prompt 1.10 (00:39 02/10/2026)
 
 ```text
 Snyk Code (DeepCode AI): SAST dùng ML, auto-fix; phương án AI thay thế.
@@ -435,7 +435,7 @@ Chữ **"auto-fix"** đi kèm cũng là nhờ ML: sau khi học từ các bản 
 
 Lưu ý nhỏ cho bài seminar: ranh giới "truyền thống vs AI" chính là ở đây — rule-based (Semgrep) thiên về truyền thống, ML-based (Snyk Code, Semgrep Assistant) thiên về AI. Đây là một điểm hay để nhóm nhấn mạnh khi so sánh công cụ. Bạn có muốn tôi ghi chú thêm phân biệt rule-based vs ML-based này vào proposal không?
 
-### Prompt 1.11 — 00:44 02/10/2026
+### Prompt 1.11 (00:44 02/10/2026)
 
 ```text
 Burp Suite Community: Proxy chặn/sửa request thủ công (lưu ý: bản Community không có active scanner).
@@ -463,7 +463,7 @@ Nên câu *"bản Community không có active scanner"* nghĩa là: **bản mi�
 
 → Bỏ dòng này thì proposal **yếu đi** về mặt chấm điểm, không "nhẹ gọn hơn" đáng kể. Nếu bạn thấy nó dài, tôi có thể rút gọn thành: *"Burp Community — proxy thủ công; bản free thiếu active scanner nên không hợp quét tự động."* Bạn muốn giữ nguyên, rút gọn, hay vẫn bỏ hẳn?
 
-### Prompt 1.12 — 08:25 02/10/2026
+### Prompt 1.12 (08:25 02/10/2026)
 
 ```text
 Cost	Learning curve	EShop fit	AI ability	Community
@@ -484,7 +484,7 @@ Các cảnh báo "Unknown word" của IDE chỉ là trình kiểm tra chính t�
 
 "EShop" tôi giữ nguyên vì là tên riêng. Cần tôi đồng bộ cách này cho các bảng khác trong file (vd bảng map lỗ hổng ở mục 5) không?
 
-### Prompt 1.13 — 08:36 02/10/2026
+### Prompt 1.13 (08:36 02/10/2026)
 
 ```text
 4. Lựa chọn (Pick) + lý do
@@ -509,7 +509,7 @@ Pairing AI chặt + chi phí thấp — Assistant triage ngay trên tập findin
 
 Lưu ý nhỏ: file có vài thay đổi khác do bạn tự sửa trên đĩa mà tôi chưa đọc hết — phần mục 4 thì đã cập nhật đúng. Bạn có muốn tôi áp cùng văn phong "thuần Việt + mở ngoặc dịch" này cho các mục còn lại (mục 1, 5, 6) để toàn file đồng nhất không?
 
-### Prompt 1.14 — 08:42 02/10/2026
+### Prompt 1.14 (08:42 02/10/2026)
 
 ```text
 Thay lý do 1 của lựa chọn thành 1 lý do khác ngoài việc đáp ứng yêu cầu đề bài
@@ -523,7 +523,7 @@ Thay lý do 1 của lựa chọn thành 1 lý do khác ngoài việc đa�
 2. **Trúng lỗ hổng chính của EShop + kết quả ổn định** (deterministic).
 3. **Ghép cặp truyền thống–AI gọn, miễn phí** + Claude dự phòng.
 
-### Prompt 1.15 — 09:52 02/10/2026
+### Prompt 1.15 (09:52 02/10/2026)
 
 ```text
 Từ khóa / lý thuyết sẽ trình bày: DAST, SAST, OWASP Top-10, SQL Injection, XSS (reflected / DOM-based / stored), broken access control, hardcoded secret, false positive / false negative, triage, proof-of-concept (PoC), ruleset / custom rule.
@@ -556,7 +556,7 @@ Nhưng danh sách 12 từ khóa kia **không nặng như vẻ ngoài**, vì nhi�
 **Gợi ý**
 Tôi nên **chia dòng từ khóa trong proposal thành 2 nhóm** (Lõi — trình bày kỹ / Mở rộng — nêu trong báo cáo) để thể hiện rõ nhóm đã tính đến thời lượng. Bạn muốn tôi sửa lại mục 5 theo hướng phân tầng này không?
 
-### Prompt 1.16 — 09:54 02/10/2026
+### Prompt 1.16 (09:54 02/10/2026)
 
 ```text
 Bạn lấy thông tin yêu cầu cho mục 5 ở đâu để viết?
@@ -587,7 +587,7 @@ Phần (a-bổ sung) và (b) là **do AI tổng hợp + đọc code**, nên theo
 
 Bạn muốn tôi: **(1)** giữ mục 5 nhưng ghi chú rõ "các vị trí lỗ hổng cần nhóm tự xác minh", hay **(2)** rút gọn/bỏ mục 5 để bám đúng khung S1 ≤1 trang?
 
-### Prompt 1.17 — 09:58 02/10/2026
+### Prompt 1.17 (09:58 02/10/2026)
 
 ```text
 Đưa lệnh để tôi chạy EShop lên kiểm tra thử. Nhưng mà đây là không chạy code vẫn dò ra thì làm sao để check?
@@ -652,7 +652,7 @@ Nói ngắn: **dò bằng đọc pattern, check bằng (A) soi lại code và (B
 
 Bạn muốn tôi liệt kê sẵn **vài PoC an toàn để tự kiểm chứng** (ví dụ chuỗi nhập vào ô tìm kiếm để thấy SQLi/XSS) chạy ngay trên EShop local không?
 
-### Prompt 1.18 — 10:01 02/10/2026
+### Prompt 1.18 (10:01 02/10/2026)
 
 ```text
 Mục 5 là mục tư thêm, vậy cái lỗ hổng đã khai thác cũng được, nhưng nếu tổng quát các chức năng dự kiến demo thì sẽ ghi sao?
@@ -688,7 +688,7 @@ Cách này: nêu được **toàn cảnh chức năng demo** (đủ 3 phần + g
 
 Bạn muốn tôi **thay bảng lỗ hổng chi tiết hiện tại bằng bản tổng quát này**, hay **giữ cả hai** (tổng quát trước, bảng chi tiết để tham khảo bên dưới)?
 
-### Prompt 1.19 — 10:03 02/10/2026
+### Prompt 1.19 (10:03 02/10/2026)
 
 ```text
 Thay tổng quát cho bảng chi tiết
@@ -708,7 +708,7 @@ I'll read the current Section 5 to replace it accurately.
 
 Dòng từ khóa phía trên vẫn giữ nguyên. Lúc trước bạn có nhắc chuyện chia từ khóa thành 2 tầng (lõi/mở rộng) — cần tôi làm nốt không, hay để vậy?
 
-### Prompt 1.20 — 10:08 02/10/2026
+### Prompt 1.20 (10:08 02/10/2026)
 
 ```text
 Viết lại AI Disclosure cho khớp với những gì đã sửa. Đồng thời kiểm tra lại toàn bộ file sau những lần sửa thì có phần nào đã bị lạc hậu không/
@@ -742,7 +742,7 @@ The file changed on disk — tôi đọc lại toàn bộ để kiểm tra tính
 
 Bạn muốn tôi xử lý mục 1, 2 (sửa mã môn + ngày) và/hoặc làm nốt mục 4 không?
 
-### Prompt 1.21 — 10:17 02/10/2026
+### Prompt 1.21 (10:17 02/10/2026)
 
 ```text
 1. Có lẽ các tài liệu đã cũ, bởi vì tôi so mã lớp là CSC13003, ở các form AI template cũng là CSC13003.
@@ -764,7 +764,7 @@ Xong cả 3:
 
 File [Tool_Survey_Proposal.md](docs/Tool_Survey_Proposal.md) giờ đã nhất quán. Còn một điểm tùy chọn lần trước tôi nêu: đồng nhất các từ "Traditional / AI-augmented / Backup" trong bảng mục 2 theo kiểu mở ngoặc dịch. Làm nốt không, hay dừng ở đây?
 
-### Prompt 1.22 — 10:20 02/10/2026
+### Prompt 1.22 (10:20 02/10/2026)
 
 ```text
 Như vậy đã xong, kiểm tra xem trong yêu cầu cần phải nộp nhnxg gì cho stage 1, đặt tên file là gì. Còn việc nén thì đã có yêu cầu:
@@ -812,7 +812,7 @@ Tôi có thể làm luôn giúp bạn:
 
 Bạn muốn tôi tiến hành không? Nếu có, cho tôi biết **GroupID** (Group05 hay mã khác) và **ZipTool** bạn dùng.
 
-### Prompt 1.23 — 10:24 02/10/2026
+### Prompt 1.23 (10:24 02/10/2026)
 
 ```text
 Xuất pdf cho tôi, tôi đã đổi tên file là Group05_Tool_Survey_Proposal
@@ -845,7 +845,7 @@ File nằm cùng thư mục `docs\` với bản `.md`.
 
 Cần tôi hỗ trợ thêm gì không (ví dụ tạo luôn file ZIP nếu bạn cho biết công cụ nén muốn ghi trong tên)?
 
-### Prompt 1.24 — 10:30 02/10/2026
+### Prompt 1.24 (10:30 02/10/2026)
 
 ```text
 Môn học: CS423 / CSC13003 – Software Testing (AI-augmented · 2026) Chủ đề: T09 Security Testing
@@ -887,7 +887,7 @@ Phần còn lại giữ nguyên (nền trắng chữ đen, bảng viền rõ, ti
 
 Lưu ý nhỏ: tiêu đề lớn trên cùng ("Tool Survey & Proposal — Stage S1") **vẫn còn đường kẻ đậm** bên dưới — tôi để lại vì đó là gạch tiêu đề, không phải "mục". Nếu bạn muốn bỏ luôn cái đó thì báo tôi gỡ nốt.
 
-### Prompt 1.25 — 20:29 02/10/2026
+### Prompt 1.25 (20:29 02/10/2026)
 
 ```text
 Kiểm tra xem trong các file, có file nào yêu cầu có hoạt động cho lớp khi dựng demo seminar không.
@@ -922,7 +922,7 @@ Có — **nhiều file yêu cầu bắt buộc** phải có hoạt động cho l
 
 → Tóm lại: giờ chưa phải làm, nhưng cần nhớ đây là phần **chiếm 20% điểm** và đã có sẵn khung trong T09 docx. Bạn có muốn tôi phác **nháp `Activity_Worksheet.md`** cho "False-Positive Triage Sprint" (dựa trên 12 finding từ EShop) để dành cho Stage S5 không?
 
-### Prompt 1.26 — 20:35 02/10/2026
+### Prompt 1.26 (20:35 02/10/2026)
 
 ```text
 Semgrep Assistant chỉ là tính năng AI bên trong Semgrep, nên đó không phải tool thứ hai. ZAP lại chỉ là dự phòng, tức là phần DAST của chủ đề "DAST/SAST" gần như bị bỏ trống. Trong khi đó, brief T09 ghi rõ:
@@ -971,7 +971,7 @@ Lưu ý thêm: ghi chú của chính thầy (notethamkhao) lại nói *"nếu s�
 
 → Bạn muốn tôi **chỉnh proposal theo hướng nâng ZAP thành thành phần DAST thực thụ** (sửa mục 2, 4, 5 cho ZAP hết là "chỉ backup"), rồi xuất lại PDF không? Hay để nguyên và mang câu hỏi này đi hỏi thầy trước?
 
-### Prompt 1.27 — 20:42 02/10/2026
+### Prompt 1.27 (20:42 02/10/2026)
 
 ```text
 Chúng ta sẽ quét qua review hết 1 lần rồi chốt với nhau, kiểm chứng tiếp review này:
@@ -1018,7 +1018,7 @@ Review này **đúng và có giá trị cao hơn tôi tưởng**, vì nó móc �
 
 Còn review nào nữa không? Quét hết rồi mình chốt một lượt cách sửa proposal (tôi nghĩ hướng đang rõ dần: **nâng ZAP thành đồng-chính cho nửa DAST + 3 phần, siết lại mô tả Semgrep bằng flag thật**).
 
-### Prompt 1.28 — 20:44 02/10/2026
+### Prompt 1.28 (20:44 02/10/2026)
 
 ```text
 Kiểm chứng thật kỹ nội dung này:
@@ -1078,7 +1078,7 @@ Còn một claim chưa xác nhận: "phải có tài khoản AppSec Platform + k
 - [Introducing Semgrep Multimodal (blog, 19/03/2026)](https://semgrep.dev/blog/2026/attackers-cant-have-all-the-advantage-introducing-semgrep-multimodal/)
 - [Semgrep Launches Multimodal — Morningstar/BusinessWire (2026-03-19)](https://www.morningstar.com/news/business-wire/20260319711078/semgrep-launches-multimodal-combining-ai-reasoning-with-rule-based-analysis-for-detection-triage-and-remediation)
 
-### Prompt 1.29 — 20:48 02/10/2026
+### Prompt 1.29 (20:48 02/10/2026)
 
 ```text
 *d) Phần AI cần có tính "tổng quát hóa, tái sử dụng"* như file txt yêu cầu. Nên thêm một bước AI không phụ thuộc tool: đưa output SARIF/JSON của cả Semgrep lẫn ZAP vào Claude bằng một prompt template cố định để triage, viết PoC và đề xuất bản vá. Có thể thêm cả việc nhờ AI sinh custom rule cho Semgrep. Bước này còn là phương án dự phòng khi hết 60 credits. Ngoài ra, Claude có được nhắc ở [dòng 59](Tool_Survey_Proposal.md#L59) nhưng chưa có trong bảng và ma trận, nên thêm vào.
@@ -1120,7 +1120,7 @@ Review (d) **có giá trị** — nên tiếp thu: thêm **một bước AI đ�
 - [ZAP — Report Generation templates (SARIF `sarif-json`)](https://www.zaproxy.org/docs/desktop/addons/report-generation/templates/)
 - [ZAP issue #8148 — SARIF trong full-scan CLI (chỉ JSON)](https://github.com/zaproxy/zaproxy/issues/8148)
 
-### Prompt 1.30 — 20:53 02/10/2026
+### Prompt 1.30 (20:53 02/10/2026)
 
 ```text
 Tiếp tục kiểm chứng review:
@@ -1176,7 +1176,7 @@ Cả **5 cụm review** bạn đưa tôi đều đã kiểm chứng: phần lớ
 - [Semgrep AppSec Platform vs Community Edition (CE)](https://semgrep.dev/products/semgrep-vs-ce/)
 - [Semgrep CLI reference — `--metrics` default `auto`, offline rules](https://docs.semgrep.dev/cli-reference)
 
-### Prompt 1.31 — 20:55 02/10/2026
+### Prompt 1.31 (20:55 02/10/2026)
 
 ```text
 lập một bảng "chốt sửa đổi"
@@ -1218,7 +1218,7 @@ Dưới đây là bảng chốt sửa đổi, gộp cả 5 cụm review đã ki�
 
 Tôi cần bạn quyết **C1 và C2** (ít nhất C1) trước khi sửa, vì nó đổi cả cấu trúc mục 2–5. Bạn chọn hướng nào cho C1 — **giữ Multimodal chính** hay **chuyển Claude chính**?
 
-### Prompt 1.32 — 21:01 02/10/2026
+### Prompt 1.32 (21:01 02/10/2026)
 
 ```text
 C1. chọn multimodal thì sao, mà chọn Claude thì sao? Ảnh hưởng 2/3/4/5 như nào?
@@ -1287,7 +1287,7 @@ Cặp demo = Semgrep CE (và/hoặc ZAP) truyền thống + Claude (AI độc l�
 
 (C2 câu "demo DAST hay không" có thể để ngỏ hỏi thầy — nhưng mức khai báo trong proposal thì nên chọn giờ.)
 
-### Prompt 1.33 — 21:05 02/10/2026
+### Prompt 1.33 (21:05 02/10/2026)
 
 ```text
 C1. Đồng ý với bạn.
@@ -1347,7 +1347,7 @@ Proposal giờ **~5 trang** (do nhiều bảng). Briefing Stage S1 khuyến ngh�
 
 Bạn muốn **giữ bản đầy đủ 5 trang** hay để tôi làm thêm **bản gọn ≤ 2 trang** để nộp?
 
-### Prompt 1.34 — 21:14 02/10/2026
+### Prompt 1.34 (21:14 02/10/2026)
 
 ```text
 **Khảo sát mở rộng (chỉ liệt kê):** Burp Suite Community (proxy thủ công; bản Community **không có active scanner**), nuclei (quét theo template cộng đồng).
@@ -1368,7 +1368,7 @@ Trả lời ngắn: **bỏ được, không bắt buộc.**
 
 Bạn muốn tôi **bỏ cả 2 chỗ** (dòng mục 2 + 2 hàng ma trận), hay **giữ nguyên**?
 
-### Prompt 1.35 — 21:15 02/10/2026
+### Prompt 1.35 (21:15 02/10/2026)
 
 ```text
 Bỏ đi.
@@ -1393,7 +1393,7 @@ PDF đã xuất lại ([Group05_Tool_Survey_Proposal.pdf](docs/Group05_Tool_Surv
 
 Cần tôi làm gì tiếp không — ví dụ bản rút gọn ≤ 2 trang để nộp, hay dừng ở đây?
 
-### Prompt 1.36 — 21:18 02/10/2026
+### Prompt 1.36 (21:18 02/10/2026)
 
 ```text
 | **Semgrep CE** | Free (OSS) | Thấp | **Cao** | — (truyền thống) | Lớn |
@@ -1408,7 +1408,7 @@ Cần tôi làm gì tiếp không — ví dụ bản rút gọn ≤ 2 trang đ�
 
 Giờ hàng Semgrep CE đã đồng nhất với các hàng khác (đều có lý do trong ngoặc). Xuất lại PDF nhé?
 
-### Prompt 1.37 — 21:23 02/10/2026
+### Prompt 1.37 (21:23 02/10/2026)
 
 ```text
 Bước AI tổng quát hóa (tái sử dụng): Nhóm chuẩn hóa một prompt template nhận JSON/SARIF từ bất kỳ công cụ nào (Semgrep, ZAP) để tự động triage + sinh PoC/fix; template này cũng là phương án dự phòng khi Multimodal hết 60 credits.
@@ -1430,7 +1430,7 @@ Claude = AI chính (bước này), Multimodal = lựa chọn tích hợp để �
 
 Bạn vừa sửa file trên IDE vài chỗ (tôi thấy "Nhóm" viết hoa...). Tôi chưa xuất lại PDF sau 2 thay đổi gần nhất (bổ sung ô "Cao" + sửa câu này). Xuất lại PDF luôn không?
 
-### Prompt 1.38 — 21:26 02/10/2026
+### Prompt 1.38 (21:26 02/10/2026)
 
 ```text
 Kiểm tra lại full file xem thử có chỗ nào mâu thuẫn, chỗ nào còn lạc hậu hay sai ở đâu không.
@@ -1460,7 +1460,7 @@ Ngoài ra, 2 điểm chỉ là **ghi chú, không cần sửa**:
 
 Bạn muốn tôi: **(a)** sửa 3 lỗi nhỏ ở bảng trên (ít nhất #1, #2) **rồi xuất lại PDF**, hay **(b)** chỉ xuất lại PDF theo nguyên trạng hiện tại?
 
-### Prompt 1.39 — 21:35 02/10/2026
+### Prompt 1.39 (21:35 02/10/2026)
 
 ```text
 Xuất pdf.
@@ -1472,7 +1472,7 @@ Xuất pdf.
 
 File `.md` và PDF giờ đã đồng bộ. Còn việc gì nữa không (nén ZIP để nộp, hay dừng ở đây)?
 
-### Prompt 1.40 — 08:05 03/10/2026
+### Prompt 1.40 (08:05 03/10/2026)
 
 ```text
 Đã xong. Bây giờ chúng ta sẽ phải trình bày cho thầy. Không cần ghi file, hãy viết cho tôi ở đây thôi, không nên trình bày quá dài, quá nặng tech, bám sát vào group_05_tool_survey_proposal, nói được trọng tâm để giảng viên nắm được mình sẽ chuẩn bị làm những gì, lý do vì sao.
@@ -1514,7 +1514,7 @@ Ban đầu nhóm định dùng AI tích hợp của Semgrep. Khi kiểm tra trê
 
 Mẹo khi trình bày: nhóm có 3 người nên có thể chia mỗi người một khúc, ví dụ bạn 1 nói phần 1–2, bạn 2 nói phần 3–4, bạn 3 nói phần 5–6. Nếu thầy hỏi sâu thì mở PDF ra minh họa: mục 3 là ma trận so sánh, mục 5 là bảng demo.
 
-### Prompt 1.41 — 08:39 03/10/2026
+### Prompt 1.41 (08:39 03/10/2026)
 
 ```text
 Ghi thêm vào note tham khảo:
@@ -1570,7 +1570,7 @@ Tôi chia theo **OWASP Top 10:2025**, bản mới nhất (đã tra trang chính 
 Sources:
 - [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
 
-### Prompt 1.42 — 08:43 03/10/2026
+### Prompt 1.42 (08:43 03/10/2026)
 
 ```text
 Dữ liệu đầu vào, cấu hình & xử lý lỗi  
@@ -1601,7 +1601,7 @@ Tên thường dùng trong IT:
 
 Bạn muốn tôi cập nhật hai tiêu đề này vào [Ke_hoach_chia_viec_T09.md](docs/Ke_hoach_chia_viec_T09.md) theo kiểu song ngữ không, ví dụ "Phần A — Dữ liệu đầu vào, cấu hình & xử lý lỗi (Input, Configuration & Error Handling)"?
 
-### Prompt 1.43 — 09:01 03/10/2026
+### Prompt 1.43 (09:01 03/10/2026)
 
 ```text
 Về phần chia lỗ hổng thuyết trình thì tui nghĩ nên xem OWASP list khoảng 3 - 4 năm gần đây, tổng hợp xong chia ra. Bạn thấy ổn không?
@@ -1671,7 +1671,7 @@ Sources:
 - [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
 - [OWASP API Security Top 10 (2023) — Practical DevSecOps](https://www.practical-devsecops.com/owasp-api-security-top-10/)
 
-### Prompt 1.44 — 09:05 03/10/2026
+### Prompt 1.44 (09:05 03/10/2026)
 
 ```text
 Cập nhật đi. File tổng hợp ra 1 file md vào docs.
@@ -1716,7 +1716,7 @@ Sources:
 - [OWASP Top 10:2025](https://owasp.org/Top10/2025/)
 - [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/)
 
-### Prompt 1.45 — 09:15 03/10/2026
+### Prompt 1.45 (09:15 03/10/2026)
 
 ```text
 Mỗi phần có 7 mục ứng viên, chọn 5 để trình bày nghĩa là sao? Ý tôi chia 5-5 là chia đôi á.
@@ -1760,7 +1760,7 @@ Giờ sửa phần tóm tắt trong file kế hoạch.
 
 Mỗi nhóm có 7 lỗ hổng, nhiều hơn mức thầy nói ban đầu. Báo cáo và slide có thể trình bày đủ cả 7, nhưng phần demo live chỉ có khoảng 10 phút nên khó chạy hết. Nên chọn 1–2 lỗ hổng tiêu biểu để demo trực tiếp, các mục còn lại đưa vào video.
 
-### Prompt 1.46 — 09:27 03/10/2026
+### Prompt 1.46 (09:27 03/10/2026)
 
 ```text
 Cập nhật lại: Mục tiêu là có lỗi, tìm ra lỗi đó, và demo nó trên Eshop chứ không phải là tìm lỗi trên Eshop. chủ yếu là cách dùng toôl tìm ra lỗi chứ ko phải show lỗi.
@@ -1798,7 +1798,7 @@ Tôi đã cập nhật cả hai file theo hướng mới: mục tiêu là **dùn
 
 **Cần hỏi thầy:** với các loại EShop không có, demo trên code mẫu hoặc app ngoài EShop có được tính không. Tôi đã đưa câu hỏi này vào checklist.
 
-### Prompt 1.47 — 09:29 03/10/2026
+### Prompt 1.47 (09:29 03/10/2026)
 
 ```text
 mục EShop không có (🔴) được demo trên code mẫu / app lab ngoài EShop không.
@@ -1826,7 +1826,7 @@ Các file đã cập nhật:
 - [Tong_hop_lo_hong_OWASP_EShop.md](docs/Tong_hop_lo_hong_OWASP_EShop.md)
 - [Ke_hoach_chia_viec_T09.md](docs/Ke_hoach_chia_viec_T09.md)
 
-### Prompt 1.48 — 23:38 05/10/2026
+### Prompt 1.48 (23:38 05/10/2026)
 
 ```text
 Đây là phần tìm kiếm thêm của 2 thành viên của nhóm tôi:
@@ -2121,7 +2121,7 @@ Cột "Lỗi trên EShop" ghi số thứ tự lỗi trong file của thành viê
 
 Bạn muốn tôi **cập nhật bảng gộp này vào [Tong_hop_lo_hong_OWASP_EShop.md](docs/Tong_hop_lo_hong_OWASP_EShop.md)** không? Tôi sẽ gộp lỗi của TV2 vào từng loại, đưa CVE của TV1 vào cột "ví dụ thực tế", và sửa sẵn các lỗi đánh số đã nêu ở trên.
 
-### Prompt 1.49 — 00:09 06/10/2026
+### Prompt 1.49 (00:09 06/10/2026)
 
 ```text
 Cập nhật đi.
@@ -2147,7 +2147,7 @@ Như vậy mỗi phần vẫn đủ 8 loại, nhưng file gốc của thành vi�
 
 **Hôm nay là hạn 06/10.** File [Ke_hoach_chia_viec_T09.md](docs/Ke_hoach_chia_viec_T09.md) không cần sửa gì vì cách chia 8-8 giữ nguyên. Việc còn lại là gửi bảng này cho nhóm kia để chốt Phần A / B.
 
-### Prompt 1.50 — 00:15 06/10/2026
+### Prompt 1.50 (00:15 06/10/2026)
 
 ```text
 Bây giờ tôi cần bạn làm 1 file excel dựa trên đó để tôi gửi nhóm bên kia, biết rằng nhóm bên kia chưa hề biết rằng cách chia (đó là tôi và bạn ước tính), còn mục tiêu của chúng tôi đã thống nhất là tìm và gửi lỗi, sau đó tổng hợp và gửi lại cho nhau. Bạn nghĩ bảng excel đó nên có các cột nào ngoài stt, tên lỗi, tool tìm ra như nào, lỗi đó có trên EShop không, nếu có thì nó như nào thì còn cần gì nữa không?
@@ -2201,7 +2201,7 @@ Bạn xác nhận giúp tôi 3 điểm rồi tôi làm file:
 - Có kèm sheet **CVE tham khảo** không?
 - Các loại EShop **không có** (SSRF, Unsafe Consumption…) có đưa vào bảng thành dòng "Không" không? Tôi nghĩ nên đưa vào, vì nhóm kia biết được loại nào mình đã khảo sát rồi.
 
-### Prompt 1.51 — 00:20 06/10/2026
+### Prompt 1.51 (00:20 06/10/2026)
 
 ```text
 Mã lỗi (ví dụ N05-01)	Mã cố định có tiền tố tên nhóm, để khi gộp hai bảng không bị trùng số. Hai nhóm dùng mã này để nhắc tới lỗi của nhau
@@ -2230,7 +2230,7 @@ Nhóm mình tự điền các dòng, lấy nội dung từ [Tong_hop_lo_hong_OWA
 
 Bạn muốn tôi làm file mẫu này không?
 
-### Prompt 1.52 — 00:23 06/10/2026
+### Prompt 1.52 (00:23 06/10/2026)
 
 ```text
 Sao bạn không thể làm file excel vậy?
@@ -2249,7 +2249,7 @@ Những gì tôi vẫn làm được:
 
 Bạn muốn tôi tạo file mẫu trống không?
 
-### Prompt 1.53 — 00:24 06/10/2026
+### Prompt 1.53 (00:24 06/10/2026)
 
 ```text
 Nếu bạn đã biết đây chỉ là file excel báo cáo thì đâu vi phạm lỗi gì đâu, tạo file excel đi.
@@ -2287,7 +2287,7 @@ File đang **để trống phần nội dung lỗi**. Như đã nói, tôi khôn
 
 Tôi đã bỏ các cột dành cho việc nộp thầy (Mã lỗi, Người tìm, Vi phạm đặc tả, Trùng với) đúng như bạn muốn, vì đây chỉ là file nội bộ để hai nhóm gộp rồi chia lỗi.
 
-### Prompt 1.54 — 00:58 06/10/2026
+### Prompt 1.54 (00:58 06/10/2026)
 
 ```text
 Tôi đã tổng hợp và điền vào file EShop_Danh_sach_loi_gop_nhom.xlsx. Bạn hãy kiểm tra xem đã đúng chưa, có chooxo nào cần sửa không, có chỗ nào bị sai không.
@@ -2323,7 +2323,7 @@ Mọi dòng code tôi kiểm đều khớp: server.js 379 (`>`), 386 (`if user_i
 
 Không có lỗi nào phải sửa gấp. Bạn muốn tôi **sửa luôn 2 điểm nhỏ (#1 dòng 420, #2 tên cột)** trong file Excel không, hay để bạn tự chỉnh?
 
-### Prompt 1.55 — 01:04 06/10/2026
+### Prompt 1.55 (01:04 06/10/2026)
 
 ```text
 Từ file excel đó, hãy làm 1 file bảng như vậy nhưng ở file md để tiện gửi cả hai file cho nhóm bên kia.
@@ -2350,7 +2350,7 @@ Giờ bạn có **2 file cùng nội dung** để gửi nhóm kia:
 - File `.md` giữ nguyên dữ liệu hiện tại của Excel. Nếu sau này bạn sửa Excel (ví dụ 2 điểm nhỏ tôi nêu: dòng 420, tên cột), thì cần tạo lại `.md` cho khớp — bảng bằng tay rất dễ lệch. Bạn báo là tôi chạy lại.
 - Trong bảng, cell "Nhóm lớn (OWASP)" đang dính liền kiểu "A01:2025 Broken Access Control Kiểm soát truy cập" (tên tiếng Anh và tiếng Việt không có dấu phân cách). Đây là do dữ liệu gốc trong Excel vậy, tôi giữ nguyên. Muốn tôi thêm dấu "—" cho dễ đọc ở cả hai file không?
 
-### Prompt 1.56 — 01:11 06/10/2026
+### Prompt 1.56 (01:11 06/10/2026)
 
 ```text
 Bảng này liệu có khó dò, khó nhìn ra những cụm lỗi nào để chia 1-1 không?
@@ -2405,7 +2405,7 @@ Bảng tóm tắt này mới là thứ dễ dò để chia. Tôi có thể:
 
 Bạn muốn tôi làm cách nào — thêm sheet tóm tắt, thêm cột A/B, hay cả hai?
 
-### Prompt 1.57 — 01:13 06/10/2026
+### Prompt 1.57 (01:13 06/10/2026)
 
 ```text
 Thêm 1 sheet tóm tắt vào file excel và tương ứng với file md.
@@ -2427,7 +2427,7 @@ Hai điểm bạn có thể cân nhắc khi gửi nhóm kia:
 - Cột **"Phần"** (A/B) hiện là **đề xuất của nhóm mình**, nhóm kia chưa duyệt. Khi gửi nên nói rõ đây là gợi ý để hai bên bàn.
 - Nếu muốn cân 19 vs 16 cho đều hơn, cách nhẹ nhất là tách vài lỗi coupon (A06) ra phần trình bày chung. Bạn muốn tôi làm luôn một phương án cân bằng không, hay để hai nhóm tự thống nhất?
 
-### Prompt 1.58 — 01:16 06/10/2026
+### Prompt 1.58 (01:16 06/10/2026)
 
 ```text
 Tôi cần tóm tắt như này:
@@ -2462,7 +2462,7 @@ Như vậy để nắm được thôi, chia sao là do hai bên chia sau ma
 
 Bảng chỉ để nắm số lượng, giữ các ghi chú trong ngoặc (SSRF/Path Traversal, 4 thư viện chờ npm audit) và dùng "–" cho ô trống. Việc chia để hai nhóm tự bàn.
 
-### Prompt 1.59 — 09:36 06/10/2026
+### Prompt 1.59 (09:36 06/10/2026)
 
 ```text
 Mức độ chưa xác minh rất nhiều. Có những phần nào không cần dùng công cụ mà bạn có thể tự xem và kiểm tra không?
@@ -2512,7 +2512,7 @@ Vậy tôi đề xuất: **điền mức độ "đánh giá qua đọc code" cho
 
 Bạn muốn tôi cập nhật vào cả Excel và MD theo hướng này không? (Nhóm cố ý để "Chưa đánh giá" cho kỷ luật, nên tôi hỏi trước khi điền hàng loạt mức độ.)
 
-### Prompt 1.60 — 09:55 06/10/2026
+### Prompt 1.60 (09:55 06/10/2026)
 
 ```text
 Bạn có sửa gì trong 2 file md và exel không đó?
@@ -2534,7 +2534,7 @@ Nội dung hiện tại của 2 file vẫn là:
 
 Các phát hiện mới ở lượt trước (security headers, proxy-addr, reachability của tar/undici) tôi **chưa đưa vào file** — đang chờ bạn đồng ý. Bạn muốn tôi cập nhật không?
 
-### Prompt 1.61 — 09:57 06/10/2026
+### Prompt 1.61 (09:57 06/10/2026)
 
 ```text
 Đồng ý sửa.
@@ -2550,7 +2550,7 @@ File Excel đang **mở trong Excel** nên hệ thống khóa, không ghi đè �
 
 Bạn **đóng file `EShop_Danh_sach_loi_gop_nhom.xlsx` trong Excel** giúp tôi, rồi báo lại một tiếng là tôi chạy lại ngay (script đã sẵn, cập nhật cả 2 file một lượt).
 
-### Prompt 1.62 — 10:08 06/10/2026
+### Prompt 1.62 (10:08 06/10/2026)
 
 ```text
 Đã đóng.
@@ -2581,7 +2581,7 @@ Tổng dòng chi tiết giờ là **67** (thêm proxy-addr).
 
 Lưu ý: lần sau nếu bạn đang mở file Excel thì script không ghi được, nhớ đóng trước.
 
-### Prompt 1.63 — 11:07 06/10/2026
+### Prompt 1.63 (11:07 06/10/2026)
 
 ```text
 Các nhóm lớn của hàng á, không thể merge để nó là 1 ô thôi cho dễ nhìn sao?
@@ -2606,7 +2606,7 @@ Xong cả hai file, dễ nhìn hơn:
 
 Nội dung và dữ liệu giữ nguyên, chỉ thay đổi cách hiển thị cột nhóm lớn.
 
-### Prompt 1.64 — 11:09 06/10/2026
+### Prompt 1.64 (11:09 06/10/2026)
 
 ```text
 File md không gộp được thì để nguyên, hay là nên in đậm phần nhóm lớn? Cái nào thì sẽ dễ nhận dạng được hơn?
@@ -2628,7 +2628,7 @@ Mình nghĩ **bỏ trống là dễ gây hiểu nhầm nhất** — đúng như 
 
 Bạn chọn cách nào để mình sửa file MD? (Excel không đổi.)
 
-### Prompt 1.65 — 11:10 06/10/2026
+### Prompt 1.65 (11:10 06/10/2026)
 
 ```text
 Tôi đồng ý cách 1.
@@ -2654,7 +2654,7 @@ File Excel [EShop_Danh_sach_loi_gop_nhom.xlsx](docs/EShop_Danh_sach_loi_gop_nhom
 
 Hai file giờ nhất quán nội dung, chỉ khác cách trình bày nhóm lớn cho hợp từng định dạng.
 
-### Prompt 1.66 — 16:08 06/10/2026
+### Prompt 1.66 (16:08 06/10/2026)
 
 ```text
 Hai bên đã trao đổi file và bên đó gửi file tổng hợp eshop_vuln_feasibility_vi. Bạn thấy chia như vậy đã đúng với trước kia tôi và bạn chia chưa? Nếu đúng thì tôi nên lấy phần nào?
@@ -2696,7 +2696,7 @@ File bên kia **chưa ghi Nhóm A / Nhóm B là nhóm nào** — chỉ là đề
 
 Tóm lại, mình khuyên **lấy Nhóm A** để khỏi phải sửa proposal đã nộp. Bạn muốn giữ proposal (lấy Nhóm A), hay muốn phần nhẹ hơn (Nhóm B, phải đổi PoC)?
 
-### Prompt 1.67 — 09:49 15/10/2026
+### Prompt 1.67 (09:49 15/10/2026)
 
 ```text
 Nhóm tôi đã lấy A, như vậy proposal giữ nguyên đúng không?
@@ -2858,7 +2858,7 @@ Tôi có thể bắt tay giúp ngay những phần tạo file:
 
 Bạn muốn tôi bắt đầu từ cái nào trước? Và cho tôi biết **GroupID chính xác** để đặt tên file cho đúng.
 
-### Prompt 1.68 — 09:54 15/10/2026
+### Prompt 1.68 (09:54 15/10/2026)
 
 ```text
 Bà ơi, nếu weekly report là mai nộp hả?
@@ -2899,7 +2899,7 @@ Tôi có thể giúp ngay trong tối nay:
 
 Bạn trả lời giúp 3 câu trên (GroupID, WeekID, đã có repo git chưa) là tôi làm liền. Nếu chưa có repo git, nói tôi biết để hướng dẫn tạo nhanh.
 
-### Prompt 1.69 — 10:02 15/10/2026
+### Prompt 1.69 (10:02 15/10/2026)
 
 ```text
 Lỗi tôi, vì thông báo đó up vào Thứ Năm, 8 tháng 10 2026, 8:06 AM.
@@ -2945,7 +2945,7 @@ Tôi làm ngay giúp bạn tối nay:
 
 Bắt đầu từ **hướng dẫn tạo repo + commit** nhé? Vì không có nó thì chưa có git log để nộp. Bạn xác nhận là tôi viết ra luôn.
 
-### Prompt 1.70 — 10:18 15/10/2026
+### Prompt 1.70 (10:18 15/10/2026)
 
 ```text
 1. Tôi muốn tạo repo. Việc commit sẽ không lâu đâu, xong trước tối nay, có thể là chiều luôn.
@@ -2994,7 +2994,7 @@ Không cần xong hết — "tới đâu nộp tới đó", miễn thứ 6 có f
 
 Bạn muốn tôi bắt đầu từ **chạy Semgrep** hay **dựng khung báo cáo + phân công + giấy tờ tuần** trước? Và khi tiện thì gửi tôi **git username của 3 bạn** để điền vào README và file git log.
 
-### Prompt 1.71 — 10:32 15/10/2026
+### Prompt 1.71 (10:32 15/10/2026)
 
 ```text
 1. Đã tạo repo, đã add, đã điền vào file readme nhưng không biết điền vai trò gì.
@@ -3070,7 +3070,7 @@ Sau đó nhắn An và Hương mỗi người commit file gốc của mình.
 
 Phân công xong rồi, nên bước tiếp theo đã rõ cho từng người. Bạn muốn tôi làm tiếp phần nào trước: **(a)** soạn `AI Usage Declaration` + `Weekly Report Group05-04` (dùng lại script export log của bạn), hay **(b)** chạy thử Semgrep trên EShop để An có output thật bắt đầu phần Injection?
 
-### Prompt 1.72 — 10:38 15/10/2026
+### Prompt 1.72 (10:38 15/10/2026)
 
 ```text
 Những phần nào sau dấu : thì nên viết hoa chữ cái đầu.
@@ -3092,7 +3092,7 @@ Tôi **giữ nguyên** mấy chỗ sau dấu ":" là **mã/lệnh hoặc URL** (
 
 Quy tắc này nếu bạn muốn, tôi áp luôn cho các file trong `docs/` (bảng tổng hợp lỗ hổng, kế hoạch…) cho đồng nhất — nhưng mấy file đó nhiều dấu ":" dẫn tới code/đường dẫn, tôi sẽ chỉ sửa phần chữ. Bạn có muốn mở rộng sang `docs/` không, hay chỉ cần 3 file repo này?
 
-### Prompt 1.73 — 10:41 15/10/2026
+### Prompt 1.73 (10:41 15/10/2026)
 
 ```text
 Tôi nghĩ nên commit bằng tiếng Anh.
@@ -3118,7 +3118,7 @@ git push -u origin main
 
 Giữ nguyên tiền tố `[A05]`, `[semgrep]`, `[report]`, `[admin]` để lọc theo khu vực; chỉ phần mô tả là tiếng Anh. Cần tôi tiếp tục với **AI Usage Declaration + Weekly Report** hay **chạy thử Semgrep** không?
 
-### Prompt 1.74 — 10:44 15/10/2026
+### Prompt 1.74 (10:44 15/10/2026)
 
 ```text
 Khung trình bày mỗi lỗ hổng (thống nhất)
@@ -3144,7 +3144,7 @@ PoC trên EShop. 5. Cách sửa (AI vs thật). 6. Công cụ nào bỏ sót / b
 
 Khung này áp cho từng lỗ hổng trong báo cáo và slide. Cần tôi làm tiếp phần nào không?
 
-### Prompt 1.75 — 10:44 15/10/2026
+### Prompt 1.75 (10:44 15/10/2026)
 
 ```text
 Mức độ cân bằng: An và Hương gánh phần demo nặng (Injection, Access Control); Ánh Ngọc gánh phần nghiệp vụ nhiều lỗi (A06) + AI + điều phối. Có thể hoán đổi nếu nhóm thấy chưa đều.
@@ -3161,7 +3161,7 @@ Mức độ cân bằng: An và Hương gánh phần demo nặng (Injection, Acc
 
 Cần tôi làm tiếp gì không — soạn **AI Usage Declaration + Weekly Report (Group05-04)** dùng lại script export log của bạn, hay **chạy thử Semgrep** để An bắt đầu phần Injection?
 
-### Prompt 1.76 — 10:45 15/10/2026
+### Prompt 1.76 (10:45 15/10/2026)
 
 ```text
 Bình tĩnh, không vội, từng bước 1. Bây giờ tôi đã đọc qua 3 file md: phan cong, contributing, readme. Bây giờ tôi nên làm gì tiếp theo?
@@ -3203,7 +3203,7 @@ git push -u origin main
 
 Làm xong bước này bạn báo tôi (hoặc dán lỗi nếu có), rồi mình qua bước kế: **An và Hương mỗi người commit file gốc của mình**. Cứ từ từ, xong cái này đã.
 
-### Prompt 1.77 — 10:46 15/10/2026
+### Prompt 1.77 (10:46 15/10/2026)
 
 ```text
 Tất cả thư mục docs luôn à? Trong docs có khá nhiều tạp nham tôi gộp vào mà.
@@ -3258,7 +3258,7 @@ Nếu `git status` ra đúng vậy thì `git commit` + `git push`. Nếu thấy 
 
 Bạn chạy `git status` rồi báo kết quả nhé — xong mình push.
 
-### Prompt 1.78 — 10:49 15/10/2026
+### Prompt 1.78 (10:49 15/10/2026)
 
 ```text
 Add là 1 lượt lên vậy chứ không tách 1 commit 1 bước theo quy định sao? Vì rõ ràng trong docs đó cũng có nhiều bước, nào là proposal, rồi là tổng hợp lỗi, nhận file lỗi của nhóm kia các thứ, xong rồi mới có phần readme và phân công mà/
@@ -3314,7 +3314,7 @@ git push -u origin main
 
 Bạn chạy thử `git status` trước cho chắc, rồi làm từng khối. Vướng đâu dán cho tôi.
 
-### Prompt 1.79 — 10:52 15/10/2026
+### Prompt 1.79 (10:52 15/10/2026)
 
 ```text
 Tôi đã xong, kiểm tra xem đúng chưa.
@@ -3344,7 +3344,7 @@ Vào `https://github.com/angquoc/eshop-security-t09-group05` sẽ thấy README 
 
 Bạn muốn tôi soạn sẵn **hướng dẫn ngắn gửi cho An và Hương** (các bước commit file của họ, kèm commit message mẫu) để bạn gửi thẳng không?
 
-### Prompt 1.80 — 10:54 15/10/2026
+### Prompt 1.80 (10:54 15/10/2026)
 
 ```text
 Tôi có các thắc mắc, cần bạn giải đáp:
@@ -3420,7 +3420,7 @@ Cấu trúc đề xuất cho `AI_Usage_Declaration.md`:
 
 Muốn tôi **dựng sẵn khung `AI_Usage_Declaration.md`** (bảng tổng quan + 3 mục thành viên trống để mỗi người điền) không? Hay giải đáp tiếp thắc mắc nào khác trước?
 
-### Prompt 1.81 — 10:57 15/10/2026
+### Prompt 1.81 (10:57 15/10/2026)
 
 ```text
 Bây giờ tôi cần quan tâm Weeky Report trước, chúng ta cần nộp những gì cho 16/10?
@@ -3468,7 +3468,7 @@ Tôi làm ngay giúp bạn được:
 
 Bắt đầu từ **AI Usage Declaration + Weekly Report** nhé? Và cho tôi biết: An/Hương đã commit chưa, nhóm có screenshot/video gì chưa để tôi chừa chỗ.
 
-### Prompt 1.82 — 11:17 15/10/2026
+### Prompt 1.82 (11:17 15/10/2026)
 
 ```text
 Đồng ý. Hiện tại An và Hương chưa commit. Nhóm chưa có screenshot hay video gì cả. Tức là bây giờ mới bắt đầu làm á, ngoài việc đối chiếu và chốt với nhóm kia thì giờ chưa làm gì đâu, giờ mới bắt đầu.
@@ -3534,7 +3534,7 @@ Thứ tự tối ưu: **giục An & Hương commit + điền AI section trước
 
 Bạn muốn tôi **xuất PDF Weekly Report ngay bây giờ** (nó đã xong), hay chờ An/Hương điền AI xong rồi xuất cả 3 một lần cho đồng bộ?
 
-### Prompt 1.83 — 11:28 15/10/2026
+### Prompt 1.83 (11:28 15/10/2026)
 
 ```text
 3. Cam đoan trung thực
@@ -3569,7 +3569,7 @@ Xác nhận: Trần Thanh An (23120017) · Hồ Thùy Hương (23120046) · Nguy
 
 Bạn muốn tôi **sửa gọn như trên**, hay **bỏ hẳn mục Cam đoan/chữ ký** khỏi file weekly?
 
-### Prompt 1.84 — 11:33 15/10/2026
+### Prompt 1.84 (11:33 15/10/2026)
 
 ```text
 Sửa gọn.
@@ -3581,7 +3581,7 @@ Sửa gọn.
 
 Bước tiếp theo vẫn là: **giục An & Hương điền mục 2.2/2.3 + commit file của họ**, rồi mình sinh git log và xuất PDF một lượt. Bạn muốn tôi chờ, hay xuất PDF Weekly Report trước cho đỡ dồn việc?
 
-### Prompt 1.85 — 11:34 15/10/2026
+### Prompt 1.85 (11:34 15/10/2026)
 
 ```text
 Ý là cứ để cái bảng, nhưng không cần thêm phần chữ ký.
@@ -3593,7 +3593,7 @@ Xong — giữ bảng, bỏ cột "Ký tên". Giờ mục 3 là câu cam đoan +
 
 Tiếp theo chờ An & Hương điền mục 2.2/2.3 và commit, rồi mình sinh git log + xuất PDF. Cần gì nữa không?
 
-### Prompt 1.86 — 11:36 15/10/2026
+### Prompt 1.86 (11:36 15/10/2026)
 
 ```text
 các thành viên bắt đầu làm quen git (commit theo tài khoản riêng) -> Đã có rất nhiều môn xài git rồi, nên không phải là mới cho mọi người.
@@ -3629,7 +3629,7 @@ Tinh thần đúng như bạn nói: **start từ hôm nay, làm tới đâu hay 
 
 Giờ việc gần nhất là **tối nay/ngày mai**: An & Hương bắt đầu cài tool + commit, bạn dựng khung báo cáo/slide. Bạn muốn tôi **dựng sẵn khung báo cáo + khung slide** (các mục trống theo đúng rubric) để cả nhóm điền dần không? Hay cần tôi hỗ trợ bước nào trước?
 
-### Prompt 1.87 — 11:43 15/10/2026
+### Prompt 1.87 (11:43 15/10/2026)
 
 ```text
 Tôi nghĩ bây giờ điều cần làm là commit mới đúng.
@@ -3667,7 +3667,7 @@ Sau khi push xong, bạn kiểm `git status` thấy trống là sạch. Rồi vi
 
 Bạn commit đi, xong báo tôi.
 
-### Prompt 1.88 — 11:47 15/10/2026
+### Prompt 1.88 (11:47 15/10/2026)
 
 ```text
 - Đã commit.
@@ -3710,7 +3710,7 @@ Với nhu cầu này, **bộ nhớ là đủ và đúng** (nó tự nạp mỗi 
 
 Bạn trả lời 5 câu trên là tôi cập nhật bộ nhớ cho khớp.
 
-### Prompt 1.89 — 11:58 15/10/2026
+### Prompt 1.89 (11:58 15/10/2026)
 
 ```text
 - Tất cả các việc làm bạn có thể thoải mái, được ở dưới local, còn ra bên ngoài như repo, điền form, commit, sẽ do tôi.
@@ -3760,7 +3760,7 @@ Bộ nhớ giờ đã đủ "xương sống" để không quên. Cách phân vi�
 
 **Việc cần làm ngay** (external nên là bạn): nhắn An & Hương (a) điền `admin/weekly/W04/<MSSV>.md` + `ai-logs/<MSSV>_prompt_log.md`, (b) commit file gốc của họ. Tôi soạn sẵn **tin nhắn hướng dẫn gửi cho An & Hương** (kèm mẫu file ghi chú) để bạn copy gửi không?
 
-### Prompt 1.90 — 12:03 15/10/2026
+### Prompt 1.90 (12:03 15/10/2026)
 
 ```text
 admin/ai-logs/<MSSV>_prompt_log.md (chat log với AI).
@@ -3829,7 +3829,7 @@ Tóm lại turn này: quy ước log giờ **tách theo tuần** (hết lo lặp
 
 Chờ bạn chọn: **đọc 3 file quan trọng đó ngay**, hay **quay lại giục An/Hương commit + bắt đầu chạy tool**? Cái nào trước cũng được, bạn quyết.
 
-### Prompt 1.91 — 12:07 15/10/2026
+### Prompt 1.91 (12:07 15/10/2026)
 
 ```text
 Đọc 3 file đó đi.
@@ -3899,7 +3899,7 @@ Giờ có 2 hướng đi tiếp, bạn chọn:
 
 Tôi nghiêng về **(A) làm nhanh (5 phút) rồi (B)** — vì cập nhật roadmap xong thì mỗi người biết chính xác phải tạo ra file gì. Bạn thấy sao?
 
-### Prompt 1.92 — 12:12 15/10/2026
+### Prompt 1.92 (12:12 15/10/2026)
 
 ```text
 A.
@@ -3963,7 +3963,7 @@ git push
 
 Bạn commit xong thì mình qua bước giục An/Hương, hay cần tôi làm gì thêm trước?
 
-### Prompt 1.93 — 12:17 15/10/2026
+### Prompt 1.93 (12:17 15/10/2026)
 
 ```text
 Bạn lại quên sau dấu : phải viết hoa chữ cái đầu rồi.
@@ -3990,7 +3990,7 @@ Các file này vẫn là những file đang chờ commit, nên **lệnh commit l
 
 Quy tắc này nằm trong bộ nhớ rồi nhưng tôi vẫn lỡ quên giữa lúc làm — lần sau tôi sẽ rà lại bằng grep như vầy trước khi báo xong, để khỏi sót. Giờ bạn commit, rồi mình qua bước An/Hương nhé?
 
-### Prompt 1.94 — 12:20 15/10/2026
+### Prompt 1.94 (12:20 15/10/2026)
 
 ```text
 Folder đang bị lộn xộn, rối. Có cả cái cũ và cái mới. Nếu cái nào cũ hoặc không có trên git thì bạn bỏ vào folder riêng, coi như đó là folder nháp để tôi và bạn xài khi cần thôi. Thay vì để hết vào trong docs lộn xộn như thế chẳng hạn. Như vậy tôi cũng dễ nắm và nộp bài hơn.
@@ -4030,7 +4030,7 @@ Rồi commit tiếp phần admin như lệnh lúc nãy (README convention, roadm
 
 Từ giờ nguyên tắc: **file cũ/trùng/output → bỏ vào `draft/`**, không để lộn trong docs. Tôi ghi việc này vào bộ nhớ để nhớ luôn chứ?
 
-### Prompt 1.95 — 12:22 15/10/2026
+### Prompt 1.95 (12:22 15/10/2026)
 
 ```text
 Trong docs có cần chia nhỏ các folder theo từng phần rõ ràng không?
@@ -4066,7 +4066,7 @@ Các **bài nộp seminar** sau này (User_Guide, slide, activity, video) sẽ n
 
 → Tôi khuyên **chia như trên**. Nếu bạn đồng ý, tôi sẽ: (1) tạo 2 thư mục con, (2) chuyển file, (3) **sửa lại các link `../eshop-sut/` cho đúng**, (4) đưa bạn lệnh `git mv`/commit. Bạn muốn làm không, và proposal để ở `docs/da-nop/` hay `docs/` gốc?
 
-### Prompt 1.96 — 12:23 15/10/2026
+### Prompt 1.96 (12:23 15/10/2026)
 
 ```text
 Cả trong admin nữa.
@@ -4103,7 +4103,7 @@ Sau đó tôi đưa bạn lệnh `git mv` + commit (bạn chạy).
 
 → Đồng ý cấu trúc này thì tôi làm (chuyển + sửa link). Hay bạn muốn chỉnh chỗ nào (ví dụ proposal cho vào `docs/da-nop/` thay vì để gốc)?
 
-### Prompt 1.97 — 12:24 15/10/2026
+### Prompt 1.97 (12:24 15/10/2026)
 
 ```text
 ở thư mục gốc report/, slides/, activity/, demo/ — không nhét vào docs/ -> Tôi chưa thấy các thư mục này. Mình nên tái tạo git cho đúng chuẩn phần sẽ nộp dù chưa có để các thành viên khác dễ làm chứ.
@@ -4181,7 +4181,7 @@ git push
 
 Reorg xong. Bước kế: **giục An & Hương** tạo `admin/weekly/W04/<MSSV>.md` + `<MSSV>_prompt_log.md` + commit; rồi mình sinh `Git_Commit_Log_Total.md` (giờ sẽ đặt trong `admin/weekly/W04/`) + xuất PDF + nén nộp. Bạn muốn tôi soạn **tin nhắn hướng dẫn gửi An/Hương** không?
 
-### Prompt 1.98 — 12:30 15/10/2026
+### Prompt 1.98 (12:30 15/10/2026)
 
 ```text
 1. Nãy giờ là tôi chưa commit gì hết, kể cả việc lên kế hoạch các thứ hay là bổ sung lại. Rõ ràng mỗi bước 1 commit mà sao bạn gộp hết vậy?
@@ -4234,7 +4234,7 @@ Nếu bạn muốn commit 5 **tách nữa** (docs reorg riêng, admin reorg riê
 
 Về An/Hương: rõ, tôi sẽ **không nhắc gì về việc của họ nữa**. Tới 16h 16/10 bạn tổng hợp. Từ giờ tới đó, bạn muốn làm gì tiếp — bắt đầu phần của bạn (A06/A09/SSRF + AI), hay dựng khung `User_Guide.md`/slide, hay việc khác?
 
-### Prompt 1.99 — 13:05 15/10/2026
+### Prompt 1.99 (13:05 15/10/2026)
 
 ```text
 Repo có cần phải để public không?
@@ -4259,7 +4259,7 @@ Repo có cần phải để public không?
 
 → Tóm lại: **giữ Private**, cần thì add người xem cụ thể. Bạn đang để Private rồi đúng không? Nếu lỡ để Public thì vào Settings → General → Danger Zone → Change visibility → Private.
 
-### Prompt 1.100 — 13:07 15/10/2026
+### Prompt 1.100 (13:07 15/10/2026)
 
 ```text
 Phần prompt log bị lỗi rồi. Đó không phải là prompt của tôi, là phần AI phân tích nhưng bị gộp thành prompt của tôi. ví dụ ở prompt 2.
@@ -4308,7 +4308,7 @@ File `admin/weekly/W04/23120061_prompt_log.md` đã được ghi đè bản đú
 
 Một đề xuất: tôi lưu **script exporter đã sửa** vào repo (vd `scripts/export_prompt_log.py`) để **tuần sau xuất log khỏi dính lại lỗi này**, và các bạn khác dùng chung. Bạn muốn tôi thêm không?
 
-### Prompt 1.101 — 13:11 15/10/2026
+### Prompt 1.101 (13:11 15/10/2026)
 
 ```text
 Tôi nghĩ mỗi người nên có tool khác nhau, tùy cách họ xài nên mình chỉ xài ở local của mình thôi.
@@ -4331,7 +4331,7 @@ Trong AI_Usage_Declaration, mục của bạn (2.1) ghi Claude Code là đúng (
 
 Bạn commit theo chuỗi 5 lệnh lúc nãy là ổn. Cần gì tiếp không?
 
-### Prompt 1.102 — 13:19 15/10/2026
+### Prompt 1.102 (13:19 15/10/2026)
 
 ```text
 Tạm thời như vậy đã xong. Bây giờ tôi cần bạn soạn 1 tin nhắn ngắn gọn, dễ hiểu để gửi An và Hương ngoài việc nhắn họ phải commit (vì tôi đã nhắc commit 2 file kia rồi). Tôi muốn họ hiểu folder đang có gì, cần phải điền vào những gì, hôm nay và mai làm gì, deadline ra sao. Có thể để AI của họ tự đọc nhưng tôi sợ sót nên cần nhấn mạnh những chỗ quan trọng.
@@ -4371,7 +4371,7 @@ Repo đã dựng xong cấu trúc. Dưới đây là những gì mỗi người 
 
 Bạn thấy cần thêm/bớt gì không? (Ví dụ nếu muốn ghi rõ phần việc seminar họ nên bắt đầu tuần này, hay cứ để họ tự quyết.)
 
-### Prompt 1.103 — 13:26 15/10/2026
+### Prompt 1.103 (13:26 15/10/2026)
 
 ```text
 Sao README có dòng draft/        File cũ/nháp (không lên git) -> Cái này là ở riêng máy mình mà?
@@ -4387,7 +4387,7 @@ Sửa xong. Giờ sơ đồ cấu trúc trong README **chỉ liệt kê những 
 
 Thay đổi này nằm trong **commit #5** (dọn cấu trúc, đã gồm README) của chuỗi lệnh lúc nãy — không phát sinh commit thừa.
 
-### Prompt 1.104 — 13:28 15/10/2026
+### Prompt 1.104 (13:28 15/10/2026)
 
 ```text
 Tôi lỡ commit xong hết rồi á.
@@ -4414,7 +4414,7 @@ git push
 
 Xong cái đó là repo sạch hoàn toàn. 👍
 
-### Prompt 1.105 — 13:34 15/10/2026
+### Prompt 1.105 (13:34 15/10/2026)
 
 ```text
 Đã xong các bước cơ bản, là từ dựng repo, lên kế hoạch, có rule, có các file đã có sẵn đúng không? Còn chỗ nào mập mờ hay thiếu không? Checklist lại cho chắc.
@@ -4466,7 +4466,7 @@ Chạy Semgrep+ZAP, PoC SQLi/XSS, User_Guide.md, Slides, Video, Activity Workshe
 
 Bạn muốn chốt 3 chỗ mập mờ trên luôn không, hay để qua phiên mới xử?
 
-### Prompt 1.106 — 13:41 15/10/2026
+### Prompt 1.106 (13:41 15/10/2026)
 
 ```text
 Tức là mở cuộc hội thoại mới, chạy tool thì không tự ghi vào AI-log đang có luôn à?
@@ -4490,7 +4490,7 @@ Tức là mở cuộc hội thoại mới, chạy tool thì không tự 
 
 Một lưu ý nhỏ: đừng xóa thư mục `~/.claude/projects/...` — đó là nơi chứa transcript thô. Còn nó thì lúc nào cũng export lại được.
 
-### Prompt 1.107 — 13:44 15/10/2026
+### Prompt 1.107 (13:44 15/10/2026)
 
 ```text
 Vậy nếu qua cuộc trò chuyện mới, tôi nên nói gì để bạn nhớ, bạn làm. Prompt này được không:
@@ -4527,7 +4527,7 @@ Tôi là Ngọc (23120061), điều phối Group05 — seminar T09 Security Test
 
 Bạn cứ mở phiên mới, dán prompt đó là tôi vào việc ngay. Phiên này có cần tôi làm gì thêm trước khi bạn chuyển không?
 
-### Prompt 1.108 — 14:30 15/10/2026
+### Prompt 1.108 (14:30 15/10/2026)
 
 ```text
 Đôi lúc tôi sẽ quay lại phiên này để tôi hỏi bạn hoặc tổng kết trước khi nộp, còn phiên kia để là làm phần công việc của tôi. Nếu vậy chỗ AI log của tôi có sắp xếp đúng trình tự không?
@@ -4556,7 +4556,7 @@ Tất cả prompt của 2 session trộn chung, sắp theo timestamp. Đúng th�
 
 Lưu ý nhỏ: khi nào cần export, **cho tôi biết đang ở tuần nào** (W04/W05) để tôi lọc đúng khoảng ngày và gom đủ các phiên của tuần đó.
 
-### Prompt 1.109 — 08:33 16/10/2026
+### Prompt 1.109 (08:33 16/10/2026)
 
 ```text
 Hôm nay tôi vào thì thấy note này của thầy: top K>=10 vunerabilities in 2026 / all time, 2 nhóm chia ra
@@ -4567,9 +4567,9 @@ Chúng ta vẫn đang làm đúng vậy, phải không?
 
 **Claude:**
 
-(Không có phản hồi — phiên bị dừng / chưa hoàn tất)
+(Không có phản hồi: Phiên bị dừng / chưa hoàn tất)
 
-### Prompt 1.110 — 08:36 16/10/2026
+### Prompt 1.110 (08:36 16/10/2026)
 
 ```text
 how to refresh?
@@ -4577,9 +4577,9 @@ how to refresh?
 
 **Claude:**
 
-(Không có phản hồi — phiên bị dừng / chưa hoàn tất)
+(Không có phản hồi: Phiên bị dừng / chưa hoàn tất)
 
-### Prompt 1.111 — 08:38 16/10/2026
+### Prompt 1.111 (08:38 16/10/2026)
 
 ```text
 Hôm nay tôi vào thì thấy note này của thầy: top K>=10 vunerabilities in 2026 / all time, 2 nhóm chia ra
@@ -4620,7 +4620,7 @@ Note này **nhấn paper + manual + audit**, còn T09 brief gốc (trong Drive) 
 
 Nếu bạn xác nhận cách hiểu trên đúng, tôi sẽ: **(1)** cập nhật khung trong `admin/Phan_cong.md` + Roadmap (thêm research paper + manual detect), **(2)** lưu requirement này vào bộ nhớ, **(3)** bắt đầu giúp **tìm research paper ≥B** cho các loại thuộc Nhóm A. Bạn muốn tôi làm luôn, hay xác nhận với thầy trước?
 
-### Prompt 1.112 — 08:48 16/10/2026
+### Prompt 1.112 (08:48 16/10/2026)
 
 ```text
 Note này bổ sung chứ không phải thay thế.
@@ -4661,7 +4661,7 @@ Tôi giúp tìm được: dùng Google Scholar / dblp / IEEE-ACM, lọc **venue 
 
 → Bạn muốn tôi **bắt đầu tìm paper ngay bây giờ** (phiên này), hay để qua phiên công việc sau khi nộp xong weekly? Nếu giờ bạn cần lo weekly trước thì mình gác paper lại.
 
-### Prompt 1.113 — 08:51 16/10/2026
+### Prompt 1.113 (08:51 16/10/2026)
 
 ```text
 Cho tôi commit để đẩy lên đi. Tập trung weekly trước.
@@ -4695,7 +4695,7 @@ Xong 2 commit đó, **quay lại weekly W04**. Còn 4 việc để chốt (hạn
 
 Khi An/Hương báo xong (hoặc tới 16h), bạn nói tôi để làm bước 2–4. Cần tôi làm gì thêm bây giờ không?
 
-### Prompt 1.114 — 09:04 16/10/2026
+### Prompt 1.114 (09:04 16/10/2026)
 
 ```text
 An và Hương đã làm rồi, trên nhánh của họ. Có cần phải merge vào main không?
@@ -4736,7 +4736,7 @@ Bạn có đủ file của 3 người trên `main` → mình làm tiếp:
 
 Merge xong bạn `git pull` về rồi báo tôi, mình chạy bước 1–3. Cần tôi hướng dẫn chi tiết chỗ nào không?
 
-### Prompt 1.115 — 10:54 16/10/2026
+### Prompt 1.115 (10:54 16/10/2026)
 
 ```text
 Phần của tôi đã xong rồi. Bây giờ chỉ còn AI_log thôi. Chắc đẩy chung với nhánh tạo prompt AI nhỉ? Bạn giúp tôi log toàn bộ chat được không? Bạn có thể truy xuất từ sesstion mới không? Bữa tôi nhớ tool thì có được, miễn là ở trong 1 folder.
@@ -4781,7 +4781,7 @@ git push
 
 Xong cái này là phần AI-log của bạn hoàn tất. Giờ chỉ còn **gom cả nhóm**: sinh `Git_Commit_Log_Total.md` + xuất PDF + nén `Group05-04.zip`. Bạn đã merge nhánh An/Hương vào main chưa? Nếu rồi thì tôi làm 3 bước đó luôn.
 
-### Prompt 1.116 — 11:26 16/10/2026
+### Prompt 1.116 (11:26 16/10/2026)
 
 ```text
 Vậy An và Hương có commit AI_Log thẳng vào main khong?
@@ -4803,7 +4803,7 @@ Về mặt thực tế không khác gì về nội dung (file vẫn lên main), 
 
 Bạn đã merge chưa? Rồi thì mình làm tiếp.
 
-### Prompt 1.117 — 11:29 16/10/2026
+### Prompt 1.117 (11:29 16/10/2026)
 
 ```text
 Tại sao tôi không qua nhánh như An và Hương cho đúng quy trình?
@@ -4829,7 +4829,7 @@ Câu hỏi đúng — và thành thật: **bạn hoàn toàn có thể (và nên
 
 Bạn muốn tôi **sửa lại CONTRIBUTING** cho khớp lựa chọn này không? Ví dụ: *"Mọi người (kể cả coordinator) dùng nhánh + PR; chỉ dọn repo lặt vặt mới thẳng main"* — hoặc bỏ hẳn ngoại lệ. Bạn chốt kiểu nào tôi ghi vậy.
 
-### Prompt 1.118 — 13:55 16/10/2026
+### Prompt 1.118 (13:55 16/10/2026)
 
 ```text
 Vậy bây giờ tôi commit cái AI-log này vào đâu?
@@ -4874,7 +4874,7 @@ git push
 
 Bạn chọn cách nào? Xong là mình qua bước gom git log + PDF + zip.
 
-### Prompt 1.119 — 13:58 16/10/2026
+### Prompt 1.119 (13:58 16/10/2026)
 
 ```text
 D:\Dang\Test\DA>git push -u origin ngoc/weekly-w04
@@ -4914,7 +4914,7 @@ git push
 
 Push xong bạn báo tôi, mình qua **gom git log + xuất PDF + nén zip**.
 
-### Prompt 1.120 — 13:59 16/10/2026
+### Prompt 1.120 (13:59 16/10/2026)
 
 ```text
 Tôi commit theo cái này mà:
@@ -4959,7 +4959,7 @@ Xong. Quên `ngoc/weekly-w04` đi — nó chưa từng được tạo và bạn 
 
 Rút kinh nghiệm: từ giờ tôi **không để `#` trong khối lệnh** nữa (vì bạn dùng cmd), giải thích tôi để ngoài. Push xong báo tôi, mình qua **gom Git_Commit_Log_Total + xuất PDF + nén zip**.
 
-### Prompt 1.121 — 14:02 16/10/2026
+### Prompt 1.121 (14:02 16/10/2026)
 
 ```text
 D:\Dang\Test\DA>git push
@@ -5051,7 +5051,7 @@ git push
 
 Bạn merge rồi pull về, xong nói tôi nhé.
 
-### Prompt 1.122 — 14:07 16/10/2026
+### Prompt 1.122 (14:07 16/10/2026)
 
 ```text
 Nhưng An và Hương đã rebase mà tôi cứ commit ở main như vậy, ảnh hưởng đến PR và history git sau khi merge không?
@@ -5083,7 +5083,7 @@ Không ảnh hưởng xấu — đây là tình huống bình thường. Giải 
 
 Bạn merge nhé — vướng gì dán cho tôi.
 
-### Prompt 1.123 — 14:08 16/10/2026
+### Prompt 1.123 (14:08 16/10/2026)
 
 ```text
 diverge thì sẽ sao không?
@@ -5119,7 +5119,7 @@ Diverge là **chuyện bình thường của git, không sao cả** — thực r
 
 → Tóm lại: **diverge = an toàn**, chỉ là trạng thái "mỗi bên có phần riêng". Git gộp lại qua merge. Cứ merge như hướng dẫn, không lo gì. Vướng (nếu lỡ có conflict) thì dán cho tôi.
 
-### Prompt 1.124 — 14:11 16/10/2026
+### Prompt 1.124 (14:11 16/10/2026)
 
 ```text
 Nhưng diverge thì commit không đẹp đúng không? rebase lên được không?
@@ -5153,7 +5153,7 @@ So sánh 3 nút merge trên PR:
 
 → Khuyên: tạo 2 PR → mỗi cái bấm **"Rebase and merge"** → `git pull`. Vừa thẳng, vừa giữ đóng góp, không rủi ro. Bạn làm vậy nhé?
 
-### Prompt 1.125 — 14:12 16/10/2026
+### Prompt 1.125 (14:12 16/10/2026)
 
 ```text
 Huong/access control
@@ -5227,7 +5227,7 @@ git pull
 
 Lưu ý nhỏ: sau khi rebase-merge, các nhánh local cũ (`ngoc/ai`, `ngoc/report`) sẽ lệch với main mới — merge xong có thể xóa chúng cho gọn (không bắt buộc). Bạn merge 4 PR rồi pull nhé.
 
-### Prompt 1.126 — 14:26 16/10/2026
+### Prompt 1.126 (14:26 16/10/2026)
 
 ```text
 Đã xong hết cho 3 người tuần này để làm báo cáo nộp weekly daily. Giờ bạn sẽ làm gì? (tôi đã git pull main)
@@ -5340,7 +5340,7 @@ Mở form weekly, điền:
 
 Bạn muốn tôi thêm `Group05-04.zip` vào `.gitignore`, và/hoặc chuẩn bị commit các file W04 lên repo không?
 
-### Prompt 1.127 — 14:36 16/10/2026
+### Prompt 1.127 (14:36 16/10/2026)
 
 ```text
 Ở pdf, tôi không muốn có dấu gạch dài giữa các mục đâu. với 2.1 - Nguyễn... chẳng hạn thì đổi thành 2.1. Nguyễn...
@@ -5387,7 +5387,7 @@ Xong. Trong lượt này đã sửa 4 điểm về trình bày:
 
 Một lưu ý để bạn quyết: **`Weekly_Report_W04.md` cũng có phần header 4 dòng (Môn học / Chủ đề / Tuần / Giai đoạn) đang dồn chung** giống declaration lúc nãy. Trong Weekly report nó ít lộ hơn vì mỗi dòng dài, nhưng nếu muốn đồng bộ cách trình bày (tách bullet từng dòng) thì tôi sửa luôn. Bạn muốn áp dụng cho Weekly report không?
 
-### Prompt 1.128 — 14:41 16/10/2026
+### Prompt 1.128 (14:41 16/10/2026)
 
 ```text
 Giai đoạn có dùng AI: - [x] Brainstorm - [x] Outline - [x] Viết nháp - [x] Phản hồi / review - [x]
@@ -5424,7 +5424,7 @@ Xong. Giờ các ý nhỏ ở mục 2 và 3 đã **xuống dòng từng ý** (th
 
 Nếu bạn muốn, tôi có thể gửi nhanh ảnh chụp/trích HTML một mục để bạn xem trước khi mở lại PDF — hoặc bạn mở `AI_Usage_Declaration.pdf` kiểm tra trực tiếp. Còn phần nào cần chỉnh nữa không?
 
-### Prompt 1.129 — 14:44 16/10/2026
+### Prompt 1.129 (14:44 16/10/2026)
 
 ```text
 Repo: https://github.com/angquoc/eshop-security-t09-group05 Repo lập ở tuần thực hành 4, gom lại phần việc cá nhân đã làm từ các tuần trước; từ nay mỗi người tự commit phần của mình bằng tài khoản riêng.
@@ -5454,7 +5454,7 @@ Xong hai sửa trong `Git_Commit_Log_Total`:
 
 3 PDF đã xuất lại, `Group05-04.zip` đã nén lại. Còn chỗ nào cần chỉnh nữa không?
 
-### Prompt 1.130 — 14:47 16/10/2026
+### Prompt 1.130 (14:47 16/10/2026)
 
 ```text
 Môn học: Testing — CQ2023/3 — GVTH Hồ Tuấn Thanh. Chủ đề: T09 Security Testing (DAST/SAST).
@@ -5522,7 +5522,7 @@ Nếu chụp, bỏ vào `admin/weekly/W04/23120061/` rồi báo tôi để thêm
 
 Bạn muốn tôi chuẩn bị commit các file W04 này lên repo không, hay để bạn tự xem PDF trước?
 
-### Prompt 1.131 — 14:52 16/10/2026
+### Prompt 1.131 (14:52 16/10/2026)
 
 ```text
 Git Commit Log	Sắp lại mapping tác giả theo MSSV (An → Hương → Ngọc)
@@ -5548,7 +5548,7 @@ Chuẩn — chỉ phần map bị đảo, dữ liệu commit nguyên vẹn:
 
 Phần đảo chỉ là bảng tra cứu ở đầu file (ai = MSSV nào), không ảnh hưởng số liệu commit. File git log đúng và đầy đủ.
 
-### Prompt 1.132 — 14:53 16/10/2026
+### Prompt 1.132 (14:53 16/10/2026)
 
 ```text
 (🟢/
@@ -5559,7 +5559,7 @@ Phần đảo chỉ là bảng tra cứu ở đầu file (ai = MSSV nào), khôn
 
 Đã bỏ `(🟢/🟡/🔴)` → giờ chỉ còn "…+ đánh giá feasibility." PDF xuất lại + zip nén lại xong. Còn chỉnh gì nữa không?
 
-### Prompt 1.133 — 14:54 16/10/2026
+### Prompt 1.133 (14:54 16/10/2026)
 
 ```text
 Phần dựng khung AI prompt với slide của Ngọc đâu?
@@ -5594,7 +5594,7 @@ Bổ sung vào mục công việc + sản phẩm của Ngọc:
 
 Phần kế hoạch tuần sau vẫn giữ "hoàn thiện prompt template AI… khung User_Guide/slide" — khớp mạch: tuần này **dựng khung**, tuần sau **hoàn thiện**. 3 PDF + zip đã cập nhật. Còn gì nữa không?
 
-### Prompt 1.134 — 14:56 16/10/2026
+### Prompt 1.134 (14:56 16/10/2026)
 
 ```text
 Đọc lại toàn bộ các file đã có trong repo cũng như commit. Kiểm tra thật kỹ các công việc đã làm của từng thành viên đã đủ chưa, có bỏ sót, sai., bịa hay thếu chỗ nào không.
@@ -5660,7 +5660,7 @@ Hash cũ `408e66b`/`27d9e66` **vẫn còn trong `23120046_prompt_log.md`**. Tôi
 
 Đã xuất lại 3 PDF + nén `Group05-04.zip` (31 file). Báo cáo giờ nhất quán và khớp minh chứng. Bạn có muốn tôi báo cho An/Hương về việc hash trong note đã chỉnh (và vì sao log giữ nguyên) không, hay chuyển sang chuẩn bị commit các file W04 lên repo?
 
-### Prompt 1.135 — 15:05 16/10/2026
+### Prompt 1.135 (15:05 16/10/2026)
 
 ```text
 Phát hiện đáng chú ý: cả Semgrep (rule mặc định) lẫn ZAP baseline đều bỏ sót các lỗ hổng
@@ -5686,7 +5686,7 @@ Bản này thêm số liệu cụ thể (0/7, 0/5), nói rõ đó là **config m
 
 Bạn muốn tôi thay bằng bản này không? (Hoặc giữ nguyên bản cũ, hoặc bỏ hẳn nếu bạn muốn báo cáo thuần số liệu.)
 
-### Prompt 1.136 — 15:07 16/10/2026
+### Prompt 1.136 (15:07 16/10/2026)
 
 ```text
 Phát hiện chính trong tuần: Với cấu hình mặc định (Semgrep p/owasp-top-ten, ZAP baseline không đăng nhập), cả hai công cụ bỏ sót toàn bộ lỗ hổng trong phạm vi (Semgrep 0/7, ZAP 0/5). Nguyên nhân cụ thể còn là giả thuyết, sẽ kiểm chứng tuần sau bằng custom rule (SAST) + quét có đăng nhập / request thủ công (DAST) + AI triage. Đây sẽ là tư liệu cho mục Failure Modes.
@@ -5735,7 +5735,7 @@ Xong các tài liệu nhóm (Weekly + Declaration). 3 PDF + zip đã cập nhậ
 
 Đây là văn của An/Hương nên tôi **chưa tự sửa** — bạn muốn tôi sửa luôn cho đồng bộ cả gói (như đã làm với hash), hay để nguyên giọng văn của các bạn ấy? (Phần `file:dòng`, cổng, URL, username `thhuon`, và nội dung commit message trong git log thì giữ nguyên là đúng.)
 
-### Prompt 1.137 — 15:13 16/10/2026
+### Prompt 1.137 (15:13 16/10/2026)
 
 ```text
 Giữ nguyên đi. Xuất lại pdf và zip chưa?
@@ -5750,7 +5750,7 @@ Giữ nguyên ghi chú của An/Hương. Và **rồi** — PDF + zip đã xuất
 
 Không cần xuất thêm. Gói đã sẵn sàng nộp. Bạn muốn tôi chuẩn bị commit các file W04 lên repo không, hay còn chỗ nào cần chỉnh nữa?
 
-### Prompt 1.138 — 15:14 16/10/2026
+### Prompt 1.138 (15:14 16/10/2026)
 
 ```text
 File này của Ngọc đã đủ chưa?
@@ -5782,7 +5782,7 @@ Zip đã nén lại (note là `.md`, không xuất PDF nên không cần regen P
 
 Giờ note của 3 người đã cân nhau về độ đầy đủ (mỗi người: AI usage + kiểm chứng + công việc + minh chứng). Còn gì cần chỉnh nữa không, hay chuyển sang commit các file W04 lên repo?
 
-### Prompt 1.139 — 15:23 16/10/2026
+### Prompt 1.139 (15:23 16/10/2026)
 
 ```text
 Hình như là W05 vì tuần sau là nộp bài 90% và để ~W06.
@@ -5828,7 +5828,7 @@ Ok, dừng — **giữ nguyên W04**. Tôi mới chỉ chạy lệnh quét (ch�
 
 Gói nộp hiện tại vẫn là `Group05-04.zip` (31 file) như trước. Bạn cần gì tiếp theo?
 
-### Prompt 1.140 — 15:32 16/10/2026
+### Prompt 1.140 (15:32 16/10/2026)
 
 ```text
 Được rồi, giờ thì commit. Có nên commit cả phần .zip lên để các thành viên biết nộp cái gì không?
@@ -5909,7 +5909,7 @@ Vài lưu ý:
 
 Muốn tôi gộp bớt (vd gộp 2 commit note làm một) hay giữ 4 commit như vậy?
 
-### Prompt 1.141 — 16:42 16/10/2026
+### Prompt 1.141 (16:42 16/10/2026)
 
 ```text
 Sao trong zip có file SUBMISSION vậy?
@@ -5919,7 +5919,7 @@ Sao trong zip có file SUBMISSION vậy?
 
 Failed to refresh OAuth token: another Claude Code process is refreshing it or exited mid-refresh. This is usually transient; retry in a minute, and if it persists close other Claude Code processes or sign in again
 
-### Prompt 1.142 — 16:42 16/10/2026
+### Prompt 1.142 (16:42 16/10/2026)
 
 ```text
 how to refresh
@@ -5929,7 +5929,7 @@ how to refresh
 
 Failed to refresh OAuth token: another Claude Code process is refreshing it or exited mid-refresh. This is usually transient; retry in a minute, and if it persists close other Claude Code processes or sign in again
 
-### Prompt 1.143 — 16:43 16/10/2026
+### Prompt 1.143 (16:43 16/10/2026)
 
 ```text
 Sao trong zip có file SUBMISSION vậy?
@@ -5958,7 +5958,7 @@ Xong — zip giờ **31 file**, không còn `SUBMISSION.md`. Tóm lại:
 
 Lưu ý: file `.zip` nằm ở gốc repo (`d:\Dang\Test\DA\Group05-04.zip`) và đã được `.gitignore` bỏ qua nên không lên repo. Bộ lệnh commit tôi đưa ở trên vẫn dùng được (không có gì thay đổi về danh sách file commit). Bạn chạy commit tiếp nhé?
 
-### Prompt 1.144 — 20:23 16/10/2026
+### Prompt 1.144 (20:23 16/10/2026)
 
 ```text
 SUBMISSION để làm gì vậy? Tôi chỉ hỏi có thể đưa zip lên không, không thì tôi gửi riêng cho họ rồi.
@@ -6009,9 +6009,9 @@ git push origin main
 
 Bạn tự chạy nhé (commit/push đứng tên bạn). Zip thì gửi riêng cho An/Hương như bạn định.
 
-## Phiên 2 — 14:33 15/10/2026 → 15:29 15/10/2026  (session `fa22777c`)
+## Phiên 2: 14:33 15/10/2026 → 15:29 15/10/2026  (session `fa22777c`)
 
-### Prompt 2.1 — 14:33 15/10/2026
+### Prompt 2.1 (14:33 15/10/2026)
 
 ```text
 Tôi là Ngọc (23120061), điều phối Group05 — seminar T09 Security Testing (DAST/SAST). Hôm nay 15/10.
@@ -6090,7 +6090,7 @@ Theo Roadmap, b1–b3 là việc của ngày 15/10, còn b4 và b5 dời sang 17
 
 **Đề xuất bước đầu tiên:** Tôi sửa a1 (A10 ở 3 file) để bạn xem diff rồi commit. Bạn đồng ý không? Và cho tôi ngày chốt chia Nhóm A để làm a3.
 
-### Prompt 2.2 — 14:37 15/10/2026
+### Prompt 2.2 (14:37 15/10/2026)
 
 ```text
 A10 đang ghi cho cả hai người: admin/Phan_cong.md và Roadmap giao A10 cho An. Nhưng README.md:13, Weekly_Report_W04.md:14 và dòng 45, cùng 23120061.md:3 lại ghi A10 cho bạn. Bộ nhớ của tôi cũng ghi sai chỗ này, tôi vừa sửa xong. -> Sửa lại cho đồng nhất.
@@ -6138,7 +6138,7 @@ git commit -m "[vuln] mark final group split agreed on 06/10"
 
 Sau 3 commit này, việc tiếp theo trong danh sách là a4: Bạn chụp ảnh minh chứng vào `admin/weekly/W04/23120061/`. Trong lúc chờ mốc 16h, mình có thể làm b1 (khung User_Guide). Bạn muốn làm việc nào trước?
 
-### Prompt 2.3 — 14:44 15/10/2026
+### Prompt 2.3 (14:44 15/10/2026)
 
 ```text
 Bạn đã cập nhật bộ nhớ cho đồng nhất chưa?
@@ -6164,7 +6164,7 @@ Giờ thì đã cập nhật xong. Lúc trước tôi mới sửa chỗ A10. Khi
 
 Tôi không đưa việc sửa nhãn thứ trong Roadmap vào bộ nhớ, vì repo đã ghi lại thay đổi đó rồi. File chỉ mục `MEMORY.md` cũng không cần sửa, vì mô tả từng dòng vẫn đúng.
 
-### Prompt 2.4 — 15:29 15/10/2026
+### Prompt 2.4 (15:29 15/10/2026)
 
 ```text
 Có thể demo functionality không? Sao tôi ở UI mà không bấm được vào đâu hết.
@@ -6174,9 +6174,9 @@ Có thể demo functionality không? Sao tôi ở UI mà không bấm đư�
 
 Tôi kiểm tra xem EShop có đang chạy ở máy bạn không và đang chạy ở cổng nào.
 
-## Phiên 3 — 15:30 15/10/2026 → 10:44 16/10/2026  (session `75fa4e8e`)
+## Phiên 3: 15:30 15/10/2026 → 10:44 16/10/2026  (session `75fa4e8e`)
 
-### Prompt 3.1 — 15:30 15/10/2026
+### Prompt 3.1 (15:30 15/10/2026)
 
 ```text
 Tôi là Ngọc (23120061), điều phối Group05 — seminar T09 Security Testing (DAST/SAST). Hôm nay 15/10.
@@ -6245,7 +6245,7 @@ Theo roadmap, ngày 15/10 bạn dựng khung, sang 17–18/10 mới viết nội
 **Đề xuất bước đầu tiên**
 Tôi đề nghị bắt đầu với **(b)2, khung User_Guide.md**. Đây là phần nặng điểm nhất (20%), và An với Hương cần có khung để điền vào. Nếu bạn muốn làm phần weekly trước, tôi sẽ chuẩn bị khuôn `Git_Commit_Log_Total.md` và lệnh xuất log. Bạn chọn bước nào?
 
-### Prompt 3.2 — 15:48 15/10/2026
+### Prompt 3.2 (15:48 15/10/2026)
 
 ```text
 Tôi muốn làm phần trong phân công của 15/10-16/10 trước.
@@ -6284,7 +6284,7 @@ git commit -m "[report] add User_Guide skeleton in English"
 
 Sau khi bạn commit, bước tiếp theo là **khung slide**. Nếu chưa tìm được template, tôi sẽ dựng bản Markdown tối đa 15 slide, nền trắng chữ đen, rồi chuyển sang template sau. Bạn muốn tiếp tục như vậy không?
 
-### Prompt 3.3 — 08:30 16/10/2026
+### Prompt 3.3 (08:30 16/10/2026)
 
 ```text
 Không tạo nhánh mà commit thẳng lên main à?
@@ -6294,7 +6294,7 @@ Không tạo nhánh mà commit thẳng lên main à?
 
 Failed to refresh OAuth token: another Claude Code process is refreshing it or exited mid-refresh. This is usually transient; retry in a minute, and if it persists close other Claude Code processes or sign in again
 
-### Prompt 3.4 — 08:31 16/10/2026
+### Prompt 3.4 (08:31 16/10/2026)
 
 ```text
 how to refresh?
@@ -6333,7 +6333,7 @@ Tôi đã thử chạy `git fetch`, nhưng máy của tôi không kết nối đ
 
 Nếu ý "refresh" của bạn là việc khác, chẳng hạn làm mới file đang mở trong editor, bạn nói rõ giúp tôi nhé.
 
-### Prompt 3.5 — 08:36 16/10/2026
+### Prompt 3.5 (08:36 16/10/2026)
 
 ```text
 Những cái điều phối, xếp folder các thứ thì cứ lên main
@@ -6373,7 +6373,7 @@ Sau đó mở PR `ngoc/report` → `main` và nhờ An hoặc Hương review r�
 
 **Còn một trường hợp chưa rõ trong quy định mới:** Ghi chú tuần của từng người (`admin/weekly/W04/<MSSV>.md` cùng prompt log). Đây là file cá nhân, nằm trong `admin/` nhưng không phải việc điều phối. Tôi đề nghị cho phép mỗi người tự commit thẳng file của mình lên `main`, vì đó là minh chứng cá nhân, không cần review, và sẽ thêm một dòng vào CONTRIBUTING nếu bạn đồng ý. Bạn muốn xử lý trường hợp này thế nào?
 
-### Prompt 3.6 — 08:39 16/10/2026
+### Prompt 3.6 (08:39 16/10/2026)
 
 ```text
 Trong lúc làm thì file đó đã commit trong nhánh của họ rồi, có thể không cần, giống kiểu làm đâu thì cái file sẽ là log AI ở đó.
@@ -6427,7 +6427,7 @@ Khung slide (mục 3) cũng nằm trên `ngoc/report`, nên chưa cần mở PR 
 
 Commit xong, mình làm tiếp **mục 3 (khung slide)**. Bạn đã tìm được template slide chưa? Nếu chưa, tôi dựng bản Markdown trước rồi chuyển sang template sau.
 
-### Prompt 3.7 — 09:08 16/10/2026
+### Prompt 3.7 (09:08 16/10/2026)
 
 ```text
 Không có sẵn khung slide. Có thể là nhóm tự dựng. Bạn phải đọc lại toàn bộ file để ra khung slide cho đúng. Bởi vì tôi vừa có bổ sung nội dung.
@@ -6488,7 +6488,7 @@ git push
 
 Bước tiếp theo trong phần việc 15–16/10 là **prompt template AI**, đặt trên nhánh `ngoc/ai`. Bạn commit xong thì báo tôi để làm tiếp.
 
-### Prompt 3.8 — 09:13 16/10/2026
+### Prompt 3.8 (09:13 16/10/2026)
 
 ```text
 Slide có yêu cầu là tiếng Anh à?
@@ -6529,7 +6529,7 @@ git push
 
 Sau bước này, việc tiếp theo trong phần 15–16/10 là **prompt template AI**, đặt trên nhánh `ngoc/ai`.
 
-### Prompt 3.9 — 09:51 16/10/2026
+### Prompt 3.9 (09:51 16/10/2026)
 
 ```text
 Khung slide là chứa những nội dung mình trình bày trong đó. Sau đó mình mới làm slide hả?
@@ -6557,7 +6557,7 @@ Khung có trước còn một lợi ích: An và Hương biết slide của mìn
 
 Chưa cần quyết ngay. Đến 19/10, khi có nội dung, bạn chọn cách nào cũng được. Việc tiếp theo bây giờ vẫn là commit khung và chuyển sang prompt template AI.
 
-### Prompt 3.10 — 09:53 16/10/2026
+### Prompt 3.10 (09:53 16/10/2026)
 
 ```text
 Soạn bỏ dấu · giữa các ý và bỏ dấu — đi. Thay bằng dấu : hoặc các dấu phù hợp, hoặc là xuống dòng.
@@ -6592,7 +6592,7 @@ git commit -m "[slides] add 15-slide seminar skeleton (EN + VI)"
 git push
 ```
 
-### Prompt 3.11 — 10:11 16/10/2026
+### Prompt 3.11 (10:11 16/10/2026)
 
 ```text
 Giờ tạo PR vào main, rồi mới chuyển sang prompt template AI đúng không? Cho tôi tiêu đề, mô tả ngắn gọn.
@@ -6647,7 +6647,7 @@ git pull
 git checkout -b ngoc/ai
 ```
 
-### Prompt 3.12 — 10:12 16/10/2026
+### Prompt 3.12 (10:12 16/10/2026)
 
 ```text
 Bỏ review checklist được không?
@@ -6671,7 +6671,7 @@ Fill them on your own branch after your scans/PoCs, with evidence (command, file
 
 Tiêu đề giữ nguyên: `[report] Add User_Guide and seminar slide skeletons`.
 
-### Prompt 3.13 — 10:13 16/10/2026
+### Prompt 3.13 (10:13 16/10/2026)
 
 ```text
 Find `TODO(An)` / `TODO(Hương)` in both files: these are your sections.
@@ -6694,7 +6694,7 @@ Your sections are marked `TODO(An)` / `TODO(Hương)` in both files. No need to 
 Just review the skeleton and merge. Fill them later (by 19/10, see `admin/Roadmap_15-23.md`) on your own branch, with evidence (command, file:line, screenshot).
 ```
 
-### Prompt 3.14 — 10:16 16/10/2026
+### Prompt 3.14 (10:16 16/10/2026)
 
 ```text
 Giờ qua scripts/ prompt template AI (bản khung)
@@ -6743,7 +6743,7 @@ Với bước này, phần dựng khung trong việc của bạn ngày 15–16/1
 4. Xuất PDF.
 5. Nén `Group05-04.zip` và nộp.
 
-### Prompt 3.15 — 10:18 16/10/2026
+### Prompt 3.15 (10:18 16/10/2026)
 
 ```text
 Prompt template AI đề bài có yêu cầu tiếng Anh không?
@@ -6765,7 +6765,7 @@ Nếu bạn muốn, có hai cách khác:
 
 Bạn muốn giữ nguyên hay đổi?
 
-### Prompt 3.16 — 10:29 16/10/2026
+### Prompt 3.16 (10:29 16/10/2026)
 
 ```text
 Compare agents tạm thời để ChatGPT / Gemini. Hiện tại cả hai bản tôi đều có plus và pro. Nhưng tới thời gian sau thì không biết, vì đó là gói tháng chứ không phải gói năm. Nên đến khi đó tùy tình hình mà xem xét tiếp.
@@ -6793,7 +6793,7 @@ git commit -m "[ai] add prompt template skeleton for finding triage"
 git push -u origin ngoc/ai
 ```
 
-### Prompt 3.17 — 10:41 16/10/2026
+### Prompt 3.17 (10:41 16/10/2026)
 
 ```text
 Bây giờ sẽ tạo PR. Viết tiêu đề và mô tả ngắn gọn cho tôi.
@@ -6834,7 +6834,7 @@ No need to run anything now. After your first scan:
 
 Lúc trước tôi đề nghị đợi chạy thử ngày 17/10 rồi mới mở PR. Mở ngay bây giờ cũng được: những commit sau bạn push lên `ngoc/ai` sẽ tự cập nhật vào PR này. Chỉ cần nhắc An và Hương rằng PR này chưa nên merge cho đến khi template được chạy thử.
 
-### Prompt 3.18 — 10:44 16/10/2026
+### Prompt 3.18 (10:44 16/10/2026)
 
 ```text
 Tôi có nên bật bảo vệ cho nhánh main không (kiểu chỉ có PR mới vào được main)
