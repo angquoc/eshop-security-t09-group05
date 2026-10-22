@@ -1,0 +1,22 @@
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 50 files tracked by git with 53 Code rules:
+  Scanning 25 files with 8 js rules.
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 8
+ • Targets scanned: 25
+ • Parsed lines: ~100.0%
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 8 rules on 25 files: 1 finding.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
