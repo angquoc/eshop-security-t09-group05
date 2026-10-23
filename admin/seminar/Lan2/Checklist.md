@@ -10,24 +10,24 @@ GV đọc **slide trước** → slide phải đầy đủ, tự đứng đượ
 
 | # | Hạng mục | Text (md) | Binary | Trạng thái | Ghi chú |
 | --- | --- | --- | --- | --- | --- |
-| 1 | **Slide** (≤ 15, nền trắng chữ đen, chữ to) | `slides/Seminar_Slides.md` (EN), `slides/Seminar_Slides_vi.md` (VI) | `slides/Seminar_Slides.pptx` + `.pdf` | 🟨 khung | Xuất bằng Marp (`npx @marp-team/marp-cli`). Phải nhắc link video. |
-| 2 | **Báo cáo** (User_Guide, EN, ≥ 6 mục + Failure Modes) | `report/User_Guide.md` | `report/User_Guide.pdf` | 🟨 khung | Kèm `activity/Activity_Worksheet.md` (+ answer key), là deliverable riêng của T09. |
-| 3 | **Demo video links** | `demo/Demo_Videos.md` | Không có | ⬜ | Mẫu: Tên, Link YouTube, Thời lượng, Tóm tắt. Video 5–8', thuyết minh EN, nền trắng. |
-| 4 | **Scripts / source** | `scripts/` | Không có | 🟨 | Có: `ai_prompt_template.md` (khung). Cần: custom Semgrep rule, PoC SQLi/XSS, output triage AI. |
-| 5 | **Seminar contribution** | Không có | `admin/seminar/Lan2/Group05-Project_Contribution.xlsx` | ⬜ | Từ template môn `Seminars/2022-2023-HK2-GroupXX-Project Contribution.xlsx`. |
-| 6 | **Git commit log** | `admin/seminar/Lan2/Git_Commit_Log_Total.md` | Không có | ⬜ | Toàn bộ lịch sử (`git log --all`), sinh sau khi cả 3 đã commit xong W05. |
-| 7 | **AI usage declaration** | `admin/seminar/Lan2/AI_Usage_Declaration.md` | `admin/seminar/Lan2/AI_Usage_Declaration.pdf` | ⬜ | Tổng hợp **W04 + W05** (`admin/weekly/W*/<MSSV>.md`) + giai đoạn proposal Lần 1 (W03). |
+| 1 | **Slide** (≤ 15, nền trắng chữ đen, chữ to) | `slides/Seminar_Slides.md` (EN), `slides/Seminar_Slides_vi.md` (VI) | `slides/Seminar_Slides.pptx` + `.pdf` (+ bản `_vi`) | ✅ | 15 slide, PPTX sửa được (tạo bằng `slides/build_deck.js`), PDF xuất từ PowerPoint; slide 13 có link video bấm được. PR #11 |
+| 2 | **Báo cáo** (User_Guide, EN, ≥ 6 mục + Failure Modes) | `report/User_Guide.md` | `report/User_Guide.pdf` | ✅ | 0 TODO, PDF 23 trang; kèm `activity/Activity_Worksheet.md` + `Activity_Answer_Key.md`. PR #11 |
+| 3 | **Demo video links** | `demo/Demo_Videos.md` | Không có | 🟨 | Đã soạn (23:05), chờ commit. Video https://www.youtube.com/watch?v=3zcaJJuI9Fg, 7:23, Unlisted; nguồn dựng ở `demo/video/` (PR #12) |
+| 4 | **Scripts / source** | `scripts/` | Không có | ✅ | Semgrep rule + `scripts/tests/` (An), PoC `poc_injection.py` + `poc_fix_comparison.md` (An), ZAP plan + CSV + output (Hương), `ai_prompt_template.md` + `ai_triage/` (Ngọc) |
+| 5 | **Seminar contribution** | Không có | `admin/seminar/Lan2/Group05-Project_Contribution.xlsx` | ⬜ (23:04) | Từ template môn `Seminars/2022-2023-HK2-GroupXX-Project Contribution.xlsx`. |
+| 6 | **Git commit log** | `admin/seminar/Lan2/Git_Commit_Log_Total.md` | Không có | ⬜ (23:04, mọi PR đã merge, sinh được) | Toàn bộ lịch sử (`git log --all`), sinh sau khi cả 3 đã commit xong W05. |
+| 7 | **AI usage declaration** | `admin/seminar/Lan2/AI_Usage_Declaration.md` | `admin/seminar/Lan2/AI_Usage_Declaration.pdf` | ⬜ (23:04) | Tổng hợp **W04 + W05** (`admin/weekly/W*/<MSSV>.md`) + giai đoạn proposal Lần 1 (W03). |
 
 ## 2. Yêu cầu nội dung phải có trước khi nộp (đề T09 + Seminar_Guide + note thầy 16/10)
 
-- [ ] ≥ 2 PoC tái hiện thật trên EShop (SQLi + XSS), có so **fix AI vs fix thật**.
-- [ ] Demo có **1 tính năng tool truyền thống + 1 tính năng AI** (rule of pairing).
-- [ ] Đủ 3 phần **Record & Playback / Data-driven / Checkpoints**.
-- [ ] User_Guide có mục **Failure Modes** (≥ 3 cách tool đánh lừa người dùng, có minh chứng EShop).
-- [ ] Mỗi lỗ hổng đủ khung 7 bước (`admin/Phan_cong.md`): là gì, CVE ≤ 5 năm, detect thủ công, detect bằng tool, paper CORE/CCF ≥ B ≤ 5 năm, PoC + fix, failure modes.
-- [ ] **Activity Worksheet**: 12 finding SAST lẫn lộn (real / false positive / need more info) + answer key có reproducer; nhóm bạn tự làm được ≤ 25'.
-- [ ] Slide ≤ 15, nền trắng chữ đen; video 5–8', có thuyết minh.
-- [ ] Git log đủ 3 người; AI declaration đủ 3 người.
+- [x] ≥ 2 PoC tái hiện thật trên EShop (SQLi + XSS), có so **fix AI vs fix thật** (`poc_injection.py` 5/5, `poc_fix_comparison.md`, clip n04).
+- [x] Demo có **1 tính năng tool truyền thống + 1 tính năng AI** (rule of pairing).
+- [x] Đủ 3 phần **Record & Playback / Data-driven / Checkpoints** (User_Guide §4.1, cả Semgrep lẫn ZAP).
+- [x] User_Guide có mục **Failure Modes** (9 dòng, có minh chứng EShop).
+- [x] Mỗi lỗ hổng đủ khung 7 bước (A09 PoC mới quan sát một phần, SSRF chỉ lý thuyết vì EShop không có; #42–#44 chưa chạy PoC: để bản cuối) (`admin/Phan_cong.md`): là gì, CVE ≤ 5 năm, detect thủ công, detect bằng tool, paper CORE/CCF ≥ B ≤ 5 năm, PoC + fix, failure modes.
+- [x] **Activity Worksheet**: 12 finding SAST lẫn lộn (real / false positive / need more info) + answer key có reproducer; nhóm bạn tự làm được ≤ 25'.
+- [x] Slide ≤ 15, nền trắng chữ đen; video 7:23, có thuyết minh (lời đọc cảnh t32 nói quá một ý, đính chính trong `demo/Demo_Videos.md`).
+- [ ] Git log đủ 3 người (đã có commit của cả 3: angquoc 70, thhuon 18, An 17); AI declaration đủ 3 người.
 
 ## 3. Seminar contribution: Cách điền template
 
