@@ -1,6 +1,6 @@
 # AI Prompt Template: Security Finding Triage (Group05, T09)
 
-**Status:** Draft 0.2 (2026-10-23). Prompt A tested on 13 real Semgrep findings (sections 6–8). Prompts B, C, D not run yet.
+**Status:** Draft 0.3 (2026-10-23). Prompt A tested on 13 real Semgrep findings with 6 agent/plan combinations, scored against human-reviewed reference labels (sections 6–8). Prompts B, C, D not run yet.
 **Owner:** Ngọc. **Used by:** Whole team, each on their own findings.
 **Main AI:** Claude (Anthropic). **Comparison agents:** ChatGPT (OpenAI), Gemini (Google).
 
@@ -156,28 +156,35 @@ Use only the requirement and code above. If something depends on code not shown,
 
 ## 6. Evidence log (one row per prompt run)
 
-| # | Date | Member | Prompt (A/B/C/D) | Agent | Model + plan | Input file | Output saved at | AI label / result | Human verdict | AI correct? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 23/10/2026 00:24 | Ngọc | A | Claude, Claude Code subagent (fresh context, no tools) | `claude-opus-5-5`, Claude Max (paid), effort High | `scripts/ai_triage/semgrep_13_findings_input.md` (exact text sent: `promptA_sent_verbatim.txt`) | `scripts/ai_triage/promptA_claude_output.md` | 10 REAL, 3 FP | 9 real, 3 FP, 1 NMI | 12/13 (differs on F5) |
-| 2 | 23/10/2026 09:08 | Ngọc | Skill `vulnerability-triage-brocards` 0.1.3 (Trail of Bits) instead of Prompt A | Claude, Claude Code subagent (fresh context, tools: skill + read input only) | `claude-opus-5-5`, Claude Max (paid), effort High | same as run 1 | `scripts/ai_triage/brocards_claude_output.md` | 8 ACCEPT, 4 DISMISS, 1 NEEDS-MORE-INFO | 9 real, 3 FP, 1 NMI | 11/13 (differs on F5, F7) |
+Scoring uses the reference labels in `scripts/ai_triage/reference_labels.md` (NIST SP 500-297 §2.9, reviewed by Ngọc 13/13). Only 11 findings are scored: F5 and F13 are "true but insignificant" (ambiguous by definition) and are discussed separately.
 
-Raw AI answers go in each member's weekly `<MSSV>_prompt_log.md`. This table is the summary for the report.
+| # | Date | Member | Prompt | Agent | Model + plan | Output saved at | Agreement (11 scored) | Disagreements |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 23/10/2026 00:24 | Ngọc | A | Claude, Claude Code subagent (fresh context, no tools) | `claude-opus-5-5`, Claude Max (paid), effort High | `promptA_claude_output.md` | 11/11 | None |
+| 2 | 23/10/2026 09:08 | Ngọc | Skill `vulnerability-triage-brocards` 0.1.3 (Trail of Bits) | Claude, Claude Code subagent (tools: skill + read input only) | same as run 1 | `brocards_claude_output.md` | 10/11 | F7: NMI (input lacked the response code) |
+| 3 | 23/10/2026 | Ngọc | A | ChatGPT (web) | ChatGPT 6, High, Plus (paid) | `promptA_chatgpt-6_plus_output.md` | 10/11 | F3: NMI (no frontend code in input) |
+| 4 | 23/10/2026 | Ngọc | A | ChatGPT (web) | Model name not shown, reasoning on, Free | `promptA_chatgpt-free_reasoning_output.md` | 10/11 | F3: NMI (same) |
+| 5 | 23/10/2026 | Ngọc | A | Gemini (web) | Gemini 3.1 Pro, High, Plus (student plan) | `promptA_gemini-3.1-pro_plus_output.md` | 10/11 | F3: NMI (same) |
+| 6 | 23/10/2026 | Ngọc | A | Gemini (web) | Gemini 4 Argon, High, Pro (paid) | `promptA_gemini-4-argon_pro_output.md` | 10/11 | F3: NMI (same) |
+
+All files are in `scripts/ai_triage/`. Runs 1 and 3–6 received the exact same text (`promptA_sent_verbatim.txt`). Shared chat links for runs 3–6 are in each output file.
 
 ---
 
 ## 7. Agent comparison (same prompt, same input)
 
-| Finding set | Metric | Claude (Prompt A) | Claude + brocards skill | ChatGPT (Prompt A) | Gemini (Prompt A) |
-| --- | --- | --- | --- | --- | --- |
-| 13 Semgrep findings (`semgrep_13_findings_input.md`) | Model + plan used | `claude-opus-5-5`, Max (paid) | same + skill 0.1.3 | Not run yet | Not run yet |
-| | Correct labels / total | 12/13 | 11/13 | | |
-| | False "REAL" (AI said real, human said FP) | 0 | 0 | | |
-| | Missed real (AI said FP, human said real) | 0 | 0 | | |
-| | Other disagreements | F5: Human NMI, AI REAL (low exploitability) | F5: Human NMI, AI DISMISS; F7: Human real, AI NEEDS-MORE-INFO | | |
-| | Invented facts (fake line, CVE, file) | 0 found | 0 found | | |
-| | Time to answer | ~52 s | ~111 s | | |
+Full scoring: `scripts/ai_triage/comparison_6_runs.md`. Summary on 13 Semgrep findings:
 
-ChatGPT and Gemini must get the exact same text as Claude: `scripts/ai_triage/promptA_sent_verbatim.txt`. The skill column is not the same prompt (the skill replaces Prompt A), so it compares *method*, not *model*.
+| Metric | 1 Claude A | 2 Claude + brocards | 3 ChatGPT 6 Plus | 4 ChatGPT Free | 5 Gemini 3.1 Pro | 6 Gemini 4 Argon |
+| --- | --- | --- | --- | --- | --- | --- |
+| Agreement with reference (11 scored) | 11/11 | 10/11 | 10/11 | 10/11 | 10/11 | 10/11 |
+| Opposite conclusion (real ↔ FP) | 0 | 0 | 0 | 0 | 0 | 0 |
+| F13 wording (ambiguous case) | Absolute | Absolute | Hedged | Hedged | Absolute | Absolute |
+| Wrong OWASP 2025 ↔ CWE pairs | 3 | n/a | 1 | 9 | 9 | 1 |
+| Invented line, file or CVE | 0 | 0 | 0 | 0 | 0 | 0 |
+| Time to answer | ~52 s | ~111 s | Not recorded | Not recorded | Not recorded | Not recorded |
+
+This is a very small sample. It describes these runs only and must not be read as a ranking of models (NIST SP 500-297, p. 11: "Our goal was neither to evaluate nor choose the 'best' tools").
 
 Results feed User_Guide §4.4, slide 10 and the Failure Modes section (§5).
 
@@ -185,10 +192,13 @@ Results feed User_Guide §4.4, slide 10 and the Failure Modes section (§5).
 
 ## 8. Known risks of AI triage (to watch for, feeds Failure Modes)
 
-**Observed in runs 1–2:**
-- **Verdict limited by the context given.** The skill answered NEEDS-MORE-INFO on F7 because the code that returns the reset token in the response (`server.js:78–81`) was not in the input. A human with the whole file says real. Give enough code, or treat NEED MORE INFO as "go and look", not as "safe".
-- **The label depends on the question asked.** F5 (`user.password === password`) got three labels: Human NMI, Prompt A REAL (low exploitability), skill DISMISS. All three pointed to the real issue (plaintext passwords), which the rule does not describe.
+**Observed in runs 1–6:**
+- **Verdict limited by the context given.** Every disagreement was NEED MORE INFO caused by missing code: F3 (no frontend code, runs 3–6) and F7 (no response code, run 2). No run reached an opposite conclusion. Give enough code, or treat NEED MORE INFO as "go and look", not as "safe".
+- **Overconfident wording on ambiguous findings.** On F13 (HTTP to localhost), 4 of 6 runs said it is safe in absolute terms; only the two ChatGPT runs limited the claim to the local test context. On F5, two Gemini runs gave High confidence without analysing exploitability, while the measured timing signal is ~0.6 ns (`timing_signal_bench.js`).
+- **Wrong OWASP ↔ CWE pairs.** 5 of the 5 runs that output OWASP codes paired at least one CWE with a category that does not list it (1 to 9 rows). Always check codes against the official lists on top10.owasp.org.
+- **The label depends on the question asked.** F5 (`user.password === password`) got three different labels across runs. The serious issue on those lines (plaintext passwords) is not what the rule describes.
 - **AI adds issues outside the rule.** Run 1 added: No `expiresIn` on the JWT, the login response returns the whole `SELECT *` user row; run 2 noted the login lockout. All were correct when checked in the code, but they are leads to verify, not findings.
+- **AI cannot see what the input leaves out.** The race on `login_attempts` (CWE-362) was found by a human reading the full handler; the input for F5 skipped those lines, so no run could see it.
 
 **Not observed yet (keep watching):**
 - AI agrees with the scanner's severity without checking the code.
