@@ -109,14 +109,15 @@ TODO(Ngọc): Bảng gồm các cột loại OWASP, nhóm test case theo bài gi
 
 ## 7. A01 Broken Access Control: BFLA, BOLA, BOPLA
 
-TODO(Hương):
-- Nguyên lý bị vi phạm, ví dụ CVE
-- Phát hiện: Thủ công vs ZAP/Burp vs AI
-- Kết quả PoC (ảnh)
-- Cách sửa
-- Trích bài báo [n]
+- **Vi phạm Authorization:** token user → API admin, không đăng nhập → ghi sản phẩm, đọc đơn bất kỳ theo id, tự đặt `role`, lộ `password` (CVE-2025-29927, Next.js)
+- **Phát hiện:** đọc code ra 5/5 · ZAP baseline **0/5** · ZAP Automation Framework (checkpoint + rule tự viết) **5/5**
+- **PoC:** 6 checkpoint trả 200 thay vì 401/403/404/400; data-driven từ CSV (10 mã đơn): đọc được 4 đơn của khách khác; user thường thành `admin`
+- **Sửa:** `requireAdmin` + truy vấn theo chủ sở hữu + chặn `role` + bỏ `password` → mọi checkpoint đạt
+- **Bài báo:** BACScan [CCS'25], BolaRay [CCS'24], mass assignment [ICSE'23]
 
-<!-- Nguồn: User_Guide §4.5.2 -->
+![h:230](../report/img/a01/01_zap_a01_checkpoints.png)
+
+<!-- Phụ trách: Hương (huong). Nguồn: User_Guide §3.2, §4.3, §4.5.2 -->
 
 ---
 
