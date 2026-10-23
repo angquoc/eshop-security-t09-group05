@@ -5,23 +5,15 @@ paginate: true
 backgroundColor: "#ffffff"
 color: "#000000"
 style: |
-  section { font-size: 30px; }
+  section { font-size: 28px; }
   h1, h2 { color: #000000; }
+  table { font-size: 22px; }
 ---
 
 <!--
-SKELETON, draft 0.1 (2026-10-16). Owner: Ngọc.
-Language: English. Parallel Vietnamese version: Seminar_Slides_vi.md (keep both in sync).
-Rules:
-- ≤ 15 slides, white background, black text, large font, max ~5 bullets per slide.
-- Every claim on a slide must point to evidence in report/User_Guide.md (section given per slide).
-- Cite original sources (OWASP, CWE, CVE, papers, tool docs), not the AI.
-Live seminar, 45 min (Seminar_Guide S6):
-- Pitch 0:00–0:10: Title + slides 1–12.
-- Live demo 0:10–0:20: No slides; slide 13 is the cue.
-- Activity 0:20–0:40: Separate activity deck.
-- Debrief + Q&A 0:40–0:45: Slide 14.
-Delete this comment block before submission.
+Seminar slot: 20 minutes in total for Group05 (pitch ~8, demo ~5, activity ~5, Q&A ~2).
+Every claim points to report/User_Guide.md (section given in each slide's note).
+Vietnamese version: Seminar_Slides_vi.md.
 -->
 
 # T09: Security Testing (SAST / DAST)
@@ -29,55 +21,78 @@ Delete this comment block before submission.
 
 Group05, CS423/CSC13003 Software Testing (AI-First 2026)
 
-TODO(Ngọc):
-- Members: ID, name, area
-- Instructors, date
+| Student ID | Name | Area |
+| --- | --- | --- |
+| 23120017 | Trần Thanh An | Semgrep (SAST), A05 Injection, A10 |
+| 23120046 | Hồ Thùy Hương | OWASP ZAP (DAST), A01 Access Control |
+| 23120061 | Nguyễn Thị Ánh Ngọc | AI triage, A06, A09, SSRF, coordination |
 
-<!-- Notes: Topic, team, SUT EShop. -->
+Lecturer: Dr. Lâm Quang Vũ. Lab instructor: Hồ Tuấn Thanh.
+
+<!-- SUT: EShop, commit 85af3ba (Node + Express + SQLite / React). -->
 
 ---
 
 ## 1. Why security testing?
 
-TODO(Ngọc):
-- Goal per lecture S11.1: Identify assets, threats/vulnerabilities, risk, then remediate (2–3 bullets).
-- The 6 principles: Confidentiality, Integrity, Authentication, Authorization, Availability, Non-repudiation.
+- Non-functional testing that uncovers **vulnerabilities, threats and risks**; goal: **find the bug before an attacker does**.
+- Six principles, each broken somewhere in EShop:
 
-<!-- Source: User_Guide §1.1–1.2, lecture S11.1 p.4–6 -->
+| Principle | EShop example |
+| --- | --- |
+| Confidentiality | Any order readable without login |
+| Integrity | Checkout trusts the client's total |
+| Authentication | Hardcoded JWT key: anyone can forge a login |
+| Authorization | Admin routes never check the role |
+| Availability | Two wrong passwords lock an account (from the code) |
+| Non-repudiation | No security events logged by the code |
+
+<!-- Source: User_Guide §1.1, §1.2; lecture S11.1 p.4–6 -->
 
 ---
 
 ## 2. SAST, DAST, IAST, SCA
 
-TODO(Ngọc):
-- 4-row table with columns: What it inspects, when it runs, strength, blind spot.
-- Mark our tools: Semgrep = SAST, ZAP = DAST, npm audit/Snyk = SCA, IAST = concept only.
+| Approach | Inspects | Blind spot seen on EShop | Our tool |
+| --- | --- | --- | --- |
+| **SAST** | Source code at rest | Business rules, missing code, rules it lacks | Semgrep CE |
+| **DAST** | The running app | Flows it never reaches (baseline: GET only, no login) | OWASP ZAP |
+| **IAST** | Static + dynamic, instrumented | Not used | Concept only |
+| **SCA** | Third-party dependencies | Not the source of Group A findings | `npm audit` (mentioned) |
 
-<!-- Source: User_Guide §1.3, lecture S11.1 p.24–28 -->
+**Triage is the real cost:** 13 Semgrep findings = 9 real (only **3 root causes**), 2 false positives, 2 real but insignificant.
+
+<!-- Source: User_Guide §1.3, §4.4; lecture S11.1 p.24–28 -->
 
 ---
 
 ## 3. Our toolset and the rule of pairing
 
-TODO(Ngọc):
-- Table: Semgrep CE (traditional, SAST), OWASP ZAP (traditional, DAST), Claude (AI triage, PoC, fix).
-- For each tool: Why chosen, cost and licence, who uses it in industry.
-- Key message: Each demo pairs 1 traditional + 1 AI feature.
+| Tool | Type | Cost | Role |
+| --- | --- | --- | --- |
+| Semgrep CE 1.180.0 | Traditional, SAST | Free, open source | Rulesets + custom rules |
+| OWASP ZAP 2.17.0 | Traditional, DAST | Free, open source | Baseline + Automation Framework |
+| Claude (Claude Code) | AI | Paid plan used (Max) | Triage, business-logic review, fix drafts |
 
-<!-- Source: User_Guide §1.4, proposal Lần 1 -->
+- **Rule of pairing:** Every demo pairs **1 traditional feature + 1 AI feature**.
+- AI compared with ChatGPT and Gemini (free and paid plans) on the **same prompt**.
+
+<!-- Source: User_Guide §1.4, §2.4 -->
 
 ---
 
-## 4. Scope: Group A on EShop
+## 4. Scope
 
-TODO(Ngọc): Table with columns OWASP category, lecture test-case group, number of findings, demo feasibility, owner.
-- A05 Injection: SQLi → Input Validation; XSS → Other tests (An)
-- A01 Broken Access Control → App & Business Logic, trust relationships (Hương)
-- A06 Insecure Design → App & Business Logic, client-side logic and multi-step flows (Ngọc)
-- A10 Exceptional Conditions → App & Business Logic, incomplete input handling (An)
-- A09 Logging, SSRF → Report / theory only (Ngọc)
+| OWASP category | Lecture test-case group | Findings | Owner |
+| --- | --- | --- | --- |
+| A05 Injection (SQLi, XSS) | Input validation; other tests (XSS) | 4 | An |
+| A01 Broken Access Control | Business logic: trust relationships | 5 | Hương |
+| A06 Insecure Design | Business logic: client-side logic, multi-step flows | 7 | Ngọc |
+| A10 Exceptional Conditions | Business logic: incomplete input handling | 4 | An |
+| A09 Logging & Alerting | Report-style finding | 1 | Ngọc |
+| SSRF | Theory only (no sink in EShop) | 0 | Ngọc |
 
-<!-- Source: docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md, lecture S11.1 p.7–10. Re-check counts before filling. -->
+<!-- Source: docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md (#1–5, #6, #23–26, #38–44, #58, #59–62); lecture S11.1 p.7–10. Split with the other T09 team agreed on 06/10/2026. -->
 
 ---
 
@@ -124,37 +139,39 @@ TODO(Ngọc): Table with columns OWASP category, lecture test-case group, number
 
 ## 8. A06 Insecure Design: Business flows
 
-TODO(Ngọc):
-- Violated principle, CVE example
-- Why SAST/DAST rarely catch logic flaws
-- Manual detection: Compare spec FRs with code
-- AI result
-- Best PoC (e.g. client-trusted total at checkout) + fix
-- Paper citation [n]
+- **Violates:** Integrity, Authorization. 7 flaws vs EShop's own spec (FR-08, FR-09, FR-10). CVE-2025-6025 (WooCommerce: negative tip becomes a discount, CWE-602).
+- **Tools:** Semgrep **0** findings on these lines; ZAP baseline never reached checkout. **AI (Prompt D: spec + code): 4/4 coupon flaws in ~40 s.**
+- **PoC (localhost):** `SAVE10` on a 500,000 order, no login → discount **−4,500,000**, pay 5,000,000; total = minimum → rejected (`>` vs `>=`); checkout with `total_amount: 1` → **order stored with total 1**.
+- **Fix:** Server takes prices from the DB, checks every coupon rule with the logged-in user, records usage atomically.
+- **Paper:** YuraScanner, NDSS 2025 (CORE A\*): LLM agent reaches multi-step flows (tests XSS, not logic).
 
-<!-- Source: User_Guide §4.5.4, findings #38–#44 -->
+<!-- Source: User_Guide §4.5.4; docs/audit/A06_A09_SSRF.md §1; screenshots admin/weekly/W05/23120061/ -->
 
 ---
 
 ## 9. A10, A09, SSRF: Hard to scan
 
 - **A10 (An):** SQL error leak `server.js:149` → caught by custom rule; missed by `p/owasp-top-ten`. CSV without rollback (#60), ignored `err` (#61) need code review/grep. Paper: ICSE 2023 [P5].
-- TODO(Ngọc): A09 logging failures; report-style finding, how to test.
-- TODO(Ngọc): SSRF is not present in EShop; CVE example + how SAST/DAST would detect it.
-- TODO: Paper citations [n].
+- **A09 (Ngọc):** The code logs no failed login, rejected token or admin deletion; no tool reports **missing** code. Test: list security events, grep each handler, trigger and watch the log. CVE-2022-30305. Paper: SCLogger, FSE 2024 (A\*).
+- **SSRF (Ngọc):** No outbound request in EShop (checked by grep) → theory only. CVE-2025-57822 (Next.js). Papers: SSRF vs. Developers, USENIX Security 2024 (A\*); Artemis, OOPSLA 2025 (A, LLM-assisted taint analysis).
 
-<!-- Source: User_Guide §4.5.3, §4.5.5, §4.5.6 -->
+<!-- Source: User_Guide §4.5.3, §4.5.5, §4.5.6; ranks from the ICORE portal (CORE2023) -->
 
 ---
 
 ## 10. AI in the loop
 
-TODO(Ngọc):
-- Prompt template flow: Semgrep/ZAP JSON/SARIF → Claude → real / FP / need more info + PoC + fix.
-- Agent comparison (same prompt, Claude vs another AI): 1 small table.
-- Where AI helped vs where a human had to correct it.
+- **One template, reused:** Semgrep or ZAP JSON → Prompt A → REAL / FALSE POSITIVE / NEED MORE INFO, reason quoting the code.
+- **Reference first:** 13 labels built with NIST SP 500-297 categories, reviewed by a human.
 
-<!-- Source: User_Guide §4.4, prompt template in scripts/ -->
+| Same prompt, 11 clear findings | Claude | + Trail of Bits skill | ChatGPT Plus / Free | Gemini Plus / Pro |
+| --- | --- | --- | --- | --- |
+| Agreement | 11/11 | 10/11 | 10/11, 10/11 | 10/11, 10/11 |
+| Wrong OWASP/CWE pairs | 3 | n/a | 1, 9 | 9, 1 |
+
+- **Human had to correct:** "need more info" from missing code, overconfident "safe", wrong codes.
+
+<!-- Source: User_Guide §4.4; scripts/ai_triage/comparison_6_runs.md. One run each: not a ranking of models. -->
 
 ---
 
@@ -167,49 +184,47 @@ Marks: ✓ found · ✗ missed · ⚠ false positive / noisy
 | SQLi #23 | ✓ | ✗ | ✓ | ✓ |
 | XSS #24–26 | ⚠ (safe vs unsafe) | ✗ | ✓ | ✓ |
 | SQL error leak #59 | ✓ | ✗ | ✓ | ✓ |
-| A01 (Hương) | … | … | — | … |
-| A06 (Ngọc) | … | ✗ (logic bug) | — | … |
+| A01 #1–5 | ✓ | ✗ | n/a | ✓ |
+| A06 #38–44 | ✓ | ✗ (logic bug) | n/a | ✓ coupon #39–42 |
 
 - 3 parts: **Data-driven** + **Checkpoints** = `poc_injection.py`; **Record & Playback** = ZAP (Hương).
 
-<!-- Source: User_Guide §4.1, §4.5 -->
+<!-- Source: User_Guide §4.1, §4.5. A01: ZAP Automation Framework 5/5 (slide 7); A06 AI = Prompt D on FR-09. -->
 
 ---
 
 ## 12. Failure modes: How the tools mislead
 
-TODO(all): ≥ 3 real cases observed on EShop. For each case:
-- Tool
-- What happened
-- How to guard against it
+| Tool | What happened on EShop | Guard |
+| --- | --- | --- |
+| Semgrep | Ruleset name ≠ coverage: SQLi found only by `p/expressjs`; XSS missed by all 13 rulesets | Several rulesets + custom rules |
+| Semgrep | 7 of 13 findings = 1 hardcoded key; one reported at the wrong line | Group by root cause, open the code |
+| ZAP baseline | 0 A01 alerts while all 5 issues were exploitable | Authenticated checkpoints |
+| AI | 4/6 runs called HTTP-to-localhost "safe" in absolute terms; all 5 runs that gave OWASP codes had at least one wrong CWE pair | Reviewed reference labels; look up codes |
 
-<!-- Source: User_Guide §5 (required by T09 brief) -->
+<!-- Source: User_Guide §5 rows 3, 4, 8 (9 rows; required by the T09 brief); ZAP row from §4.5.2 (Hương) -->
+
 
 ---
 
-## 13. Demo videos → live demo → activity
+## 13. Demo video → Live demo → Activity
 
-TODO(Hương): Clip list from demo/README (title, link, length, what it shows):
-- Install & first scan
-- Advanced scenario
-- AI triage + PoC
+- **Demo video (5–8 min, EN narration):** Semgrep (An), ZAP (Hương), Claude AI triage (Ngọc). **YouTube:** TODO(link, 23:00). Clip list: `demo/Demo_Videos.md`.
+- **Live demo:** Real terminal and IDE on EShop (no slides): 1 traditional + 1 AI feature.
+- **Activity: False-Positive Triage Sprint**, 5 min in class: 12 real Semgrep finding cards, work down the priority list (at least P1, P2), label REAL / FP / NEED MORE INFO with a one-line reason.
+- Worksheet: `activity/Activity_Worksheet.md` (full 25-min version for practice).
 
-Next: Live demo in a real terminal / IDE on EShop (no slides).
-
-TODO(Ngọc): Activity "False-Positive Triage Sprint": 25 min, 12 finding cards, worksheet in activity/Activity_Worksheet.md.
-
-<!-- Course requirement: Demo clips must be referenced clearly in the slides. Cue for the 0:10–0:20 live demo, then the 0:20–0:40 activity.
-Detailed activity slides: Separate deck based on the course sample T09_..._InClass.pptx. -->
+<!-- Clips: demo/Kich_ban_quay_video.md. Answer key: activity/Activity_Answer_Key.md (facilitator only). -->
 
 ---
 
 ## 14. Takeaways, references, team
 
-- TODO(Ngọc): 3 takeaways.
-- TODO(all): Key references: OWASP, CVEs, research papers (full list in User_Guide §7).
-- TODO(Ngọc): Team contribution (who did what, link to git log).
-- TODO(Ngọc): AI disclosure (tools used; all output human-reviewed).
+- **Takeaways:** (1) Each tool sees part of the bugs: SAST reads code, DAST hits the running app, neither knows the business rules. (2) Triage, not scanning, is the main cost. (3) AI triages fast, but every claim needs a real check.
+- **References:** OWASP Top 10:2025; NIST SP 500-297; NVD; papers in User_Guide §7.1 (all CORE A or A\*).
+- **Team:** Contribution table in User_Guide Appendix B; commit history in `admin/seminar/Lan2/`.
+- **AI disclosure:** Claude, ChatGPT, Gemini used; every output reviewed by a team member (User_Guide Appendix A).
 
-Q&A
+**Q&A**
 
-<!-- Debrief + Q&A 0:40–0:45 -->
+<!-- Debrief + Q&A, ~2 min -->
