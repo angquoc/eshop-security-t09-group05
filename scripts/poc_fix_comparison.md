@@ -41,7 +41,8 @@ Script chỉ chứng minh **nửa phía server** (payload được lưu và tr�
 
 **#25 là stored *self*-XSS, không phải chéo tài khoản.** `frontend-web/src/App.jsx:27` render tên của **chính người đang đăng nhập** (`user` lấy từ `useAuth()`), nên payload chỉ nổ trong phiên của chính kẻ tấn công. Trang admin hiển thị tên khách bằng **text thuần** (`frontend-admin/src/App.jsx:793`, `{o.user_name}`), không phải `__html`. Điều này khớp với khảo sát nhóm (#25): *"màn hình này hiển thị tên của chính người đang đăng nhập. Chưa chứng minh stored XSS chéo tài khoản."* Kiểm tay:
 1. Web `http://localhost:5173`, **Đăng ký** với **Tên** = `<img src=x onerror=alert(document.cookie)>`.
-2. Đăng nhập → header gọi `App.jsx:27` → `onerror` chạy, `alert` hiện cookie **trong phiên của chính mình**.
+2. Đăng nhập → header gọi `App.jsx:27` → `onerror` chạy, `alert` hiện **trong phiên của chính mình**.
+3. **Ảnh minh chứng (chạy thật qua Chrome):** `../admin/weekly/W05/23120017/03_xss_stored_alert.png` — payload nổ, banner đỏ hiện **JWT phiên bị đánh cắp** từ `localStorage` (EShop lưu token ở `localStorage` nên `document.cookie` rỗng; token mới là thứ bị lộ). Log: `03_xss_evidence.txt` (có text `alert()` bắt được). Tự động hóa: `scripts/poc_injection.py` chứng minh nửa server; ảnh này chứng minh JS thực thi trên UI.
 
 **#26 mới là stored XSS chéo tài khoản (nguy hiểm hơn).** Đặt hàng với **địa chỉ giao hàng** chứa payload → admin mở trang đơn hàng, `frontend-admin/src/App.jsx:801` render `o.shipping_address` bằng `dangerouslySetInnerHTML` → payload nổ **trong phiên admin** (nạn nhân khác người tấn công).
 (#24 là phản chiếu ở ô tìm kiếm `Home.jsx:64`, nổ trong phiên người nhập.)
