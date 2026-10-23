@@ -112,7 +112,7 @@ TODO(An):
 
 - **Vi phạm Authorization:** token user → API admin, không đăng nhập → ghi sản phẩm, đọc đơn bất kỳ theo id, tự đặt `role`, lộ `password` (CVE-2025-29927, Next.js)
 - **Phát hiện:** đọc code ra 5/5 · ZAP baseline **0/5** · ZAP Automation Framework (checkpoint + rule tự viết) **5/5**
-- **PoC:** 6 checkpoint trả 200 thay vì 401/403/404/400; user thường thành `admin`
+- **PoC:** 6 checkpoint trả 200 thay vì 401/403/404/400; data-driven từ CSV (10 mã đơn): đọc được 4 đơn của khách khác; user thường thành `admin`
 - **Sửa:** `requireAdmin` + truy vấn theo chủ sở hữu + chặn `role` + bỏ `password` → mọi checkpoint đạt
 - **Bài báo:** BACScan [CCS'25], BolaRay [CCS'24], mass assignment [ICSE'23]
 

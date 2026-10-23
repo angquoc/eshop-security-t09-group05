@@ -112,7 +112,7 @@ TODO(An):
 
 - **Authorization** broken: user token → admin APIs, no login → product writes, any order by id, `role` self-set, `password` returned (CVE-2025-29927, Next.js)
 - **Detection:** code reading finds 5/5 · ZAP baseline **0/5** · ZAP Automation Framework checkpoints + custom rule **5/5**
-- **PoC:** 6 checkpoints answer 200 instead of 401/403/404/400; test user becomes `admin`
+- **PoC:** 6 checkpoints answer 200 instead of 401/403/404/400; data-driven CSV (10 order ids): 4 other customers' orders readable; test user becomes `admin`
 - **Fix:** `requireAdmin` + ownership query + reject `role` + no `password` → all checkpoints pass
 - **Papers:** BACScan [CCS'25], BolaRay [CCS'24], mass assignment [ICSE'23]
 
