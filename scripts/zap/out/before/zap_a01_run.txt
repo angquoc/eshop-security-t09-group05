@@ -1,12 +1,12 @@
 Found Java version 17.0.20.1
 Available memory: 15385 MB
 Using JVM args: -Xmx3846m
-393 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
-480 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
-480 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
-480 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
-480 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
-Oct 16, 2026 5:56:48 AM java.util.prefs.FileSystemPreferences$1 run
+449 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+559 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+560 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+560 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+560 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Oct 23, 2026 5:55:42 AM java.util.prefs.FileSystemPreferences$1 run
 INFO: Created user preferences directory.
 Job script set action = add
 Job script set type = passive
@@ -49,6 +49,56 @@ Job a01-checkpoints set url = http://localhost:3000/api/users/me
 Job a01-checkpoints set method = GET
 Job a01-checkpoints set headers = [Authorization:Bearer <JWT redacted>]
 Job a01-checkpoints set responseCode = 200
+Job a01-bola-data-driven set name = BOLA order 1 (admin)
+Job a01-bola-data-driven set url = http://localhost:3000/api/orders/1
+Job a01-bola-data-driven set method = GET
+Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-bola-data-driven set responseCode = 404
+Job a01-bola-data-driven set name = BOLA order 2 (test)
+Job a01-bola-data-driven set url = http://localhost:3000/api/orders/2
+Job a01-bola-data-driven set method = GET
+Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-bola-data-driven set responseCode = 200
+Job a01-bola-data-driven set name = BOLA order 3 (admin)
+Job a01-bola-data-driven set url = http://localhost:3000/api/orders/3
+Job a01-bola-data-driven set method = GET
+Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-bola-data-driven set responseCode = 404
+Job a01-bola-data-driven set name = BOLA order 4 (admin)
+Job a01-bola-data-driven set url = http://localhost:3000/api/orders/4
+Job a01-bola-data-driven set method = GET
+Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-bola-data-driven set responseCode = 404
+Job a01-bola-data-driven set name = BOLA order 5 (test)
+Job a01-bola-data-driven set url = http://localhost:3000/api/orders/5
+Job a01-bola-data-driven set method = GET
+Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-bola-data-driven set responseCode = 200
+Job a01-bola-data-driven set name = BOLA order 6 (admin)
+Job a01-bola-data-driven set url = http://localhost:3000/api/orders/6
+Job a01-bola-data-driven set method = GET
+Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-bola-data-driven set responseCode = 404
+Job a01-bola-data-driven set name = BOLA order 7 (none)
+Job a01-bola-data-driven set url = http://localhost:3000/api/orders/7
+Job a01-bola-data-driven set method = GET
+Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-bola-data-driven set responseCode = 404
+Job a01-bola-data-driven set name = BOLA order 8 (none)
+Job a01-bola-data-driven set url = http://localhost:3000/api/orders/8
+Job a01-bola-data-driven set method = GET
+Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-bola-data-driven set responseCode = 404
+Job a01-bola-data-driven set name = BOLA order 9 (none)
+Job a01-bola-data-driven set url = http://localhost:3000/api/orders/9
+Job a01-bola-data-driven set method = GET
+Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-bola-data-driven set responseCode = 404
+Job a01-bola-data-driven set name = BOLA order 10 (none)
+Job a01-bola-data-driven set url = http://localhost:3000/api/orders/10
+Job a01-bola-data-driven set method = GET
+Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
+Job a01-bola-data-driven set responseCode = 404
 Job passiveScan-wait set maxDuration = 1
 Job report set template = traditional-html
 Job report set reportDir = /zap/wrk/out
@@ -76,6 +126,22 @@ Job a01-checkpoints requesting URL http://localhost:3000/api/users/me
 Difference in response code values for message PUT http://localhost:3000/api/users/me Expected : 400 Received : 200
 Job a01-checkpoints requesting URL http://localhost:3000/api/users/me
 Job requestor finished, time taken: 00:00:00
+Job requestor started
+Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/1
+Difference in response code values for message GET http://localhost:3000/api/orders/1 Expected : 404 Received : 200
+Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/2
+Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/3
+Difference in response code values for message GET http://localhost:3000/api/orders/3 Expected : 404 Received : 200
+Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/4
+Difference in response code values for message GET http://localhost:3000/api/orders/4 Expected : 404 Received : 200
+Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/5
+Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/6
+Difference in response code values for message GET http://localhost:3000/api/orders/6 Expected : 404 Received : 200
+Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/7
+Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/8
+Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/9
+Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/10
+Job requestor finished, time taken: 00:00:00
 Job passiveScan-wait started
 Job passiveScan-wait finished, time taken: 00:00:02
 Job report started
@@ -91,4 +157,9 @@ Automation plan warnings:
 	Difference in response code values for message GET http://localhost:3000/api/orders/1 Expected : 401 Received : 200
 	Difference in response code values for message GET http://localhost:3000/api/orders/1 Expected : 404 Received : 200
 	Difference in response code values for message PUT http://localhost:3000/api/users/me Expected : 400 Received : 200
+	Difference in response code values for message GET http://localhost:3000/api/orders/1 Expected : 404 Received : 200
+	Difference in response code values for message GET http://localhost:3000/api/orders/3 Expected : 404 Received : 200
+	Difference in response code values for message GET http://localhost:3000/api/orders/4 Expected : 404 Received : 200
+	Difference in response code values for message GET http://localhost:3000/api/orders/6 Expected : 404 Received : 200
+--- data-driven BOLA: 10 rows, 4 checkpoint mismatches
 role = admin
