@@ -2,12 +2,13 @@
 
 | Field | Value |
 | --- | --- |
-| Date | 01:10 23/10/2026 |
+| Date | 00:24 23/10/2026 |
 | Run by | Nguyễn Thị Ánh Ngọc (23120061), via Claude Code |
 | Agent | Claude (Anthropic), model `claude-opus-5-5`, Claude Code subagent |
 | Plan | Claude Max (trả phí), effort High |
 | Prompt | Prompt A in `scripts/ai_prompt_template.md` §2, verbatim (`{TOOL_NAME}` = Semgrep, `SAST`) |
 | Input | `scripts/ai_triage/semgrep_13_findings_input.md` (Semgrep output + code with real line numbers, **no human labels**) |
+| Exact text sent | `scripts/ai_triage/promptA_sent_verbatim.txt`: An opening paragraph (no tools, reply with the table only) + Prompt A + the same 13 findings, each with rule, rulesets, severity and location on one line (content unchanged) |
 | Isolation | Fresh subagent context, told to use no tools. Checked its transcript afterwards: The only tool call was the hand-back of the answer, no file was read. |
 | Time | ~52 s |
 
