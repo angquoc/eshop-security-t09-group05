@@ -1,8 +1,8 @@
 # Prompt Log — Trần Thanh An (23120017) — Tuần W05
 
-Nguyên văn phiên làm việc với Claude Code ngày 23/10/2026 (giờ VN). Chỉ gồm prompt THẬT do SV gõ + phần trả lời dạng text của Claude; đã bỏ message hệ thống, ngữ cảnh IDE và nội dung tool. Một số prompt phụ (hỏi thao tác, xác nhận) được rút gọn.
+Nguyên văn phiên làm việc với Claude Code ngày 23/10/2026 (giờ VN, xấp xỉ theo tiến trình phiên). Chỉ gồm prompt THẬT do SV gõ + phần trả lời dạng text của Claude; đã bỏ message hệ thống, marker ngắt, ngữ cảnh IDE và nội dung tool. Một số prompt phụ (hỏi thao tác, xác nhận) được rút gọn.
 
-## Prompt 1 — giai đoạn tiếp theo
+## Prompt 1 — 13:35 23/10/2026
 
 ```text
 giờ tới giai đoạn tiếp theo của đồ án, chưa đụng code, đầu tiên đọc tài liệu và cho biết tôi phải làm gì
@@ -10,7 +10,7 @@ giờ tới giai đoạn tiếp theo của đồ án, chưa đụng code, đầu
 
 **Claude:** Đọc checklist Seminar Lần 2, roadmap, phân công. Tóm tắt: giai đoạn này nộp ≥90% nội dung seminar, hạn 22h 23/10 cho phần cá nhân. Việc của An: PoC SQLi+XSS, custom Semgrep rule, mục A05/A10 trong báo cáo + slide, ghi chú W05 + prompt log. Nêu các mâu thuẫn cần báo Ngọc (kết luận "0/7" chỉ đúng với `p/owasp-top-ten`).
 
-## Prompt 2 — hoàn thành mục 1 (PoC)
+## Prompt 2 — 13:50 23/10/2026
 
 ```text
 Hoàn thành mục 1 và giải thích chi tiết. Cho các subagent đánh giá lại sau khi đã hoàn thành mục 1. Không quay video
@@ -21,7 +21,7 @@ Hoàn thành mục 1 và giải thích chi tiết. Cho các subagent đánh giá
 - **Subagent 1 (yêu cầu môn):** PoC PASS; nhắc còn thiếu W05 note/log, custom rule, §4.5.1, slide.
 - **Subagent 2 (bảo mật):** đúng file:dòng, fix đúng; **lỗi thật:** #25 là self-XSS chứ không phải chéo tài khoản (lỗi chéo là #26). Đã sửa doc + script; thêm bằng chứng before/after cho fix.
 
-## Prompt 3 — hoàn thành toàn bộ phần còn lại
+## Prompt 3 — 14:10 23/10/2026
 
 ```text
 - Thư mục eshop-sut ở trong gitinore
@@ -40,7 +40,7 @@ Hoàn thành mục 1 và giải thích chi tiết. Cho các subagent đánh giá
 - **W05 note** `23120017.md` + prompt log này.
 - Chưa tạo commit (để SV tự commit); đề xuất kế hoạch nhánh/commit. Spawn 3 subagent phản biện lại toàn bộ.
 
-## Prompt 4 — review, sửa, commit
+## Prompt 4 — 14:50 23/10/2026
 
 ```text
 đầu tiền commit phần hiện tại trước, tôi chọn cách B, chia nhỏ commit chi tiết
@@ -48,7 +48,7 @@ Hoàn thành mục 1 và giải thích chi tiết. Cho các subagent đánh giá
 
 **Claude:** Tổng hợp 3 subagent review. Sửa lỗi thật: 2 danh sách tác giả paper bị cắt → "et al."; mở rộng rule lộ lỗi (6 → **20 finding**, bắt đủ 15 chỗ `err.message`); footnote "0 trong phạm vi" (p/owasp vẫn báo 3 finding ngoài phạm vi); `server.js:390`→`:391`. Chạy lại: PoC 5/5, rule 20 finding. Commit 5 commit nhỏ trên `an/poc` (`[semgrep]×2`, `[report]`, `[slides]`, `[admin]`).
 
-## Prompt 5 — gỡ co-author claude + chụp ảnh XSS
+## Prompt 5 — 15:15 23/10/2026
 
 ```text
 tại sao các commit của tôi lại dính claude vào, giờ có thể xóa được không
