@@ -2,7 +2,7 @@
 
 **Nhóm:** Group05 (T09 Security Testing). **Người phụ trách:** Nguyễn Thị Ánh Ngọc (23120061).
 **Hệ thống kiểm thử:** EShop, commit `85af3ba` (https://github.com/ttbhanh/eshop-sut). Mọi số dòng ứng với commit này và đã được kiểm trong mã nguồn ngày 23/10/2026.
-**Khung:** Khung 7 bước trong `admin/Phan_cong.md`: (1) Là gì, (2) CVE thực tế (trong 5 năm), (3) Phát hiện thủ công, (4) Phát hiện bằng công cụ (truyền thống + AI), (5) Research paper (hạng CORE/CCF ≥ B, trong 5 năm), (6) PoC trên EShop và cách sửa, (7) Failure modes.
+**Khung:** Khung 7 bước trong `admin/Phan_cong.md`: (1) Tổng quan, (2) CVE thực tế (trong 5 năm), (3) Phát hiện thủ công, (4) Phát hiện bằng công cụ (truyền thống + AI), (5) Research paper (hạng CORE/CCF ≥ B, trong 5 năm), (6) PoC trên EShop và cách sửa, (7) Failure modes.
 **Trạng thái:** Bản nháp 0.2 (23/10/2026). Bước 1–5 và 7 đã xong. Bước 6: Đã chạy PoC A06 cho #38–#41; A09 quan sát được một phần; #42–#44 chưa chạy.
 **Bản tiếng Anh:** `docs/audit/A06_A09_SSRF.md` (dùng để đưa vào User_Guide). Hai bản cùng nội dung; câu trích nguyên văn (mô tả CVE, abstract paper), code và lệnh giữ tiếng Anh.
 
@@ -10,7 +10,7 @@
 
 ## 1. A06:2025 Insecure Design: Lỗi trong luồng nghiệp vụ
 
-### 1.1 Là gì
+### 1.1 Tổng quan
 
 Insecure Design là lỗi nằm ở **thiết kế** của một tính năng: Code chạy đúng như được viết, nhưng thiết kế cho phép người dùng phá luật nghiệp vụ. Dấu hiệu thường gặp: Những giá trị lẽ ra server phải tự tính thì lại lấy từ client, và những quy tắc (ai, khi nào, bao nhiêu lần) không được server kiểm tra.
 **Nguyên lý bị vi phạm:** Integrity (giá, đơn hàng, giảm giá bị thay đổi được) và Authorization (quy tắc nghiệp vụ về ai được làm gì, khi nào).
@@ -96,7 +96,7 @@ Chưa chạy: #42 (không lượt nào được ghi nếu client bỏ qua `/api/
 
 ## 2. A09:2025 Security Logging and Alerting Failures
 
-### 2.1 Là gì
+### 2.1 Tổng quan
 
 Các sự kiện liên quan bảo mật (đăng nhập sai, bị từ chối quyền, admin thay đổi dữ liệu) không được ghi lại, hoặc có ghi nhưng không ai được cảnh báo, nên tấn công diễn ra mà không ai biết và về sau không truy vết được.
 **Nguyên lý bị vi phạm:** Non-repudiation (không có bản ghi ai đã làm gì), đồng thời làm yếu khả năng phát hiện tấn công.
@@ -141,7 +141,7 @@ EShop (mục #58 trong bảng nhóm): Backend chỉ ghi các thông điệp vậ
 
 ## 3. SSRF (Server-Side Request Forgery)
 
-### 3.1 Là gì
+### 3.1 Tổng quan
 
 Server gửi request HTTP tới một URL do người dùng kiểm soát, nên kẻ tấn công có thể khiến server truy cập dịch vụ nội bộ hoặc endpoint metadata của cloud. CWE-918. Trước đây là A10:2021; trong OWASP Top 10 2025, CWE-918 được xếp vào **A01 Broken Access Control** (kiểm trên top10.owasp.org); trong OWASP API Top 10 2023 là API7.
 **Nguyên lý bị vi phạm:** Confidentiality (dữ liệu nội bộ bị lộ qua server).

@@ -2,7 +2,7 @@
 
 **Team:** Group05 (T09 Security Testing). **Owner:** Nguyễn Thị Ánh Ngọc (23120061).
 **System under test:** EShop, commit `85af3ba` (https://github.com/ttbhanh/eshop-sut). All line numbers refer to this commit and were checked in the source on 23/10/2026.
-**Frame:** The 7-step frame in `admin/Phan_cong.md`: (1) What it is, (2) Real-world CVE (last 5 years), (3) Manual detection, (4) Tool detection (traditional + AI), (5) Research paper (CORE/CCF rank ≥ B, last 5 years), (6) PoC on EShop and fix, (7) Failure modes.
+**Frame:** The 7-step frame in `admin/Phan_cong.md`: (1) Overview, (2) Real-world CVE (last 5 years), (3) Manual detection, (4) Tool detection (traditional + AI), (5) Research paper (CORE/CCF rank ≥ B, last 5 years), (6) PoC on EShop and fix, (7) Failure modes.
 **Status:** Draft 0.2 (23/10/2026). Steps 1–5 and 7 complete. Step 6: A06 PoC run for #38–#41; A09 partly observed; #42–#44 not run yet.
 **Vietnamese version:** `docs/audit/A06_A09_SSRF_vi.md` (same content; this English version feeds the User_Guide).
 
@@ -10,7 +10,7 @@
 
 ## 1. A06:2025 Insecure Design: Business-flow flaws
 
-### 1.1 What it is
+### 1.1 Overview
 
 Insecure Design covers flaws in the **design** of a feature: The code does what it was written to do, but the design lets a user break a business rule. Typical signs are values the server should compute but takes from the client, and rules (who, when, how many times) that are not enforced on the server.
 **Principles violated:** Integrity (prices, orders and discounts can be changed) and Authorization (business rules about who may do what, and when).
@@ -96,7 +96,7 @@ Not run yet: #42 (usage never recorded if the client skips `/api/coupon-usage`),
 
 ## 2. A09:2025 Security Logging and Alerting Failures
 
-### 2.1 What it is
+### 2.1 Overview
 
 Security-relevant events (failed logins, access denied, admin changes) are not recorded, or are recorded without anyone being alerted, so attacks go unnoticed and cannot be traced afterwards.
 **Principle violated:** Non-repudiation (no record of who did what), which also weakens detection.
@@ -141,7 +141,7 @@ EShop (group list #58): The backend logs only operational messages: server start
 
 ## 3. SSRF (Server-Side Request Forgery)
 
-### 3.1 What it is
+### 3.1 Overview
 
 The server sends an HTTP request to a URL that the user controls, so an attacker can make it reach internal services or cloud metadata endpoints. CWE-918. It was A10:2021; in the OWASP Top 10 2025, CWE-918 is listed under **A01 Broken Access Control** (checked on top10.owasp.org); in the OWASP API Top 10 2023 it is API7.
 **Principle violated:** Confidentiality (internal data is exposed through the server).
