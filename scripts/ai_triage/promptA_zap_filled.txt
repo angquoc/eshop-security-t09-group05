@@ -1,0 +1,59 @@
+You are a security tester auditing EShop, a deliberately vulnerable web shop
+(Node.js + Express + SQLite backend, React + Vite frontend).
+
+Below are findings from OWASP ZAP 2.17.0 Automation Framework (DAST), run against a local EShop backend. For EACH finding:
+1. Label: REAL, FALSE POSITIVE, or NEED MORE INFO.
+2. Reason: One or two sentences. Quote the exact code line(s) or HTTP evidence you rely on.
+3. Location: file:line (SAST) or METHOD URL + parameter (DAST).
+4. OWASP Top 10 2025 category and CWE ID, only if you are confident.
+5. Confidence: High, Medium or Low.
+6. What a human must check to confirm your label.
+
+Rules:
+- Use only the code and evidence given below. Do not assume code you cannot see.
+- If the evidence is not enough, answer NEED MORE INFO and say exactly what is missing.
+- Do not invent CVE IDs, file names, line numbers or library versions.
+
+Answer as a Markdown table with columns:
+ID | Label | Reason | Location | OWASP / CWE | Confidence | Human check
+
+Findings:
+## Z1
+- Alert: Password field exposed in API response (EShop custom rule)
+- Risk: High (High) | Confidence: 3 | CWE: 200
+- Solution (ZAP): Select only the needed columns (no SELECT *) or strip 'password' before res.json().
+- Instances:
+  - GET http://localhost:3000/api/users/me | param: - | evidence: "password"
+## Z2
+- Alert: Cross-Domain Misconfiguration
+- Risk: Medium (Medium) | Confidence: 2 | CWE: 264
+- Solution (ZAP): Ensure that sensitive data is not available in an unauthenticated manner (using IP address white-listing, for instance).Configure the "Access-Control-Allow-Origin" HTTP header to a more restrictive set of domains, or remove all CORS headers entirely, to allow the web browser to enforce the Same Orig
+- Instances:
+  - GET http://localhost:3000/api/orders/1 | param: - | evidence: Access-Control-Allow-Origin: *
+  - GET http://localhost:3000/api/orders/4 | param: - | evidence: Access-Control-Allow-Origin: *
+  - GET http://localhost:3000/api/orders/5 | param: - | evidence: Access-Control-Allow-Origin: *
+  - GET http://localhost:3000/api/users/me | param: - | evidence: Access-Control-Allow-Origin: *
+  - POST http://localhost:3000/api/products | param: - | evidence: Access-Control-Allow-Origin: *
+## Z3
+- Alert: Server Leaks Information via "X-Powered-By" HTTP Response Header Field(s)
+- Risk: Low (Medium) | Confidence: 2 | CWE: 497
+- Solution (ZAP): Ensure that your web server, application server, load balancer, etc. is configured to suppress "X-Powered-By" headers.
+- Instances:
+  - GET http://localhost:3000/api/admin/orders | param: - | evidence: X-Powered-By: Express
+  - GET http://localhost:3000/api/orders/1 | param: - | evidence: X-Powered-By: Express
+  - GET http://localhost:3000/api/orders/2 | param: - | evidence: X-Powered-By: Express
+  - GET http://localhost:3000/api/users/me | param: - | evidence: X-Powered-By: Express
+  - PUT http://localhost:3000/api/users/me | param: - | evidence: X-Powered-By: Express
+## Z4
+- Alert: X-Content-Type-Options Header Missing
+- Risk: Low (Medium) | Confidence: 2 | CWE: 693
+- Solution (ZAP): Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or 
+- Instances:
+  - GET http://localhost:3000/api/admin/users | param: x-content-type-options | evidence: -
+  - GET http://localhost:3000/api/orders/4 | param: x-content-type-options | evidence: -
+  - GET http://localhost:3000/api/orders/5 | param: x-content-type-options | evidence: -
+  - POST http://localhost:3000/api/products | param: x-content-type-options | evidence: -
+  - PUT http://localhost:3000/api/users/me | param: x-content-type-options | evidence: -
+
+Relevant code (if not included above):
+(none)

@@ -1,0 +1,21 @@
+Finding: SQL injection (CWE-89) at backend/server.js:144
+Vulnerable code:
+```js
+141: app.get("/api/products", (req, res) => {
+142:   const searchQuery = req.query.search;
+143:   if (searchQuery) {
+144:     const query = `SELECT * FROM products WHERE name LIKE '%${searchQuery}%'`;
+145:     db.all(query, [], (err, rows) => {
+146:       if (err)
+147:         return res
+148:           .status(500)
+149:           .send(`<h1>Database Error</h1><p>${err.message}</p>`);
+150:       res.json(rows);
+151:     });
+```
+
+Propose a fix:
+1. The changed code only (diff format).
+2. Why it fixes the root cause, not just this one payload.
+3. What could break (functionality, other callers).
+4. How to test that the fix works (re-run the PoC, expected result).
