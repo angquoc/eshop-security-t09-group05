@@ -25,7 +25,7 @@ Nguồn: `report/User_Guide.md` §1.2, §1.3.
 - **One prompt template, reused** for SAST output (Semgrep JSON) and DAST output (ZAP JSON). Each finding gets REAL, FALSE POSITIVE or NEED MORE INFO, with a reason that quotes the code.
 - Before scoring the AI, we built **reference labels** with the warning categories of NIST SP 500-297, and a team member reviewed all 13.
 - **Six setups** (Claude, Claude with a Trail of Bits skill, ChatGPT Plus and Free, Gemini Plus and Pro): **no opposite conclusion** on the 11 findings with a clear answer. Where they differed: "need more info" caused by missing code, overconfident wording, and wrong OWASP/CWE codes.
-- **Business logic:** Given the coupon requirement, Claude found **four coupon-rule violations in about 40 seconds** that Semgrep and the ZAP baseline missed. We confirmed them with real requests.
+- **Business logic:** Given the coupon requirement, Claude found **four coupon-rule violations in about 40 seconds** that Semgrep and the ZAP baseline missed. We confirmed three of them (#39 to #41) with real requests and #42 by reading the code.
 
 Nguồn: `scripts/ai_triage/comparison_6_runs.md`, `scripts/ai_triage/reference_labels.md`, `scripts/ai_triage/promptD_fr09_claude_output.md`, `report/User_Guide.md` §4.4.
 
