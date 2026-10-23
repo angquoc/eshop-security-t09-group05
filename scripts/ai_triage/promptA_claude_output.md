@@ -32,6 +32,8 @@
 
 ## 2. So sánh với triage tay (`admin/weekly/W05/23120061/semgrep_extended_triage.md`)
 
+> **Đã thay thế (23/10):** Bảng dưới so với bản triage ngày 22/10 do Claude soạn, trước khi có nhãn tham chiếu. Kết quả chấm chính thức theo nhãn tham chiếu Ngọc đã duyệt (NIST SP 500-297): `scripts/ai_triage/comparison_6_runs.md`.
+
 | ID | Nhãn tay | Nhãn AI | Khớp? | Ghi chú kiểm chứng |
 | --- | --- | --- | --- | --- |
 | F1 | real (vị trí lệch) | REAL (trùng F4) | ✅ | AI tự chỉ ra gốc ở dòng 9 |
