@@ -1,6 +1,6 @@
 # AI Prompt Template: Security Finding Triage (Group05, T09)
 
-**Status:** Skeleton, draft 0.1 (2026-10-16). Not tested on real scan output yet.
+**Status:** Draft 0.3 (2026-10-23). Prompt A tested on 13 real Semgrep findings with 6 agent/plan combinations, scored against human-reviewed reference labels (sections 6–8). Prompts B, C, D not run yet.
 **Owner:** Ngọc. **Used by:** Whole team, each on their own findings.
 **Main AI:** Claude (Anthropic). **Comparison agents:** ChatGPT (OpenAI), Gemini (Google).
 
@@ -30,18 +30,26 @@
 
 | Source | Format | Fields to keep | Owner |
 | --- | --- | --- | --- |
-| Semgrep | JSON (`--json`) or SARIF (`--sarif`) | Rule ID, message, severity, file path, start/end line, code snippet, CWE/OWASP metadata | An |
-| OWASP ZAP | JSON report | Alert name, risk, confidence, URL, method, parameter, attack, evidence, CWE ID, solution | Hương |
+| Semgrep | JSON (`--json`) or SARIF (`--sarif`) | `check_id`, `extra.message`, `extra.severity`, `path`, `start.line` / `end.line`, `extra.metadata.cwe` / `owasp`. Code snippet `extra.lines` is the string `"requires login"` when not logged in, so copy the code from the source | An |
+| OWASP ZAP | JSON report (`-J`) | Per alert in `site[].alerts[]`: `name`, `riskdesc`, `confidence`, `cweid`, `solution`; per item in `instances[]`: `uri`, `method`, `param`, `attack`, `evidence` | Hương |
 | Manual review | Markdown table | Finding, file:line, why it looks wrong | Each member |
 
-TODO(An, Hương): After the first real scan, confirm the exact field names in your output file and update this table.
-TODO(Ngọc): Decide if we need a small script in `scripts/` to strip each report down to these fields before prompting.
+Field names above were checked on real output: Semgrep 1.180.0 (`admin/weekly/W05/23120061/semgrep_*.json`) and ZAP 2.17.0 (`admin/weekly/W04/23120046/zap_baseline_api.json`).
+
+**Semgrep helper script:** `scripts/ai_triage/build_semgrep_input.py` merges several Semgrep JSON files, drops duplicates, adds the real code around each line, and writes one Markdown input with no human labels:
+
+```bash
+python scripts/ai_triage/build_semgrep_input.py admin/weekly/W05/23120061/semgrep_*.json \n    --out scripts/ai_triage/semgrep_13_findings_input.md
+```
+
+ZAP: No helper script yet; copy the fields above by hand.
 
 ---
 
 ## 2. Prompt A: Triage
 
 **When:** Right after a scan, to classify findings.
+**Tóm tắt (VI):** Đưa output Semgrep/ZAP kèm code, AI gán nhãn REAL / FALSE POSITIVE / NEED MORE INFO cho từng finding, nêu lý do có trích dòng code và việc người phải kiểm lại.
 
 ```text
 You are a security tester auditing EShop, a deliberately vulnerable web shop
@@ -75,6 +83,7 @@ Relevant code (if not included above):
 ## 3. Prompt B: PoC draft
 
 **When:** For a finding confirmed REAL by a human.
+**Tóm tắt (VI):** Với finding người đã xác nhận là thật, AI viết nháp PoC tối thiểu (lệnh curl, response mong đợi khi còn lỗi và khi đã sửa), không dùng payload phá hoại.
 
 ```text
 Context: EShop (Node.js + Express + SQLite), running locally for an authorised
@@ -92,14 +101,14 @@ Write a minimal proof of concept that demonstrates the issue:
 Keep it to the minimum needed to prove the issue. No destructive payloads.
 ```
 
-TODO(An): Test this prompt on the SQLi finding. TODO(An): Test on 1 XSS finding.
-TODO(Hương): Test on 1 BFLA or BOLA finding.
+**Status:** Not run yet. Planned: An (SQLi + 1 XSS), Hương (1 BFLA or BOLA).
 
 ---
 
 ## 4. Prompt C: Fix draft (AI fix vs real fix)
 
 **When:** After the PoC works. The real fix is written or checked by a human.
+**Tóm tắt (VI):** AI đề xuất bản sửa dạng diff, giải thích vì sao sửa đúng gốc lỗi, cái gì có thể hỏng và cách test lại; sau đó so với bản sửa thật do người viết.
 
 ```text
 Finding: {TYPE} at {file:line}
@@ -117,13 +126,14 @@ Then fill the comparison:
 
 | Finding | AI fix | Real fix | Same root cause fixed? | Side effects | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| TODO | | | | | |
+| Not run yet (waits for the SQLi / XSS PoC) | | | | | |
 
 ---
 
 ## 5. Prompt D: Business logic review (spec vs code)
 
 **When:** For flaws that SAST/DAST rarely catch (A06 Insecure Design, part of A01). This is the "AI as reviewer" angle.
+**Tóm tắt (VI):** Đưa một yêu cầu chức năng (FR) và đoạn code thực hiện nó, AI kiểm từng quy tắc có được code ép buộc không, chỉ ra cách lạm dụng và giá trị nào đang tin client.
 
 ```text
 Here is a functional requirement from the EShop spec:
@@ -140,39 +150,58 @@ Here is the code that implements it:
 Use only the requirement and code above. If something depends on code not shown, say so.
 ```
 
-TODO(Ngọc): Test on findings #38–#44 (A06) in `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md`. Compare the AI answer with our manual review.
+**Status:** Not run yet. Planned: Ngọc, on A06 findings #38–#44 in `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md`, compared with our manual review.
 
 ---
 
 ## 6. Evidence log (one row per prompt run)
 
-| # | Date | Member | Prompt (A/B/C/D) | Agent | Model + plan | Input file | Output saved at | AI label / result | Human verdict | AI correct? |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | TODO | | | | | | | | | |
+Scoring uses the reference labels in `scripts/ai_triage/reference_labels.md` (NIST SP 500-297 §2.9, reviewed by Ngọc 13/13). Only 11 findings are scored: F5 and F13 are "true but insignificant" (ambiguous by definition) and are discussed separately.
 
-Raw AI answers go in each member's weekly `<MSSV>_prompt_log.md`. This table is the summary for the report.
+| # | Date | Member | Prompt | Agent | Model + plan | Output saved at | Agreement (11 scored) | Disagreements |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 23/10/2026 00:24 | Ngọc | A | Claude, Claude Code subagent (fresh context, no tools) | `claude-opus-5-5`, Claude Max (paid), effort High | `promptA_claude_output.md` | 11/11 | None |
+| 2 | 23/10/2026 09:08 | Ngọc | Skill `vulnerability-triage-brocards` 0.1.3 (Trail of Bits) | Claude, Claude Code subagent (tools: skill + read input only) | same as run 1 | `brocards_claude_output.md` | 10/11 | F7: NMI (input lacked the response code) |
+| 3 | 23/10/2026 | Ngọc | A | ChatGPT (web) | ChatGPT 6, High, Plus (paid) | `promptA_chatgpt-6_plus_output.md` | 10/11 | F3: NMI (no frontend code in input) |
+| 4 | 23/10/2026 | Ngọc | A | ChatGPT (web) | Model name not shown, reasoning on, Free | `promptA_chatgpt-free_reasoning_output.md` | 10/11 | F3: NMI (same) |
+| 5 | 23/10/2026 | Ngọc | A | Gemini (web) | Gemini 3.1 Pro, High, Plus (student plan) | `promptA_gemini-3.1-pro_plus_output.md` | 10/11 | F3: NMI (same) |
+| 6 | 23/10/2026 | Ngọc | A | Gemini (web) | Gemini 4 Argon, High, Pro (paid) | `promptA_gemini-4-argon_pro_output.md` | 10/11 | F3: NMI (same) |
+
+All files are in `scripts/ai_triage/`. Runs 1 and 3–6 received the exact same text (`promptA_sent_verbatim.txt`). Shared chat links for runs 3–6 are in each output file.
 
 ---
 
 ## 7. Agent comparison (same prompt, same input)
 
-| Finding set | Metric | Claude | ChatGPT | Gemini |
-| --- | --- | --- | --- | --- |
-| TODO | Model + plan used | | | |
-| | Correct labels / total | | | |
-| | False "REAL" (AI said real, human said FP) | | | |
-| | Missed real (AI said FP, human said real) | | | |
-| | Invented facts (fake line, CVE, file) | | | |
-| | Time to answer | | | |
+Full scoring: `scripts/ai_triage/comparison_6_runs.md`. Summary on 13 Semgrep findings:
 
-TODO(Ngọc): Results feed User_Guide §4.4, slide 10 and the Failure Modes section (§5).
+| Metric | 1 Claude A | 2 Claude + brocards | 3 ChatGPT 6 Plus | 4 ChatGPT Free | 5 Gemini 3.1 Pro | 6 Gemini 4 Argon |
+| --- | --- | --- | --- | --- | --- | --- |
+| Agreement with reference (11 scored) | 11/11 | 10/11 | 10/11 | 10/11 | 10/11 | 10/11 |
+| Opposite conclusion (real ↔ FP) | 0 | 0 | 0 | 0 | 0 | 0 |
+| F13 wording (ambiguous case) | Absolute | Absolute | Hedged | Hedged | Absolute | Absolute |
+| Wrong OWASP 2025 ↔ CWE pairs | 3 | n/a | 1 | 9 | 9 | 1 |
+| Invented line, file or CVE | 0 | 0 | 0 | 0 | 0 | 0 |
+| Time to answer | ~52 s | ~111 s | Not recorded | Not recorded | Not recorded | Not recorded |
+
+This is a very small sample. It describes these runs only and must not be read as a ranking of models (NIST SP 500-297, p. 11: "Our goal was neither to evaluate nor choose the 'best' tools").
+
+Results feed User_Guide §4.4, slide 10 and the Failure Modes section (§5).
 
 ---
 
 ## 8. Known risks of AI triage (to watch for, feeds Failure Modes)
 
-TODO(Ngọc): Fill only with cases we actually observe. Candidates to watch for:
+**Observed in runs 1–6:**
+- **Verdict limited by the context given.** Every disagreement was NEED MORE INFO caused by missing code: F3 (no frontend code, runs 3–6) and F7 (no response code, run 2). No run reached an opposite conclusion. Give enough code, or treat NEED MORE INFO as "go and look", not as "safe".
+- **Overconfident wording on ambiguous findings.** On F13 (HTTP to localhost), 4 of 6 runs said it is safe in absolute terms; only the two ChatGPT runs limited the claim to the local test context. On F5, two Gemini runs gave High confidence without analysing exploitability, while the measured timing signal is ~0.6 ns (`timing_signal_bench.js`).
+- **Wrong OWASP ↔ CWE pairs.** 5 of the 5 runs that output OWASP codes paired at least one CWE with a category that does not list it (1 to 9 rows). Always check codes against the official lists on top10.owasp.org.
+- **The label depends on the question asked.** F5 (`user.password === password`) got three different labels across runs. The serious issue on those lines (plaintext passwords) is not what the rule describes.
+- **AI adds issues outside the rule.** Run 1 added: No `expiresIn` on the JWT, the login response returns the whole `SELECT *` user row; run 2 noted the login lockout. All were correct when checked in the code, but they are leads to verify, not findings.
+- **AI cannot see what the input leaves out.** The race on `login_attempts` (CWE-362) was found by a human reading the full handler; the input for F5 skipped those lines, so no run could see it.
+
+**Not observed yet (keep watching):**
 - AI agrees with the scanner's severity without checking the code.
 - AI reports a line number or file that does not exist.
 - AI marks a finding FP because sanitising code "probably" exists elsewhere.
-- AI fix blocks one payload but leaves the root cause.
+- AI fix blocks one payload but leaves the root cause (needs Prompt C runs).

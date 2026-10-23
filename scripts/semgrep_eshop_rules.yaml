@@ -1,0 +1,84 @@
+# Custom Semgrep rules for EShop — A05 Injection + A10 error leak
+# Author: Trần Thanh An (23120017).
+#
+# Why: the public ruleset `p/owasp-top-ten` found 0/7 of our in-scope A05/A10
+# bugs (see admin/weekly/W04/23120017/semgrep_triage.md). These three rules
+# target the exact sinks that ruleset missed, so SAST catches them too.
+#
+# Run (from repo root, Docker, same version as the baseline scan):
+#   MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src \
+#     semgrep/semgrep:1.180.0 semgrep scan --metrics=off \
+#     --config scripts/semgrep_eshop_rules.yaml \
+#     eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin
+
+rules:
+  # ---------------------------------------------------------------------------
+  # #23 — SQL built by string interpolation (CWE-89)
+  # Catches: backend/server.js:144
+  #   const query = `SELECT * FROM products WHERE name LIKE '%${searchQuery}%'`;
+  # ---------------------------------------------------------------------------
+  - id: eshop-sqli-template-string
+    languages: [javascript]
+    severity: ERROR
+    message: >
+      SQL query built with a template string that interpolates a variable
+      (`${...}`). User input reaches the query unparameterised -> SQL injection.
+      Use a parameterised query with `?` placeholders and a bound-values array.
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+      owasp: "A05:2025 Injection"
+      references:
+        - https://cwe.mitre.org/data/definitions/89.html
+    patterns:
+      - pattern-regex: '`[^`]*\b(SELECT|INSERT|UPDATE|DELETE)\b[^`]*\$\{[^`]*`'
+
+  # ---------------------------------------------------------------------------
+  # #24/#25/#26 — React XSS sink (CWE-79)
+  # Catches: frontend-web/src/App.jsx:27, pages/Home.jsx:64 & :71,
+  #          frontend-admin/src/App.jsx:801  (4 sinks)
+  # A constant string in __html is safe, so it is excluded.
+  # ---------------------------------------------------------------------------
+  - id: eshop-xss-dangerously-set-innerhtml
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: >
+      dangerouslySetInnerHTML renders a non-constant value as raw HTML. If that
+      value derives from user input it is stored/reflected XSS. Render as text
+      ({value}) or sanitise with a vetted library before injecting HTML.
+    metadata:
+      cwe: "CWE-79: Cross-site Scripting"
+      owasp: "A05:2025 Injection"
+      references:
+        - https://cwe.mitre.org/data/definitions/79.html
+    patterns:
+      - pattern-either:
+          - pattern: "<$EL ... dangerouslySetInnerHTML={{ __html: $X }} />"
+          - pattern: "<$EL ... dangerouslySetInnerHTML={{ __html: $X }} ...>...</$EL>"
+      # A hard-coded string literal in __html cannot be attacker-controlled; skip it.
+      - pattern-not: '<$EL ... dangerouslySetInnerHTML={{ __html: "..." }} ... />'
+
+  # ---------------------------------------------------------------------------
+  # #59 — raw SQL error message sent to the client (CWE-209)
+  # Catches: backend/server.js:146-149
+  #   return res.status(500).send(`<h1>Database Error</h1><p>${err.message}</p>`);
+  # ---------------------------------------------------------------------------
+  - id: eshop-sql-error-leak
+    languages: [javascript]
+    severity: WARNING
+    message: >
+      Internal error detail (err.message) is sent in the HTTP response. This
+      leaks database/stack internals (CWE-209) and, when rendered as HTML, can
+      compound into XSS. Log the detail server-side and return a generic message.
+    metadata:
+      cwe: "CWE-209: Generation of Error Message Containing Sensitive Information"
+      owasp: "A10:2025 Mishandling of Exceptional Conditions"
+      references:
+        - https://cwe.mitre.org/data/definitions/209.html
+    patterns:
+      - pattern-either:
+          # res.status(500).send(`...${err.message}...`)  — server.js:149
+          - pattern-regex: '\.send\(`[^`]*\$\{[^`]*\.message\}[^`]*`'
+          # res.status(500).json({ error: err.message })  — 14 other handlers
+          - pattern: "$RES.json({ ..., error: $E.message, ... })"
+          # bare res.send(err.message)
+          - pattern: "$RES.send($E.message)"

@@ -1,0 +1,96 @@
+                    
+                    
+┌──────────────────┐
+│ 20 Code Findings │
+└──────────────────┘
+                                              
+  [36m[22m[24m  eshop-sut\backend\server.js[0m
+    ❯❱ scripts.eshop-sql-error-leak
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Internal error detail (err.message) is sent in the HTTP response. This leaks database/stack      
+          internals (CWE-209) and, when rendered as HTML, can compound into XSS. Log the detail server-side
+          and return a generic message.                                                                    
+                                                                                                           
+           26┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+           36┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+           77┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          132┆ if (err) return res.status(500).json({ error: err.message });
+   
+   ❯❯❱ scripts.eshop-sqli-template-string
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          SQL query built with a template string that interpolates a variable (`${...}`). User input reaches
+          the query unparameterised -> SQL injection. Use a parameterised query with `?` placeholders and a 
+          bound-values array.                                                                               
+                                                                                                            
+          144┆ const query = `SELECT * FROM products WHERE name LIKE '%${searchQuery}%'`;
+   
+    ❯❱ scripts.eshop-sql-error-leak
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          Internal error detail (err.message) is sent in the HTTP response. This leaks database/stack      
+          internals (CWE-209) and, when rendered as HTML, can compound into XSS. Log the detail server-side
+          and return a generic message.                                                                    
+                                                                                                           
+          149┆ .send(`<h1>Database Error</h1><p>${err.message}</p>`);
+            ⋮┆----------------------------------------
+          173┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          185┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          193┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          252┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          263┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          274┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          305┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          450┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          477┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          485┆ if (err) return res.status(500).json({ error: err.message });
+                                                       
+  [36m[22m[24m  eshop-sut\frontend-admin\src\App.jsx[0m
+   ❯❯❱ scripts.eshop-xss-dangerously-set-innerhtml
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          dangerouslySetInnerHTML renders a non-constant value as raw HTML. If that value derives from user  
+          input it is stored/reflected XSS. Render as text ({value}) or sanitise with a vetted library before
+          injecting HTML.                                                                                    
+                                                                                                             
+          799┆ <td
+          800┆   className="p-3 font-mono text-sm"
+          801┆   dangerouslySetInnerHTML={{
+          802┆     __html: o.shipping_address || "Chưa cập nhật",
+          803┆   }}
+          804┆ />
+                                                     
+  [36m[22m[24m  eshop-sut\frontend-web\src\App.jsx[0m
+   ❯❯❱ scripts.eshop-xss-dangerously-set-innerhtml
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          dangerouslySetInnerHTML renders a non-constant value as raw HTML. If that value derives from user  
+          input it is stored/reflected XSS. Render as text ({value}) or sanitise with a vetted library before
+          injecting HTML.                                                                                    
+                                                                                                             
+           27┆ <span dangerouslySetInnerHTML={{ __html: `Chào, ${user.name}` }} />
+                                                            
+  [36m[22m[24m  eshop-sut\frontend-web\src\pages\Home.jsx[0m
+   ❯❯❱ scripts.eshop-xss-dangerously-set-innerhtml
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          dangerouslySetInnerHTML renders a non-constant value as raw HTML. If that value derives from user  
+          input it is stored/reflected XSS. Render as text ({value}) or sanitise with a vetted library before
+          injecting HTML.                                                                                    
+                                                                                                             
+           64┆ <span dangerouslySetInnerHTML={{ __html: search }} />
+            ⋮┆----------------------------------------
+           68┆ {errorHtml ? (
+           69┆   <div
+           70┆     className="bg-red-100 p-4 rounded overflow-auto"
+           71┆     dangerouslySetInnerHTML={{ __html: errorHtml }}
+           72┆   />
+           73┆ ) : (
+
