@@ -27,12 +27,20 @@ EShop findings (group list `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md`, item
 | 43 | An admin can delete their own account | Lines 504–507 delete by id with no check against the caller. **Wider than A06:** No route checks the role (`/api/admin/*` uses only `authenticateToken`, group list #1 BFLA), so any logged-in user can call this route; with #4 (role set from `PUT /api/users/me`, lines 119–126) a user can also make themselves admin. Those parts are A01, see below | Business rule (no self-delete) |
 | 44 | A user can cancel an order that is being shipped | Line 329 only blocks `delivered` and `canceled`; the comment on line 328 states the intended rule. Ownership is checked (line 323 `WHERE id = ? AND user_id = ?`), so this is a pure state-machine flaw | FR-10: cancel only when `pending` or `confirmed` |
 
-**Scope boundary with A01 (Broken Access Control):** This section covers business rules only. Access-control flaws on the same routes are A01 and belong to Hương's part of the report: #1 BFLA (admin routes check only the token, not the role; `server.js:100–110`), #3 BOLA (`GET /api/orders/:id` has no login and no owner filter; lines 344–348), #4 BOPLA (`role` taken from the request body in `PUT /api/users/me`; lines 119–126). They are not counted as A06 here.
+**Scope boundary with A01 (Broken Access Control):** This section covers business rules only. The access-control flaws below sit on routes this audit touches; they are A01, already in the group list and owned by Hương. They are referenced here, not re-audited, and not counted as A06. Each line was checked in the code on 23/10/2026.
+
+| Group # | Flaw (A01 / OWASP API) | Evidence (`backend/server.js`) | Why it matters here |
+| --- | --- | --- | --- |
+| 1 | BFLA: Admin routes check only the token, never the role | `authenticateToken` (lines 100–110) only verifies the JWT; all 7 `/api/admin/*` routes (lines 199, 457, 483, 494, 504, 510, 525) and the category write routes (249, 257, 269) use nothing else; no line reads `req.user.role` | Any logged-in user can delete users (#43), change coupons or change order status |
+| 2 | BFLA: Product create, update and delete need no login | Lines 167, 179, 191 have no middleware at all | Prices used by checkout can be changed by anyone, so even a server-computed total (fix for #38) relies on this being fixed |
+| 3 | BOLA: Any order can be read without login | `GET /api/orders/:id` (lines 344–348) has no middleware and no owner filter | Exposes totals and shipping addresses of other users' orders |
+| 4 | BOPLA: Users can set their own role | `PUT /api/users/me` takes `role` from the body (lines 119–126) | A user can become admin, which widens #43 |
+| 5 | BOPLA: Responses include the password field | Login returns the full `SELECT *` user row (line 52); `GET /api/users/me` does the same (line 113) | Combined with plaintext storage (group list #21), passwords leave the server |
 
 ### 1.2 Real-world example (CVE, last 5 years)
 
 **CVE-2025-6025**, Order Tip for WooCommerce (WordPress plugin), all versions up to 1.5.4. NVD description: "lack of server-side validation on the `data-tip` attribute, which makes it possible for unauthenticated attackers to apply an excessive or even negative tip amount, resulting in unauthorized discount up to free orders". Weakness CWE-602 (Client-Side Enforcement of Server-Side Security); CVSS 3.1 base score 7.5; published 15/08/2025. Source: NVD API, checked 23/10/2026.
-**Link to EShop:** Same pattern as #38 and #40: The server trusts an amount from the client, and a negative value turns into a discount.
+**Link to EShop:** Same pattern as **#38**: The server trusts an amount sent by the client (CWE-602); our PoC set the checkout total to 1 and the order was stored with that total (§1.6). It is **not** the same as #40: There the server's own formula is wrong, and the negative "discount" makes the customer pay **more** (5,000,000 for a 500,000 order), so it gives an attacker no cheaper order. The group list records #40 as a functional bug whose security impact still has to be shown.
 
 ### 1.3 Manual detection
 
@@ -46,7 +54,7 @@ EShop findings (group list `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md`, item
 | --- | --- | --- |
 | Semgrep CE 1.180.0 (SAST), 13 rulesets (`admin/weekly/W05/23120061/semgrep_extended_triage.md`) | **0 findings** on lines 297–309, 321–342, 362–454 or 504–507 | Rules match code patterns; they do not know the requirements |
 | OWASP ZAP 2.17.0 baseline (DAST), run by Hương (`admin/weekly/W04/23120046/`) | **0 related alerts** | The API scan reached 5 endpoints, all with GET, without login; it never sent `POST /api/checkout` or `POST /api/apply-coupon` |
-| Claude with Prompt D (AI business-logic review), `scripts/ai_triage/promptD_fr09_claude_output.md` | Given FR-09 and lines 362–454, it reported **all four coupon flaws (#39–#42)**, the client-trusted total (#38) and the ignored-error crash risk (group list #61), with no wrong claims, in about 40 seconds | The prompt gives the AI the requirement, which no scanner has |
+| Claude with Prompt D (AI business-logic review), `scripts/ai_triage/promptD_fr09_claude_output.md` | **Input:** The FR-09 text (`README.md` lines 110–138) and `server.js` lines 362–454 only (`/api/apply-coupon` and `/api/coupon-usage`); **not** the checkout handler (lines 297–309), the frontend or `database.js`. **Output:** All four coupon flaws (#39–#42) and the ignored-error crash risk (group list #61), with no wrong claims, in about 40 seconds. It did **not** find #38, because it never saw checkout; it only warned that the total comes from the client and that checkout "needs checking" | The prompt gives the AI the requirement, which no scanner has |
 
 **Pairing used (traditional + AI):** The AI reads the requirement next to the code and lists rule violations with concrete abuse requests; a person then confirms each one by replaying the request against EShop (curl, or ZAP/Burp), because the AI's abuse requests are only hypotheses until they run.
 
@@ -82,9 +90,13 @@ Invoke-RestMethod -Uri "$base/api/orders/my-orders" -Headers $h | Format-Table i
 Not run yet: #42 (usage never recorded if the client skips `/api/coupon-usage`), #43 (admin self-delete), #44 (cancel while shipping).
 
 **Fix direction (to compare with an AI fix from Prompt C later):**
-- #38: Compute the total on the server from the cart and product prices; ignore `total_amount` from the client.
-- #39, #40: Use `>=` and `total * discount_value / 100`; reject non-positive totals.
-- #41, #42: Add `authenticateToken` to `/api/apply-coupon`, use `req.user.id` instead of `user_id`, and record coupon usage inside checkout in the same transaction that creates the order.
+**Checkout and coupon (#38–#42): The server must compute every amount itself.** Today the cart, with prices, lives in the frontend (`frontend-web/src/context/CartContext.jsx`), checkout stores only `total_amount` from the client, and the schema has no `order_items` table.
+1. **Accept only what the client owns:** Product ids, quantities and an optional coupon code. Ignore any price, `total_amount`, `discount_amount`, `final_amount` or `user_id` sent by the client.
+2. **Prices from the database:** Load each price from the `products` table, reject unknown products and quantities that are not positive integers, and compute the subtotal on the server.
+3. **Coupon checked on the server:** With `req.user.id` and the server subtotal, check C1–C5 (C3 as `subtotal >= min_order_amount`) and compute the discount with the FR-09 formula (`subtotal × discount_value / 100` for percent, the fixed value otherwise), capped so the final amount is never negative.
+4. **Usage recorded atomically:** Make "check the user's usage count" and "insert the `coupon_usage` row" one atomic step, for example a single `INSERT INTO coupon_usage ... SELECT ... WHERE (SELECT COUNT(*) FROM coupon_usage WHERE coupon_id = ? AND user_id = ?) < ?` statement, and only then insert the order with the server-computed total. EShop shares one sqlite3 connection (`database.js:5`), so a multi-step transaction spread over callbacks can interleave with other requests; a single atomic statement avoids that.
+5. **Remove the client's role in recording:** `/api/apply-coupon` becomes a login-only preview that stores nothing, and the client-callable `/api/coupon-usage` is removed.
+6. **Keep line items:** Add an `order_items` table (product id, quantity, unit price at purchase) so an order's total can be re-checked later.
 - #43: Refuse `DELETE /api/admin/users/:id` when `id` equals `req.user.id`. This alone is not enough: The A01 fixes (a role check on every `/api/admin/*` route for #1, and ignoring `role` in `PUT /api/users/me` for #4) are needed first.
 - #44: Allow cancel only when `status` is `pending` or `confirmed`.
 
@@ -103,12 +115,17 @@ Not run yet: #42 (usage never recorded if the client skips `/api/coupon-usage`),
 Security-relevant events (failed logins, access denied, admin changes) are not recorded, or are recorded without anyone being alerted, so attacks go unnoticed and cannot be traced afterwards.
 **Principle violated:** Non-repudiation (no record of who did what), which also weakens detection.
 
-EShop (group list #58): The backend logs only operational messages: server start (`server.js:571`) and database connection and seeding (`database.js:7, 9, 113`). There is no log on a failed login (`server.js:53–63`), on a rejected token (`server.js:106`), or on an admin deleting a user (`server.js:504–507`).
+EShop (group list #58): In the application code, the backend logs only operational messages: server start (`server.js:571`) and database connection and seeding (`database.js:7, 9, 113`). There is no log on a failed login (`server.js:53–63`), on a rejected token (`server.js:106`), or on an admin deleting a user (`server.js:504–507`).
+
+**What was checked, and what was not:**
+- **Checked:** The application code (`server.js`, `database.js`), the backend dependencies in `package.json` (no logging library such as morgan, winston or pino, and nothing for monitoring or alerting), and the backend's console output during one local run.
+- **Not checked:** Logs outside the application (reverse proxy, hosting platform, process manager, operating system) and any external monitoring or alerting. The repository contains none of these, but a real deployment could add them.
+- **So the conclusion is limited to:** EShop's own code does not log or alert on security events. We do not claim that a deployed EShop has no logs at all.
 
 ### 2.2 Real-world example (CVE, last 5 years)
 
 **CVE-2022-30305**, Fortinet FortiSandbox and FortiDeceptor (several 3.x and 4.x versions). NVD description: An insufficient logging vulnerability "may allow a remote attacker to repeatedly enter incorrect credentials without causing a log entry, and with no limit on the number of failed authentication attempts". Weakness CWE-778 (Fortinet) and CWE-307 (NVD); CVSS 3.1: 3.7 (Fortinet), 7.5 (NVD); published 06/12/2022. Source: NVD API, checked 23/10/2026.
-**Link to EShop:** Same gap: Failed logins on `/api/login` leave no trace.
+**Link to EShop:** Same gap, within what we checked: A failed login on `/api/login` leaves no trace in the application's own logging (code and console).
 
 ### 2.3 Manual detection
 
@@ -131,13 +148,13 @@ EShop (group list #58): The backend logs only operational messages: server start
 ### 2.6 PoC on EShop
 
 - **Static evidence (done):** The grep in 2.3 shows no logging call in any authentication or admin handler.
-- **Dynamic observation (23/10/2026):** During the A06 PoC run (coupon requests, a successful login and a checkout), the server printed nothing beyond its three start-up lines ("Database initialized and seeded", "Server is running", "Connected to database"). No request, login or order was logged.
+- **Dynamic observation (23/10/2026):** During the A06 PoC run (coupon requests, a successful login and a checkout), the server's console showed nothing beyond its three start-up lines ("Database initialized and seeded", "Server is running", "Connected to database"). No request, login or order was logged.
 - **Not run yet:** A failed login specifically. The code shows the same result is expected: The failed-login branch (`server.js:53–63`) has no logging call.
 
 ### 2.7 Failure modes
 
 1. **Scanners report what exists, not what is missing.** No SAST or DAST result means nothing for A09.
-2. **`console.log` is not security logging.** Even where EShop logs, it writes to the console with no timestamp, user or event type, no storage and no alert.
+2. **`console.log` is not security logging.** Where EShop's code logs at all, it prints plain text to the console: The code adds no timestamp, user or event type, writes nothing to a file and raises no alert. Whether a deployment captures the console elsewhere was not checked.
 
 ---
 

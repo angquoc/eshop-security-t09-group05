@@ -27,12 +27,20 @@ Các lỗi trên EShop (bảng nhóm `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom
 | 43 | Admin tự xóa được tài khoản của chính mình | Dòng 504–507 xóa theo id, không kiểm id có phải người gọi không. **Rộng hơn A06:** Không route nào kiểm vai trò (`/api/admin/*` chỉ dùng `authenticateToken`, mục #1 BFLA trong bảng nhóm), nên người dùng đã đăng nhập nào cũng gọi được route này; cộng với #4 (`role` lấy từ `PUT /api/users/me`, dòng 119–126), người dùng thường còn tự nâng mình lên admin được. Các phần đó thuộc A01, xem ghi chú bên dưới | Quy tắc nghiệp vụ (không tự xóa mình) |
 | 44 | Người dùng hủy được đơn đang giao | Dòng 329 chỉ chặn `delivered` và `canceled`; comment ở dòng 328 ghi đúng quy tắc mong muốn. Có kiểm chủ sở hữu (dòng 323 `WHERE id = ? AND user_id = ?`), nên đây thuần là lỗi luật chuyển trạng thái | FR-10: Chỉ hủy khi `pending` hoặc `confirmed` |
 
-**Ranh giới với A01 (Broken Access Control):** Mục này chỉ xét quy tắc nghiệp vụ. Các lỗi kiểm soát truy cập trên cùng các route thuộc A01 và nằm trong phần của Hương: #1 BFLA (route admin chỉ kiểm token, không kiểm vai trò; `server.js:100–110`), #3 BOLA (`GET /api/orders/:id` không cần đăng nhập, không lọc chủ sở hữu; dòng 344–348), #4 BOPLA (`role` lấy từ body trong `PUT /api/users/me`; dòng 119–126). Các lỗi này không tính là A06 ở đây.
+**Ranh giới với A01 (Broken Access Control):** Mục này chỉ xét quy tắc nghiệp vụ. Các lỗi kiểm soát truy cập dưới đây nằm trên những route bài audit có nhắc tới; chúng thuộc A01, đã có trong bảng nhóm và thuộc phần của Hương. Ở đây chỉ dẫn chiếu, không audit lại, và không tính là A06. Mỗi dòng đã được kiểm trong code ngày 23/10/2026.
+
+| Mục nhóm | Lỗi (A01 / OWASP API) | Bằng chứng (`backend/server.js`) | Vì sao liên quan |
+| --- | --- | --- | --- |
+| 1 | BFLA: Route admin chỉ kiểm token, không bao giờ kiểm vai trò | `authenticateToken` (dòng 100–110) chỉ xác thực JWT; cả 7 route `/api/admin/*` (dòng 199, 457, 483, 494, 504, 510, 525) và các route ghi category (249, 257, 269) không dùng gì thêm; không dòng nào đọc `req.user.role` | Người dùng đã đăng nhập nào cũng xóa được người dùng (#43), sửa coupon hay đổi trạng thái đơn |
+| 2 | BFLA: Thêm, sửa, xóa sản phẩm không cần đăng nhập | Dòng 167, 179, 191 không có middleware nào | Ai cũng đổi được giá mà checkout dùng, nên ngay cả tổng tiền do server tính (bản sửa #38) cũng phụ thuộc vào việc sửa lỗi này |
+| 3 | BOLA: Đọc được đơn bất kỳ mà không cần đăng nhập | `GET /api/orders/:id` (dòng 344–348) không middleware, không lọc chủ sở hữu | Lộ tổng tiền và địa chỉ giao hàng trong đơn của người khác |
+| 4 | BOPLA: Người dùng tự đặt vai trò cho mình | `PUT /api/users/me` lấy `role` từ body (dòng 119–126) | Người dùng có thể thành admin, làm #43 rộng hơn |
+| 5 | BOPLA: Response chứa trường mật khẩu | Đăng nhập trả cả dòng user từ `SELECT *` (dòng 52); `GET /api/users/me` cũng vậy (dòng 113) | Cộng với việc lưu mật khẩu dạng rõ (mục #21 trong bảng nhóm), mật khẩu bị gửi ra khỏi server |
 
 ### 1.2 Ví dụ thực tế (CVE, trong 5 năm)
 
 **CVE-2025-6025**, plugin Order Tip for WooCommerce (WordPress), mọi phiên bản đến 1.5.4. Mô tả của NVD: "lack of server-side validation on the `data-tip` attribute, which makes it possible for unauthenticated attackers to apply an excessive or even negative tip amount, resulting in unauthorized discount up to free orders" (server không kiểm tra thuộc tính `data-tip`, nên kẻ tấn công chưa đăng nhập có thể nhập tiền tip quá lớn hoặc âm, thành giảm giá trái phép, có thể tới mức đơn miễn phí). Điểm yếu CWE-602 (Client-Side Enforcement of Server-Side Security); CVSS 3.1: 7.5; công bố 15/08/2025. Nguồn: NVD API, kiểm ngày 23/10/2026.
-**Liên hệ với EShop:** Cùng kiểu với #38 và #40: Server tin số tiền từ client, và một giá trị âm biến thành giảm giá.
+**Liên hệ với EShop:** Cùng kiểu với **#38**: Server tin số tiền do client gửi (CWE-602); PoC của nhóm đặt tổng tiền checkout là 1 và đơn được lưu đúng với tổng đó (§1.6). **Không** giống #40: Ở #40, chính công thức của server sai, và "giảm giá" âm khiến khách phải trả **nhiều hơn** (5.000.000 cho đơn 500.000), nên kẻ tấn công không được đơn rẻ hơn. Bảng nhóm ghi #40 là lỗi chức năng, tác động bảo mật còn phải chứng minh.
 
 ### 1.3 Phát hiện thủ công
 
@@ -46,7 +54,7 @@ Các lỗi trên EShop (bảng nhóm `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom
 | --- | --- | --- |
 | Semgrep CE 1.180.0 (SAST), 13 bộ rule (`admin/weekly/W05/23120061/semgrep_extended_triage.md`) | **0 finding** ở dòng 297–309, 321–342, 362–454 và 504–507 | Rule khớp mẫu code; rule không biết yêu cầu nghiệp vụ |
 | OWASP ZAP 2.17.0 baseline (DAST), Hương chạy (`admin/weekly/W04/23120046/`) | **0 cảnh báo liên quan** | Lần quét API chạm 5 endpoint, đều là GET, không đăng nhập; chưa từng gửi `POST /api/checkout` hay `POST /api/apply-coupon` |
-| Claude với Prompt D (AI review logic nghiệp vụ), `scripts/ai_triage/promptD_fr09_claude_output.md` | Được đưa FR-09 và dòng 362–454, AI nêu **đủ 4 lỗi coupon (#39–#42)**, lỗi tin tổng tiền từ client (#38) và nguy cơ crash do bỏ qua lỗi (mục #61 trong bảng nhóm), không có nhận định sai, trong khoảng 40 giây | Prompt đưa cho AI đặc tả, thứ mà không scanner nào có |
+| Claude với Prompt D (AI review logic nghiệp vụ), `scripts/ai_triage/promptD_fr09_claude_output.md` | **Input:** Đoạn FR-09 (`README.md` dòng 110–138) và **chỉ** `server.js` dòng 362–454 (`/api/apply-coupon` và `/api/coupon-usage`); **không có** handler checkout (dòng 297–309), frontend hay `database.js`. **Output:** Đủ 4 lỗi coupon (#39–#42) và nguy cơ crash do bỏ qua lỗi (mục #61 trong bảng nhóm), không có nhận định sai, trong khoảng 40 giây. AI **không** tìm ra #38 vì chưa từng thấy code checkout; nó chỉ cảnh báo tổng tiền đến từ client và checkout "needs checking" | Prompt đưa cho AI đặc tả, thứ mà không scanner nào có |
 
 **Cách ghép đã dùng (truyền thống + AI):** AI đọc đặc tả cạnh code và liệt kê các vi phạm quy tắc kèm request lạm dụng cụ thể; sau đó người kiểm thử xác nhận từng cái bằng cách gửi lại request vào EShop (curl, hoặc ZAP/Burp), vì request lạm dụng do AI viết chỉ là giả thuyết cho tới khi chạy thật.
 
@@ -82,9 +90,13 @@ Invoke-RestMethod -Uri "$base/api/orders/my-orders" -Headers $h | Format-Table i
 Chưa chạy: #42 (không lượt nào được ghi nếu client bỏ qua `/api/coupon-usage`), #43 (admin tự xóa mình), #44 (hủy đơn đang giao).
 
 **Hướng sửa (để so với bản sửa do AI đề xuất bằng Prompt C sau này):**
-- #38: Server tự tính tổng tiền từ giỏ hàng và giá sản phẩm; bỏ qua `total_amount` từ client.
-- #39, #40: Dùng `>=` và `total * discount_value / 100`; từ chối tổng tiền không dương.
-- #41, #42: Thêm `authenticateToken` cho `/api/apply-coupon`, dùng `req.user.id` thay cho `user_id`, và ghi lượt dùng coupon ngay trong checkout, cùng transaction tạo đơn.
+**Checkout và coupon (#38–#42): Server phải tự tính mọi số tiền.** Hiện giỏ hàng (kèm giá) nằm ở frontend (`frontend-web/src/context/CartContext.jsx`), checkout chỉ lưu `total_amount` do client gửi, và DB không có bảng `order_items`.
+1. **Chỉ nhận những gì thuộc về client:** Mã sản phẩm, số lượng và mã coupon (nếu có). Bỏ qua mọi giá, `total_amount`, `discount_amount`, `final_amount` hay `user_id` do client gửi.
+2. **Giá lấy từ database:** Đọc giá từng sản phẩm trong bảng `products`, từ chối sản phẩm không tồn tại và số lượng không phải số nguyên dương, rồi tính tạm tính ở server.
+3. **Coupon kiểm ở server:** Dùng `req.user.id` và tạm tính do server tính để kiểm C1–C5 (C3 là `tạm tính >= min_order_amount`), rồi tính giảm giá theo công thức FR-09 (`tạm tính × discount_value / 100` với loại phần trăm, giá trị cố định với loại còn lại), giới hạn để số tiền cuối không bao giờ âm.
+4. **Ghi lượt dùng một cách nguyên tử:** Gộp "kiểm số lượt của người dùng" và "ghi dòng `coupon_usage`" thành một bước nguyên tử, ví dụ một câu lệnh duy nhất `INSERT INTO coupon_usage ... SELECT ... WHERE (SELECT COUNT(*) FROM coupon_usage WHERE coupon_id = ? AND user_id = ?) < ?`, rồi mới ghi đơn với tổng do server tính. EShop dùng chung một kết nối sqlite3 (`database.js:5`), nên một transaction nhiều bước trải qua nhiều callback có thể xen lẫn với request khác; một câu lệnh nguyên tử tránh được điều đó.
+5. **Bỏ vai trò của client trong việc ghi lượt:** `/api/apply-coupon` chỉ còn là bước xem trước, bắt buộc đăng nhập, không ghi gì; bỏ endpoint `/api/coupon-usage` mà client đang gọi.
+6. **Lưu chi tiết đơn:** Thêm bảng `order_items` (mã sản phẩm, số lượng, đơn giá lúc mua) để có thể kiểm lại tổng tiền của đơn về sau.
 - #43: Từ chối `DELETE /api/admin/users/:id` khi `id` bằng `req.user.id`. Chỉ vậy là chưa đủ: Cần sửa phần A01 trước (kiểm vai trò ở mọi route `/api/admin/*` cho #1, và bỏ qua `role` trong `PUT /api/users/me` cho #4).
 - #44: Chỉ cho hủy khi `status` là `pending` hoặc `confirmed`.
 
@@ -103,12 +115,17 @@ Chưa chạy: #42 (không lượt nào được ghi nếu client bỏ qua `/api/
 Các sự kiện liên quan bảo mật (đăng nhập sai, bị từ chối quyền, admin thay đổi dữ liệu) không được ghi lại, hoặc có ghi nhưng không ai được cảnh báo, nên tấn công diễn ra mà không ai biết và về sau không truy vết được.
 **Nguyên lý bị vi phạm:** Non-repudiation (không có bản ghi ai đã làm gì), đồng thời làm yếu khả năng phát hiện tấn công.
 
-EShop (mục #58 trong bảng nhóm): Backend chỉ ghi các thông điệp vận hành: Khởi động server (`server.js:571`), kết nối và tạo dữ liệu DB (`database.js:7, 9, 113`). Không có log khi đăng nhập sai (`server.js:53–63`), khi token bị từ chối (`server.js:106`), hay khi admin xóa người dùng (`server.js:504–507`).
+EShop (mục #58 trong bảng nhóm): Trong code ứng dụng, backend chỉ ghi các thông điệp vận hành: Khởi động server (`server.js:571`), kết nối và tạo dữ liệu DB (`database.js:7, 9, 113`). Không có log khi đăng nhập sai (`server.js:53–63`), khi token bị từ chối (`server.js:106`), hay khi admin xóa người dùng (`server.js:504–507`).
+
+**Đã kiểm gì và chưa kiểm gì:**
+- **Đã kiểm:** Code ứng dụng (`server.js`, `database.js`), các thư viện backend trong `package.json` (không có thư viện log như morgan, winston hay pino, cũng không có gì cho giám sát hay cảnh báo), và output console của backend trong một lần chạy cục bộ.
+- **Chưa kiểm:** Log ngoài ứng dụng (reverse proxy, nền tảng hosting, trình quản lý tiến trình, hệ điều hành) và mọi hệ thống giám sát hay cảnh báo bên ngoài. Repo không có những thứ này, nhưng một bản triển khai thật có thể thêm vào.
+- **Vì vậy kết luận chỉ giới hạn ở:** Code của chính EShop không ghi log và không cảnh báo các sự kiện bảo mật. Nhóm không khẳng định một EShop đã triển khai hoàn toàn không có log.
 
 ### 2.2 Ví dụ thực tế (CVE, trong 5 năm)
 
 **CVE-2022-30305**, Fortinet FortiSandbox và FortiDeceptor (nhiều phiên bản 3.x và 4.x). Mô tả của NVD: Một lỗ hổng ghi log không đầy đủ "may allow a remote attacker to repeatedly enter incorrect credentials without causing a log entry, and with no limit on the number of failed authentication attempts" (cho phép kẻ tấn công từ xa nhập sai thông tin đăng nhập liên tục mà không tạo bản ghi log nào, và không giới hạn số lần thử). Điểm yếu CWE-778 (theo Fortinet) và CWE-307 (theo NVD); CVSS 3.1: 3.7 (Fortinet), 7.5 (NVD); công bố 06/12/2022. Nguồn: NVD API, kiểm ngày 23/10/2026.
-**Liên hệ với EShop:** Cùng lỗ hổng: Đăng nhập sai vào `/api/login` không để lại dấu vết.
+**Liên hệ với EShop:** Cùng lỗ hổng, trong phạm vi đã kiểm: Đăng nhập sai vào `/api/login` không để lại dấu vết nào trong phần ghi log của chính ứng dụng (code và console).
 
 ### 2.3 Phát hiện thủ công
 
@@ -131,13 +148,13 @@ EShop (mục #58 trong bảng nhóm): Backend chỉ ghi các thông điệp vậ
 ### 2.6 PoC trên EShop
 
 - **Bằng chứng tĩnh (đã xong):** Lệnh grep ở mục 2.3 cho thấy không handler xác thực hay admin nào có lệnh ghi log.
-- **Quan sát khi chạy (23/10/2026):** Trong lúc chạy PoC A06 (các request áp coupon, một lần đăng nhập đúng và một lần checkout), server không in thêm gì ngoài 3 dòng khởi động ("Database initialized and seeded", "Server is running", "Connected to database"). Không request, lần đăng nhập hay đơn hàng nào được ghi log.
+- **Quan sát khi chạy (23/10/2026):** Trong lúc chạy PoC A06 (các request áp coupon, một lần đăng nhập đúng và một lần checkout), console của server không hiện thêm gì ngoài 3 dòng khởi động ("Database initialized and seeded", "Server is running", "Connected to database"). Không request, lần đăng nhập hay đơn hàng nào được ghi log.
 - **Chưa chạy:** Riêng trường hợp đăng nhập sai. Code cho thấy kết quả sẽ giống vậy: Nhánh đăng nhập sai (`server.js:53–63`) không có lệnh ghi log.
 
 ### 2.7 Failure modes
 
 1. **Scanner báo những gì đang có, không báo những gì bị thiếu.** Không có kết quả SAST hay DAST không có nghĩa gì với A09.
-2. **`console.log` không phải log bảo mật.** Ngay cả chỗ EShop có ghi, nó chỉ in ra console, không có thời gian, người dùng hay loại sự kiện, không lưu trữ và không cảnh báo.
+2. **`console.log` không phải log bảo mật.** Ở những chỗ code EShop có ghi, nó chỉ in văn bản thường ra console: Code không thêm thời gian, người dùng hay loại sự kiện, không ghi ra file và không phát cảnh báo. Việc bản triển khai có thu console ở nơi khác hay không thì chưa kiểm.
 
 ---
 
