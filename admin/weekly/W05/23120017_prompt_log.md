@@ -88,3 +88,28 @@ Badge "claude" đến từ dòng `Co-Authored-By: Claude` mình thêm vào mỗi
 `package-lock.json` ở thư mục gốc là **stub rỗng** (`"packages": {}`), sinh ra do có lúc chạy nhầm `npm` ở gốc repo → đã xóa; cũng đã dọn trạng thái cherry-pick thừa.
 
 **Chụp ảnh XSS tự động**: lái Chrome bằng Puppeteer trên app thật (`localhost:5173`) — đăng ký tài khoản tên = payload `<img src=x onerror=...>`, đăng nhập qua UI thật → payload chạy trong header (`App.jsx:27`): `alert()` nổ (bắt được text) và một banner đỏ hiện **JWT phiên bị đánh cắp** từ `localStorage`. Lưu `23120017/03_xss_stored_alert.png` + `03_xss_evidence.txt`. Kiểm lại git: working tree clean, PR `an/poc → main` fast-forward không xung đột.
+
+## Prompt 6 — 15:40 23/10/2026
+
+```text
+- bạn có đảm bảo git đã clean, không gây lỗi, conflic khi PR không
+- cập nhật và commit chi tiết push prompt log, toàn bộ bài làm. Xuất prompt cho đúng format giống w04
+- gọi vài subagent đánh giá lại bài làm một lần nữa: mức độ hoàn thành, format
+- Giải thích cho tôi chi tiết toàn bộ bài làm
+```
+
+**Claude:**
+
+Kiểm git: working tree clean; `origin/main` chưa có commit mới kể từ lúc dựng nhánh, nên `an/poc` là chuỗi thẳng trên `main` → PR **fast-forward, không xung đột** (đã chạy `git merge-tree` dry-run, không có dấu conflict).
+
+Đổi prompt log sang đúng format W04: heading `## Prompt N — HH:MM 23/10/2026`, `**Claude:**` xuống dòng, nội dung viết đầy đủ hơn (không chỉ tóm tắt một dòng).
+
+Spawn 2 subagent đánh giá cuối: (1) hoàn thành + format → ~95% phần việc của An, PASS mọi mục cốt lõi, flag prompt log nên đầy đủ hơn; (2) độ chính xác kỹ thuật → PoC 5/5, rule 20 finding, số "20" nhất quán, CVE/paper/file:dòng đúng, chỉ 1 lỗi nhỏ `App.jsx:793`→`795`. Đã sửa typo và commit; giải thích chi tiết toàn bộ bài làm cho SV.
+
+## Prompt 7 — 15:55 23/10/2026
+
+```text
+cập nhật prompt log
+```
+
+**Claude:** Thêm Prompt 6 và Prompt 7 vào log cho khớp tiến trình; commit + push (không gắn co-author theo quy ước đã lưu).
