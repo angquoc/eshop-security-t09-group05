@@ -209,7 +209,7 @@ Marks: ✓ found · ✗ missed · ⚠ false positive / noisy
 
 ## 13. Demo video → Live demo → Activity
 
-- **Demo video (5–8 min, EN narration):** Semgrep (An), ZAP (Hương), Claude AI triage (Ngọc). **YouTube:** TODO(link, 23:00). Clip list: `demo/Demo_Videos.md`.
+- **Demo video (5–8 min, EN narration):** Semgrep (An), ZAP (Hương), Claude AI triage (Ngọc). **YouTube (7:23):** <https://www.youtube.com/watch?v=3zcaJJuI9Fg>. Clip list: `demo/Demo_Videos.md`.
 - **Live demo:** Real terminal and IDE on EShop (no slides): 1 traditional + 1 AI feature.
 - **Activity: False-Positive Triage Sprint**, 5 min in class: 12 real Semgrep finding cards, work down the priority list (at least P1, P2), label REAL / FP / NEED MORE INFO with a one-line reason.
 - Worksheet: `activity/Activity_Worksheet.md` (full 25-min version for practice).

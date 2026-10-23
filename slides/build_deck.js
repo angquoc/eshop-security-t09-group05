@@ -7,7 +7,7 @@ const pptxgen = require("pptxgenjs");
 const path = require("path");
 
 // Fill in after Hương uploads the video; the slide shows a red TODO until then.
-const VIDEO_URL = "";
+const VIDEO_URL = "https://www.youtube.com/watch?v=3zcaJJuI9Fg";
 const REPO_URL = "https://github.com/angquoc/eshop-security-t09-group05";
 
 const W = 13.333, X0 = 0.6, CW = W - 2 * X0;
@@ -474,7 +474,7 @@ const EN = {
       { head: "Live demo", sub: "Real terminal and IDE on EShop", body: ["No slides", "1 traditional + 1 AI feature"] },
       { head: "Activity", sub: "False-Positive Triage Sprint, 5 min", body: ["12 real Semgrep finding cards", "Work down the priority list (at least P1, P2)", "Label REAL / FP / NEED MORE INFO with a one-line reason"] },
     ],
-    videoLabel: "Demo video (YouTube):",
+    videoLabel: "Demo video (YouTube, 7:23):",
     foot: "Clip list: demo/Demo_Videos.md   |   Worksheet: activity/Activity_Worksheet.md (full 25-min version for practice)",
     notes: "Clips: demo/Kich_ban_quay_video.md. Answer key: activity/Activity_Answer_Key.md (facilitator only).",
   },
@@ -655,7 +655,7 @@ const VI = {
       { head: "Demo trực tiếp", sub: "Terminal và IDE thật trên EShop", body: ["Không dùng slide", "1 tính năng truyền thống + 1 tính năng AI"] },
       { head: "Hoạt động", sub: "False-Positive Triage Sprint, 5 phút", body: ["12 thẻ finding Semgrep thật", "Làm theo danh sách ưu tiên (ít nhất P1, P2)", "Gắn nhãn REAL / FP / NEED MORE INFO kèm lý do một dòng"] },
     ],
-    videoLabel: "Video demo (YouTube):",
+    videoLabel: "Video demo (YouTube, 7:23):",
     foot: "Danh sách clip: demo/Demo_Videos.md   |   Worksheet: activity/Activity_Worksheet.md (bản đầy đủ 25 phút để tự luyện)",
     notes: "Clip: demo/Kich_ban_quay_video.md. Đáp án: activity/Activity_Answer_Key.md (chỉ người điều phối).",
   },

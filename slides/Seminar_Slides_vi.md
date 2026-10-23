@@ -207,7 +207,7 @@ Ký hiệu: ✓ tìm ra · ✗ bỏ sót · ⚠ báo sai/thừa
 
 ## 13. Video demo → Demo trực tiếp → Hoạt động
 
-- **Video demo (5–8 phút, thuyết minh tiếng Anh):** Semgrep (An), ZAP (Hương), Claude AI triage (Ngọc). **YouTube:** TODO(link, 23:00). Danh sách clip: `demo/Demo_Videos.md`.
+- **Video demo (5–8 phút, thuyết minh tiếng Anh):** Semgrep (An), ZAP (Hương), Claude AI triage (Ngọc). **YouTube (7:23):** <https://www.youtube.com/watch?v=3zcaJJuI9Fg>. Danh sách clip: `demo/Demo_Videos.md`.
 - **Demo trực tiếp:** Terminal và IDE thật trên EShop (không dùng slide): 1 tính năng truyền thống + 1 tính năng AI.
 - **Hoạt động: False-Positive Triage Sprint**, 5 phút trên lớp: 12 thẻ finding Semgrep thật, làm theo danh sách ưu tiên (ít nhất P1, P2), gắn nhãn REAL / FP / NEED MORE INFO kèm lý do một dòng.
 - Worksheet: `activity/Activity_Worksheet.md` (bản đầy đủ 25 phút để tự luyện).
