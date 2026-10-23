@@ -1,10 +1,11 @@
 # Git commit log (total): Group05, T09 Security Testing
 
 - **Repository:** https://github.com/angquoc/eshop-security-t09-group05
-- **Branch:** `main` at `1e572de` (all pull requests merged), generated 23/10/2026
-- **Range:** 15/10/2026 10:51 to 23/10/2026 23:11
+- **Branch:** `main` at `61a8cda`: every pull request merged, every branch's commits included (no commit exists outside `main`)
+- **Range:** 15/10/2026 10:51 to 23/10/2026 23:18
 - **Command:** `git log main --no-merges --reverse --format="%h %ad %an %s"`; merge commits listed separately in §3
 - **Author names:** Git names are mapped to members: `angquoc` and `Nguyễn Thị Ánh Ngọc` (GitHub web merges) = Ngọc; `thhuon` and `Ho Thuy Huong` = Hương; `Tran Thanh An` = An.
+- **Note:** Generated for the submission package after the last packaging commit.
 
 ## 1. Summary
 
@@ -12,8 +13,8 @@
 | --- | --- | --- |
 | Trần Thanh An (23120017) | 17 | 1 |
 | Hồ Thùy Hương (23120046) | 18 | 3 |
-| Nguyễn Thị Ánh Ngọc (23120061) | 73 | 11 |
-| **Total** | **108** | **15** |
+| Nguyễn Thị Ánh Ngọc (23120061) | 76 | 11 |
+| **Total** | **111** | **15** |
 
 Commit counts measure activity, not effort; see the contribution file for tasks and hours.
 
@@ -129,6 +130,9 @@ Commit counts measure activity, not effort; see the contribution file for tasks 
 | 106 | `8ff321d` | 23/10/2026 23:10 | Nguyễn Thị Ánh Ngọc | [demo] add video link file and correct the coupon PoC claim |
 | 107 | `d2463dd` | 23/10/2026 23:10 | Nguyễn Thị Ánh Ngọc | [admin] add Ngoc week-5 note and prompt log |
 | 108 | `5c6fca4` | 23/10/2026 23:11 | Nguyễn Thị Ánh Ngọc | [admin] update Lan 2 checklist after merging all PRs |
+| 109 | `ae1aaa6` | 23/10/2026 23:18 | Nguyễn Thị Ánh Ngọc | [admin] add total git commit log for Lan 2 |
+| 110 | `d482b7c` | 23/10/2026 23:18 | Nguyễn Thị Ánh Ngọc | [admin] add AI usage declaration for W03 to W05 |
+| 111 | `61a8cda` | 23/10/2026 23:18 | Nguyễn Thị Ánh Ngọc | [admin] add project contribution sheet and update Lan 2 checklist |
 
 ## 3. Merge commits (pull requests and branch syncs)
 
