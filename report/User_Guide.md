@@ -132,9 +132,9 @@ TODO(Ngọc): Feed a small set of findings into the prompt template; show classi
 TODO(all): How each of the 3 parts is demonstrated (required by course spec):
 | Part | Tool / feature | Where in this guide |
 | --- | --- | --- |
-| Record & Playback | TODO · (huong) ZAP Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`) | TODO · (huong) §4.3 |
-| Data-driven | TODO · (huong) planned: ZAP Fuzzer over order ids 1…50 (BOLA enumeration) | TODO · (huong) §4.3 |
-| Checkpoints | TODO · (huong) `responseCode` expected per request; mismatch = finding; positive control `GET /api/users/me` → 200 | TODO · (huong) §4.3, §4.5.2 |
+| Record & Playback | (huong) ZAP Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`) | (huong) §4.3 |
+| Data-driven | (huong) Second `requestor` job generated from `scripts/zap/a01_bola_orders.csv`: one `GET /api/orders/{id}` per row, expected code taken from the row (BOLA enumeration) | (huong) §4.3 |
+| Checkpoints | (huong) `responseCode` expected per request; mismatch = finding; positive controls `GET /api/users/me` → 200 and the test user's own orders → 200 | (huong) §4.3, §4.5.2 |
 
 ### 4.2 Custom Semgrep rules
 TODO(An): Rule file in `scripts/`, what it catches on EShop, before/after.
@@ -148,9 +148,10 @@ scripts/zap/run_a01.sh                 # EShop backend must be running on :3000
 
 | File | Purpose |
 | --- | --- |
-| `a01_access_control.yaml` | **Automation Framework** plan: replays 7 requests and states the code a *secure* server must return |
+| `a01_access_control.yaml` | **Automation Framework** plan: replays 7 requests and states the code a *secure* server must return, plus a data-driven job filled from the CSV |
+| `a01_bola_orders.csv` | **Test data** for the data-driven job: `order_id`, who places it (`admin` / `test` / `none` = never created), expected code for the test user |
 | `password_in_response.js` | **Custom passive scan rule** (Graal.js): raises a High alert when a JSON response contains `"password"` |
-| `run_a01.sh` | Reseeds the DB, logs in as `admin` and `test`, lets the admin place one order, runs ZAP, prints the test user's role, reseeds again |
+| `run_a01.sh` | Reseeds the DB, logs in as `admin` and `test`, places the orders listed in the CSV, runs ZAP, prints the data-driven summary and the test user's role, reseeds again |
 | `fix_a01.patch` | The fix used for the "after" run (§4.5.2, step 6) |
 | `out/before/`, `out/after/` | Console log + HTML/JSON report of each run (JWTs are redacted in the log) |
 
@@ -170,7 +171,25 @@ scripts/zap/run_a01.sh                 # EShop backend must be running on :3000
 
 ![A01 checkpoints — before fix](img/a01/01_zap_a01_checkpoints.png)
 
-**3. Data-driven (planned for the demo, 20/10):** send `GET /api/orders/{id}` to the **Fuzzer** with a numeric payload list (1…50) to show that every order id is readable (BOLA enumeration).
+**3. Data-driven = one request template × rows of a CSV.** The test logic is written once (`GET /api/orders/{order_id}` with the *test user's* token); the cases live in `a01_bola_orders.csv`. `run_a01.sh` places the orders in the order of the file (a fresh DB hands out ids 1, 2, … and the script stops if an id does not match the row), then expands the `# @BOLA_ROWS@` marker of the plan into one checkpointed request per row. Adding a case = adding a line to the CSV; the plan does not change.
+
+```text
+order_id,placed_by,expected_code
+1,admin,404      # someone else's order -> must look like it does not exist
+2,test,200       # own order -> positive control, proves the token works
+7,none,404       # never created
+```
+
+| Rows (10) | Expected | Before fix | After `fix_a01.patch` |
+| --- | --- | --- | --- |
+| Admin's orders 1, 3, 4, 6 | 404 | **200 ×4** — every other customer's order is readable | 404 ✅ |
+| Test user's orders 2, 5 (positive control) | 200 | 200 | 200 ✅ (the fix does not block the owner) |
+| Missing ids 7–10 | 404 | 404 | 404 ✅ |
+| **Summary printed by `run_a01.sh`** | | `10 rows, 4 checkpoint mismatches` | `10 rows, 0 checkpoint mismatches` |
+
+Before the fix the difference between 200 (exists) and 404 (missing) also tells an attacker how many orders the shop has. Evidence: `scripts/zap/out/before/zap_a01_run.txt`, `scripts/zap/out/after/zap_a01_run.txt`.
+
+*Interactive variant for the live demo:* right-click `GET /api/orders/1` in the History tab → **Fuzz…** → select the id → payload *Numberzz* 1…10 (or the `order_id` column of the CSV). The Fuzzer shows the same 200/404 pattern but has no expected-code checkpoint and cannot run headless, which is why the repeatable test is the requestor job.
 
 **Active scan** (`zap-full-scan.py`) was not used for A01: its rules mostly target injection-style bugs and it would still lack the second user identity needed to judge authorization.
 
@@ -232,6 +251,7 @@ Scope: items **#1–#5** of `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md` (STT
 | 3 | `GET /api/orders/1` — admin's order (no token / user token) | 401 / 404 | **200 / 200** — order returned | 401 / 404 ✅ |
 | 4 | `PUT /api/users/me` with `"role":"admin"` (user token) | 400 | **200** — role in DB becomes `admin` | 400 ✅, role stays `user` |
 | 5 | `GET /api/users/me` (user token) | no `password` field | **High alert** — `password` in JSON | no alert ✅ |
+| 3 (data-driven) | `GET /api/orders/1…10` from `a01_bola_orders.csv` (user token) | 404 for others' / missing orders, 200 for own | **4 / 10 mismatches** — orders 1, 3, 4, 6 readable | 0 / 10 ✅, own orders still 200 |
 
 ![ZAP A01 report — before fix](img/a01/02_zap_a01_report.png)
 
