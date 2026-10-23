@@ -1,6 +1,6 @@
 # Prompt Log — Trần Thanh An (23120017) — Tuần W05
 
-Nguyên văn phiên làm việc với Claude Code ngày 23/10/2026 (giờ VN, xấp xỉ theo tiến trình phiên). Chỉ gồm prompt THẬT do SV gõ + phần trả lời dạng text của Claude; đã bỏ message hệ thống, marker ngắt, ngữ cảnh IDE và nội dung tool. Một số prompt phụ (hỏi thao tác, xác nhận) được rút gọn.
+Phiên làm việc với Claude Code ngày 23/10/2026 (giờ VN, xấp xỉ theo tiến trình phiên). Gồm prompt THẬT do SV gõ + phần trả lời dạng text của Claude (rút gọn phần dài, bỏ message hệ thống, ngữ cảnh IDE và nội dung tool). Mọi kết quả nêu dưới đây đều chạy thật trên máy và lưu trong `admin/weekly/W05/23120017/`.
 
 ## Prompt 1 — 13:35 23/10/2026
 
@@ -8,7 +8,15 @@ Nguyên văn phiên làm việc với Claude Code ngày 23/10/2026 (giờ VN, x�
 giờ tới giai đoạn tiếp theo của đồ án, chưa đụng code, đầu tiên đọc tài liệu và cho biết tôi phải làm gì
 ```
 
-**Claude:** Đọc checklist Seminar Lần 2, roadmap, phân công. Tóm tắt: giai đoạn này nộp ≥90% nội dung seminar, hạn 22h 23/10 cho phần cá nhân. Việc của An: PoC SQLi+XSS, custom Semgrep rule, mục A05/A10 trong báo cáo + slide, ghi chú W05 + prompt log. Nêu các mâu thuẫn cần báo Ngọc (kết luận "0/7" chỉ đúng với `p/owasp-top-ten`).
+**Claude:**
+
+Đã đọc `admin/seminar/Lan2/Checklist.md`, `admin/Roadmap_15-23.md`, `admin/Phan_cong.md` và các file W05 mới.
+
+Giai đoạn này là **Seminar Lần 2 — nộp ≥ 90% nội dung**, hạn gói là 00h 24/10; phần cá nhân bỏ vào `admin/weekly/W05/` trước 22h 23/10. Tuần này **không nộp weekly riêng**, ghi chú + log vẫn dùng để gộp vào gói seminar.
+
+Việc của An (mảng A05 Injection + A10 + Semgrep): (1) PoC SQLi + XSS có so fix AI vs fix thật; (2) custom Semgrep rule; (3) viết mục A05/A10 trong `report/User_Guide.md` theo khung 7 bước + slide 6/9/11; (4) ghi chú W05 + prompt log.
+
+Một mâu thuẫn cần lưu ý khi viết báo cáo: kết luận "Semgrep bắt 0/7" ở W04 chỉ đúng với ruleset `p/owasp-top-ten`; Ngọc đã quét 13 ruleset và thấy `p/expressjs` bắt được SQLi — nên trong báo cáo phải nói rõ phạm vi.
 
 ## Prompt 2 — 13:50 23/10/2026
 
@@ -16,10 +24,19 @@ giờ tới giai đoạn tiếp theo của đồ án, chưa đụng code, đầu
 Hoàn thành mục 1 và giải thích chi tiết. Cho các subagent đánh giá lại sau khi đã hoàn thành mục 1. Không quay video
 ```
 
-**Claude:** Dựng EShop thật (`npm install`, seed, `node server.js`), xác minh từng payload bằng curl, rồi viết `scripts/poc_injection.py` (data-driven + checkpoint) và `scripts/poc_fix_comparison.md` (so fix AI vs fix thật, đã kiểm chứng parameterized query trả 0 dòng). Chạy thật: 5/5 checkpoint PASS. Lấy được mật khẩu admin rõ qua UNION. Spawn 2 subagent review.
+**Claude:**
 
-- **Subagent 1 (yêu cầu môn):** PoC PASS; nhắc còn thiếu W05 note/log, custom rule, §4.5.1, slide.
-- **Subagent 2 (bảo mật):** đúng file:dòng, fix đúng; **lỗi thật:** #25 là self-XSS chứ không phải chéo tài khoản (lỗi chéo là #26). Đã sửa doc + script; thêm bằng chứng before/after cho fix.
+Để có bằng chứng thật (không mô phỏng), đã dựng SUT chạy thật: `npm install` backend, seed DB, `node server.js` → `http://localhost:3000`. Xác minh từng payload bằng curl trước khi viết script.
+
+Đã viết `scripts/poc_injection.py` — PoC **data-driven** (mọi ca trong danh sách `CASES`) + **checkpoint** (mỗi ca có hàm `check`, exit code ≠ 0 nếu có ca hỏng), và `scripts/poc_fix_comparison.md` — so fix AI vs fix thật. Chạy thật: **5/5 checkpoint PASS**:
+- SQLi boolean `' OR '1'='1'` → trả cả bảng sản phẩm.
+- SQLi `'` → lộ `SQLITE_ERROR` (lỗi #59).
+- SQLi UNION → lấy được **mật khẩu admin dạng rõ** `Admin123!`.
+- Stored XSS: đăng ký tên = `<img onerror>` → server lưu và trả về không escape.
+
+Fix thật (tham số hóa `LIKE '%' || ? || '%'`) đã kiểm chứng: trả 0 dòng cho payload, 1 dòng cho từ khóa thường.
+
+Sau đó spawn 2 subagent phản biện. Subagent "yêu cầu môn": PoC đạt, nhắc còn thiếu W05 note/log, custom rule, §4.5.1, slide. Subagent "bảo mật": đúng file:dòng và fix đúng, nhưng chỉ ra **lỗi thật**: #25 là stored *self*-XSS (nổ trong phiên của chính mình), không phải chéo tài khoản — lỗi chéo thật sự là #26 (địa chỉ giao hàng → trang admin). Đã sửa lại doc + script và thêm bằng chứng before/after cho fix.
 
 ## Prompt 3 — 14:10 23/10/2026
 
@@ -33,12 +50,16 @@ Hoàn thành mục 1 và giải thích chi tiết. Cho các subagent đánh giá
 ```
 
 **Claude:**
-- **Custom Semgrep rule** `scripts/semgrep_eshop_rules.yaml` (3 rule). Sửa 2 lỗi khi viết: colon trong pattern YAML phải quote; pattern JSX phải bọc trong element `<$EL ... />`. Chạy thật lần đầu: 6 finding. Sau review (subagent chỉ ra rule lộ lỗi quá hẹp), mở rộng dạng `res.json({ error: err.message })` → **20 finding** (1 SQLi + 4 sink XSS + 15 chỗ lộ `err.message`), 0 parse error. Triage: `admin/weekly/W05/23120017/semgrep_custom_rules_triage.md`.
-- **Báo cáo** `report/User_Guide.md`: §2.2, §3.1, §4.2, §4.5.1 (A05, 7 bước), §4.5.3 (A10), §4.1, §5 (row 1–2), §7.1/§7.2.
-- **Slide** EN+VI: slide 6, 9, 11.
-- **CVE/paper có kiểm chứng:** CVE-2023-34362 (MOVEit SQLi), CVE-2024-4439 (WordPress stored XSS); Splendor (ISSTA 2023, CORE A), Detecting Exception Handling Bugs (ICSE 2023, CORE A*). Xác minh venue + tác giả qua tìm kiếm trước khi trích.
-- **W05 note** `23120017.md` + prompt log này.
-- Chưa tạo commit (để SV tự commit); đề xuất kế hoạch nhánh/commit. Spawn 3 subagent phản biện lại toàn bộ.
+
+**Custom Semgrep rule** `scripts/semgrep_eshop_rules.yaml` (3 rule: SQLi template string CWE-89, `dangerouslySetInnerHTML` CWE-79, lộ `err.message` CWE-209). Khi viết gặp 2 lỗi phải sửa: dấu `:` trong pattern YAML phải để trong ngoặc kép; pattern JSX phải bọc trong element `<$EL ... />` chứ không để trần. Chạy thật lần đầu ra 6 finding; sau review (subagent chỉ ra rule lộ lỗi chỉ bắt dạng `.send`, bỏ sót 14 chỗ `res.json({ error: err.message })`), đã mở rộng rule → **20 finding** (1 SQLi + 4 sink XSS + 15 chỗ lộ `err.message`), 0 lỗi parse. So với `p/owasp-top-ten` bắt 0 trong phạm vi.
+
+**Báo cáo** `report/User_Guide.md`: viết §2.2 (cài Semgrep), §3.1 (lần quét đầu), §4.2 (custom rule), §4.5.1 (A05 đủ 7 bước), §4.5.3 (A10), §4.1, §5 (Failure Modes row 1–2), §7.1/§7.2.
+
+**Slide** EN + VI: slide 6 (A05), slide 9 (A10), slide 11 (ma trận kết quả).
+
+**CVE/paper — kiểm chứng trước khi trích:** CVE-2023-34362 (MOVEit SQLi), CVE-2024-4439 (WordPress stored XSS); paper Splendor (ISSTA 2023, CORE A) và Detecting Exception Handling Bugs (ICSE 2023, CORE A*) — đã tra venue và tác giả qua tìm kiếm.
+
+**W05 note** `23120017.md` (3 mục) + prompt log này. Chưa commit để SV tự commit; đề xuất kế hoạch nhánh/commit. Spawn 3 subagent phản biện lại toàn bộ.
 
 ## Prompt 4 — 14:50 23/10/2026
 
@@ -46,7 +67,11 @@ Hoàn thành mục 1 và giải thích chi tiết. Cho các subagent đánh giá
 đầu tiền commit phần hiện tại trước, tôi chọn cách B, chia nhỏ commit chi tiết
 ```
 
-**Claude:** Tổng hợp 3 subagent review. Sửa lỗi thật: 2 danh sách tác giả paper bị cắt → "et al."; mở rộng rule lộ lỗi (6 → **20 finding**, bắt đủ 15 chỗ `err.message`); footnote "0 trong phạm vi" (p/owasp vẫn báo 3 finding ngoài phạm vi); `server.js:390`→`:391`. Chạy lại: PoC 5/5, rule 20 finding. Commit 5 commit nhỏ trên `an/poc` (`[semgrep]×2`, `[report]`, `[slides]`, `[admin]`).
+**Claude:**
+
+Trước khi commit, tổng hợp 3 subagent review và sửa các lỗi thật: 2 danh sách tác giả paper bị cắt/sai thứ tự → đổi về "et al."; rule lộ lỗi quá hẹp → mở rộng (6 → **20 finding**, bắt đủ 15 chỗ `err.message`); thêm footnote làm rõ "0 trong phạm vi" (`p/owasp-top-ten` vẫn báo 3 finding `hardcoded-jwt-secret` ngoài phạm vi); `server.js:390`→`:391`. Chạy lại xác nhận PoC 5/5 và rule 20 finding.
+
+Commit theo cách B (nhiều commit nhỏ) trên `an/poc`: `[semgrep]` rule, `[semgrep]` output+triage, `[report]`, `[slides]`, `[admin]` note+log. Tất cả tác giả Tran Thanh An.
 
 ## Prompt 5 — 15:15 23/10/2026
 
@@ -56,4 +81,10 @@ tại sao các commit của tôi lại dính claude vào, giờ có thể xóa �
 tự chạy chụp XSS cho tôi; file package-lock.json ở đâu ra
 ```
 
-**Claude:** Giải thích badge "claude" đến từ dòng `Co-Authored-By` mình thêm; SV vẫn là tác giả duy nhất. Dựng lại `an/poc` sạch: 8 commit của An trên `main`, bỏ co-author + bỏ merge nhầm `huong/zap`, force-push (có backup local). Từ nay không thêm co-author (đã lưu memory). `package-lock.json` là stub rỗng do chạy nhầm `npm` ở thư mục gốc → đã xóa. **Chụp ảnh XSS tự động** bằng Puppeteer + Chrome: đăng ký tên = payload `<img onerror>`, đăng nhập qua UI thật, payload chạy trong header → `alert()` nổ (bắt được text) + banner đỏ hiện **JWT phiên bị đánh cắp** từ `localStorage`. Ảnh: `23120017/03_xss_stored_alert.png`, log: `03_xss_evidence.txt`.
+**Claude:**
+
+Badge "claude" đến từ dòng `Co-Authored-By: Claude` mình thêm vào mỗi commit; SV vẫn là tác giả duy nhất. Theo lựa chọn "branch sạch": dựng lại `an/poc` thành 8 commit của An trên nền `main`, bỏ dòng co-author và bỏ luôn merge nhầm `huong/zap`, rồi force-push (giữ backup local `backup/an-poc-claude-20261023`). Từ nay không thêm co-author nữa (đã lưu vào memory dự án). Khi dựng lại có xung đột ở `User_Guide.md` (§4.1, §7) do trước đó lẫn nội dung của Hương — đã resolve theo hướng chỉ giữ phần của An, để TODO cho Hương/Ngọc.
+
+`package-lock.json` ở thư mục gốc là **stub rỗng** (`"packages": {}`), sinh ra do có lúc chạy nhầm `npm` ở gốc repo → đã xóa; cũng đã dọn trạng thái cherry-pick thừa.
+
+**Chụp ảnh XSS tự động**: lái Chrome bằng Puppeteer trên app thật (`localhost:5173`) — đăng ký tài khoản tên = payload `<img src=x onerror=...>`, đăng nhập qua UI thật → payload chạy trong header (`App.jsx:27`): `alert()` nổ (bắt được text) và một banner đỏ hiện **JWT phiên bị đánh cắp** từ `localStorage`. Lưu `23120017/03_xss_stored_alert.png` + `03_xss_evidence.txt`. Kiểm lại git: working tree clean, PR `an/poc → main` fast-forward không xung đột.
