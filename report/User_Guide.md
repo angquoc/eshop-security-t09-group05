@@ -1,10 +1,12 @@
 # User Guide: Security Testing (SAST / DAST) on EShop
 
-**Course:** CS423 / CSC13003 Software Testing (AI-First 2026)
-**Topic:** T09 Security Testing (DAST / SAST). **Team:** Group05
-**SUT:** [EShop](https://github.com/ttbhanh/eshop-sut), commit `85af3ba` (Node + Express + SQLite / React + Vite)
-**Scope:** Group A: A01, A05, A06, A10, A09, SSRF (split agreed with the other T09 team on 06/10/2026)
-**Version:** Draft 0.3 (all members' sections merged). Last updated: 2026-10-23
+- **Course:** CS423 / CSC13003 Software Testing (AI-First 2026)
+- **Topic:** T09 Security Testing (DAST / SAST)
+- **Team:** Group05
+- **SUT:** [EShop](https://github.com/ttbhanh/eshop-sut), commit `85af3ba` (Node + Express + SQLite / React + Vite)
+- **Scope:** Group A: A01, A05, A06, A10, A09, SSRF (split agreed with the other T09 team on 06/10/2026)
+- **Version:** Draft 0.3 (all members' sections merged)
+- **Last updated:** 2026-10-23
 
 | Student ID | Name | Owns |
 | --- | --- | --- |
@@ -13,8 +15,6 @@
 | 23120061 | Nguyễn Thị Ánh Ngọc | AI triage, A06, A09, SSRF, editing |
 
 > **Status of this draft:** All sections are written. Every claim can be reproduced (command, file:line or screenshot). Sources are the original documents (OWASP, NIST, NVD, papers, tool docs), not the AI.
-
----
 
 ## 1. Introduction
 
@@ -66,12 +66,10 @@ The six principles from lecture S11.1, each with an EShop example that we checke
 
 A tester's report is only useful to the other two roles if each finding is triaged and reproducible. A static finding without a PoC is a hypothesis.
 
----
-
 ## 2. Install
 <!-- Demo scenario 1 per tool: installation -->
 
-### 2.1 EShop (SUT) (huong)
+### 2.1 EShop (SUT)
 EShop is cloned next to this repo as `eshop-sut/` (git-ignored, never committed). Steps follow `eshop-sut/setup_guide.md`; the only deviation is the Node version.
 
 | Part | Folder | Command | URL |
@@ -104,7 +102,7 @@ python -m pip install semgrep && semgrep --version                 # -> 1.182.1 
 Pin the version (`semgrep/semgrep:1.180.0`) so findings are comparable between
 members and across weeks. Evidence: `admin/weekly/W04/23120017/01_semgrep_version.png`.
 
-### 2.3 OWASP ZAP (huong)
+### 2.3 OWASP ZAP
 **What it is:** OWASP ZAP (Zed Attack Proxy, now "ZAP by Checkmarx") is an open-source **DAST** tool. It sits between a client and the running app as an HTTP proxy, records traffic, and scans responses (passive) or sends crafted requests (active). It never reads source code — the complement of Semgrep (SAST).
 
 **Install (used in this guide):** the official Docker image, so every member gets the same version without installing Java.
@@ -138,13 +136,12 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version   # → 2.17
    python scripts/ai_triage/build_semgrep_input.py admin/weekly/W05/23120061/semgrep_*.json \
        --out scripts/ai_triage/semgrep_13_findings_input.md
    ```
+
 2. **Pick a prompt** from `scripts/ai_prompt_template.md`: Prompt A (triage), B (PoC draft), C (fix draft), D (business-logic review against the spec). Each prompt has a one-line Vietnamese summary.
 3. **Optional skill.** In Claude Code: `/plugin marketplace add trailofbits/skills`, then install `vulnerability-triage-brocards` (we used `claude plugin install vulnerability-triage-brocards@trailofbits --scope user`). We read the plugin first: It contains only Markdown instructions, no hooks or scripts. License CC-BY-SA-4.0.
 4. **Other agents.** Open a new chat (ChatGPT: Temporary Chat), keep web search off, paste `scripts/ai_triage/promptA_sent_verbatim.txt` without changes, and save the answer with the model name, plan and a share link.
 
 **Rules:** Never paste secrets, tokens or student IDs; send at most about 20 findings per prompt; save every prompt and raw answer (`scripts/ai_triage/`).
-
----
 
 ## 3. First Test
 <!-- Demo scenario 2 per tool: basic features -->
@@ -169,7 +166,7 @@ A ruleset named "OWASP Top 10" does not imply coverage of every OWASP bug class.
 Full triage: `admin/weekly/W04/23120017/semgrep_triage.md`; evidence
 `admin/weekly/W04/23120017/02_semgrep_scan_summary.png`.
 
-### 3.2 First ZAP baseline scan (huong)
+### 3.2 First ZAP baseline scan
 A **baseline scan** = spider (discover URLs) + **passive** scan (inspect responses only). It sends no attack payloads and does not log in, so it is safe to run on any environment and finishes in about a minute.
 
 ```bash
@@ -195,6 +192,7 @@ docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:sta
 ![ZAP baseline report — web](img/zap/03_zap_report_web.png)
 
 **How to read the report:**
+
 1. *Summary of Alerts* — count per risk (High/Medium/Low/Informational). A **WARN** in the console is an alert whose rule is set to warn; **FAIL** would break a CI pipeline (configurable in a rules file).
 2. Each alert lists the **rule id** (e.g. `10098`), **CWE**, affected URLs, and **evidence**. Always open the evidence before trusting the alert.
 3. Triage on EShop (full table: `admin/weekly/W04/23120046/zap_triage.md`):
@@ -220,8 +218,6 @@ Three rows from the Claude run (`scripts/ai_triage/promptA_claude_output.md`), s
 
 The run took about 52 seconds for 13 findings, and its labels matched the reference on all 11 scored findings. That is a good start, but §4.4 and §5 show where the same AI misleads.
 
----
-
 ## 4. Advanced Usage
 <!-- Demo scenario 3 per tool: complex flows on EShop -->
 
@@ -229,10 +225,10 @@ The run took about 52 seconds for 13 findings, and its labels matched the refere
 How each of the 3 parts required by the course is demonstrated:
 | Part | Tool / feature | Where in this guide |
 | --- | --- | --- |
-| Record & Playback | (huong) ZAP Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`) | (huong) §4.3 |
-| Data-driven | (huong) Second `requestor` job generated from `scripts/zap/a01_bola_orders.csv`: one `GET /api/orders/{id}` per row, expected code taken from the row (BOLA enumeration) | (huong) §4.3 |
+| Record & Playback | ZAP Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`) | §4.3 |
+| Data-driven | Second `requestor` job generated from `scripts/zap/a01_bola_orders.csv`: one `GET /api/orders/{id}` per row, expected code taken from the row (BOLA enumeration) | §4.3 |
 | Data-driven | (An) `scripts/poc_injection.py` drives all SQLi/XSS cases from a `CASES` table — add a row, not code | (An) §4.5.1 |
-| Checkpoints | (huong) `responseCode` expected per request; mismatch = finding; positive controls `GET /api/users/me` → 200 and the test user's own orders → 200 | (huong) §4.3, §4.5.2 |
+| Checkpoints | `responseCode` expected per request; mismatch = finding; positive controls `GET /api/users/me` → 200 and the test user's own orders → 200 | §4.3, §4.5.2 |
 | Checkpoints | (An) each PoC case has a `check` asserting PASS/FAIL; non-zero exit on any failure | (An) §4.5.1 |
 
 ### 4.2 Custom Semgrep rules
@@ -258,7 +254,7 @@ from attacker-controlled data. Evidence:
 `admin/weekly/W05/23120017/semgrep_custom_rules.txt` / `.json` and
 `semgrep_custom_rules_triage.md`.
 
-### 4.3 Advanced ZAP (active scan, fuzzer, scripts) (huong)
+### 4.3 Advanced ZAP (active scan, fuzzer, scripts)
 The baseline scan cannot see access-control bugs (§3.2). Two ZAP features close the gap without any extra tool. Everything is in `scripts/zap/` and runs with one command:
 
 ```bash
@@ -301,9 +297,9 @@ order_id,placed_by,expected_code
 
 | Rows (10) | Expected | Before fix | After `fix_a01.patch` |
 | --- | --- | --- | --- |
-| Admin's orders 1, 3, 4, 6 | 404 | **200 ×4** — every other customer's order is readable | 404 ✅ |
-| Test user's orders 2, 5 (positive control) | 200 | 200 | 200 ✅ (the fix does not block the owner) |
-| Missing ids 7–10 | 404 | 404 | 404 ✅ |
+| Admin's orders 1, 3, 4, 6 | 404 | **200 ×4** — every other customer's order is readable | 404 |
+| Test user's orders 2, 5 (positive control) | 200 | 200 | 200 (the fix does not block the owner) |
+| Missing ids 7–10 | 404 | 404 | 404 |
 | **Summary printed by `run_a01.sh`** | | `10 rows, 4 checkpoint mismatches` | `10 rows, 0 checkpoint mismatches` |
 
 Before the fix the difference between 200 (exists) and 404 (missing) also tells an attacker how many orders the shop has. Evidence: `scripts/zap/out/before/zap_a01_run.txt`, `scripts/zap/out/after/zap_a01_run.txt`.
@@ -332,10 +328,11 @@ Every disagreement was NEED MORE INFO caused by missing code in the input, not a
 
 **Step 4: Confirm with a real request.** AI abuse requests are hypotheses. A team member replayed them against a local EShop, and every result matched (§4.5.4, screenshots in `admin/weekly/W05/23120061/`).
 
-**Step 5: AI fix vs real fix.** Not done yet for Group A's own areas; Prompt C is ready in the template. The fix directions written by the team are in `docs/audit/A06_A09_SSRF.md` §1.6.
+**Step 5: AI fix vs real fix.** Prompt C was run once, for the SQL injection at `server.js:144`, during the demo recording (`scripts/ai_triage/demo_n04_promptC_sqli_output.md`). The AI fix binds the search term as a parameter and replaces the SQL error message with a generic one, the same root-cause fix as An's real fix (`scripts/poc_fix_comparison.md` §3.1). Difference: The AI fix logs nothing on the server, while the real fix keeps a server-side log; the AI's claim that the PoC checkpoints would now fail was a prediction, not a run. This run had access to the repository, so it is not isolated and is not used in the agent comparison above. For A06, A09 and SSRF, the fix directions written by the team are in `docs/audit/A06_A09_SSRF.md` §1.6.
 
-### 4.5 Vulnerability walkthroughs (Group A)
+### 4.5 Vulnerability walkthroughs
 Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
+
 1. Overview (1–2 sentences) + violated principle (Confidentiality / Integrity / Authentication / Authorization / Availability / Non-repudiation)
 2. Real-world example: CVE from the last 5 years
 3. Manual detection (code reading, hand-crafted requests)
@@ -346,27 +343,32 @@ Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
 
 **PoC commitment:** At least 2 reproduced findings: SQL Injection + XSS.
 
-#### 4.5.1 A05 Injection — SQLi, XSS
+#### 4.5.1 A05 Injection: SQLi, XSS
 
 1. **What it is.** Injection = untrusted input is parsed as code. **SQLi**: the
    product search builds SQL by string interpolation, so input alters the query
    (breaks **Confidentiality** + **Integrity**). **XSS**: user text is rendered as
    raw HTML, so a script runs in a victim's browser session (breaks **Integrity**).
+
 2. **Real-world example.** SQLi — CVE-2023-34362 (Progress MOVEit Transfer, 2023,
    CWE-89). Stored XSS — CVE-2024-4439 (WordPress Core Avatar block, 2024, CWE-79,
    CVSS 7.2). Both in §7.2.
+
 3. **Manual detection.** A regex grep for a SQL keyword followed by a `${...}`
    interpolation inside a backtick string finds `server.js:144` only (every other
    query uses `?` placeholders). `grep -rn dangerouslySetInnerHTML frontend-web
    frontend-admin` finds the 4 XSS sinks. (Exact commands: `scripts/poc_fix_comparison.md`.)
+
 4. **Tool detection (1 traditional + 1 AI).** *Traditional:* `p/owasp-top-ten`
    found 0; our custom rule (§4.2) found the SQLi, the error leak and all 4 XSS
    sinks. *AI:* feeding the finding + code into the prompt template (§4.4)
    classifies each as *real* and proposes a parameterised query — correct, but it
    must be reminded about the error leak and about fixing all 4 XSS sinks.
+
 5. **Research paper.** H. Su et al., "Splendor: Static Detection of Stored XSS in
    Modern Web Applications," **ISSTA 2023** (CORE A), DOI 10.1145/3597926.3598116 —
    static taint tracking through a Data Access Layer; motivates our sink-based rule.
+
 6. **PoC + fix.** Reproduced live (`scripts/poc_injection.py`, 5/5 checkpoints):
    boolean `' OR '1'='1` dumps all products; `'` leaks the SQLite error; a UNION
    payload exfiltrates **cleartext credentials incl. the admin password**; a
@@ -377,9 +379,10 @@ Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
    instead of `dangerouslySetInnerHTML`. **AI fix:** right idea (parameterise /
    drop innerHTML) but tends to miss the error leak, propose needless DOMPurify,
    or write `LIKE '%?%'` (silently unbound). Details: `scripts/poc_fix_comparison.md`.
+
 7. **Failure modes.** See §5 rows 1–2.
 
-#### 4.5.2 A01 Broken Access Control — BFLA, BOLA, BOPLA (huong)
+#### 4.5.2 A01 Broken Access Control: BFLA, BOLA, BOPLA
 Scope: items **#1–#5** of `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md` (STT below). Every file:line was re-checked against `eshop-sut/backend/server.js`.
 
 | STT | Type (OWASP API 2023) | EShop location | Spec rule broken |
@@ -393,19 +396,23 @@ Scope: items **#1–#5** of `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md` (STT
 **1. What it is.** The server lets a caller do something their identity should not allow: call a function reserved for another role (BFLA), touch an object owned by someone else (BOLA), or read/write a property they should not see or set (BOPLA). Violated principle: **Authorization** (and **Confidentiality** for #3, #5; **Integrity** for #2, #4).
 
 **2. Real-world example (CVE ≤ 5 years).**
+
 - **CVE-2025-29927** — Next.js: a crafted `x-middleware-subrequest` header skips the middleware where apps put their authorization checks (CWE-285). Same root cause as #1: authorization lives in one middleware layer and nothing re-checks it.
 - **CVE-2024-51479** — Next.js: pages directly under the app root could bypass pathname-based authorization in middleware (CWE-285).
 
 **3. Manual detection.**
+
 - *Code reading:* list every route and the middleware it uses, then ask "who may call this?" — `grep -nE '^app\.(get|post|put|delete)' backend/server.js`. Routes with no `authenticateToken` (#2, #3) and admin routes with `authenticateToken` only (#1) stand out at once; `const { …, role } = req.body` (#4) and `SELECT *` on `users` (#5) are found the same way.
 - *Hand-crafted requests:* log in as `test@eshop.com`, copy the JWT, and repeat each admin/order/profile request with the *wrong* identity (user token, no token, someone else's id, extra `role` field) — e.g. `curl -H "Authorization: Bearer $USER_TOKEN" localhost:3000/api/admin/users` returns the full user list (200).
 
 **4. Tool detection (1 traditional + 1 AI).**
+
 - **ZAP baseline (traditional DAST): 0 / 5** — see §3.2; the spider never reaches the routes and passive rules cannot judge authorization.
 - **ZAP Automation Framework (traditional DAST, §4.3): 5 / 5** — 6 checkpoint mismatches for #1–#4, and the custom passive rule raises a High alert for #5 on `GET /api/users/me`.
 - **AI (Claude Code):** given the baseline output and `server.js`, Claude explained why the baseline missed A01, mapped each route to STT 1–5, drafted the requestor plan, the passive rule and the fix. Every AI claim was checked by running ZAP against the live app — this also exposed the AI's first plan bug (`${USER_TOKEN}` not expanded in headers, see §4.3). The shared prompt template run and agent comparison are in §4.4.
 
 **5. Research (CORE A*, ≤ 5 years).**
+
 - [P1] **BACScan** (CCS 2025) — black-box BAC detection; unlike older scanners that only check unauthorized *reads*, it also detects unauthorized *modifications* by watching pages that depend on an operation. Matches our #2 and #4 (writes), which a read-only check would miss.
 - [P2] **BolaRay** (CCS 2024) — infers object-level authorization models from relations between database tables to find object accesses with no ownership check, i.e. our #3 (`SELECT * FROM orders WHERE id = ?` with no `user_id` condition).
 - [P3] **Automated black-box testing of mass assignment in REST APIs** (ICSE 2023) — derives tests from the OpenAPI spec, finds read-only fields and tries to overwrite them; exactly #4 (`role`). EShop has no OpenAPI file, which is also why ZAP's spider could not find these routes.
@@ -414,16 +421,17 @@ Scope: items **#1–#5** of `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md` (STT
 
 | STT | Request (identity) | Secure answer | EShop before | After `fix_a01.patch` |
 | --- | --- | --- | --- | --- |
-| 1 | `GET /api/admin/users`, `GET /api/admin/orders` (user token) | 403 | **200** — full user / order lists | 403 ✅ |
-| 2 | `POST /api/products` (no token) | 401 | **200** — product created | 401 ✅ |
-| 3 | `GET /api/orders/1` — admin's order (no token / user token) | 401 / 404 | **200 / 200** — order returned | 401 / 404 ✅ |
-| 4 | `PUT /api/users/me` with `"role":"admin"` (user token) | 400 | **200** — role in DB becomes `admin` | 400 ✅, role stays `user` |
-| 5 | `GET /api/users/me` (user token) | no `password` field | **High alert** — `password` in JSON | no alert ✅ |
-| 3 (data-driven) | `GET /api/orders/1…10` from `a01_bola_orders.csv` (user token) | 404 for others' / missing orders, 200 for own | **4 / 10 mismatches** — orders 1, 3, 4, 6 readable | 0 / 10 ✅, own orders still 200 |
+| 1 | `GET /api/admin/users`, `GET /api/admin/orders` (user token) | 403 | **200** — full user / order lists | 403 |
+| 2 | `POST /api/products` (no token) | 401 | **200** — product created | 401 |
+| 3 | `GET /api/orders/1` — admin's order (no token / user token) | 401 / 404 | **200 / 200** — order returned | 401 / 404 |
+| 4 | `PUT /api/users/me` with `"role":"admin"` (user token) | 400 | **200** — role in DB becomes `admin` | 400, role stays `user` |
+| 5 | `GET /api/users/me` (user token) | no `password` field | **High alert** — `password` in JSON | no alert |
+| 3 (data-driven) | `GET /api/orders/1…10` from `a01_bola_orders.csv` (user token) | 404 for others' / missing orders, 200 for own | **4 / 10 mismatches** — orders 1, 3, 4, 6 readable | 0 / 10, own orders still 200 |
 
 ![ZAP A01 report — before fix](img/a01/02_zap_a01_report.png)
 
 The fix (`scripts/zap/fix_a01.patch`, 51 added/removed lines in `server.js`):
+
 - **#1, #2:** new `requireAdmin` middleware (`req.user.role !== "admin"` → 403) added after `authenticateToken` on all 10 admin/category routes and the 3 product write routes — this is literally SEC-03.
 - **#3:** `GET /api/orders/:id` requires login and queries `WHERE id = ? AND user_id = ?` → another user's order is 404 (does not even reveal that it exists).
 - **#4:** reject any body containing `role` with 400 (SEC-06).
@@ -433,6 +441,7 @@ The fix (`scripts/zap/fix_a01.patch`, 51 added/removed lines in `server.js`):
 *AI fix vs. real fix:* the fix was drafted with Claude and accepted only after the "after" run passed all checkpoints. Reviewer notes: #4 could equally *ignore* `role` instead of rejecting it (both satisfy SEC-06; rejecting makes attacks visible in logs); `requireAdmin` trusts the role inside the JWT, which is only safe because #4 is fixed **and** the JWT secret is moved out of the source (A04, out of A01 scope). #5 does not fix plaintext storage (SEC-01) — that needs hashing (A04).
 
 **7. Failure modes.**
+
 - **Baseline scan = false sense of safety:** 0 alerts for A01 while all 5 issues are exploitable. Unauthenticated DAST without an API spec simply never sees the routes.
 - **Checkpoint plan that tests nothing:** with the unexpanded `${USER_TOKEN}` every request got 403 and STT 1 *passed*. A checkpoint is only valid if a positive control (valid token → 200) passes in the same run.
 - **Expected code too strict/loose:** checkpoints compare status codes only. A server that answers 200 with an empty list, or 403 but still performs the write, would be judged wrongly — #4 is therefore also verified by reading the role back.
@@ -442,27 +451,33 @@ The fix (`scripts/zap/fix_a01.patch`, 51 added/removed lines in `server.js`):
 
 1. **What it is.** The app reacts to error/edge conditions in a way that leaks
    information or leaves state half-done (breaks **Confidentiality** / **Integrity**).
+
 2. **Real-world example.** No dedicated error-handling CVE is chosen here; as an
    illustration, CVE-2023-34362 shows how a verbose error path aids SQLi. The
    generic classes are CWE-209 (error-message disclosure) and CWE-460/754
    (improper error handling).
+
 3. **Manual detection.** Send `search='` and read the 500 body; grep callbacks
    `(err, x) => {` whose next line never uses `err` (14 in `server.js`); read the
    CSV import for a missing `BEGIN/ROLLBACK`.
+
 4. **Tool detection (1 traditional + 1 AI).** *Traditional:* custom rule
    `eshop-sql-error-leak` flags the `err.message` send at `server.js:149`;
    `p/owasp-top-ten` flagged none of A10. *AI:* the prompt template labels the
    error leak *real* and the ignored-`err` callbacks *need-more-info* (can't prove
    a security impact without a reproducer) — a useful, honest split.
+
 5. **Research paper.** H. Zhang et al., "Detecting Exception Handling Bugs in C++
    Programs," **ICSE 2023** (CORE A*) — models exception control-flow to find
    mishandled error paths; the idea transfers to Node callbacks that ignore `err`.
+
 6. **PoC + fix.** #59 reproduced (PoC `SQLi-2`): the raw `SQLITE_ERROR` is returned
    and then rendered via `dangerouslySetInnerHTML` (`Home.jsx:71`). **Fix:**
    `console.error` server-side + a generic client message. #60 (CSV import without
    a transaction) and #61 (ignored `err`) are read-only findings this round: wrap
    the import in `BEGIN/COMMIT/ROLLBACK`; handle `err` before using the result
    (`server.js:391` dereferences `result` before the callback at `:390` checks `err`).
+
 7. **Failure modes.** #62 (`200 {}` for a missing product) is a semantic/API bug,
    not a confirmed A10 vulnerability — listed to show that not every anomaly is a
    finding. See §5.
@@ -503,8 +518,6 @@ Full audit: `docs/audit/A06_A09_SSRF.md` §3.
 6. **PoC.** Not applicable (no sink).
 7. **Failure modes.** "No findings" can mean "no sink" or "the tool could not see the sink"; only a manual check tells them apart.
 
----
-
 ## 5. Failure Modes
 <!-- REQUIRED by T09 brief: ≥ 3 real ways the tool can mislead users -->
 
@@ -520,8 +533,6 @@ Full audit: `docs/audit/A06_A09_SSRF.md` §3.
 | 8 | AI (Claude, ChatGPT, Gemini) | **Confident wording beyond the evidence, and wrong reference codes.** | On the localhost HTTP finding, 4 of 6 runs said it is safe in absolute terms; all 5 runs that gave OWASP codes paired at least one CWE with the wrong OWASP 2025 category | Score AI against reviewed reference labels; look up every OWASP/CWE code on top10.owasp.org |
 | 9 | AI | **Only as good as the input.** | Every AI disagreement was NEED MORE INFO caused by missing code; no run could see the race on the login lockout counter, because the input skipped those lines; a human found it by reading the whole function | Give whole functions, and treat NEED MORE INFO as "go and look", not as "safe" |
 
----
-
 ## 6. Troubleshooting
 
 | Problem | Tool | Cause | Fix |
@@ -530,34 +541,50 @@ Full audit: `docs/audit/A06_A09_SSRF.md` §3.
 | Semgrep JSON shows `"requires login"` instead of the code | Semgrep | Semgrep CE without login hides the matched code | Copy the code from the source (`scripts/ai_triage/build_semgrep_input.py` does this) |
 | `curl` commands fail in the VS Code terminal | Windows terminal | The terminal was Command Prompt, or PowerShell 5.1, where `curl` is an alias of another command | Use `Invoke-RestMethod` in PowerShell, or run the `curl` commands in Git Bash |
 | EShop backend does not start | Node.js | Dependencies not installed | `cd eshop-sut/backend && npm install`, then `node server.js` |
-| (huong) `npm run dev` fails: *"Vite requires Node.js version 20.19+"* / `CustomEvent is not defined` | EShop frontends | Machine default is Node 18 | Run the frontends with Node 22 (`nvm use 22`); the backend still works on 18 |
-| (huong) `Cannot find module …rolldown-binding…` after switching Node | EShop frontends | `node_modules` installed under Node 18 skipped the native binding | `rm -rf node_modules && npm install` again with Node 22 |
-| (huong) ZAP spider error *"status code returned : 404 expected 200"* on the API | ZAP baseline | The backend has no route at `/` | Harmless; target a real endpoint (`-t http://localhost:3000/api/products`) |
-| (huong) Every authenticated requestor call returns 403 | ZAP Automation Framework | `${VAR}` is not expanded inside `headers:` → literal `${USER_TOKEN}` sent | Fill values into a temp copy of the plan (`run_a01.sh`); verify with a positive-control request |
-| (huong) `mapping values are not allowed here` when loading the plan | ZAP Automation Framework | YAML reads `ECMAScript : Graal.js` as a key | Quote it: `engine: "ECMAScript : Graal.js"` |
-
----
+| `npm run dev` fails: *"Vite requires Node.js version 20.19+"* / `CustomEvent is not defined` | EShop frontends | Machine default is Node 18 | Run the frontends with Node 22 (`nvm use 22`); the backend still works on 18 |
+| `Cannot find module …rolldown-binding…` after switching Node | EShop frontends | `node_modules` installed under Node 18 skipped the native binding | `rm -rf node_modules && npm install` again with Node 22 |
+| ZAP spider error *"status code returned : 404 expected 200"* on the API | ZAP baseline | The backend has no route at `/` | Harmless; target a real endpoint (`-t http://localhost:3000/api/products`) |
+| Every authenticated requestor call returns 403 | ZAP Automation Framework | `${VAR}` is not expanded inside `headers:` → literal `${USER_TOKEN}` sent | Fill values into a temp copy of the plan (`run_a01.sh`); verify with a positive-control request |
+| `mapping values are not allowed here` when loading the plan | ZAP Automation Framework | YAML reads `ECMAScript : Graal.js` as a key | Quote it: `engine: "ECMAScript : Graal.js"` |
 
 ## 7. References
 
 [1] OWASP Foundation, "OWASP Top 10:2025," https://top10.owasp.org/2025/ (accessed 23/10/2026).
+
 [2] OWASP Foundation, "OWASP API Security Top 10 2023," https://api-security.owasp.org/ (accessed 23/10/2026).
+
 [3] V. Okun, A. Delaitre, and P. E. Black, "Report on the Static Analysis Tool Exposition (SATE) IV," NIST Special Publication 500-297, 2013, doi: 10.6028/NIST.SP.500-297.
+
 [4] NIST, "National Vulnerability Database," https://nvd.nist.gov/ (CVE entries listed in §7.2; accessed via the NVD API 2.0, 23/10/2026).
+
 [5] Department of Software Engineering, FIT@HCMUS, "Security Testing," lecture slides S11.1, Software Testing CSC13003.
+
 [6] A. Stafeev, T. Recktenwald, G. De Stefano, S. Khodayari, and G. Pellegrino, "YuraScanner: Leveraging LLMs for Task-driven Web App Scanning," in *Proc. NDSS*, 2025, doi: 10.14722/ndss.2025.240388.
+
 [7] Y. Li *et al.*, "Go Static: Contextualized Logging Statement Generation," in *Proc. ACM Int. Conf. Foundations of Software Engineering (FSE)*, 2024.
+
 [8] M. Wessels, S. Koch, G. Pellegrino, and M. Johns, "SSRF vs. Developers: A Study of SSRF-Defenses in PHP Applications," in *Proc. 33rd USENIX Security Symposium*, 2024.
+
 [9] Y. Ji, T. Dai, Z. Zhou, Y. Tang, and J. He, "Artemis: Toward Accurate Detection of Server-Side Request Forgeries through LLM-Assisted Inter-Procedural Path-Sensitive Taint Analysis," in *Proc. ACM OOPSLA*, 2025, doi: 10.1145/3720488.
+
 [10] A. M. Azahari and D. Balzarotti, "An Automated Approach to Reveal Missing Logs Around Sensitive Operations," *ACM Digital Threats: Research and Practice*, 2026, doi: 10.1145/3812653. (Background; journal not ranked by CORE.)
+
 [11] G. Pellegrino and D. Balzarotti, "Toward Black-Box Detection of Logic Flaws in Web Applications," in *Proc. NDSS*, 2014. (Background; older than five years.)
+
 [12] F. Sun, L. Xu, and Z. Su, "Detecting Logic Vulnerabilities in E-Commerce Applications," in *Proc. NDSS*, 2014. (Background; older than five years.)
+
 [13] ICORE, "CORE Conference Portal," https://portal.core.edu.au/conf-ranks/ (CORE2023 ranks; accessed 23/10/2026).
+
 [14] Trail of Bits, "skills" (Claude Code plugins), https://github.com/trailofbits/skills, license CC-BY-SA-4.0; plugin `vulnerability-triage-brocards` 0.1.3, which adapts W. Woodruff, "Brocards for vulnerability triage," 2026.
+
 [15] T. T. B. Hạnh, "EShop SUT," https://github.com/ttbhanh/eshop-sut, commit `85af3ba`.
+
 [16] Semgrep, "Semgrep documentation," https://semgrep.dev/docs/ (incl. "Testing rules," https://semgrep.dev/docs/writing-rules/testing-rules; accessed 23/10/2026).
+
 [17] ZAP, "Baseline scan," https://www.zaproxy.org/docs/docker/baseline-scan/ (accessed 23/10/2026).
+
 [18] ZAP, "Automation Framework," https://www.zaproxy.org/docs/desktop/addons/automation-framework/ (accessed 23/10/2026).
+
 Papers cited as [P1] to [P5] in §4.5.1 to §4.5.3 are listed in §7.1.
 
 ### 7.1 Research papers (step 5 of the audit frame)
@@ -574,13 +601,22 @@ Papers cited as [P1] to [P5] in §4.5.1 to §4.5.3 are listed in §7.1.
 | A01 | [P2] BolaRay (Y. Huang *et al.*) | CCS 2024 | A\* |
 | A01 | [P3] Mass assignment in REST APIs (D. Corradini *et al.*) | ICSE 2023 | A\* |
 
-Ranks were read from the ICORE portal [13] on 23/10/2026. Full citations of [P1] to [P5]:
+Ranks were read from the ICORE portal [13] on 23/10/2026. Full citations:
+
+A06, A09, SSRF (Ngọc):
+
+- [6] A. Stafeev, T. Recktenwald, G. De Stefano, S. Khodayari, and G. Pellegrino, "YuraScanner: Leveraging LLMs for Task-driven Web App Scanning," in *Proc. NDSS*, 2025, doi: 10.14722/ndss.2025.240388. **NDSS: CORE A\*** (A06, partial match: reaches business flows, tests for XSS)
+- [7] Y. Li *et al.*, "Go Static: Contextualized Logging Statement Generation," in *Proc. ACM Int. Conf. Foundations of Software Engineering (FSE)*, 2024. **FSE: CORE A\*** (A09, logging in general)
+- [8] M. Wessels, S. Koch, G. Pellegrino, and M. Johns, "SSRF vs. Developers: A Study of SSRF-Defenses in PHP Applications," in *Proc. 33rd USENIX Security Symposium*, 2024. **USENIX Security: CORE A\*** (SSRF)
+- [9] Y. Ji, T. Dai, Z. Zhou, Y. Tang, and J. He, "Artemis: Toward Accurate Detection of Server-Side Request Forgeries through LLM-Assisted Inter-Procedural Path-Sensitive Taint Analysis," in *Proc. ACM OOPSLA*, 2025, doi: 10.1145/3720488. **OOPSLA: CORE A** (SSRF, LLM-assisted)
 
 A05 / A10 (An):
+
 - [P4] H. Su et al., "Splendor: Static detection of stored XSS in modern web applications," in *Proc. 32nd ACM SIGSOFT Int. Symp. Software Testing and Analysis (ISSTA)*, 2023, doi: 10.1145/3597926.3598116. — **ISSTA: CORE A, CCF A** (A05/XSS)
 - [P5] H. Zhang et al., "Detecting exception handling bugs in C++ programs," in *Proc. IEEE/ACM 45th Int. Conf. Software Engineering (ICSE)*, 2023, doi: 10.1109/ICSE48619.2023.00133. — **ICSE: CORE A\*, CCF A** (A10, applied to Node callback error handling)
 
-A01 (huong):
+A01 (Hương):
+
 - [P1] F. Liu, Y. Zhang, E. Li, W. Meng, Y. Shi, Q. Wang, C. Wang, Z. Lin, and M. Yang, "BACScan: Automatic black-box detection of broken-access-control vulnerabilities in web applications," in *Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS '25)*, Taipei, Taiwan, 2025, pp. 1320–1333, doi: 10.1145/3719027.3744825. — **CCS: CORE A\*, CCF A**
 - [P2] Y. Huang, C. Shi, J. Lu, H. Li, H. Meng, and L. Li, "Detecting broken object-level authorization vulnerabilities in database-backed applications," in *Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS '24)*, 2024, pp. 2934–2948, doi: 10.1145/3658644.3690227. — **CCS: CORE A\*, CCF A**
 - [P3] D. Corradini, M. Pasqua, and M. Ceccato, "Automated black-box testing of mass assignment vulnerabilities in RESTful APIs," in *Proc. IEEE/ACM 45th Int. Conf. Software Engineering (ICSE)*, 2023. Preprint: arXiv:2301.01261. — **ICSE: CORE A\*, CCF A**
@@ -599,16 +635,17 @@ A01 (huong):
 
 Publication dates and CWE IDs were checked through the NVD API on 23/10/2026.
 
-
----
-
 ## Appendix A: AI Disclosure
 
-| AI tool | Used for | How the output was checked |
-| --- | --- | --- |
-| Claude Code (Anthropic), `claude-opus-5-5`, Claude Max | Drafting this guide's sections owned by Ngọc, the audit document, the activity worksheet and the prompt template; running Semgrep and helper scripts; drafting reference labels; triage experiments (Prompt A, Prompt D) | Every file:line was opened in the EShop source; CVEs were checked through the NVD API; paper venues and ranks on the publisher pages and the ICORE portal; reference labels were reviewed one by one by a team member; the timing claim for one finding was measured instead of assumed (`scripts/ai_triage/timing_signal_bench.js`) |
-| Trail of Bits skill `vulnerability-triage-brocards` (in Claude Code) | One triage run, used as a comparison method | Scored against the reviewed reference labels; the plugin was read before installation |
-| ChatGPT (Plus and Free), Gemini (3.1 Pro Plus and 4 Argon Pro) | Triage runs with the same prompt, for comparison only | Scored against the reference labels; OWASP/CWE codes checked on top10.owasp.org |
+Every member used AI. Each row says who used it, for what, and how the output was checked.
+
+| Member | AI tool | Used for | How the output was checked |
+| --- | --- | --- | --- |
+| Trần Thanh An | Claude Code (Anthropic) | Running EShop locally; running Semgrep and the manual grep checks; writing and running the data-driven PoC (SQLi + stored XSS) and the 3 custom Semgrep rules; drafting §4.5.1 and §4.5.3; finding CVEs and papers; two subagents to review the PoC | Re-ran the PoC (5/5 PASS) and the custom rules (20 findings, 0 parse errors); tested the real fix by hand (payloads return 0 rows, a normal keyword returns 1); every file:line was opened in `eshop-sut/` (this caught a wrong line number for #26); a loose grep (10/14 matches) was fixed by hand |
+| Hồ Thùy Hương | Claude Code (Anthropic), `claude-opus-5-5` | Running EShop locally (Node version errors); explaining why the ZAP baseline missed A01; mapping each route to #1 to #5; drafting the ZAP Automation Framework plan (checkpoints, data-driven BOLA job), the passive rule and the A01 fix | Every claim was checked by running ZAP against the live app, which exposed the AI's first plan bug (`${USER_TOKEN}` not expanded, §6); ZAP alerts re-checked with `curl -I`; route positions opened in `server.js`; the fix was accepted only after the "after" run passed all checkpoints |
+| Nguyễn Thị Ánh Ngọc | Claude Code (Anthropic), `claude-opus-5-5` | Drafting the sections listed for Ngọc in Appendix B, the audit document, the activity worksheet and the prompt template; running Semgrep and helper scripts; drafting reference labels; triage experiments (Prompt A, Prompt D); building the slide deck | Every file:line was opened in the EShop source; CVEs were checked through the NVD API; paper venues and ranks on the publisher pages and the ICORE portal; reference labels were reviewed one by one by a team member; the timing claim for one finding was measured instead of assumed (`scripts/ai_triage/timing_signal_bench.js`) |
+| Nguyễn Thị Ánh Ngọc | Trail of Bits skill `vulnerability-triage-brocards` (in Claude Code) | One triage run, used as a comparison method | Scored against the reviewed reference labels; the plugin was read before installation |
+| Nguyễn Thị Ánh Ngọc | ChatGPT (Plus and Free), Gemini (3.1 Pro Plus and 4 Argon Pro) | Triage runs with the same prompt, for comparison only | Scored against the reference labels; OWASP/CWE codes checked on top10.owasp.org |
 
 The AI did not decide labels, scope or tool choices; team members did. Full declaration: `admin/seminar/Lan2/AI_Usage_Declaration.md`.
 
@@ -616,7 +653,7 @@ The AI did not decide labels, scope or tool choices; team members did. Full decl
 
 | Section | Written by |
 | --- | --- |
-| §1, §2.4, §3.3, §4.4, §4.5.4 to §4.5.6, §5 rows 3–9, §6 (first rows), §7, Appendices, merging all sections | Nguyễn Thị Ánh Ngọc (with Claude, see Appendix A) |
+| §1, §2.4, §3.3, §4.4, §4.5.4 to §4.5.6, §5 rows 3–9, §6 (first rows), §7, Appendices, merging all sections | Nguyễn Thị Ánh Ngọc |
 | §2.2, §3.1, §4.2, §4.5.1, §4.5.3, §5 rows 1–2, §4.1 (Semgrep/PoC rows) | Trần Thanh An |
 | §2.1, §2.3, §3.2, §4.3, §4.5.2, §6 (ZAP and frontend rows), §4.1 (ZAP rows) | Hồ Thùy Hương |
 
