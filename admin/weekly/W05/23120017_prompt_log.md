@@ -38,4 +38,22 @@ Hoàn thành mục 1 và giải thích chi tiết. Cho các subagent đánh giá
 - **Slide** EN+VI: slide 6, 9, 11.
 - **CVE/paper có kiểm chứng:** CVE-2023-34362 (MOVEit SQLi), CVE-2024-4439 (WordPress stored XSS); Splendor (ISSTA 2023, CORE A), Detecting Exception Handling Bugs (ICSE 2023, CORE A*). Xác minh venue + tác giả qua tìm kiếm trước khi trích.
 - **W05 note** `23120017.md` + prompt log này.
-- Chưa tạo commit (để SV tự commit); đề xuất kế hoạch nhánh/commit. Spawn subagent phản biện lại toàn bộ.
+- Chưa tạo commit (để SV tự commit); đề xuất kế hoạch nhánh/commit. Spawn 3 subagent phản biện lại toàn bộ.
+
+## Prompt 4 — review, sửa, commit
+
+```text
+đầu tiền commit phần hiện tại trước, tôi chọn cách B, chia nhỏ commit chi tiết
+```
+
+**Claude:** Tổng hợp 3 subagent review. Sửa lỗi thật: 2 danh sách tác giả paper bị cắt → "et al."; mở rộng rule lộ lỗi (6 → **20 finding**, bắt đủ 15 chỗ `err.message`); footnote "0 trong phạm vi" (p/owasp vẫn báo 3 finding ngoài phạm vi); `server.js:390`→`:391`. Chạy lại: PoC 5/5, rule 20 finding. Commit 5 commit nhỏ trên `an/poc` (`[semgrep]×2`, `[report]`, `[slides]`, `[admin]`).
+
+## Prompt 5 — gỡ co-author claude + chụp ảnh XSS
+
+```text
+tại sao các commit của tôi lại dính claude vào, giờ có thể xóa được không
+(chọn: dựng branch sạch chỉ việc của An)
+tự chạy chụp XSS cho tôi; file package-lock.json ở đâu ra
+```
+
+**Claude:** Giải thích badge "claude" đến từ dòng `Co-Authored-By` mình thêm; SV vẫn là tác giả duy nhất. Dựng lại `an/poc` sạch: 8 commit của An trên `main`, bỏ co-author + bỏ merge nhầm `huong/zap`, force-push (có backup local). Từ nay không thêm co-author (đã lưu memory). `package-lock.json` là stub rỗng do chạy nhầm `npm` ở thư mục gốc → đã xóa. **Chụp ảnh XSS tự động** bằng Puppeteer + Chrome: đăng ký tên = payload `<img onerror>`, đăng nhập qua UI thật, payload chạy trong header → `alert()` nổ (bắt được text) + banner đỏ hiện **JWT phiên bị đánh cắp** từ `localStorage`. Ảnh: `23120017/03_xss_stored_alert.png`, log: `03_xss_evidence.txt`.
