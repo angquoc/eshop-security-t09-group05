@@ -24,8 +24,10 @@ EShop findings (group list `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md`, item
 | 40 | Wrong percent formula | Lines 399–401 and 419–421: `total_amount * (1 - coupon.discount_value)`; `SAVE10` is stored as `10` (`database.js:107`), so a 500,000 order gets a discount of −4,500,000 and pays 5,000,000 | FR-09: `total × discount_value / 100` |
 | 41 | Coupon works without login; usage limit checked on a client-sent `user_id` | Line 363 has no `authenticateToken`; line 386 checks usage only `if (user_id)` | FR-09 C4 (logged in), C5 (usage limit) |
 | 42 | Coupon usage recorded by a separate client request | Line 444 `/api/coupon-usage`; the client calls it after checkout (`Checkout.jsx:54–58`); skip the call and no usage is recorded | FR-09 C5 |
-| 43 | An admin can delete their own account | Lines 504–507 delete by id with no check against the caller | Business rule (no self-delete) |
-| 44 | A user can cancel an order that is being shipped | Line 329 only blocks `delivered` and `canceled`; the comment on line 328 states the intended rule | FR-10: cancel only when `pending` or `confirmed` |
+| 43 | An admin can delete their own account | Lines 504–507 delete by id with no check against the caller. **Wider than A06:** No route checks the role (`/api/admin/*` uses only `authenticateToken`, group list #1 BFLA), so any logged-in user can call this route; with #4 (role set from `PUT /api/users/me`, lines 119–126) a user can also make themselves admin. Those parts are A01, see below | Business rule (no self-delete) |
+| 44 | A user can cancel an order that is being shipped | Line 329 only blocks `delivered` and `canceled`; the comment on line 328 states the intended rule. Ownership is checked (line 323 `WHERE id = ? AND user_id = ?`), so this is a pure state-machine flaw | FR-10: cancel only when `pending` or `confirmed` |
+
+**Scope boundary with A01 (Broken Access Control):** This section covers business rules only. Access-control flaws on the same routes are A01 and belong to Hương's part of the report: #1 BFLA (admin routes check only the token, not the role; `server.js:100–110`), #3 BOLA (`GET /api/orders/:id` has no login and no owner filter; lines 344–348), #4 BOPLA (`role` taken from the request body in `PUT /api/users/me`; lines 119–126). They are not counted as A06 here.
 
 ### 1.2 Real-world example (CVE, last 5 years)
 
@@ -83,7 +85,7 @@ Not run yet: #42 (usage never recorded if the client skips `/api/coupon-usage`),
 - #38: Compute the total on the server from the cart and product prices; ignore `total_amount` from the client.
 - #39, #40: Use `>=` and `total * discount_value / 100`; reject non-positive totals.
 - #41, #42: Add `authenticateToken` to `/api/apply-coupon`, use `req.user.id` instead of `user_id`, and record coupon usage inside checkout in the same transaction that creates the order.
-- #43: Refuse `DELETE /api/admin/users/:id` when `id` equals `req.user.id`.
+- #43: Refuse `DELETE /api/admin/users/:id` when `id` equals `req.user.id`. This alone is not enough: The A01 fixes (a role check on every `/api/admin/*` route for #1, and ignoring `role` in `PUT /api/users/me` for #4) are needed first.
 - #44: Allow cancel only when `status` is `pending` or `confirmed`.
 
 ### 1.7 Failure modes

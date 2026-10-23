@@ -24,8 +24,10 @@ Các lỗi trên EShop (bảng nhóm `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom
 | 40 | Công thức giảm giá phần trăm sai | Dòng 399–401 và 419–421: `total_amount * (1 - coupon.discount_value)`; `SAVE10` lưu giá trị `10` (`database.js:107`), nên đơn 500.000 được "giảm" −4.500.000 và phải trả 5.000.000 | FR-09: `total × discount_value / 100` |
 | 41 | Coupon dùng được khi chưa đăng nhập; giới hạn lượt dùng kiểm theo `user_id` do client gửi | Dòng 363 không có `authenticateToken`; dòng 386 chỉ kiểm lượt dùng `if (user_id)` | FR-09 C4 (đã đăng nhập), C5 (giới hạn lượt) |
 | 42 | Lượt dùng coupon được ghi bằng một request riêng của client | Dòng 444 `/api/coupon-usage`; client gọi nó sau checkout (`Checkout.jsx:54–58`); bỏ qua request này là không có lượt nào được ghi | FR-09 C5 |
-| 43 | Admin tự xóa được tài khoản của chính mình | Dòng 504–507 xóa theo id, không kiểm id có phải người gọi không | Quy tắc nghiệp vụ (không tự xóa mình) |
-| 44 | Người dùng hủy được đơn đang giao | Dòng 329 chỉ chặn `delivered` và `canceled`; comment ở dòng 328 ghi đúng quy tắc mong muốn | FR-10: Chỉ hủy khi `pending` hoặc `confirmed` |
+| 43 | Admin tự xóa được tài khoản của chính mình | Dòng 504–507 xóa theo id, không kiểm id có phải người gọi không. **Rộng hơn A06:** Không route nào kiểm vai trò (`/api/admin/*` chỉ dùng `authenticateToken`, mục #1 BFLA trong bảng nhóm), nên người dùng đã đăng nhập nào cũng gọi được route này; cộng với #4 (`role` lấy từ `PUT /api/users/me`, dòng 119–126), người dùng thường còn tự nâng mình lên admin được. Các phần đó thuộc A01, xem ghi chú bên dưới | Quy tắc nghiệp vụ (không tự xóa mình) |
+| 44 | Người dùng hủy được đơn đang giao | Dòng 329 chỉ chặn `delivered` và `canceled`; comment ở dòng 328 ghi đúng quy tắc mong muốn. Có kiểm chủ sở hữu (dòng 323 `WHERE id = ? AND user_id = ?`), nên đây thuần là lỗi luật chuyển trạng thái | FR-10: Chỉ hủy khi `pending` hoặc `confirmed` |
+
+**Ranh giới với A01 (Broken Access Control):** Mục này chỉ xét quy tắc nghiệp vụ. Các lỗi kiểm soát truy cập trên cùng các route thuộc A01 và nằm trong phần của Hương: #1 BFLA (route admin chỉ kiểm token, không kiểm vai trò; `server.js:100–110`), #3 BOLA (`GET /api/orders/:id` không cần đăng nhập, không lọc chủ sở hữu; dòng 344–348), #4 BOPLA (`role` lấy từ body trong `PUT /api/users/me`; dòng 119–126). Các lỗi này không tính là A06 ở đây.
 
 ### 1.2 Ví dụ thực tế (CVE, trong 5 năm)
 
@@ -83,7 +85,7 @@ Chưa chạy: #42 (không lượt nào được ghi nếu client bỏ qua `/api/
 - #38: Server tự tính tổng tiền từ giỏ hàng và giá sản phẩm; bỏ qua `total_amount` từ client.
 - #39, #40: Dùng `>=` và `total * discount_value / 100`; từ chối tổng tiền không dương.
 - #41, #42: Thêm `authenticateToken` cho `/api/apply-coupon`, dùng `req.user.id` thay cho `user_id`, và ghi lượt dùng coupon ngay trong checkout, cùng transaction tạo đơn.
-- #43: Từ chối `DELETE /api/admin/users/:id` khi `id` bằng `req.user.id`.
+- #43: Từ chối `DELETE /api/admin/users/:id` khi `id` bằng `req.user.id`. Chỉ vậy là chưa đủ: Cần sửa phần A01 trước (kiểm vai trò ở mọi route `/api/admin/*` cho #1, và bỏ qua `role` trong `PUT /api/users/me` cho #4).
 - #44: Chỉ cho hủy khi `status` là `pending` hoặc `confirmed`.
 
 ### 1.7 Failure modes
