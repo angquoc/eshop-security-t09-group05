@@ -3,7 +3,8 @@
 **Team:** Group05 (T09 Security Testing). **Owner:** Nguyễn Thị Ánh Ngọc (23120061).
 **System under test:** EShop, commit `85af3ba` (https://github.com/ttbhanh/eshop-sut). All line numbers refer to this commit and were checked in the source on 23/10/2026.
 **Frame:** The 7-step frame in `admin/Phan_cong.md`: (1) What it is, (2) Real-world CVE (last 5 years), (3) Manual detection, (4) Tool detection (traditional + AI), (5) Research paper (CORE/CCF rank ≥ B, last 5 years), (6) PoC on EShop and fix, (7) Failure modes.
-**Status:** Draft 0.1. Steps 1–5 and 7 are complete; step 6 (running PoC) is pending because EShop is not running on this machine yet.
+**Status:** Draft 0.2 (23/10/2026). Steps 1–5 and 7 complete. Step 6: A06 PoC run for #38–#41; A09 partly observed; #42–#44 not run yet.
+**Vietnamese version:** `docs/audit/A06_A09_SSRF_vi.md` (same content; this English version feeds the User_Guide).
 
 ---
 
@@ -55,21 +56,28 @@ EShop findings (group list `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md`, item
 
 ### 1.6 PoC on EShop and fix
 
-**Status: Not run yet.** The requests below are derived from the code and will be run against a local EShop instance. Expected results follow from the lines cited.
+**Status: Run by Ngọc on 23/10/2026 (~13:54) against a local EShop backend** (`node server.js`, fresh seed), from a PowerShell terminal in VS Code. Every result matched the expectation derived from the code. Screenshots: `admin/weekly/W05/23120061/01_…04_poc_a06_*.png`.
 
-```bash
-# #40 + #41: Percent coupon, no login, no user_id. Expected: discount_amount = -4500000, final_amount = 5000000
-curl -s -X POST http://localhost:3000/api/apply-coupon -H "Content-Type: application/json" \
-     -d '{"code":"SAVE10","total_amount":500000}'
+| # | Request | Expected (from code) | Observed |
+| --- | --- | --- | --- |
+| 40, 41 | `POST /api/apply-coupon` with `{"code":"SAVE10","total_amount":500000}`, no login, no `user_id` | Accepted; `discount_amount` −4,500,000; `final_amount` 5,000,000 | `success: True`, `discount_amount: -4500000`, `final_amount: 5000000` (screenshot 01) |
+| 39 | Same, with `total_amount` 300000 (= the minimum) | Rejected, although FR-09 allows `>=` | `HTTP 400`, "Đơn hàng chưa đủ giá trị tối thiểu 300.000 ₫ để áp dụng mã này" (screenshot 02) |
+| 38 | Log in as the demo user, then `POST /api/checkout` with `{"total_amount":1,"shipping_address":"test"}` | Order accepted with the client's total | `Checkout successful`, `orderId: 1` (screenshot 03) |
+| 38 | `GET /api/orders/my-orders` | Stored total is 1 | Order 1: `total_amount 1`, `status pending` (screenshot 04) |
 
-# #39: Total exactly at the minimum (SAVE10 min = 300000). Expected: HTTP 400 although FR-09 allows it
-curl -s -X POST http://localhost:3000/api/apply-coupon -H "Content-Type: application/json" \
-     -d '{"code":"SAVE10","total_amount":300000}'
+PowerShell commands used (any folder; the server must be running):
 
-# #38: Checkout with a total chosen by the client (needs a user token from /api/login). Expected: order stored with total 1
-curl -s -X POST http://localhost:3000/api/checkout -H "Content-Type: application/json" \
-     -H "Authorization: Bearer <TOKEN>" -d '{"total_amount":1,"shipping_address":"test"}'
+```powershell
+$base = "http://localhost:3000"
+Invoke-RestMethod -Method Post -Uri "$base/api/apply-coupon" -ContentType "application/json" -Body '{"code":"SAVE10","total_amount":500000}'
+try { Invoke-RestMethod -Method Post -Uri "$base/api/apply-coupon" -ContentType "application/json" -Body '{"code":"SAVE10","total_amount":300000}' } catch { "HTTP " + $_.Exception.Response.StatusCode.value__; $_.ErrorDetails.Message }
+$login = Invoke-RestMethod -Method Post -Uri "$base/api/login" -ContentType "application/json" -Body '{"email":"test@eshop.com","password":"Test1234!"}'   # public demo account, database.js:93
+$h = @{ Authorization = "Bearer $($login.token)" }
+Invoke-RestMethod -Method Post -Uri "$base/api/checkout" -ContentType "application/json" -Headers $h -Body '{"total_amount":1,"shipping_address":"test"}'
+Invoke-RestMethod -Uri "$base/api/orders/my-orders" -Headers $h | Format-Table id, total_amount, status, shipping_address
 ```
+
+Not run yet: #42 (usage never recorded if the client skips `/api/coupon-usage`), #43 (admin self-delete), #44 (cancel while shipping).
 
 **Fix direction (to compare with an AI fix from Prompt C later):**
 - #38: Compute the total on the server from the cart and product prices; ignore `total_amount` from the client.
@@ -121,7 +129,8 @@ EShop (group list #58): The backend logs only operational messages: server start
 ### 2.6 PoC on EShop
 
 - **Static evidence (done):** The grep in 2.3 shows no logging call in any authentication or admin handler.
-- **Dynamic check (pending, needs EShop running):** Send a wrong password to `/api/login` and confirm that the server prints nothing.
+- **Dynamic observation (23/10/2026):** During the A06 PoC run (coupon requests, a successful login and a checkout), the server printed nothing beyond its three start-up lines ("Database initialized and seeded", "Server is running", "Connected to database"). No request, login or order was logged.
+- **Not run yet:** A failed login specifically. The code shows the same result is expected: The failed-login branch (`server.js:53–63`) has no logging call.
 
 ### 2.7 Failure modes
 
