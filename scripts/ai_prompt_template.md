@@ -1,6 +1,6 @@
 # AI Prompt Template: Security Finding Triage (Group05, T09)
 
-**Status:** Draft 0.3 (2026-10-23). Prompt A tested on 13 real Semgrep findings with 6 agent/plan combinations, scored against human-reviewed reference labels (sections 6–8). Prompts B, C, D not run yet.
+**Status:** Draft 0.4 (2026-10-23). Prompt A tested on 13 real Semgrep findings with 6 agent/plan combinations, scored against human-reviewed reference labels (sections 6–8). Prompt D run once on the coupon requirement FR-09. Prompts B and C not run yet.
 **Owner:** Ngọc. **Used by:** Whole team, each on their own findings.
 **Main AI:** Claude (Anthropic). **Comparison agents:** ChatGPT (OpenAI), Gemini (Google).
 
@@ -126,7 +126,7 @@ Then fill the comparison:
 
 | Finding | AI fix | Real fix | Same root cause fixed? | Side effects | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| Not run yet (waits for the SQLi / XSS PoC) | | | | | |
+| SQLi and XSS (A05) | See `scripts/poc_fix_comparison.md` §3 (An) | See the same file | Compared there | Compared there | AI right idea, but tends to miss the error leak (details in that file) |
 
 ---
 
@@ -150,7 +150,7 @@ Here is the code that implements it:
 Use only the requirement and code above. If something depends on code not shown, say so.
 ```
 
-**Status:** Not run yet. Planned: Ngọc, on A06 findings #38–#44 in `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md`, compared with our manual review.
+**Status:** Run once on 23/10/2026 (Claude, ~40 s) with FR-09 and `backend/server.js` lines 362–454: It reported the four coupon flaws in the group list (#39–#42) with no wrong claims; it did not see the checkout handler, so it could not find #38. Raw answer and comparison: `scripts/ai_triage/promptD_fr09_claude_output.md`.
 
 ---
 
@@ -166,6 +166,7 @@ Scoring uses the reference labels in `scripts/ai_triage/reference_labels.md` (NI
 | 4 | 23/10/2026 | Ngọc | A | ChatGPT (web) | Model name not shown, reasoning on, Free | `promptA_chatgpt-free_reasoning_output.md` | 10/11 | F3: NMI (same) |
 | 5 | 23/10/2026 | Ngọc | A | Gemini (web) | Gemini 3.1 Pro, High, Plus (student plan) | `promptA_gemini-3.1-pro_plus_output.md` | 10/11 | F3: NMI (same) |
 | 6 | 23/10/2026 | Ngọc | A | Gemini (web) | Gemini 4 Argon, High, Pro (paid) | `promptA_gemini-4-argon_pro_output.md` | 10/11 | F3: NMI (same) |
+| 7 | 23/10/2026 13:00 | Ngọc | D (FR-09 coupon) | Claude, Claude Code subagent (fresh context, no tools) | `claude-opus-5-5`, Claude Max (paid), effort High | `promptD_fr09_claude_output.md` | 4/4 coupon flaws (#39–#42), no wrong claims | Did not see checkout, so #38 not found |
 
 All files are in `scripts/ai_triage/`. Runs 1 and 3–6 received the exact same text (`promptA_sent_verbatim.txt`). Shared chat links for runs 3–6 are in each output file.
 
