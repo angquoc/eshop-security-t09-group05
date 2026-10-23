@@ -1,0 +1,173 @@
+--- a/backend/server.js
++++ b/backend/server.js
+@@ -49,7 +49,8 @@
+         [user.id],
+       );
+       const token = jwt.sign({ id: user.id, role: user.role }, SECRET_KEY);
+-      res.json({ message: "Login successful", token, user });
++      const { password: _omit, ...safeUser } = user;
++    res.json({ message: "Login successful", token, user: safeUser });
+     } else {
+       const newAttempts = user.login_attempts + 2;
+       let lockedUntil = null;
+@@ -109,22 +110,28 @@
+   });
+ };
+ 
++// [A01 fix] Only admins may call admin-level functions (BFLA).
++const requireAdmin = (req, res, next) => {
++  if (req.user.role !== "admin") return res.status(403).json({ error: "Admin only" });
++  next();
++};
++
+ app.get("/api/users/me", authenticateToken, (req, res) => {
+-  db.get("SELECT * FROM users WHERE id = ?", [req.user.id], (err, user) => {
++  db.get(
++    "SELECT id, name, email, role, shipping_address, phone FROM users WHERE id = ?",
++    [req.user.id],
++    (err, user) => {
+     res.json(user);
+   });
+ });
+ 
+ app.put("/api/users/me", authenticateToken, (req, res) => {
+-  const { name, shipping_address, phone, role } = req.body;
++  if ("role" in req.body) return res.status(400).json({ error: "role cannot be changed" });
++  const { name, shipping_address, phone } = req.body;
+ 
+   let query = "UPDATE users SET name = ?, shipping_address = ?, phone = ?";
+   let params = [name, shipping_address, phone];
+ 
+-  if (role) {
+-    query += ", role = ?";
+-    params.push(role);
+-  }
+   query += " WHERE id = ?";
+   params.push(req.user.id);
+ 
+@@ -164,7 +171,7 @@
+   });
+ });
+ 
+-app.post("/api/products", (req, res) => {
++app.post("/api/products", authenticateToken, requireAdmin, (req, res) => {
+   const { name, price, description, imageUrl, category_id } = req.body;
+   db.run(
+     "INSERT INTO products (name, price, description, imageUrl, category_id) VALUES (?, ?, ?, ?, ?)",
+@@ -176,7 +183,7 @@
+   );
+ });
+ 
+-app.put("/api/products/:id", (req, res) => {
++app.put("/api/products/:id", authenticateToken, requireAdmin, (req, res) => {
+   const { name, price, description, imageUrl, category_id } = req.body;
+   db.run(
+     "UPDATE products SET name = ?, price = ?, description = ?, imageUrl = ?, category_id = ? WHERE id = ?",
+@@ -188,7 +195,7 @@
+   );
+ });
+ 
+-app.delete("/api/products/:id", (req, res) => {
++app.delete("/api/products/:id", authenticateToken, requireAdmin, (req, res) => {
+   db.run("DELETE FROM products WHERE id = ?", [req.params.id], function (err) {
+     if (err) return res.status(500).json({ error: err.message });
+     res.json({ message: "Product deleted" });
+@@ -196,7 +203,7 @@
+ });
+ 
+ // Import products from CSV (parsed on frontend, sent as JSON array)
+-app.post("/api/admin/import-products", authenticateToken, (req, res) => {
++app.post("/api/admin/import-products", authenticateToken, requireAdmin, (req, res) => {
+   const { products: rows } = req.body;
+ 
+   if (!rows || !Array.isArray(rows) || rows.length === 0) {
+@@ -246,7 +253,7 @@
+   });
+ });
+ 
+-app.post("/api/categories", authenticateToken, (req, res) => {
++app.post("/api/categories", authenticateToken, requireAdmin, (req, res) => {
+   const { name } = req.body;
+   db.run("INSERT INTO categories (name) VALUES (?)", [name], function (err) {
+     if (err) return res.status(500).json({ error: err.message });
+@@ -254,7 +261,7 @@
+   });
+ });
+ 
+-app.put("/api/categories/:id", authenticateToken, (req, res) => {
++app.put("/api/categories/:id", authenticateToken, requireAdmin, (req, res) => {
+   const { name } = req.body;
+   db.run(
+     "UPDATE categories SET name = ? WHERE id = ?",
+@@ -266,7 +273,7 @@
+   );
+ });
+ 
+-app.delete("/api/categories/:id", authenticateToken, (req, res) => {
++app.delete("/api/categories/:id", authenticateToken, requireAdmin, (req, res) => {
+   db.run(
+     "DELETE FROM categories WHERE id = ?",
+     [req.params.id],
+@@ -341,8 +348,8 @@
+   );
+ });
+ 
+-app.get("/api/orders/:id", (req, res) => {
+-  db.get("SELECT * FROM orders WHERE id = ?", [req.params.id], (err, order) => {
++app.get("/api/orders/:id", authenticateToken, (req, res) => {
++  db.get("SELECT * FROM orders WHERE id = ? AND user_id = ?", [req.params.id, req.user.id], (err, order) => {
+     if (!order) return res.status(404).json({ error: "Order not found" });
+     res.json(order);
+   });
+@@ -454,7 +461,7 @@
+ });
+ 
+ // ADMIN: CRUD Coupons
+-app.post("/api/admin/coupons", authenticateToken, (req, res) => {
++app.post("/api/admin/coupons", authenticateToken, requireAdmin, (req, res) => {
+   const {
+     code,
+     type,
+@@ -480,7 +487,7 @@
+   );
+ });
+ 
+-app.delete("/api/admin/coupons/:id", authenticateToken, (req, res) => {
++app.delete("/api/admin/coupons/:id", authenticateToken, requireAdmin, (req, res) => {
+   db.run("DELETE FROM coupons WHERE id = ?", [req.params.id], function (err) {
+     if (err) return res.status(500).json({ error: err.message });
+     res.json({ message: "Coupon deleted" });
+@@ -491,7 +498,7 @@
+ // ADMIN APIS
+ // ==========================================
+ 
+-app.get("/api/admin/users", authenticateToken, (req, res) => {
++app.get("/api/admin/users", authenticateToken, requireAdmin, (req, res) => {
+   db.all(
+     "SELECT id, name, email, role, login_attempts, locked_until, shipping_address FROM users",
+     [],
+@@ -501,13 +508,13 @@
+   );
+ });
+ 
+-app.delete("/api/admin/users/:id", authenticateToken, (req, res) => {
++app.delete("/api/admin/users/:id", authenticateToken, requireAdmin, (req, res) => {
+   db.run("DELETE FROM users WHERE id = ?", [req.params.id], function (err) {
+     res.json({ message: "User deleted" });
+   });
+ });
+ 
+-app.get("/api/admin/orders", authenticateToken, (req, res) => {
++app.get("/api/admin/orders", authenticateToken, requireAdmin, (req, res) => {
+   db.all(
+     `
+         SELECT orders.*, users.name as user_name 
+@@ -522,7 +529,7 @@
+   );
+ });
+ 
+-app.put("/api/admin/orders/:id/status", authenticateToken, (req, res) => {
++app.put("/api/admin/orders/:id/status", authenticateToken, requireAdmin, (req, res) => {
+   const { status } = req.body; // pending, confirmed, shipping, delivered, canceled
+ 
+   db.get(
