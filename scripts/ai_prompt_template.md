@@ -42,6 +42,7 @@ TODO(Ngọc): Decide if we need a small script in `scripts/` to strip each repor
 ## 2. Prompt A: Triage
 
 **When:** Right after a scan, to classify findings.
+**Tóm tắt (VI):** Đưa output Semgrep/ZAP kèm code, AI gán nhãn REAL / FALSE POSITIVE / NEED MORE INFO cho từng finding, nêu lý do có trích dòng code và việc người phải kiểm lại.
 
 ```text
 You are a security tester auditing EShop, a deliberately vulnerable web shop
@@ -75,6 +76,7 @@ Relevant code (if not included above):
 ## 3. Prompt B: PoC draft
 
 **When:** For a finding confirmed REAL by a human.
+**Tóm tắt (VI):** Với finding người đã xác nhận là thật, AI viết nháp PoC tối thiểu (lệnh curl, response mong đợi khi còn lỗi và khi đã sửa), không dùng payload phá hoại.
 
 ```text
 Context: EShop (Node.js + Express + SQLite), running locally for an authorised
@@ -100,6 +102,7 @@ TODO(Hương): Test on 1 BFLA or BOLA finding.
 ## 4. Prompt C: Fix draft (AI fix vs real fix)
 
 **When:** After the PoC works. The real fix is written or checked by a human.
+**Tóm tắt (VI):** AI đề xuất bản sửa dạng diff, giải thích vì sao sửa đúng gốc lỗi, cái gì có thể hỏng và cách test lại; sau đó so với bản sửa thật do người viết.
 
 ```text
 Finding: {TYPE} at {file:line}
@@ -124,6 +127,7 @@ Then fill the comparison:
 ## 5. Prompt D: Business logic review (spec vs code)
 
 **When:** For flaws that SAST/DAST rarely catch (A06 Insecure Design, part of A01). This is the "AI as reviewer" angle.
+**Tóm tắt (VI):** Đưa một yêu cầu chức năng (FR) và đoạn code thực hiện nó, AI kiểm từng quy tắc có được code ép buộc không, chỉ ra cách lạm dụng và giá trị nào đang tin client.
 
 ```text
 Here is a functional requirement from the EShop spec:
