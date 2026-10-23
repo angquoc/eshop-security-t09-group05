@@ -97,12 +97,11 @@ TODO(Ngọc): Table with columns OWASP category, lecture test-case group, number
 
 ## 6. A05 Injection: SQLi + XSS
 
-TODO(An):
-- Violated principle, CVE example
-- Detection: Manual vs Semgrep vs AI
-- PoC result (screenshot)
-- Fix: AI fix vs real fix
-- Paper citation [n]
+- **Violates:** Confidentiality + Integrity. CVE-2023-34362 (MOVEit, SQLi), CVE-2024-4439 (WordPress, stored XSS).
+- **Detection:** `p/owasp-top-ten` missed **0/7** → custom rules caught **20** (SQLi + 4 XSS sinks + 15 error leaks). AI labels "real" + proposes fix.
+- **PoC (localhost, 5/5 PASS):** `' OR '1'='1` dumps all rows; UNION exfiltrates the **cleartext admin password**; `<img onerror>` name stored unescaped.
+- **Real vs AI fix:** parameterised `?` + render as text; AI is right but often misses the error leak / adds needless DOMPurify.
+- **Paper:** Splendor, ISSTA 2023 (CORE A) — [P4].
 
 <!-- Source: User_Guide §4.5.1 -->
 
@@ -137,7 +136,7 @@ TODO(Ngọc):
 
 ## 9. A10, A09, SSRF: Hard to scan
 
-- TODO(An): A10 exceptional conditions; what tools see and miss.
+- **A10 (An):** SQL error leak `server.js:149` → caught by custom rule; missed by `p/owasp-top-ten`. CSV without rollback (#60), ignored `err` (#61) need code review/grep. Paper: ICSE 2023 [P5].
 - TODO(Ngọc): A09 logging failures; report-style finding, how to test.
 - TODO(Ngọc): SSRF is not present in EShop; CVE example + how SAST/DAST would detect it.
 - TODO: Paper citations [n].
@@ -159,9 +158,17 @@ TODO(Ngọc):
 
 ## 11. Results: Who found what?
 
-TODO(all):
-- Matrix: Findings (rows) × Manual, Semgrep, ZAP, AI (columns). Marks: ✓ found, ✗ missed, ⚠ false positive.
-- Record & Playback, Data-driven, Checkpoints: One line each on where they were demonstrated.
+Marks: ✓ found · ✗ missed · ⚠ false positive / noisy
+
+| Finding | Manual | Semgrep owasp | Semgrep custom | AI |
+| --- | --- | --- | --- | --- |
+| SQLi #23 | ✓ | ✗ | ✓ | ✓ |
+| XSS #24–26 | ⚠ (safe vs unsafe) | ✗ | ✓ | ✓ |
+| SQL error leak #59 | ✓ | ✗ | ✓ | ✓ |
+| A01 (Hương) | … | … | — | … |
+| A06 (Ngọc) | … | ✗ (logic bug) | — | … |
+
+- 3 parts: **Data-driven** + **Checkpoints** = `poc_injection.py`; **Record & Playback** = ZAP (Hương).
 
 <!-- Source: User_Guide §4.1, §4.5 -->
 

@@ -97,12 +97,11 @@ TODO(Ngọc): Bảng gồm các cột loại OWASP, nhóm test case theo bài gi
 
 ## 6. A05 Injection: SQLi + XSS
 
-TODO(An):
-- Nguyên lý bị vi phạm, ví dụ CVE
-- Phát hiện: Thủ công vs Semgrep vs AI
-- Kết quả PoC (ảnh)
-- Cách sửa: Fix AI vs fix thật
-- Trích bài báo [n]
+- **Vi phạm:** Confidentiality + Integrity. CVE-2023-34362 (MOVEit, SQLi), CVE-2024-4439 (WordPress, stored XSS).
+- **Phát hiện:** `p/owasp-top-ten` bỏ sót **0/7** → custom rule bắt **20** (SQLi + 4 sink XSS + 15 chỗ lộ err). AI phân loại "real" + gợi ý fix.
+- **PoC (localhost, 5/5 PASS):** `' OR '1'='1` lộ cả bảng; UNION lấy **mật khẩu admin rõ**; tên `<img onerror>` lưu không escape.
+- **Fix thật vs AI:** tham số hóa `?` + render text; AI đúng ý nhưng hay sót lỗ lộ lỗi / thêm DOMPurify thừa.
+- **Paper:** Splendor, ISSTA 2023 (CORE A) — [P4].
 
 <!-- Nguồn: User_Guide §4.5.1 -->
 
@@ -137,7 +136,7 @@ TODO(Ngọc):
 
 ## 9. A10, A09, SSRF: Khó quét bằng công cụ
 
-- TODO(An): A10 xử lý tình huống ngoại lệ; công cụ thấy gì, bỏ sót gì.
+- **A10 (An):** lộ lỗi SQL `server.js:149` → custom rule bắt; `p/owasp-top-ten` sót. CSV không rollback (#60), callback bỏ `err` (#61) cần đọc code/grep. Paper: ICSE 2023 [P5].
 - TODO(Ngọc): A09 lỗi ghi log; lỗi dạng báo cáo, cách kiểm tra.
 - TODO(Ngọc): SSRF không có trong EShop; ví dụ CVE + cách SAST/DAST phát hiện.
 - TODO: Trích bài báo [n].
@@ -159,9 +158,17 @@ TODO(Ngọc):
 
 ## 11. Kết quả: Ai tìm ra gì?
 
-TODO(cả nhóm):
-- Ma trận: Lỗi (dòng) × Thủ công, Semgrep, ZAP, AI (cột). Ký hiệu: ✓ tìm ra, ✗ bỏ sót, ⚠ báo sai.
-- Record & Playback, Data-driven, Checkpoints: Mỗi phần một dòng, thể hiện ở đâu.
+Ký hiệu: ✓ tìm ra · ✗ bỏ sót · ⚠ báo sai/thừa
+
+| Lỗi | Thủ công | Semgrep owasp | Semgrep custom | AI |
+| --- | --- | --- | --- | --- |
+| SQLi #23 | ✓ | ✗ | ✓ | ✓ |
+| XSS #24–26 | ⚠ (không rõ an/nguy) | ✗ | ✓ | ✓ |
+| Lộ lỗi SQL #59 | ✓ | ✗ | ✓ | ✓ |
+| A01 (Hương) | … | … | — | … |
+| A06 (Ngọc) | … | ✗ (lỗi logic) | — | … |
+
+- 3 phần: **Data-driven** + **Checkpoints** = `poc_injection.py`; **Record & Playback** = ZAP (Hương).
 
 <!-- Nguồn: User_Guide §4.1, §4.5 -->
 
