@@ -34,14 +34,17 @@ python scripts/poc_injection.py --out admin/weekly/W05/23120017/poc_output.txt
 | XSS-1 | #25 | name = `<img src=x onerror=alert(document.cookie)>` | Server lưu + trả **nguyên văn không escape** trong response login |
 
 > SQLi-3 là bằng chứng nặng nhất: ghép với lỗi mật khẩu lưu dạng rõ (#14/#15), một request ẩn danh ở ô tìm kiếm lấy được mật khẩu admin.
+> Lưu ý: ca XSS đăng ký một user mới mỗi lần chạy nên bảng `users` lớn dần — số dòng UNION ở SQLi-3 tăng theo (lần chụp là 4, lần sau có thể 5…); checkpoint vẫn đúng vì chỉ cần có mật khẩu admin.
 
-### 2.1 XSS — bước kiểm chứng trên trình duyệt
-Script chỉ chứng minh **nửa phía server** (payload được lưu và trả về không escape). `alert()` chỉ nổ trong trình duyệt, nên kiểm tay như sau:
-1. Mở web `http://localhost:5173`, **Đăng ký** tài khoản với **Tên** = `<img src=x onerror=alert(document.cookie)>`.
-2. Đăng nhập. Header gọi `frontend-web/src/App.jsx:27`:
-   `<span dangerouslySetInnerHTML={{ __html: \`Chào, ${user.name}\` }} />`.
-3. `onerror` chạy → hộp `alert` hiện cookie. Đây là **stored XSS** (#25): nổ ở mọi trang có header, với mọi phiên đăng nhập của nạn nhân.
-   (Tương tự: #24 phản chiếu ở ô tìm kiếm `Home.jsx:64`; #26 stored ở địa chỉ giao hàng, trang admin `App.jsx:801`.)
+### 2.1 XSS — phân biệt self-XSS (#25) và stored XSS chéo tài khoản (#26)
+Script chỉ chứng minh **nửa phía server** (payload được lưu và trả về không escape). `alert()` chỉ nổ trong trình duyệt.
+
+**#25 là stored *self*-XSS, không phải chéo tài khoản.** `frontend-web/src/App.jsx:27` render tên của **chính người đang đăng nhập** (`user` lấy từ `useAuth()`), nên payload chỉ nổ trong phiên của chính kẻ tấn công. Trang admin hiển thị tên khách bằng **text thuần** (`frontend-admin/src/App.jsx:793`, `{o.user_name}`), không phải `__html`. Điều này khớp với khảo sát nhóm (#25): *"màn hình này hiển thị tên của chính người đang đăng nhập. Chưa chứng minh stored XSS chéo tài khoản."* Kiểm tay:
+1. Web `http://localhost:5173`, **Đăng ký** với **Tên** = `<img src=x onerror=alert(document.cookie)>`.
+2. Đăng nhập → header gọi `App.jsx:27` → `onerror` chạy, `alert` hiện cookie **trong phiên của chính mình**.
+
+**#26 mới là stored XSS chéo tài khoản (nguy hiểm hơn).** Đặt hàng với **địa chỉ giao hàng** chứa payload → admin mở trang đơn hàng, `frontend-admin/src/App.jsx:801` render `o.shipping_address` bằng `dangerouslySetInnerHTML` → payload nổ **trong phiên admin** (nạn nhân khác người tấn công).
+(#24 là phản chiếu ở ô tìm kiếm `Home.jsx:64`, nổ trong phiên người nhập.)
 
 ---
 
@@ -78,7 +81,7 @@ db.all(query, [searchQuery], (err, rows) => {
 - Khác biệt thường gặp phải tự sửa lại:
   1. Nhiều AI chỉ sửa dòng `query` mà **quên luôn phần lộ lỗi SQL** ở dòng 148 (lỗi #59) — vì prompt chỉ hỏi về SQLi. → Phải nhắc riêng.
   2. Có AI đề xuất **escape thủ công** (thay `'` bằng `''`) hoặc **whitelist ký tự** thay vì tham số hóa — chạy được nhưng yếu hơn và dễ sót. Tham số hóa mới là cách chuẩn.
-  3. Có AI viết `LIKE '%?%'` → **sai**: dấu `?` trong chuỗi không phải placeholder, sẽ lỗi hoặc không bind. Phải dùng `'%' || ? || '%'` (hoặc truyền `%${q}%` vào mảng tham số).
+  3. Có AI viết `LIKE '%?%'` → **sai âm thầm**: dấu `?` nằm trong chuỗi literal nên **không được bind** (không báo lỗi, chỉ trả kết quả sai). Phải dùng `'%' || ? || '%'` (hoặc truyền `%${q}%` vào mảng tham số).
 
 **Kiểm chứng fix thật (chạy trên chính `database.sqlite`, 23/10/2026):** thay câu query bằng bản tham số hóa rồi gọi `db.all(q, [searchQuery], ...)`:
 
