@@ -18,7 +18,7 @@
 | #40 Công thức giảm giá % sai (`server.js:399–401, 419–421`) | ✅ | AI tự suy ra giá trị lưu là `10` từ dòng 412; đúng với `database.js:107` (`SAVE10` lưu `10`). Ví dụ 400.000 → giảm −3.600.000, trả 4.000.000: Tính đúng |
 | #41 `/api/apply-coupon` không cần đăng nhập; kiểm lượt theo `user_id` client gửi (`server.js:363, 386`, FR-09 C4, C5) | ✅ | Đúng |
 | #42 Ghi lượt dùng bằng request riêng của client (`server.js:444`) | ✅ | Đúng; AI không thấy frontend nhưng nêu rõ phụ thuộc vào client gọi `/api/coupon-usage` (khớp `frontend-web/src/pages/Checkout.jsx:54–58`) |
-| #38 Tin `total_amount` từ client | ✅ (một phần) | AI chỉ thấy `apply-coupon`, nên ghi rõ phần checkout "not shown, needs checking"; đúng là `server.js:299, 303` tin `total_amount` |
+| #38 Checkout tin `total_amount` từ client | ⚠️ Không tìm ra, chỉ cảnh báo | Input không có handler checkout (`server.js:297–309`), nên AI chỉ nói tổng tiền ở `apply-coupon` đến từ client và checkout "needs checking". Lỗi #38 là có thật (`server.js:299, 303`, PoC 23/10), nhưng không tính là AI phát hiện |
 | #61 (A10, An) Bỏ qua `err`, dòng 391 có thể crash | ✅ (nêu thêm) | Đúng với bảng nhóm |
 
 **Gợi ý mới, chưa kiểm chứng (không tính là phát hiện):** (1) Biên hết hạn: Code chấp nhận khi `expiry` bằng đúng thời điểm hiện tại, `new Date("2099-12-31")` hiểu là nửa đêm UTC. (2) Race: Nhiều lần áp mã đồng thời đều qua C5 trước khi lượt dùng được ghi.
