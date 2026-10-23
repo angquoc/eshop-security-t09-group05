@@ -80,6 +80,14 @@ jobs:
           - "Authorization:Bearer ${USER_TOKEN}"
         responseCode: 200
 
+  # Data-driven BOLA check: one request per row of a01_bola_orders.csv, always with the TEST user's token.
+  # Template: GET /api/orders/{order_id}; checkpoint = expected_code (200 own order, 404 anyone else's or missing).
+  # run_a01.sh places the orders in the CSV order, then replaces the marker below with the generated requests.
+  - type: requestor
+    name: a01-bola-data-driven
+    requests:
+      # @BOLA_ROWS@
+
   - type: passiveScan-wait
     parameters:
       maxDuration: 1
