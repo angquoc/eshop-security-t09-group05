@@ -80,6 +80,16 @@ db.all(query, [searchQuery], (err, rows) => {
   2. Có AI đề xuất **escape thủ công** (thay `'` bằng `''`) hoặc **whitelist ký tự** thay vì tham số hóa — chạy được nhưng yếu hơn và dễ sót. Tham số hóa mới là cách chuẩn.
   3. Có AI viết `LIKE '%?%'` → **sai**: dấu `?` trong chuỗi không phải placeholder, sẽ lỗi hoặc không bind. Phải dùng `'%' || ? || '%'` (hoặc truyền `%${q}%` vào mảng tham số).
 
+**Kiểm chứng fix thật (chạy trên chính `database.sqlite`, 23/10/2026):** thay câu query bằng bản tham số hóa rồi gọi `db.all(q, [searchQuery], ...)`:
+
+```
+fixed + 'iPhone'            -> 1 rows    (tìm kiếm bình thường vẫn chạy)
+fixed + "' OR '1'='1"       -> 0 rows    (payload bị coi là chuỗi literal)
+fixed + UNION payload        -> 0 rows    (injection bị vô hiệu hóa)
+```
+
+→ Bản tham số hóa giữ đúng chức năng tìm kiếm nhưng vô hiệu hóa cả boolean lẫn UNION. (Đây là kiểm chứng tay trên DB; chưa gắn thành checkpoint tự động trong `poc_injection.py` — bước sau có thể thêm ca "scan bản đã fix phải trả 0 dòng".)
+
 **Kết luận:** hướng fix của AI đúng, nhưng phải người kiểm: (a) nhắc nó xử lý luôn lỗi lộ thông báo, (b) loại các biến thể escape/whitelist, (c) bắt lỗi cú pháp placeholder trong `LIKE`.
 
 ### 3.2 Stored XSS — `frontend-web/src/App.jsx:27` (và `Home.jsx:64`)
