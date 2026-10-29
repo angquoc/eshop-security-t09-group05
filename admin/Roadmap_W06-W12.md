@@ -1,0 +1,179 @@
+# Kế hoạch W06 đến W12 (29/10 đến 12/12/2026): Hoàn thiện seminar T09
+
+Mục tiêu: Từ bản nộp Lần 2 (90%) đi tới bản cuối 100%, theo đúng `admin/Yeu_cau_mon_hoc.md`, nhất là tinh thần **seminar để hướng dẫn người mới, ghi rõ từng bước**.
+Lập: 29/10/2026 (Ngọc). WeekID theo tuần thực hành (thư mục weekly); tuần lý thuyết = WeekID + 1. Mục có ⏳ là còn chờ thông tin hoặc quyết định (mục 4).
+Ngày giao cho An và Hương là đề xuất; hai bạn chỉnh lại cho khớp lịch của mình.
+
+## 1. Mốc cố định
+
+| Ngày | Mốc |
+| --- | --- |
+| CN 22/11 | Chốt nội dung: slide, video chi tiết, web activity bản đủ; tập dượt lần 1 |
+| W10 (23–27/11) | **Trình bày thử với GVTH** (phải trước Tuần seminar; không làm: −4/10) |
+| **T5 26/11** | **Trễ nhất đẩy lên Moodle** (≥ 3 ngày làm việc trước buổi) + gửi slide / gặp GV |
+| **T4 2/12** | **Trình bày** (15 phút gồm demo, activity, Q&A; lố tối đa 3–5 phút) |
+| **T4 9/12** | **Trễ nhất nộp S8** (AI Audit, Disclosure ký tên, Reflection) |
+| **W12 (7–11/12)** | **Nộp bản hiệu chỉnh cuối 100%** |
+| T6 11/12 (24h, tức 00h 12/12) | Weekly cuối cùng |
+
+**Mỗi tuần (từ thứ Bảy đến thứ Sáu):** Trước tối thứ Năm mỗi người đẩy `admin/weekly/W<ID>/<MSSV>.md` + `<MSSV>_prompt_log.md`; Ngọc gộp và nộp `Group05-W<ID>.zip` trước **24h thứ Sáu**. Suốt kỳ: dự ≥ 8/10 buổi seminar của nhóm khác, điền Google Form mỗi buổi.
+
+## 2. Hiện trạng sau Lần 2 (đối chiếu repo ngày 29/10)
+
+| Phần | Đã có | Còn thiếu so với yêu cầu |
+| --- | --- | --- |
+| Slide | 15 slide EN + VI, PPTX sửa được (`slides/build_deck.js`) | Không có slide hướng dẫn từng bước; video chỉ có 1 dòng link, không tóm tắt từng video |
+| Video | 1 video 7:23 (YouTube, Unlisted) | Không có timestamp; clip tua ×3 đến ×8, người mới không theo kịp; chưa có cảnh rõ ràng "tool không xử lý được" cho Semgrep và AI |
+| User_Guide | Đủ mục theo Briefing, có lệnh cho Semgrep/ZAP | Phần AI thiếu lệnh quét 13 ruleset để tạo input; DOI [P5] sai (đúng: `10.1109/ICSE48619.2023.00098`) |
+| Paper | 9 paper được trích ở bước 5 | **Chưa chạy lại paper nào**; Splendor và paper C++ không có code; SCLogger code dở dang |
+| Activity | Worksheet + answer key (md + pdf), bản trên lớp 5 phút | Chưa có trang web; chưa cập nhật bộ slide activity theo mẫu môn (`InClass-Activities/T09_..._InClass.pptx`) |
+| PoC | A05 (SQLi, XSS) 5/5; A01 5/5; A06 #38–#41 | A06 #42–#44 chưa chạy; A09 chưa thử đăng nhập sai; chưa có fix AI vs thật cho A06 |
+| Repo | Lần 2 đã merge vào `main` | PR nhánh `ngoc/pdf` (PDF activity) chưa merge |
+
+## 3. Kế hoạch từng tuần
+
+Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h thứ Sáu**. Mỗi người đẩy ghi chú tuần + log trước tối thứ Năm; Ngọc gộp và nộp trước 24h thứ Sáu.
+
+### W06 (T7 24/10 – T6 30/10): Tổng hợp yêu cầu, sửa sai nhỏ
+
+| Ngày | Việc | Ai | Kết quả |
+| --- | --- | --- | --- |
+| T7 24/10 – T5 29/10 | Rà bài Lần 2 theo yêu cầu bổ sung; tra code của 9 paper; tổng hợp yêu cầu; lập kế hoạch | Ngọc | `admin/Yeu_cau_mon_hoc.md`, file này |
+| T5 29/10 | Gửi nhóm 2 file yêu cầu + kế hoạch | Ngọc → An, Hương | |
+| T5 29/10 – T6 30/10 | M0: Sửa DOI [P5]; sửa chú thích `// Run:` trong 2 file test; kiểm CWE của CVE-2024-4439 (NVD: CWE-80, §4.5.1: CWE-79) | An | 1 PR `an/...` |
+| T5 29/10 – T6 30/10 | M0: Duyệt PR `ngoc/pdf`; tick các cảnh đã duyệt trong kịch bản lời đọc | Hương | Duyệt + 1 PR `huong/...` |
+| T5 29/10 – T6 30/10 | M0: User_Guide §2.4/§3.3 thêm lệnh quét 13 ruleset để tạo input; merge PR `ngoc/pdf` sau khi Hương duyệt | Ngọc | Nhánh `ngoc/...` |
+| **T6 30/10 (24h)** | **Weekly W06** | Cả nhóm | `Group05-W06.zip` |
+
+### W07 (T7 31/10 – T6 6/11): Chốt quyết định, khởi động
+
+| Ngày | Việc | Ai | Kết quả |
+| --- | --- | --- | --- |
+| T7 31/10 – T2 2/11 | Đọc paper đề xuất cho mảng của mình (phụ lục A) và README repo code, ghi 3–5 dòng: chạy được không, cần gì; bổ sung việc dở của mình vào mục 4.3 | Mỗi người | Ghi chú mang tới họp 3/11 |
+| T7 31/10 – T2 2/11 | M0: Thêm timestamp cho video 7:23 (mô tả YouTube + `demo/Demo_Videos.md`) | Hương | PR `huong/...` |
+| T3 3/11 | **Họp chốt các mục ở mục 4** (paper từng người và cách chạy paper A06, weekly "trừ W12"); hỏi GV/TA về `Audience_Feedback_Aggregated.md` | Cả nhóm | Mục 4 hết ⏳ |
+| T4 4/11 – T6 6/11 | M1: Cài tool của paper đã chọn, chạy được ví dụ đầu tiên, ghi lại lệnh (phụ lục A) | Mỗi người | Ghi chú lệnh + ảnh |
+| T4 4/11 – T6 6/11 | M3: Khung deck mới + khuôn chương cho từng tool (phụ lục B), gửi An và Hương | Ngọc | `slides/` bản khung |
+| T5 5/11 – T6 6/11 | M5: Thiết kế web activity (luồng màn hình, dữ liệu 12 thẻ, cách nộp); **chốt chỉ trang tĩnh hay có nơi lưu kết quả các nhóm** | Ngọc | Bản thiết kế |
+| **T6 6/11 (24h)** | **Weekly W07** | Cả nhóm | `Group05-W07.zip` |
+
+### W08 (T7 7/11 – T6 13/11): Chạy paper, nháp slide, web chạy được
+
+| Ngày | Việc | Ai | Kết quả |
+| --- | --- | --- | --- |
+| T7 7/11 – T3 10/11 | M1: Chạy lại kết quả đã công bố của paper trên benchmark của paper, so số liệu với bài | Mỗi người | Bảng so sánh + lệnh |
+| T4 11/11 – T5 12/11 | M1: Thử tool của paper trên EShop, ghi chỗ chạy được và không chạy được | Mỗi người | Kết quả trên EShop |
+| T2 9/11 – T3 10/11 | M2: PoC A06 #42; A09 thử đăng nhập sai + AI review log | Ngọc | Ảnh + ghi chú audit |
+| T4 11/11 | M2: Prompt C cho A06 (fix AI vs fix thật) | Ngọc | File output + đối chiếu |
+| T7 7/11 – T5 12/11 | M3: Viết chương slide của mình theo khuôn (cài đặt, chạy đầu, nâng cao, failure modes) | An: Semgrep, Hương: ZAP, Ngọc: AI + chương chung | Chương bản nháp |
+| T7 7/11 – T6 13/11 | M5: Web activity bản chạy được | Ngọc | Link chạy thử |
+| **T6 13/11 (24h)** | **Weekly W08** | Cả nhóm | `Group05-W08.zip` |
+
+Nếu Ngọc trễ trong W08: Ưu tiên web activity và chương AI (phục vụ buổi 2/12), PoC #43–#44 làm sau 2/12.
+
+### W09 (T7 14/11 – T6 20/11): Quay và dựng video, hoàn thiện slide
+
+| Ngày | Việc | Ai | Kết quả |
+| --- | --- | --- | --- |
+| T7 14/11 – T2 16/11 | M4: Quay clip của mình theo đủ 6 loại (phụ lục C), tốc độ thường; **gửi Hương trễ nhất T2 16/11** | An: Semgrep, Hương: ZAP, Ngọc: AI + lý thuyết chung | Clip thô + mô tả |
+| T7 14/11 – T3 17/11 | M3: Hoàn thiện chương của mình + thêm kết quả paper | Mỗi người | Chương bản đủ |
+| T3 17/11 – T6 20/11 | M4: Dựng video từng tool + video tổng quan, thuyết minh EN, timestamp; đăng YouTube | Hương (dựng), mỗi người duyệt lời đọc phần mình | Playlist + timestamp |
+| T4 18/11 | M5: Cập nhật bộ slide activity theo mẫu môn | Ngọc | `T09_..._InClass.pptx` của nhóm |
+| T5 19/11 | M5: Chạy thử web activity với 2–3 bạn ngoài nhóm, đo thời gian | An, Hương tổ chức | Danh sách sửa |
+| T5 19/11 – T6 20/11 | M3: Ghép deck; slide tóm tắt từng video + timestamp; cập nhật `demo/Demo_Videos.md` | Ngọc | Deck EN bản đủ |
+| **T6 20/11 (24h)** | **Weekly W09** | Cả nhóm | `Group05-W09.zip` |
+
+### W10 (T7 21/11 – T6 27/11): Tập dượt, trình bày thử, gửi Moodle và GV
+
+| Ngày | Việc | Ai | Kết quả |
+| --- | --- | --- | --- |
+| T7 21/11 | M6: Kịch bản live demo từng bước (phụ lục E) | Mỗi người phần mình, Ngọc ghép | Runbook |
+| **CN 22/11** | **Chốt nội dung; tập dượt lần 1**, chấm bằng phiếu của lớp, bấm giờ 15 phút | Cả nhóm | Danh sách sửa |
+| T2 23/11 | Sửa theo tập dượt lần 1; hẹn lịch trình bày thử với GVTH và lịch gặp GV | Cả nhóm; Ngọc liên hệ | Lịch hẹn |
+| ⏳ T2 23/11 – T4 25/11 | **Trình bày thử với GVTH** (theo lịch GVTH) | Cả nhóm | Góp ý GVTH |
+| T4 25/11 | Đóng gói tài liệu Moodle: User_Guide.md, Demo_Screencast.mp4 (5–8 phút, ≤ 100 MB), Activity_Worksheet.md, Seminar_Slides.pptx | Ngọc; Hương xuất mp4 | Bộ file |
+| **T5 26/11** | **Đẩy lên Moodle; gửi slide cho GV** | Ngọc | Đã đăng |
+| T6 27/11 | Sửa theo góp ý GVTH/GV | Mỗi người phần mình | |
+| **T6 27/11 (24h)** | **Weekly W10** | Cả nhóm | `Group05-W10.zip` |
+
+### W11 (T7 28/11 – T6 4/12): Trình bày
+
+| Ngày | Việc | Ai | Kết quả |
+| --- | --- | --- | --- |
+| T7 28/11 – CN 29/11 | Sửa tiếp theo góp ý; bản slide VI; xuất PDF/PPTX | Mỗi người phần mình, Ngọc ghép | Bản trình bày cuối |
+| T2 30/11 | Tập dượt cuối, bấm giờ 15 phút, chấm bằng phiếu của lớp | Cả nhóm | |
+| T3 1/12 | Kiểm thiết bị; reset dữ liệu EShop; thử link/QR web activity; video dự phòng offline; bản in worksheet dự phòng | Cả nhóm | Checklist buổi trình bày |
+| **T4 2/12** | **Trình bày** | Cả nhóm | |
+| T5 3/12 – T6 4/12 | S8: Bắt đầu [AI-02] (≥ 600 từ, 5 mục) theo template môn; ⏳ `Audience_Feedback_Aggregated.md` nếu cần | Ngọc soạn khung, mỗi người viết phần mình | Bản nháp |
+| T5 3/12 – T6 4/12 | Sau 2/12: Prompt C cho phần An và Hương; `semgrep login` + `fp-check`; PoC #43–#44 nếu còn | Ngọc, An | Cho bản cuối |
+| **T6 4/12 (24h)** | **Weekly W11** | Cả nhóm | `Group05-W11.zip` |
+
+### W12 (T7 5/12 – T6 11/12): S8 và bản cuối 100%
+
+| Ngày | Việc | Ai | Kết quả |
+| --- | --- | --- | --- |
+| T7 5/12 – T3 8/12 | S8: Hoàn thiện [AI-02]; [AI-03] mỗi người ký tên PDF; [AI-04] + `Final_Reflection.md` (300 từ, tiếng Anh) | Mỗi người | Bộ S8 |
+| **T4 9/12** | **Nộp S8** | Ngọc | Đã nộp |
+| T4 9/12 – T5 10/12 | Sửa slide, User_Guide, video theo góp ý buổi 2/12 và kết quả form | Mỗi người phần mình | |
+| T5 10/12 | Đóng gói bản cuối: 7 hạng mục, chỉ file nộp, xếp theo thứ tự, tên `GroupID_ZipTool`, > 20 MB thì chia | Ngọc | Zip bản cuối |
+| **T6 11/12** | **Nộp bản hiệu chỉnh cuối 100%** | Ngọc | Đã nộp |
+| **T6 11/12 (24h)** | **Weekly W12 (cuối cùng)** | Cả nhóm | `Group05-W12.zip` |
+
+## 4. Còn mở (họp T3 3/11) ⏳
+
+Các mục đã chốt (ngày trình bày, thời lượng, web activity) đã ghi ở `admin/Yeu_cau_mon_hoc.md` và trong lịch tuần, không nhắc lại ở đây.
+
+1. **Weekly:** Ghi chú cũ "trừ W12" ứng với tuần nào (hiện tại: nộp mỗi tuần tới 24h T6 11/12).
+2. **Cách chạy paper A06 (YuraScanner):** (a) trả phí OpenAI API, (b) API tương thích miễn phí hoặc model tự chạy, (c) đổi paper. Chi tiết ở phụ lục A.
+3. **An và Hương:** Bổ sung việc dở của mình mà file này chưa thấy (file này chỉ dựa trên repo).
+4. **Hỏi GV/TA:** Có cần nộp `Audience_Feedback_Aggregated.md` không.
+
+## Phụ lục: Chi tiết từng mạch việc
+
+### A. Chạy lại paper có source code (M1)
+Mỗi người 1 paper cho mảng của mình: chạy lại kết quả đã công bố, rồi thử trên EShop. Ghi lệnh, thời gian, kết quả, chỗ không chạy được vào User_Guide bước 5 + slide. Danh sách code đã tra ngày 24/10 (chưa chạy thử):
+
+| Mảng | Đề xuất | Code | Lưu ý |
+| --- | --- | --- | --- |
+| A01 (Hương) | Mass assignment, RestTestGen (ICSE'23) | GitHub `SeUniVr/RestTestGen` + Zenodo | Java 11, có Docker, không cần LLM; phải viết `openapi.json` cho EShop. Phương án 2: BACScan (CCS'25), cần Elasticsearch |
+| A05 (An) | Thay Splendor bằng Graph.js (PLDI'24) | GitHub `formalsec/graphjs`, có thư mục `artifact-evaluation` | Phân tích Node.js; có thể phải chỉnh để chạy trên route Express |
+| A10 (An) | Bỏ hoặc thay paper C++ (không có code) | Chưa tìm được bài cùng chủ đề có code | ⏳ An chọn |
+| A06 (Ngọc) | YuraScanner (NDSS'25) | GitHub `pixelindigo/yurascanner` (nhánh `ndss25`) | ⏳ Cần LLM (đã kiểm README nhánh `ndss25` 29/10): `OPENAI_API_KEY`, tính phí theo lượt gọi, khuyến nghị `--gpt4`; có thể thay bằng API tương thích OpenAI qua `--model` / `--model-endpoint` (vd FastChat). Môn cho dùng gói miễn phí/dùng thử, Khoa không cấp tài khoản AI trả phí. Quyết định: mục 4.2 |
+| SSRF (Ngọc) | SSRF vs. Developers (USENIX Sec'24) | GitHub `SSRF-vs-Developers`, có Docker | Chỉ PHP: chạy lại trên benchmark của paper (EShop không có SSRF) |
+| A09 (Ngọc) | SCLogger: code dở dang, Java | | ⏳ Tìm bài khác có code hoặc ghi rõ "không tìm được" |
+
+### B. Slide bản hướng dẫn (M3)
+Bỏ giới hạn 15 slide. Mỗi tool một chương theo cùng khuôn, người chưa học vẫn làm theo được:
+1. Tool là gì, dùng khi nào, không dùng được khi nào.
+2. Cài đặt: lệnh chính xác (Windows/Docker), ảnh kết quả.
+3. Lần chạy đầu trên EShop: lệnh, ảnh output, cách đọc output.
+4. Nâng cao: custom rule / Automation Framework / prompt template.
+5. Record & Playback, Data-driven, Checkpoints.
+6. Trường hợp tool không xử lý được (failure modes).
+7. **Video của chương: tóm tắt + link + timestamp từng đoạn.**
+
+Chương chung: Mở đầu (nguyên lý, SAST/DAST/IAST/SCA, OWASP; bản dự phòng cho phần lý thuyết chung 10 phút do nhóm kia trình bày), Audit Nhóm A (khung 7 bước), Paper (kết quả chạy lại), Activity, Tổng kết. Đánh dấu **đường trình bày 15 phút** qua các slide chính; phần còn lại để GV và lớp tự đọc.
+
+### C. Video chi tiết (M4)
+Mỗi tool một bộ video (hoặc một video có chương), **tốc độ thường**, thuyết minh tiếng Anh, nền trắng, đủ 6 loại:
+1. Setup.
+2. Khái niệm cơ bản.
+3. Demo đơn giản.
+4. Demo phức tạp.
+5. Trường hợp không xử lý được.
+6. Data-driven (Semgrep `--test`, ZAP CSV/Fuzzer; AI: cùng prompt trên nhiều finding).
+
+Thêm 1 video lý thuyết chung + cài đặt (dự phòng). Đăng YouTube thành playlist, mỗi video có timestamp trong mô tả; `demo/Demo_Videos.md` liệt kê đủ. Khi dựng lại, sửa câu sai ở cảnh t32 (#42 chỉ đọc code). Trên lớp gần như không có thời gian chiếu video: video chủ yếu là tài liệu xem trước và bản dự phòng khi live demo trục trặc.
+
+### D. Web activity (M5)
+- **Luồng:** 12 thẻ (output Semgrep + 2 dòng code), chọn REAL / FP / NEED MORE INFO + lý do 1 dòng, đồng hồ, thứ tự ưu tiên P1–P12, nộp theo nhóm, người điều phối bấm công bố đáp án + reproducer, màn hình tổng hợp kết quả các nhóm để debrief.
+- **Vào được ngay** bằng QR/link chiếu sẵn, không đăng nhập: activity trên lớp chỉ có khoảng 4 phút.
+- Giữ worksheet md/pdf làm tài liệu đọc trước và bản in dự phòng.
+- Phiếu đánh giá buổi trình bày là Google Form của Khoa, không làm lại trên web của nhóm.
+
+### E. Live demo và tập dượt (M6)
+- **Chia 15 phút (đề xuất, chốt khi tập dượt):** Demo + giải thích ~8 phút (Semgrep, ZAP, AI, mỗi phần ~2,5 phút, đủ 1 tính năng truyền thống + 1 tính năng AI) | Activity ~4 phút | Q&A + tổng kết ~3 phút. Phần lố dồn vào Q&A, không kéo dài demo.
+- Kịch bản live demo từng bước, lệnh dán sẵn, dữ liệu EShop reset trước buổi; video dự phòng nếu mất mạng.
+- Phân vai (gợi ý của Briefing): thuyết trình, demo, điều phối activity, bấm giờ. Tùy chọn: cheat-sheet 1 trang.
+- Mỗi người tự demo được tool của mình mà không cần người khác.
+- **Mỗi buổi tập, người nghe chấm bằng đúng phiếu của lớp** (8 tiêu chí 1–5 + điểm tổng 1–10, `admin/Yeu_cau_mon_hoc.md` mục 4); sửa tiêu chí nào dưới 4.
