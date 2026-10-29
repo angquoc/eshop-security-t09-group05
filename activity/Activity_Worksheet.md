@@ -1,10 +1,10 @@
 # Phiếu hoạt động: False-Positive Triage Sprint
 
-**Seminar:** T09 Security Testing (DAST / SAST), Group05
-**Dành cho:** Các nhóm 3 bạn.
-**Thời gian:** 5 phút trên lớp (mục 0), hoặc 25 phút tự luyện (mục 1–8).
-**Cần Group05 hỗ trợ:** Không.
-**Đáp án:** Người điều phối giữ trong `Activity_Answer_Key.md`. Không mở trước khi được công bố.
+- **Seminar:** T09 Security Testing (DAST / SAST), Group05
+- **Dành cho:** Các nhóm 3 bạn.
+- **Thời gian:** 5 phút trên lớp (mục 0), hoặc 25 phút tự luyện (mục 1–8).
+- **Cần Group05 hỗ trợ:** Không.
+- **Đáp án:** Người điều phối giữ trong `Activity_Answer_Key.md`. Không mở trước khi được công bố.
 
 Các bạn sẽ phân loại 12 finding thật mà công cụ SAST **Semgrep** báo trên **EShop**, ứng dụng bán hàng dùng làm hệ thống kiểm thử. Với mỗi finding, hãy quyết định: Đây là lỗi thật, báo động giả, hay chưa đủ thông tin để kết luận?
 
@@ -38,10 +38,11 @@ Tự chấm theo rubric ở mục 6, chỉ trên các thẻ đã làm. Bản đ�
 
 - **Phiếu này**, xem trên máy hoặc in ra: Mỗi nhóm một bản, một người ghi.
 - **Không bắt buộc, dùng ở bước công bố đáp án:** Bản clone EShop và terminal có `grep`, `sed` (trên Windows dùng Git Bash):
-  ```bash
-  git clone https://github.com/ttbhanh/eshop-sut
-  cd eshop-sut    # mọi số dòng trong phiếu ứng với commit 85af3ba
-  ```
+
+    ```bash
+    git clone https://github.com/ttbhanh/eshop-sut
+    cd eshop-sut    # mọi số dòng trong phiếu ứng với commit 85af3ba
+    ```
 - **Không bắt buộc:** Công cụ AI bất kỳ (bản miễn phí cũng được). Mọi câu trả lời của AI phải được đối chiếu với code trên thẻ.
 
 ## 2. Kiến thức nền (đọc trước buổi học, 2 phút)

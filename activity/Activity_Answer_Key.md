@@ -1,6 +1,7 @@
 # Đáp án: False-Positive Triage Sprint (chỉ người điều phối giữ)
 
 **Không chia sẻ trước buổi hoạt động.** Các nhóm dùng `Activity_Worksheet.md`. Trên lớp (5 phút), người điều phối dùng mục 0; ở bản đầy đủ, file này được mở ở bước 0:13.
+
 **Căn cứ:** Nhãn cuối theo `scripts/ai_triage/reference_labels.md`, dựng theo các loại cảnh báo của NIST SP 500-297 §2.9 và đã được Group05 duyệt. Mọi lệnh reproducer đã chạy thử trên EShop commit `85af3ba` ngày 23/10/2026; chạy từ thư mục `eshop-sut`. Câu trích nguyên văn của AI và lệnh giữ tiếng Anh.
 
 ## 0. Bản trên lớp (5 phút): Thứ tự ưu tiên và kịch bản công bố
@@ -66,10 +67,11 @@ Tổng nhãn cuối: 8 REAL, 2 FP, 2 mơ hồ (đúng nhưng không đáng kể)
 
 ### C03: Thiếu middleware CSRF ở `server.js:7`, FP (chấp nhận NMI)
 - **Reproducer:**
-  ```bash
-  grep -rn 'cookie\|withCredentials' backend/server.js frontend-web/src frontend-admin/src   # không có kết quả
-  grep -n 'Authorization' frontend-web/src/context/AuthContext.jsx                          # dòng 12, 22
-  ```
+
+    ```bash
+    grep -rn 'cookie\|withCredentials' backend/server.js frontend-web/src frontend-admin/src   # không có kết quả
+    grep -n 'Authorization' frontend-web/src/context/AuthContext.jsx                          # dòng 12, 22
+    ```
 - **Vì sao:** CSRF chỉ xảy ra khi trình duyệt tự gửi thông tin đăng nhập, thường là cookie. EShop giữ JWT trong `localStorage` và gửi qua header `Authorization: Bearer`, thứ mà một trang web khác không tự thêm vào được. Không có cookie nào được dùng.
 - **Chấp nhận NMI** nếu nhóm nói cần biết ứng dụng có dùng cookie hay session không.
 - **Bẫy:** "Không có bảo vệ CSRF" nghe nguy hiểm, nhưng chỉ quan trọng khi đăng nhập bằng cookie. (Giữ token trong `localStorage` có rủi ro XSS riêng; đó là chuyện khác.)
