@@ -131,15 +131,27 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version   # → 2.17
 
 **Steps**
 
-1. **Prepare the input.** Semgrep's JSON output (without login) replaces the code with the string `"requires login"`, so the code must be added back. Our script merges the JSON files, removes duplicates and copies the real code with line numbers:
+1. **Scan EShop with 13 public rulesets.** Same Semgrep image as §3.1, no Semgrep login, one run per ruleset so you can see which ruleset finds what, JSON output (run from the repo root in Git Bash):
+   ```bash
+   OUT=admin/weekly/W05/23120061
+   for rs in default eslint-plugin-security expressjs insecure-transport javascript jwt nodejsscan \
+             owasp-top-ten react secrets security-audit sql-injection xss; do
+     MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 \
+       semgrep scan --config p/$rs --metrics=off --json -o $OUT/semgrep_$rs.json \
+       eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin
+   done
+   ```
+   Result: 13 JSON files. What each ruleset found, and which ones print a hint to log in for more rules, is in `admin/weekly/W05/23120061/semgrep_extended_triage.md`.
+
+2. **Prepare the input.** Semgrep's JSON output (without login) replaces the code with the string `"requires login"`, so the code must be added back. Our script merges the JSON files, removes duplicates and copies the real code with line numbers:
    ```bash
    python scripts/ai_triage/build_semgrep_input.py admin/weekly/W05/23120061/semgrep_*.json \
        --out scripts/ai_triage/semgrep_13_findings_input.md
    ```
 
-2. **Pick a prompt** from `scripts/ai_prompt_template.md`: Prompt A (triage), B (PoC draft), C (fix draft), D (business-logic review against the spec). Each prompt has a one-line Vietnamese summary.
-3. **Optional skill.** In Claude Code: `/plugin marketplace add trailofbits/skills`, then install `vulnerability-triage-brocards` (we used `claude plugin install vulnerability-triage-brocards@trailofbits --scope user`). We read the plugin first: It contains only Markdown instructions, no hooks or scripts. License CC-BY-SA-4.0.
-4. **Other agents.** Open a new chat (ChatGPT: Temporary Chat), keep web search off, paste `scripts/ai_triage/promptA_sent_verbatim.txt` without changes, and save the answer with the model name, plan and a share link.
+3. **Pick a prompt** from `scripts/ai_prompt_template.md`: Prompt A (triage), B (PoC draft), C (fix draft), D (business-logic review against the spec). Each prompt has a one-line Vietnamese summary.
+4. **Optional skill.** In Claude Code: `/plugin marketplace add trailofbits/skills`, then install `vulnerability-triage-brocards` (we used `claude plugin install vulnerability-triage-brocards@trailofbits --scope user`). We read the plugin first: It contains only Markdown instructions, no hooks or scripts. License CC-BY-SA-4.0.
+5. **Other agents.** Open a new chat (ChatGPT: Temporary Chat), keep web search off, paste `scripts/ai_triage/promptA_sent_verbatim.txt` without changes, and save the answer with the model name, plan and a share link.
 
 **Rules:** Never paste secrets, tokens or student IDs; send at most about 20 findings per prompt; save every prompt and raw answer (`scripts/ai_triage/`).
 
