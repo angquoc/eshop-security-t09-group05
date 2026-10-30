@@ -1,5 +1,7 @@
 // Test fixtures for the XSS rule in semgrep_eshop_rules.yaml.
-// Run:  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/
+// Run (one target file per call; see scripts/tests/README.md):
+//   semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js
+//   semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_xss.test.jsx
 // `ruleid:` = line MUST be flagged; `ok:` = line must NOT be flagged.
 // A non-constant __html is the dangerous case; a constant string is safe
 // (excluded by the rule's pattern-not), proving the rule is not just a grep.

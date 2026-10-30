@@ -363,7 +363,7 @@ Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
    raw HTML, so a script runs in a victim's browser session (breaks **Integrity**).
 
 2. **Real-world example.** SQLi — CVE-2023-34362 (Progress MOVEit Transfer, 2023,
-   CWE-89). Stored XSS — CVE-2024-4439 (WordPress Core Avatar block, 2024, CWE-79,
+   CWE-89). Stored XSS — CVE-2024-4439 (WordPress Core Avatar block, 2024, CWE-79; NVD: CWE-80,
    CVSS 7.2). Both in §7.2.
 
 3. **Manual detection.** A regex grep for a SQL keyword followed by a `${...}`
@@ -625,7 +625,7 @@ A06, A09, SSRF (Ngọc):
 A05 / A10 (An):
 
 - [P4] H. Su et al., "Splendor: Static detection of stored XSS in modern web applications," in *Proc. 32nd ACM SIGSOFT Int. Symp. Software Testing and Analysis (ISSTA)*, 2023, doi: 10.1145/3597926.3598116. — **ISSTA: CORE A, CCF A** (A05/XSS)
-- [P5] H. Zhang et al., "Detecting exception handling bugs in C++ programs," in *Proc. IEEE/ACM 45th Int. Conf. Software Engineering (ICSE)*, 2023, doi: 10.1109/ICSE48619.2023.00133. — **ICSE: CORE A\*, CCF A** (A10, applied to Node callback error handling)
+- [P5] H. Zhang et al., "Detecting exception handling bugs in C++ programs," in *Proc. IEEE/ACM 45th Int. Conf. Software Engineering (ICSE)*, 2023, doi: 10.1109/ICSE48619.2023.00098. — **ICSE: CORE A\*, CCF A** (A10, applied to Node callback error handling)
 
 A01 (Hương):
 
