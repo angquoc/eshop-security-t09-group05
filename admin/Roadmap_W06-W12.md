@@ -41,7 +41,7 @@ Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h 
 | T7 24/10 – T5 29/10 | Rà bài Lần 2 theo yêu cầu bổ sung; tra code của 9 paper; tổng hợp yêu cầu; lập kế hoạch | Ngọc | `admin/Yeu_cau_mon_hoc.md`, file này |
 | T5 29/10 | Gửi nhóm 2 file yêu cầu + kế hoạch | Ngọc → An, Hương | |
 | T5 29/10 – T6 30/10 | M0: Sửa DOI [P5]; sửa chú thích `// Run:` trong 2 file test; kiểm CWE của CVE-2024-4439 (NVD: CWE-80, §4.5.1: CWE-79) | An | 1 PR `an/...` |
-| T5 29/10 – T6 30/10 | M0: Duyệt PR `ngoc/pdf`; tick các cảnh đã duyệt trong kịch bản lời đọc | Hương | Duyệt + 1 PR `huong/...` |
+| T5 29/10 – T6 30/10 | M0: Duyệt PR `ngoc/pdf` (bỏ việc tick kịch bản lời đọc ngày 30/10: video làm lại ở W09, kịch bản sẽ sinh lại) | Hương | Duyệt PR |
 | T5 29/10 – T6 30/10 | M0: User_Guide §2.4/§3.3 thêm lệnh quét 13 ruleset để tạo input; merge PR `ngoc/pdf` sau khi Hương duyệt | Ngọc | Nhánh `ngoc/...` |
 | **T6 30/10 (24h)** | **Weekly W06** | Cả nhóm | `Group05-W06.zip` |
 
