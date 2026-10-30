@@ -1,5 +1,7 @@
 // Test fixtures for the SQLi and error-leak rules in semgrep_eshop_rules.yaml.
-// Run:  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/
+// Run (one target file per call; see scripts/tests/README.md):
+//   semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js
+//   semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_xss.test.jsx
 // `ruleid:` = line MUST be flagged by that rule; `ok:` = line must NOT be flagged.
 // This mirrors the real EShop sinks so `semgrep --test` proves the rules behave.
 
