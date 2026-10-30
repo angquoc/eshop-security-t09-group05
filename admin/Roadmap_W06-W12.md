@@ -16,7 +16,7 @@ Ngày giao cho An và Hương là đề xuất; hai bạn chỉnh lại cho kh�
 | **W12 (7–11/12)** | **Nộp bản hiệu chỉnh cuối 100%** |
 | T6 11/12 (24h, tức 00h 12/12) | Weekly cuối cùng |
 
-**Mỗi tuần (từ thứ Bảy đến thứ Sáu):** Trước tối thứ Năm mỗi người đẩy `admin/weekly/W<ID>/<MSSV>.md` + `<MSSV>_prompt_log.md`; Ngọc gộp và nộp `Group05-W<ID>.zip` trước **24h thứ Sáu**. Suốt kỳ: dự ≥ 8/10 buổi seminar của nhóm khác, điền Google Form mỗi buổi.
+**Mỗi tuần (từ thứ Bảy đến thứ Sáu):** Trước tối thứ Năm mỗi người đẩy `admin/weekly/W<ID>/<MSSV>.md` + `<MSSV>_prompt_log.md`; Ngọc gộp và nộp `Group05-<số tuần>.zip` (vd `Group05-06.zip`) trước **24h thứ Sáu**. Suốt kỳ: dự ≥ 8/10 buổi seminar của nhóm khác, điền Google Form mỗi buổi.
 
 ## 2. Hiện trạng sau Lần 2 (đối chiếu repo ngày 29/10)
 
@@ -43,7 +43,7 @@ Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h 
 | T5 29/10 – T6 30/10 | M0: Sửa DOI [P5]; sửa chú thích `// Run:` trong 2 file test; kiểm CWE của CVE-2024-4439 (NVD: CWE-80, §4.5.1: CWE-79) | An | 1 PR `an/...` |
 | T5 29/10 – T6 30/10 | M0: Duyệt PR `ngoc/pdf` (bỏ việc tick kịch bản lời đọc ngày 30/10: video làm lại ở W09, kịch bản sẽ sinh lại) | Hương | Duyệt PR |
 | T5 29/10 – T6 30/10 | M0: User_Guide §2.4/§3.3 thêm lệnh quét 13 ruleset để tạo input; merge PR `ngoc/pdf` sau khi Hương duyệt | Ngọc | Nhánh `ngoc/...` |
-| **T6 30/10 (24h)** | **Weekly W06** | Cả nhóm | `Group05-W06.zip` |
+| **T6 30/10 (24h)** | **Weekly W06** | Cả nhóm | `Group05-06.zip` |
 
 ### W07 (T7 31/10 – T6 6/11): Chốt quyết định, khởi động
 
@@ -55,7 +55,7 @@ Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h 
 | T4 4/11 – T6 6/11 | M1: Cài tool của paper đã chọn, chạy được ví dụ đầu tiên, ghi lại lệnh (phụ lục A) | Mỗi người | Ghi chú lệnh + ảnh |
 | T4 4/11 – T6 6/11 | M3: Khung deck mới + khuôn chương cho từng tool (phụ lục B), gửi An và Hương | Ngọc | `slides/` bản khung |
 | T5 5/11 – T6 6/11 | M5: Thiết kế web activity (luồng màn hình, dữ liệu 12 thẻ, cách nộp); **chốt chỉ trang tĩnh hay có nơi lưu kết quả các nhóm** | Ngọc | Bản thiết kế |
-| **T6 6/11 (24h)** | **Weekly W07** | Cả nhóm | `Group05-W07.zip` |
+| **T6 6/11 (24h)** | **Weekly W07** | Cả nhóm | `Group05-07.zip` |
 
 ### W08 (T7 7/11 – T6 13/11): Chạy paper, nháp slide, web chạy được
 
@@ -67,7 +67,7 @@ Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h 
 | T4 11/11 | M2: Prompt C cho A06 (fix AI vs fix thật) | Ngọc | File output + đối chiếu |
 | T7 7/11 – T5 12/11 | M3: Viết chương slide của mình theo khuôn (cài đặt, chạy đầu, nâng cao, failure modes) | An: Semgrep, Hương: ZAP, Ngọc: AI + chương chung | Chương bản nháp |
 | T7 7/11 – T6 13/11 | M5: Web activity bản chạy được | Ngọc | Link chạy thử |
-| **T6 13/11 (24h)** | **Weekly W08** | Cả nhóm | `Group05-W08.zip` |
+| **T6 13/11 (24h)** | **Weekly W08** | Cả nhóm | `Group05-08.zip` |
 
 Nếu Ngọc trễ trong W08: Ưu tiên web activity và chương AI (phục vụ buổi 2/12), PoC #43–#44 làm sau 2/12.
 
@@ -81,7 +81,7 @@ Nếu Ngọc trễ trong W08: Ưu tiên web activity và chương AI (phục v�
 | T4 18/11 | M5: Cập nhật bộ slide activity theo mẫu môn | Ngọc | `T09_..._InClass.pptx` của nhóm |
 | T5 19/11 | M5: Chạy thử web activity với 2–3 bạn ngoài nhóm, đo thời gian | An, Hương tổ chức | Danh sách sửa |
 | T5 19/11 – T6 20/11 | M3: Ghép deck; slide tóm tắt từng video + timestamp; cập nhật `demo/Demo_Videos.md` | Ngọc | Deck EN bản đủ |
-| **T6 20/11 (24h)** | **Weekly W09** | Cả nhóm | `Group05-W09.zip` |
+| **T6 20/11 (24h)** | **Weekly W09** | Cả nhóm | `Group05-09.zip` |
 
 ### W10 (T7 21/11 – T6 27/11): Tập dượt, trình bày thử, gửi Moodle và GV
 
@@ -94,7 +94,7 @@ Nếu Ngọc trễ trong W08: Ưu tiên web activity và chương AI (phục v�
 | T4 25/11 | Đóng gói tài liệu Moodle: User_Guide.md, Demo_Screencast.mp4 (5–8 phút, ≤ 100 MB), Activity_Worksheet.md, Seminar_Slides.pptx | Ngọc; Hương xuất mp4 | Bộ file |
 | **T5 26/11** | **Đẩy lên Moodle; gửi slide cho GV** | Ngọc | Đã đăng |
 | T6 27/11 | Sửa theo góp ý GVTH/GV | Mỗi người phần mình | |
-| **T6 27/11 (24h)** | **Weekly W10** | Cả nhóm | `Group05-W10.zip` |
+| **T6 27/11 (24h)** | **Weekly W10** | Cả nhóm | `Group05-10.zip` |
 
 ### W11 (T7 28/11 – T6 4/12): Trình bày
 
@@ -106,7 +106,7 @@ Nếu Ngọc trễ trong W08: Ưu tiên web activity và chương AI (phục v�
 | **T4 2/12** | **Trình bày** | Cả nhóm | |
 | T5 3/12 – T6 4/12 | S8: Bắt đầu [AI-02] (≥ 600 từ, 5 mục) theo template môn; ⏳ `Audience_Feedback_Aggregated.md` nếu cần | Ngọc soạn khung, mỗi người viết phần mình | Bản nháp |
 | T5 3/12 – T6 4/12 | Sau 2/12: Prompt C cho phần An và Hương; `semgrep login` + `fp-check`; PoC #43–#44 nếu còn | Ngọc, An | Cho bản cuối |
-| **T6 4/12 (24h)** | **Weekly W11** | Cả nhóm | `Group05-W11.zip` |
+| **T6 4/12 (24h)** | **Weekly W11** | Cả nhóm | `Group05-11.zip` |
 
 ### W12 (T7 5/12 – T6 11/12): S8 và bản cuối 100%
 
@@ -117,7 +117,7 @@ Nếu Ngọc trễ trong W08: Ưu tiên web activity và chương AI (phục v�
 | T4 9/12 – T5 10/12 | Sửa slide, User_Guide, video theo góp ý buổi 2/12 và kết quả form | Mỗi người phần mình | |
 | T5 10/12 | Đóng gói bản cuối: 7 hạng mục, chỉ file nộp, xếp theo thứ tự, tên `GroupID_ZipTool`, > 20 MB thì chia | Ngọc | Zip bản cuối |
 | **T6 11/12** | **Nộp bản hiệu chỉnh cuối 100%** | Ngọc | Đã nộp |
-| **T6 11/12 (24h)** | **Weekly W12 (cuối cùng)** | Cả nhóm | `Group05-W12.zip` |
+| **T6 11/12 (24h)** | **Weekly W12 (cuối cùng)** | Cả nhóm | `Group05-12.zip` |
 
 ## 4. Còn mở (họp T3 3/11) ⏳
 

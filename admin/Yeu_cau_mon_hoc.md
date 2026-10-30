@@ -1,7 +1,7 @@
 # Yêu cầu môn học và quy ước nhóm (Group05, T09 Security Testing)
 
 File gốc để cả nhóm đối chiếu trước khi làm và trước khi nộp. Mỗi yêu cầu ghi nguồn. Khi các nguồn mâu thuẫn, mục 7 ghi nhóm đã chốt theo hướng nào.
-Cập nhật: 29/10/2026 (Ngọc). Có yêu cầu mới thì thêm vào đây trước, rồi mới sửa kế hoạch.
+Cập nhật: 30/10/2026 (Ngọc). Có yêu cầu mới thì thêm vào đây trước, rồi mới sửa kế hoạch.
 
 ## 1. Tinh thần chấm điểm (yêu cầu bổ sung, 24/10/2026)
 
@@ -86,7 +86,13 @@ Hệ quả: Mọi sản phẩm (slide, video, User_Guide, activity) phải cho n
 ## 6. Báo cáo hằng tuần (GVTH)
 
 - Mỗi tuần mỗi người bỏ vào `admin/weekly/W<ID>/`: `<MSSV>.md` (AI usage, công việc, minh chứng) + `<MSSV>_prompt_log.md` (log AI của riêng tuần đó) + thư mục ảnh. Chi tiết: `admin/README.md`.
-- Ngọc gộp `AI_Usage_Declaration` + `Weekly_Report` + `Git_Commit_Log_Total` (md + PDF), nén `Group05-<WeekID>.zip`, nộp trước **24h thứ Sáu**. Vì vậy **tuần tính từ thứ Bảy đến thứ Sáu** (Ngọc chốt 29/10). WeekID = tuần lý thuyết − 1 (W04 = 12–16/10).
+- **Quy định file nộp weekly (form nộp bài của lớp, Ngọc chép lại 30/10):**
+  - Tên file `GroupID-WeekID.zip`, WeekID là **số** tuần thực hành, không có chữ W (tuần 2 lý thuyết = tuần 1 thực hành). Ví dụ đúng: `Group02-03.zip`. Của nhóm: `Group05-06.zip`.
+  - **AI Usage Declaration** (md **và** pdf/html/slide): Tool AI đã dùng trong tuần, quá trình dùng AI, chat log với AI. Không dùng AI thì vẫn phải có file này và ghi rõ là không dùng.
+  - **Git Commit Log Total** (md **và** pdf/html/slide): Danh sách commit tổng cộng từ đầu project + của từng thành viên. **Đầu file ghi rõ git username nào ứng với MSSV và họ tên của SV nào.**
+  - Các file báo cáo liên quan, screenshot app, video demo để minh chứng kết quả làm việc trong tuần.
+  - **Cả 3 mục trên đều phải có file text cho AI quét VÀ file trình bày dễ đọc cho GV** (vd md + pdf).
+- Ngọc gộp `AI_Usage_Declaration` + `Weekly_Report` + `Git_Commit_Log_Total`, xuất pdf cho mọi file md nộp kèm (kể cả ghi chú và chat log từng người), nén `Group05-<số tuần>.zip` bằng `draft/tools/package_weekly.py`, nộp trước **24h thứ Sáu**. Vì vậy **tuần tính từ thứ Bảy đến thứ Sáu** (Ngọc chốt 29/10). WeekID = tuần lý thuyết − 1 (W04 = 12–16/10).
 - **Tuần đã nộp seminar thì không nộp weekly** (đã áp dụng W05).
 - **Nộp mỗi tuần tới 12/12/2026** (Ngọc xác nhận 29/10). Tuần lý thuyết W06 không nộp vì đã nộp seminar Lần 2. ⏳ Còn hỏi: "trừ W12" ghi trước đây ứng với tuần nào, vì tuần 30/11–4/12 vẫn nộp. Tài liệu môn đánh số theo **tuần lý thuyết**, thư mục weekly của nhóm theo **WeekID = tuần lý thuyết − 1**:
 

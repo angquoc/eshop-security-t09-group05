@@ -26,7 +26,7 @@ admin/weekly/W04/23120017/                ← screenshot/output (nếu có)
 - `admin/weekly/W<ID>/Git_Commit_Log_Total.md` — sinh tự động từ `git log` sau khi cả 3 đã commit.
 - `admin/Phan_cong.md`, `admin/Roadmap_15-23.md` — kế hoạch chung (đứng ở `admin/` gốc).
 
-> Cả gói nộp tuần nằm gọn trong `admin/weekly/W<ID>/` → lúc nộp chỉ cần nén đúng thư mục đó thành `Group05-<WeekID>.zip`.
+> Cả gói nộp tuần nằm gọn trong `admin/weekly/W<ID>/` → lúc nộp chỉ cần nén đúng thư mục đó thành `Group05-<số tuần>.zip` (vd `Group05-06.zip`, không có chữ W).
 
 ## Gói nộp seminar (GV Lâm Quang Vũ): `admin/seminar/<đợt>/`
 
@@ -34,4 +34,4 @@ Khác weekly: Mỗi đợt seminar (`Lan2/` hạn 00h 24/10, `Final/` Tuần 12)
 
 ## Quy trình gọn mỗi tuần
 1. Mỗi người: Làm việc → commit (message tiếng Anh) → bỏ `weekly/W<ID>/<MSSV>.md` + `<MSSV>_prompt_log.md`.
-2. Coordinator: Gộp → `AI_Usage_Declaration` + `Weekly_Report`; sinh `Git_Commit_Log_Total`; xuất PDF; đóng gói `Group05-<WeekID>.zip`; nộp form.
+2. Coordinator: Gộp → `AI_Usage_Declaration` + `Weekly_Report`; sinh `Git_Commit_Log_Total`; xuất PDF; đóng gói `Group05-<số tuần>.zip` (vd `Group05-06.zip`, không có chữ W); nộp form.
