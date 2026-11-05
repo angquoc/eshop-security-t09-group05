@@ -297,7 +297,7 @@ Mình chưa commit hay push gì. Bạn muốn mình làm tiếp phần nào?
 ## Prompt007 – Claude Code (claude-opus-5-5)
 
 - **Prompt sent:** 02:18 06/11/2026
-- **Output received:** 02:19 06/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Output received:** 02:20 06/11/2026
 - **Feature / step:** W07 – weekly note, prompt log, video README
 - **Purpose:** Finish the W07 note, write this log, fix the review line in the video README, commit and push
 - **Prompt (verbatim):**
@@ -316,8 +316,71 @@ Trước hết mình sửa ghi chú (bỏ dòng sửa "ZAP / Burp", điền mụ
 Bash Update W07 note and video README review line
 Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/admin/weekly/W07/23120046.md
 Bash Create W07 prompt log and preview entries
+Phiên này có 6 prompt đã xong và lượt hiện tại đang chạy. Mình ghi cả lượt hiện tại (đánh dấu `UNFINISHED`) để file nộp được đầy đủ.
+Bash Append session prompts to the W07 log
+Bash Fill Feature, Purpose, Used-in fields
+Bash Read prompt log review rubric
+Đủ các trường. Giờ mình commit, mỗi thay đổi một commit, rồi push nhánh.
+Bash Commit the three changes and push the week-7 branch
+Đã xong các việc a, b, d và các việc còn lại trong danh sách "Bạn cần làm". Nhánh `huong/w07` đã push lên GitHub, gồm 3 commit:
+
+| Commit | Nội dung |
+|---|---|
+| `c2915e9` `[demo] record that An and Ngoc reviewed their narration` | (b) Trong [demo/video/README.md](eshop-security-t09-group05/demo/video/README.md), câu "chưa duyệt lúc commit" đổi thành "An và Ngọc đã xem và duyệt lời đọc, kịch bản phần của mình" |
+| `a5623c7` `[admin] add Huong week-7 note` | Ghi chú W07 [23120046.md](eshop-security-t09-group05/admin/weekly/W07/23120046.md), đã sửa thêm 3 chỗ (xem dưới) |
+| `4436839` `[admin] add Huong week-7 prompt log` | (a) [23120046_prompt_log.md](eshop-security-t09-group05/admin/weekly/W07/23120046_prompt_log.md), Prompt001–Prompt007 |
+
+**3 chỗ đã sửa trong ghi chú W07:**
+- **Mục 4.3.1:** Bỏ đề xuất sửa "ZAP / Burp". Thay bằng câu ghi rằng cách viết này hiểu là chọn một trong hai, nên giữ nguyên.
+- **Mục 4.3.2:** Ghi paper A01 chưa chọn, sẽ chốt trong W08. Kèm ý GV không quy định số paper phải chạy, và nhóm chạy 1 paper cho A01.
+- **"Mình kiểm chứng ra sao":** Viết lại cho đúng việc đã làm: AI dẫn file và dòng cho từng kết luận để bạn đối chiếu, còn bạn là người quyết định các mục 4.3.
+
+**Còn 2 việc trước 18h:**
+1. **Prompt007** (lượt hiện tại) đang được đánh dấu `UNFINISHED`, vì lúc ghi log thì lượt này chưa xong. Bạn nhắn mình "cập nhật prompt log W07" để mình chạy lại script. Script sẽ điền nốt output của Prompt007, ghi thêm chính prompt cập nhật đó, rồi mình commit và push.
+2. **Mở PR cho Ngọc gộp.** Tuần W06 bạn mở PR #19 cho nhánh `huong/w06`. Tuần này mình chưa mở PR cho `huong/w07`, vì bạn chỉ bảo push. Nếu cần thì mình mở luôn.
+
+**Tự kiểm tra prompt log:**
+
+| ID | Điểm | Căn cứ | Việc cần làm |
+|---|---|---|---|
+| LOG-1 | 2 | 6 prompt đã xong + 1 prompt đang chạy, mỗi prompt ghi một lần | |
+| LOG-2 | 2 | Đúng phiên ngày 6/11, đúng nội dung seminar W07 | |
+| LOG-3 | 2 | Prompt và output lấy nguyên văn từ script | |
+| LOG-4 | 2 | Giờ UTC+7, có đủ giờ và ngày | |
+| LOG-5 | 2 | File mới, đánh số liên tục 001–007 | |
+| LOG-6 | 2 | Prompt007 đánh dấu `UNFINISHED` | Chạy lại skill sau lượt này |
+| LOG-12 | 2 | Không có prompt nào bạn yêu cầu bỏ khỏi log | |
+| LOG-7 | 2 | Không còn TODO trong các trường Feature / Purpose / Used in | |
+| LOG-8 | 2 | Không cần ảnh chụp màn hình | |
+| LOG-9 | N/A | Chỉ dùng Claude Code | |
+| LOG-10 | 2 | Transcript chỉ đọc qua script | |
+| LOG-11 | 2 | Đã commit theo yêu cầu (d), không có trailer `Co-Authored-By` | |
+
+Gate: Đạt. Chỉ còn việc chạy lại skill để hoàn tất Prompt007.
 ```
 
 - **Used in:** admin/weekly/W07/23120046.md, admin/weekly/W07/23120046_prompt_log.md, demo/video/README.md
+
+---
+
+## Prompt008 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:21 06/11/2026
+- **Output received:** 02:21 06/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** A01 / paper (M1) – W07 status
+- **Purpose:** Check whether W07 is unfinished because the paper code has not been run; update this log
+- **Prompt (verbatim):**
+
+```text
+/logging-ai-prompts nhưng như vậy việc của tuần này chưa hoàn thành đúng ko, vì còn cần phải chạy code của paper
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Complete Prompt007 and log the current prompt
+```
+
+- **Used in:** admin/weekly/W07/23120046_prompt_log.md
 
 ---
