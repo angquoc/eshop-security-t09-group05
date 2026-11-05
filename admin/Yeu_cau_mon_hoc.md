@@ -114,6 +114,12 @@ Hệ quả: Mọi sản phẩm (slide, video, User_Guide, activity) phải cho n
 - **Định dạng:** Không dùng "—" và "·" trong văn bản nhóm tự viết; viết hoa chữ đầu sau dấu ":".
 - **Quyết định 29/10/2026 (Ngọc), cho bản cuối:**
   - **Bỏ giới hạn 15 slide** (Seminar_Guide chỉ là gợi ý) để slide hướng dẫn được người mới, theo mục 1 và 2.3. Lúc trình bày 20 phút vẫn cần một đường đi ngắn qua các slide chính.
-  - **Activity làm thành trang web** cho lớp làm trực tiếp, thay cho phiếu giấy (vẫn giữ bản in cho nhóm không có laptop, theo Briefing).
+  - **Activity làm thành trang web** cho lớp làm trực tiếp, thay cho phiếu giấy (vẫn giữ bản in cho nhóm không có laptop, theo Briefing). Đã sửa ở họp 3/11: Web nếu làm được, không thì quiz.
   - **Video demo phục vụ thuyết trình trên lớp:** Chi tiết, tốc độ thường, dễ theo; **tự làm cả phần lý thuyết, công cụ, cách cài** để dự phòng, không phụ thuộc nhóm T09 còn lại.
+- **Quyết định họp nhóm 3/11/2026 (cả nhóm):**
+  - **Quay lại toàn bộ video theo kịch bản mới:** Có phần cài đặt và từng bản demo chạy riêng, dùng làm bản dự phòng cho phần trình bày trên lớp.
+  - **Làm lại slide:** Đầy đủ, chi tiết, dễ hiểu, để người mới hoàn toàn xem và tự làm theo được; có đủ mọi phần, kể cả phần lý thuyết đã chia cho nhóm T09 kia (chỉ làm bản dự phòng).
+  - **Thêm kịch bản thuyết trình:** Gồm những phần nào, trình bày ra sao, thao tác gì ở từng bước.
+  - **Activity:** Làm trang web cho lớp thực hành nếu làm được; nếu không thì dùng quiz. Chọn theo nội dung activity (thay cho quyết định 29/10 "activity làm thành trang web").
+  - Các mục còn mở khác ở `admin/Roadmap_W06-W12.md` mục 4 chưa chốt trong buổi họp này.
 - **Thời lượng trình bày (Ngọc xác nhận 29/10):** Mỗi topic thường có 30 phút (đúng như phiếu đánh giá ghi), nhưng T09 có 2 nhóm nên thầy cho **40 phút cho cả topic, mỗi nhóm 20 phút**. Hai nhóm đã chia: **10 phút lý thuyết chung** + **15 phút demo riêng cho mỗi nhóm**. Phần lý thuyết, công cụ, cách cài do nhóm T09 kia lo; Group05 vẫn chuẩn bị bản dự phòng (mục quyết định ở trên). **15 phút của Group05 đã gồm demo, activity và Q&A**; nếu lố thì **chỉ được lố thêm 3–5 phút**. Tiêu chí "đúng giờ" của phiếu áp cho phần này.
