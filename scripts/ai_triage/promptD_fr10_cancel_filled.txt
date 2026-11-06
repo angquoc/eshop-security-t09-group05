@@ -1,0 +1,60 @@
+Answer from the text below only. Do not use any tools and do not read any files.
+
+Here is a functional requirement from the EShop spec:
+
+### FR-10: Trạng thái Đơn hàng (Order State Machine)
+
+Đơn hàng có **5 trạng thái** và phải tuân theo sơ đồ chuyển đổi sau:
+
+```
+                 [Admin xác nhận]          [Admin giao hàng]      [Admin hoàn tất]
+  ┌──────────┐ ─────────────────► ┌───────────┐ ──────────────► ┌──────────┐ ──────────► ┌───────────┐
+  │ pending  │                    │ confirmed │                  │ shipping │             │ delivered │
+  └──────────┘                    └───────────┘                  └──────────┘             └───────────┘
+       │                               │
+       │ [User/Admin hủy]              │ [User/Admin hủy]
+       ▼                               ▼
+  ┌──────────┐                    ┌──────────┐
+  │ canceled │                    │ canceled │
+  └──────────┘                    └──────────┘
+```
+
+**Ràng buộc trạng thái kết thúc (Final States):**
+
+- Trạng thái `delivered` và `canceled` là **trạng thái kết thúc** — không được phép chuyển sang bất kỳ trạng thái nào khác.
+- Khi đơn hàng đã ở trạng thái `shipping`, **User không được phép tự hủy** — chỉ Admin mới có thể thao tác.
+- Mọi chuyển đổi không hợp lệ phải trả về lỗi với thông báo phù hợp.
+
+Here is the code that implements it (backend/server.js, real line numbers):
+
+```js
+321: app.put("/api/orders/:id/cancel", authenticateToken, (req, res) => {
+322:   db.get(
+323:     "SELECT * FROM orders WHERE id = ? AND user_id = ?",
+324:     [req.params.id, req.user.id],
+325:     (err, order) => {
+326:       if (!order) return res.status(404).json({ error: "Order not found" });
+327: 
+328:       // Lẽ ra phải là: if (order.status !== 'pending' && order.status !== 'confirmed')
+329:       if (order.status === "delivered" || order.status === "canceled") {
+330:         return res.status(400).json({ error: "Cannot cancel this order." });
+331:       }
+332: 
+333:       db.run(
+334:         "UPDATE orders SET status = ? WHERE id = ?",
+335:         ["canceled", req.params.id],
+336:         function (err) {
+337:           res.json({ message: "Order canceled successfully" });
+338:         },
+339:       );
+340:     },
+341:   );
+342: });
+```
+
+1. Does the code enforce every rule in the requirement? List each rule: Enforced / Not enforced / Partly.
+2. For each rule not enforced: How could a user abuse it (one concrete request)?
+3. Is any value trusted from the client that the server should compute or check itself?
+4. Quote the exact lines that support each answer.
+
+Use only the requirement and code above. If something depends on code not shown, say so.

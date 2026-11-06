@@ -3,7 +3,7 @@
 **Team:** Group05 (T09 Security Testing). **Owner:** Nguyễn Thị Ánh Ngọc (23120061).
 **System under test:** EShop, commit `85af3ba` (https://github.com/ttbhanh/eshop-sut). All line numbers refer to this commit and were checked in the source on 23/10/2026.
 **Frame:** The 7-step frame in `admin/Phan_cong.md`: (1) Overview, (2) Real-world CVE (last 5 years), (3) Manual detection, (4) Tool detection (traditional + AI), (5) Research paper (CORE/CCF rank ≥ B, last 5 years), (6) PoC on EShop and fix, (7) Failure modes.
-**Status:** Draft 0.2 (23/10/2026). Steps 1–5 and 7 complete. Step 6: A06 PoC run for #38–#41; A09 partly observed; #42–#44 not run yet.
+**Status:** Draft 0.3 (06/11/2026). Steps 1–5 and 7 complete. Step 6: A06 PoC run for #38–#41; A09 partly observed; #42–#44 not run yet. Step 4 (AI) extended on 06/11/2026: Prompt D run on FR-08, FR-10 and FR-19, and an AI logging review for A09.
 **Vietnamese version:** `docs/audit/A06_A09_SSRF_vi.md` (same content; this English version feeds the User_Guide).
 
 ---
@@ -55,6 +55,7 @@ EShop findings (group list `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md`, item
 | Semgrep CE 1.180.0 (SAST), 13 rulesets (`admin/weekly/W05/23120061/semgrep_extended_triage.md`) | **0 findings** on lines 297–309, 321–342, 362–454 or 504–507 | Rules match code patterns; they do not know the requirements |
 | OWASP ZAP 2.17.0 baseline (DAST), run by Hương (`admin/weekly/W04/23120046/`) | **0 related alerts** | The API scan reached 5 endpoints, all with GET, without login; it never sent `POST /api/checkout` or `POST /api/apply-coupon` |
 | Claude with Prompt D (AI business-logic review), `scripts/ai_triage/promptD_fr09_claude_output.md` | **Input:** The FR-09 text (`README.md` lines 110–138) and `server.js` lines 362–454 only (`/api/apply-coupon` and `/api/coupon-usage`); **not** the checkout handler (lines 297–309), the frontend or `database.js`. **Output:** All four coupon flaws (#39–#42) and the ignored-error crash risk (group list #61), with no wrong claims, in about 40 seconds. It did **not** find #38, because it never saw checkout; it only warned that the total comes from the client and that checkout "needs checking" | The prompt gives the AI the requirement, which no scanner has |
+| Claude with Prompt D, one run per requirement (06/11/2026): `scripts/ai_triage/promptD_fr08_checkout_claude_output.md`, `promptD_fr10_cancel_claude_output.md`, `promptD_fr19_admin_delete_claude_output.md` | **FR-08 + checkout (lines 297–309):** Found #38 (~27 s). **FR-10 + cancel (lines 321–342):** Found #44 (~33 s), but line 328 is a comment that states the correct rule, so this run does not show that the AI can find #44 on its own. **FR-19 + admin delete (lines 504–507):** Found #43 (~21 s) and the missing role check (A01, group list #1). No wrong claims in any run. New leads, not verified yet: A race when canceling (the `UPDATE` on line 334 does not re-check the status) and `err.message` returned to the client on line 305 | Same prompt as above; #38 was missed on 23/10 only because its handler was not in the input |
 
 **Pairing used (traditional + AI):** The AI reads the requirement next to the code and lists rule violations with concrete abuse requests; a person then confirms each one by replaying the request against EShop (curl, or ZAP/Burp), because the AI's abuse requests are only hypotheses until they run.
 
@@ -104,7 +105,7 @@ Not run yet: #42 (usage never recorded if the client skips `/api/coupon-usage`),
 
 1. **SAST has no specification.** Semgrep found nothing on any A06 line, because "total must be computed on the server" or "threshold is `>=`" is a business rule, not a code pattern.
 2. **DAST baseline never reaches the flow.** An unauthenticated, GET-only crawl cannot submit a checkout or apply a coupon, so "no alerts" says nothing about A06.
-3. **AI is only as good as the requirement and code it is given.** Prompt D needed FR-09 and the full handler. It also marked what it could not see ("depends on code not shown"), and its abuse requests must still be run before they count as findings.
+3. **AI is only as good as the requirement and code it is given.** Prompt D needed FR-09 and the full handler. It also marked what it could not see ("depends on code not shown"), and its abuse requests must still be run before they count as findings. Evidence: #38 was missed when the checkout handler was left out (23/10) and found when it was given (06/11). Code comments can also give the answer away: Line 328 states the rule that #44 breaks.
 
 ---
 
@@ -137,7 +138,7 @@ EShop (group list #58): In the application code, the backend logs only operation
 
 - **Semgrep (SAST):** None of the 13 rulesets reported missing logging. Pattern tools report code that exists; missing code needs a custom rule (for example, "a handler that returns 401 or 403 with no logging call"). Not written yet.
 - **ZAP (DAST):** Sees only HTTP traffic, not the server's logs, so it cannot tell whether an event was logged.
-- **AI:** Not run yet for A09. A Prompt D style review ("which security events in this handler are not logged?") is the planned next step.
+- **AI:** Logging review run on 06/11/2026 (`scripts/ai_triage/promptE_a09_logging_claude_output.md`). The prompt does not say which events must be logged. Given the login handler, `authenticateToken` and the admin delete route, Claude listed 10 security events and marked all 10 as not logged in the code shown, while saying that logs outside the code cannot be ruled out: the same limit as §2.1. It also noted, correctly, that a successful login resets the failure counter (line 48), which erases the trace of a brute force that ends in success.
 
 ### 2.5 Research paper
 
