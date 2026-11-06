@@ -26,4 +26,4 @@ npx remotion render T09Demo out/T09Demo_final.mp4
 
 Ghi chú: thư viện Node `edge-tts-universal` 1.4.0 của template bị dịch vụ Edge trả **403**, nên giọng được sinh bằng bản Python rồi script Node chỉ đọc lại thời lượng.
 
-**Khai báo AI:** giọng đọc = Edge TTS (Microsoft, online); code animation và lời đọc do Claude Code soạn từ báo cáo, file ý chính của Ngọc, kịch bản của An và nội dung clip; Hương duyệt toàn bộ; An và Ngọc cần duyệt lời đọc phần của mình (chưa duyệt lúc commit). Clip demo do từng thành viên tự quay trên máy mình. Template gốc: fit-video-template (Cuong IT).
+**Khai báo AI:** giọng đọc = Edge TTS (Microsoft, online); code animation và lời đọc do Claude Code soạn từ báo cáo, file ý chính của Ngọc, kịch bản của An và nội dung clip; Hương duyệt toàn bộ; An và Ngọc đã xem và duyệt lời đọc, kịch bản phần của mình. Clip demo do từng thành viên tự quay trên máy mình. Template gốc: fit-video-template (Cuong IT).
