@@ -3,7 +3,7 @@
 **Nhóm:** Group05 (T09 Security Testing). **Người phụ trách:** Nguyễn Thị Ánh Ngọc (23120061).
 **Hệ thống kiểm thử:** EShop, commit `85af3ba` (https://github.com/ttbhanh/eshop-sut). Mọi số dòng ứng với commit này và đã được kiểm trong mã nguồn ngày 23/10/2026.
 **Khung:** Khung 7 bước trong `admin/Phan_cong.md`: (1) Tổng quan, (2) CVE thực tế (trong 5 năm), (3) Phát hiện thủ công, (4) Phát hiện bằng công cụ (truyền thống + AI), (5) Research paper (hạng CORE/CCF ≥ B, trong 5 năm), (6) PoC trên EShop và cách sửa, (7) Failure modes.
-**Trạng thái:** Bản nháp 0.2 (23/10/2026). Bước 1–5 và 7 đã xong. Bước 6: Đã chạy PoC A06 cho #38–#41; A09 quan sát được một phần; #42–#44 chưa chạy.
+**Trạng thái:** Bản nháp 0.3 (06/11/2026). Bước 1–5 và 7 đã xong. Bước 6: Đã chạy PoC A06 cho #38–#41; A09 quan sát được một phần; #42–#44 chưa chạy. Bước 4 (AI) bổ sung ngày 06/11/2026: Chạy Prompt D với FR-08, FR-10, FR-19 và một lượt AI review log cho A09.
 **Bản tiếng Anh:** `docs/audit/A06_A09_SSRF.md` (dùng để đưa vào User_Guide). Hai bản cùng nội dung; câu trích nguyên văn (mô tả CVE, abstract paper), code và lệnh giữ tiếng Anh.
 
 ---
@@ -55,6 +55,7 @@ Các lỗi trên EShop (bảng nhóm `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom
 | Semgrep CE 1.180.0 (SAST), 13 bộ rule (`admin/weekly/W05/23120061/semgrep_extended_triage.md`) | **0 finding** ở dòng 297–309, 321–342, 362–454 và 504–507 | Rule khớp mẫu code; rule không biết yêu cầu nghiệp vụ |
 | OWASP ZAP 2.17.0 baseline (DAST), Hương chạy (`admin/weekly/W04/23120046/`) | **0 cảnh báo liên quan** | Lần quét API chạm 5 endpoint, đều là GET, không đăng nhập; chưa từng gửi `POST /api/checkout` hay `POST /api/apply-coupon` |
 | Claude với Prompt D (AI review logic nghiệp vụ), `scripts/ai_triage/promptD_fr09_claude_output.md` | **Input:** Đoạn FR-09 (`README.md` dòng 110–138) và **chỉ** `server.js` dòng 362–454 (`/api/apply-coupon` và `/api/coupon-usage`); **không có** handler checkout (dòng 297–309), frontend hay `database.js`. **Output:** Đủ 4 lỗi coupon (#39–#42) và nguy cơ crash do bỏ qua lỗi (mục #61 trong bảng nhóm), không có nhận định sai, trong khoảng 40 giây. AI **không** tìm ra #38 vì chưa từng thấy code checkout; nó chỉ cảnh báo tổng tiền đến từ client và checkout "needs checking" | Prompt đưa cho AI đặc tả, thứ mà không scanner nào có |
+| Claude với Prompt D, mỗi yêu cầu một lượt (06/11/2026): `scripts/ai_triage/promptD_fr08_checkout_claude_output.md`, `promptD_fr10_cancel_claude_output.md`, `promptD_fr19_admin_delete_claude_output.md` | **FR-08 + checkout (dòng 297–309):** Tìm ra #38 (~27 giây). **FR-10 + hủy đơn (dòng 321–342):** Tìm ra #44 (~33 giây), nhưng dòng 328 là comment nói sẵn quy tắc đúng, nên lượt này không chứng minh được AI tự tìm ra #44. **FR-19 + admin xóa user (dòng 504–507):** Tìm ra #43 (~21 giây) và lỗi thiếu kiểm role (A01, mục #1 trong bảng nhóm). Không lượt nào có nhận định sai. Gợi ý mới, chưa kiểm chứng: Race khi hủy đơn (lệnh `UPDATE` ở dòng 334 không kiểm lại trạng thái) và `err.message` trả cho client ở dòng 305 | Cùng prompt như trên; ngày 23/10 bỏ sót #38 chỉ vì input không có handler của nó |
 
 **Cách ghép đã dùng (truyền thống + AI):** AI đọc đặc tả cạnh code và liệt kê các vi phạm quy tắc kèm request lạm dụng cụ thể; sau đó người kiểm thử xác nhận từng cái bằng cách gửi lại request vào EShop (curl, hoặc ZAP/Burp), vì request lạm dụng do AI viết chỉ là giả thuyết cho tới khi chạy thật.
 
@@ -104,7 +105,7 @@ Chưa chạy: #42 (không lượt nào được ghi nếu client bỏ qua `/api/
 
 1. **SAST không có đặc tả.** Semgrep không báo gì ở bất kỳ dòng A06 nào, vì "tổng tiền phải do server tính" hay "ngưỡng là `>=`" là quy tắc nghiệp vụ, không phải mẫu code.
 2. **DAST baseline không bao giờ chạm tới luồng.** Một lần crawl không đăng nhập, chỉ dùng GET thì không thể checkout hay áp coupon, nên "không có cảnh báo" không nói lên điều gì về A06.
-3. **AI chỉ tốt bằng đặc tả và code được đưa vào.** Prompt D cần FR-09 và toàn bộ handler. AI cũng tự ghi rõ chỗ nó không thấy ("depends on code not shown"), và các request lạm dụng nó đưa ra vẫn phải chạy thật mới được tính là lỗi.
+3. **AI chỉ tốt bằng đặc tả và code được đưa vào.** Prompt D cần FR-09 và toàn bộ handler. AI cũng tự ghi rõ chỗ nó không thấy ("depends on code not shown"), và các request lạm dụng nó đưa ra vẫn phải chạy thật mới được tính là lỗi. Bằng chứng: #38 bị bỏ sót khi thiếu handler checkout (23/10) và được tìm ra khi có handler (06/11). Comment trong code cũng có thể lộ đáp án: Dòng 328 nói sẵn quy tắc mà #44 vi phạm.
 
 ---
 
@@ -137,7 +138,7 @@ EShop (mục #58 trong bảng nhóm): Trong code ứng dụng, backend chỉ ghi
 
 - **Semgrep (SAST):** Không bộ rule nào trong 13 bộ báo thiếu log. Công cụ khớp mẫu chỉ báo code *có tồn tại*; code *bị thiếu* cần rule tự viết (ví dụ "handler trả 401 hoặc 403 mà không có lệnh ghi log"). Chưa viết.
 - **ZAP (DAST):** Chỉ thấy lưu lượng HTTP, không thấy log của server, nên không biết sự kiện có được ghi hay không.
-- **AI:** Chưa chạy cho A09. Bước tiếp theo dự kiến là một lượt review kiểu Prompt D ("sự kiện bảo mật nào trong handler này không được ghi log?").
+- **AI:** Đã chạy một lượt review log ngày 06/11/2026 (`scripts/ai_triage/promptE_a09_logging_claude_output.md`). Prompt không nói sự kiện nào phải log. Với handler đăng nhập, `authenticateToken` và route admin xóa user, Claude tự liệt kê 10 sự kiện bảo mật và ghi cả 10 là không được log trong đoạn code được đưa, đồng thời nói không loại trừ được log bên ngoài code: Đúng giới hạn đã ghi ở §2.1. AI cũng chỉ ra đúng là đăng nhập thành công đặt lại bộ đếm sai (dòng 48), nên chuỗi dò mật khẩu kết thúc bằng một lần đúng bị xóa dấu vết.
 
 ### 2.5 Research paper
 
