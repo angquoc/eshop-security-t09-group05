@@ -1,0 +1,49 @@
+# Dàn ý kịch bản thuyết trình (buổi T4 25/11/2026)
+
+Bản dàn ý: 6/11/2026 (Ngọc). Bản đủ (lời nói từng câu, lệnh dán sẵn) làm T7 14/11, chốt sau buổi tập dượt lần 1 CN 15/11 và buổi trình bày thử với GVTH (dự kiến 16–17/11) (`admin/Roadmap_W06-W12.md` mục 1, phụ lục E).
+Các mốc thời gian và phân vai dưới đây là **đề xuất**: Cả nhóm sửa khi tập dượt.
+
+## 1. Khung thời gian
+
+- Topic T09 có 40 phút: 10 phút lý thuyết chung (nhóm T09 kia), sau đó mỗi nhóm 15 phút. **15 phút của Group05 gồm demo, activity và Q&A**, lố tối đa 3–5 phút (`admin/Yeu_cau_mon_hoc.md` mục 7).
+- Chia: Mở đầu + demo khoảng 8 phút | Activity khoảng 4 phút | Tổng kết + Q&A khoảng 3 phút.
+- Live demo trên terminal và IDE thật, không phát video thay cho live. Mỗi phần demo có video dự phòng (đúng đoạn, đúng timestamp) nếu mất mạng hoặc lệnh lỗi.
+- Rule of pairing: Buổi demo có ít nhất 1 tính năng tool truyền thống + 1 tính năng AI.
+
+## 2. Phân vai (đề xuất)
+
+| Vai | Người | Ghi chú |
+| --- | --- | --- |
+| Mở đầu, demo AI, tổng kết | Ngọc | |
+| Demo Semgrep | An | Bấm giờ khi không trình bày |
+| Demo ZAP | Hương | Bấm giờ khi không trình bày |
+| Điều phối activity | Ngọc | An, Hương đi hỗ trợ các nhóm |
+| Q&A | Cả nhóm | Câu hỏi về tool nào thì người phụ trách tool đó trả lời |
+
+Mỗi người phải tự demo được cả phần của mình mà không cần người khác (Briefing S3).
+
+## 3. Dàn ý từng phần
+
+| Thời gian | Phần | Người | Màn hình | Ý chính | Thao tác | Dự phòng |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0:00–0:30 | Mở đầu | Ngọc | Slide ★ bìa, ★ vấn đề mở đầu | Nối từ phần lý thuyết chung: "Nhóm A, 3 tool, 1 câu hỏi: tool nào tìm ra lỗi nào". Nêu vấn đề: Client gửi tổng tiền 1 và EShop lưu đơn | Chuyển slide | |
+| 0:30–3:00 | Semgrep (SAST) | An | Terminal + IDE | Ruleset OWASP chạy xong nhưng không báo lỗi injection nào; custom rule bắt được; đọc kết quả ra sao | Chạy `p/owasp-top-ten` (User_Guide §3.1), mở code chỗ SQLi, chạy custom rule (§4.2) | Video chương Semgrep, đoạn demo phức tạp |
+| 3:00–5:30 | ZAP (DAST) | Hương | ZAP + terminal | Baseline không thấy lỗi A01; checkpoint có đăng nhập thấy đủ 5 lỗi; sau khi sửa thì qua | Chạy Automation Framework trước và sau khi sửa (§4.3) | Video chương ZAP, đoạn demo phức tạp |
+| 5:30–8:00 | AI (Claude) | Ngọc | Claude Code trong VS Code | Cùng một prompt cho output của tool; AI tìm lỗi logic coupon mà Semgrep, ZAP không thấy; người phải kiểm lại từng kết luận | Chạy Prompt D trên luật coupon (§4.4, khoảng 40 giây), trong lúc chờ giải thích prompt; kiểm 1 kết luận bằng request thật | Output đã lưu `scripts/ai_triage/promptD_fr09_claude_output.md` + video chương AI |
+| 8:00–12:00 | Activity | Ngọc điều phối | Slide ★ link/QR | Nói luật trong 1 câu (luật chi tiết và đáp án nằm sẵn trên web hoặc quiz): Gán nhãn REAL / FP / NEED MORE INFO theo thứ tự ưu tiên, tối thiểu P1, P2 | Chiếu QR, bấm giờ; hết giờ thì nhắc lớp xem đáp án trên web hoặc quiz, nói nhanh 1 câu về P1 | Bản in worksheet; quiz nếu web lỗi |
+| 12:00–13:00 | Tổng kết | Ngọc | Slide ★ so sánh + failure modes, ★ tổng kết + Q&A | 3 ý: Mỗi tool thấy một phần lỗi; triage tốn công hơn quét; AI nhanh nhưng mọi kết luận cần kiểm | Chuyển slide | |
+| 13:00–15:00 | Q&A | Cả nhóm | Giữ slide tổng kết + Q&A | | | Phần lố dồn vào đây, không kéo dài demo |
+
+## 4. Nếu trễ giờ thì cắt theo thứ tự
+
+1. Bỏ bước kiểm lại bằng request thật ở phần AI, chỉ nói kết quả đã kiểm ở slide.
+2. Phần Semgrep chỉ chạy custom rule, nói kết quả ruleset OWASP bằng slide.
+3. Activity chỉ làm P1, P2.
+
+Không cắt: Ít nhất 1 tính năng truyền thống + 1 tính năng AI chạy live; phần tổng kết (tiêu chí 8 của phiếu đánh giá).
+
+## 5. Còn chờ chốt
+
+- ⏳ Activity là web hay quiz (M5, Ngọc quyết T5 12/11 – T6 13/11): Quyết định thao tác ở dòng 8:00–12:00.
+- ⏳ Nội dung demo cụ thể của từng tool: An, Hương góp ý dòng của mình.
+- ⏳ Mốc thời gian: Bấm giờ thật ở buổi tập dượt lần 1 CN 15/11, chấm bằng phiếu của lớp (8 tiêu chí + điểm 1–10).
