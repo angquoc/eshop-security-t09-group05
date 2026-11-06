@@ -1,6 +1,6 @@
 # Khung deck bản cuối và khuôn chương cho từng tool
 
-Bản khung: 6/11/2026 (Ngọc). Gửi An, Hương góp ý trước khi viết chương ở W08.
+Bản khung: 6/11/2026 (Ngọc). Gửi An, Hương góp ý trước khi viết chương ở W08. Buổi trình bày: **T4 25/11/2026**; Moodle trễ nhất T5 19/11 (`admin/Roadmap_W06-W12.md` mục 1).
 Căn cứ: `admin/Yeu_cau_mon_hoc.md` mục 1–4 và 7 (quyết định họp 3/11), `admin/Roadmap_W06-W12.md` phụ lục B, C, E. Kịch bản lúc lên lớp: `slides/Kich_ban_thuyet_trinh.md`.
 
 ## 1. Nguyên tắc
@@ -84,13 +84,13 @@ Lệnh và số liệu trong ví dụ lấy từ User_Guide §3.1 (lần chạy 
 
 **Slide failure mode** (mục 6): Tiêu đề "When <tool> misleads: <tình huống>"; 3 dòng "Tool says / Reality / How to guard"; ghi chú nguồn.
 
-**Slide video** (mục 7): Tiêu đề "Video: <tên>"; tóm tắt 2–3 dòng; link; bảng `mm:ss | đoạn | nội dung`. Link và timestamp điền ở W09 sau khi dựng video; trước đó để chỗ trống có ghi `<!-- TODO W09 -->`.
+**Slide video** (mục 7): Tiêu đề "Video: <tên>"; tóm tắt 2–3 dòng; link; bảng `mm:ss | đoạn | nội dung`. Link và timestamp điền CN 15/11 sau khi dựng video; trước đó để chỗ trống có ghi `<!-- TODO video link -->`.
 
 ## 5. Cách làm và hạn
 
 - **File:** Mỗi người viết chương của mình trong file riêng để không đụng nhau: `slides/chapters/semgrep.md` (An), `slides/chapters/zap.md` (Hương), `slides/chapters/ai.md` (Ngọc), viết theo cú pháp Marp giống `slides/Seminar_Slides.md`. Ngọc ghép vào `Seminar_Slides.md` và dựng PPTX; người viết chương không phải sửa `build_deck.js`.
 - **Nhánh:** Mỗi người một nhánh (`an/slides`, `huong/slides`), một PR khi chương xong.
-- **Hạn (theo Roadmap):** Bản nháp chương **T5 12/11**; bản đủ **T3 17/11**; slide video có link + timestamp **T6 20/11**.
+- **Hạn (theo Roadmap, lập lại 6/11 theo ngày trình bày 25/11; ngày của An, Hương là đề xuất):** Chương bản đủ (kèm slide audit mảng mình) **T3 10/11**; Ngọc ghép deck EN **T5 12/11 – T6 13/11**; slide video có link + timestamp **CN 15/11** (sau khi video đăng YouTube); xong mọi thứ và tập dượt lần 1 **CN 15/11**.
 - **Cần An, Hương trả lời trước T7 7/11:**
   1. Khuôn 7 mục có hợp với tool của bạn không? Mục nào cần đổi?
   2. Phần audit lỗ hổng của bạn (phần 5) muốn viết chung file chương hay file riêng?
