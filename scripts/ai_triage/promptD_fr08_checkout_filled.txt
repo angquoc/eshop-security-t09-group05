@@ -1,0 +1,36 @@
+Answer from the text below only. Do not use any tools and do not read any files.
+
+Here is a functional requirement from the EShop spec:
+
+### FR-08: Thanh toán (Checkout)
+
+- Chỉ người dùng **đã đăng nhập** mới tiến hành thanh toán được.
+- **Tổng tiền thanh toán** được tính tự động từ giỏ hàng và không cho phép người dùng chỉnh sửa trực tiếp.
+- Giao diện hiển thị đầy đủ danh sách sản phẩm đặt mua.
+- Backend phải tự tính lại tổng tiền; không chấp nhận giá trị `total_amount` do client gửi lên.
+- Sau thanh toán thành công, giỏ hàng được xóa.
+
+Here is the code that implements it (backend/server.js, real line numbers):
+
+```js
+297: app.post("/api/checkout", authenticateToken, (req, res) => {
+298:   const userId = req.user.id;
+299:   const { total_amount, shipping_address } = req.body;
+300: 
+301:   db.run(
+302:     "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
+303:     [userId, total_amount, "pending", shipping_address],
+304:     function (err) {
+305:       if (err) return res.status(500).json({ error: err.message });
+306:       res.json({ message: "Checkout successful", orderId: this.lastID });
+307:     },
+308:   );
+309: });
+```
+
+1. Does the code enforce every rule in the requirement? List each rule: Enforced / Not enforced / Partly.
+2. For each rule not enforced: How could a user abuse it (one concrete request)?
+3. Is any value trusted from the client that the server should compute or check itself?
+4. Quote the exact lines that support each answer.
+
+Use only the requirement and code above. If something depends on code not shown, say so.

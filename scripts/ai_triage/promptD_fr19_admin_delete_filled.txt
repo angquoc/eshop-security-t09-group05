@@ -1,0 +1,24 @@
+Answer from the text below only. Do not use any tools and do not read any files.
+
+Here is a functional requirement from the EShop spec:
+
+### FR-19: Quản lý Người dùng (Admin)
+
+- Admin xem danh sách tất cả người dùng (không lộ mật khẩu).
+- Admin có thể xóa người dùng, **ngoại trừ không được xóa chính tài khoản đang đăng nhập**.
+
+Here is the code that implements it (backend/server.js, real line numbers):
+
+```js
+504: app.delete("/api/admin/users/:id", authenticateToken, (req, res) => {
+505:   db.run("DELETE FROM users WHERE id = ?", [req.params.id], function (err) {
+506:     res.json({ message: "User deleted" });
+507:   });
+```
+
+1. Does the code enforce every rule in the requirement? List each rule: Enforced / Not enforced / Partly.
+2. For each rule not enforced: How could a user abuse it (one concrete request)?
+3. Is any value trusted from the client that the server should compute or check itself?
+4. Quote the exact lines that support each answer.
+
+Use only the requirement and code above. If something depends on code not shown, say so.
