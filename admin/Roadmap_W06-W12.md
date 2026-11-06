@@ -78,7 +78,7 @@ Nếu Ngọc trễ trong W08: Ưu tiên web activity và chương AI (phục v�
 | Ngày | Việc | Ai | Kết quả |
 | --- | --- | --- | --- |
 | T7 14/11 – T2 16/11 | M4: Quay clip của mình theo đủ 6 loại (phụ lục C), tốc độ thường; **gửi Hương trễ nhất T2 16/11** | An: Semgrep, Hương: ZAP, Ngọc: AI + lý thuyết chung | Clip thô + mô tả |
-| T7 14/11 – T3 17/11 | M3: Hoàn thiện chương của mình + thêm kết quả paper | Mỗi người | Chương bản đủ |
+| T7 14/11 – T3 17/11 | M3: Hoàn thiện chương của mình (kết quả paper đưa vào slide sau, khi Ngọc đã xem kết quả M1) | Mỗi người | Chương bản đủ |
 | T3 17/11 – T6 20/11 | M4: Dựng video từng tool + video tổng quan, thuyết minh EN, timestamp; đăng YouTube | Hương (dựng), mỗi người duyệt lời đọc phần mình | Playlist + timestamp |
 | T4 18/11 | M5: Cập nhật bộ slide activity theo mẫu môn | Ngọc | `T09_..._InClass.pptx` của nhóm |
 | T5 19/11 | M5: Chạy thử web activity với 2–3 bạn ngoài nhóm, đo thời gian | An, Hương tổ chức | Danh sách sửa |
@@ -154,7 +154,8 @@ Bỏ giới hạn 15 slide. Mỗi tool một chương theo cùng khuôn, ngườ
 6. Trường hợp tool không xử lý được (failure modes).
 7. **Video của chương: tóm tắt + link + timestamp từng đoạn.**
 
-Chương chung: Mở đầu (nguyên lý, SAST/DAST/IAST/SCA, OWASP; bản dự phòng cho phần lý thuyết chung 10 phút do nhóm kia trình bày), Audit Nhóm A (khung 7 bước), Paper (kết quả chạy lại), Activity, Tổng kết. Đánh dấu **đường trình bày 15 phút** qua các slide chính; phần còn lại để GV và lớp tự đọc.
+Chương chung: Mở đầu (nguyên lý, SAST/DAST/IAST/SCA, OWASP; bản dự phòng cho phần lý thuyết chung 10 phút do nhóm kia trình bày), Audit Nhóm A (khung 7 bước), Activity, Tổng kết. Đánh dấu **đường trình bày 15 phút** qua các slide chính; phần còn lại để GV và lớp tự đọc.
+Ngọc chốt 6/11 (chi tiết `slides/Khung_deck.md`): Trọng tâm là 3 chương tool + audit, chỉ các phần này làm nhiều slide; không có phần cài EShop; activity chỉ 1 slide link/QR; kết thúc 2 slide; paper đưa vào deck sau khi Ngọc xem kết quả M1.
 
 ### C. Video chi tiết (M4)
 Họp 3/11: Quay lại toàn bộ theo kịch bản mới, không sửa trên video 7:23 cũ; có phần cài đặt và từng demo chạy riêng, làm bản dự phòng cho buổi trình bày.
@@ -170,7 +171,7 @@ Thêm 1 video lý thuyết chung + cài đặt (dự phòng). Đăng YouTube th�
 
 ### D. Activity: Web hoặc quiz (M5)
 Họp 3/11: Làm web nếu làm được, không thì quiz, chọn theo nội dung. Phần dưới mô tả bản web.
-- **Luồng:** 12 thẻ (output Semgrep + 2 dòng code), chọn REAL / FP / NEED MORE INFO + lý do 1 dòng, đồng hồ, thứ tự ưu tiên P1–P12, nộp theo nhóm, người điều phối bấm công bố đáp án + reproducer, màn hình tổng hợp kết quả các nhóm để debrief.
+- **Luồng:** 12 thẻ (output Semgrep + 2 dòng code), chọn REAL / FP / NEED MORE INFO + lý do 1 dòng, đồng hồ, thứ tự ưu tiên P1–P12, nộp theo nhóm, đáp án + reproducer có sẵn trên web hoặc quiz (không cần slide đáp án riêng), màn hình tổng hợp kết quả các nhóm để debrief (nếu làm web).
 - **Vào được ngay** bằng QR/link chiếu sẵn, không đăng nhập: activity trên lớp chỉ có khoảng 4 phút.
 - Giữ worksheet md/pdf làm tài liệu đọc trước và bản in dự phòng.
 - Phiếu đánh giá buổi trình bày là Google Form của Khoa, không làm lại trên web của nhóm.
