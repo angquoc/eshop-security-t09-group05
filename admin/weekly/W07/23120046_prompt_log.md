@@ -366,7 +366,7 @@ Gate: Đạt. Chỉ còn việc chạy lại skill để hoàn tất Prompt007.
 ## Prompt008 – Claude Code (claude-opus-5-5)
 
 - **Prompt sent:** 02:21 06/11/2026
-- **Output received:** 02:21 06/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Output received:** 02:22 06/11/2026
 - **Feature / step:** A01 / paper (M1) – W07 status
 - **Purpose:** Check whether W07 is unfinished because the paper code has not been run; update this log
 - **Prompt (verbatim):**
@@ -377,10 +377,170 @@ Gate: Đạt. Chỉ còn việc chạy lại skill để hoàn tất Prompt007.
 
 - **AI output (verbatim):**
 
-```text
+````text
 Bash Complete Prompt007 and log the current prompt
+Bash Fill fields for Prompt008
+**Đúng, việc tuần này chưa xong hết.** M1 là cài tool của paper và chạy được ví dụ đầu tiên. Theo bảng W07, việc này phải làm trong T4 4/11 – T6 6/11, và hiện bạn chưa làm. Tuy vậy:
+
+- **Chưa xong không có nghĩa là trễ hạn.** Ngày 5/11 Ngọc đã chốt: *"Phần nào của M1, M3, M5 chưa xong trong W07 thì dời sang W08."* Ghi chú W07 của bạn cũng ghi đúng như vậy: "M1: Chưa làm, dời sang W08".
+- **Ghi chú tuần chỉ cần ghi đúng việc đã làm.** Mình không thấy quy định nào bắt weekly phải hoàn thành hết việc trong kế hoạch. Phần bắt buộc là ghi chú và log nộp trước 18h, và bạn đã có.
+- **W08 sẽ nặng hơn.** Bạn phải làm thêm phần W07 còn lại (cài tool, chạy ví dụ đầu), cộng với việc của W08: chạy lại benchmark (7–10/11), thử trên EShop (11–12/11) và viết chương slide ZAP.
+- **Việc cần làm trước nhất là chọn paper.** Chưa chọn thì chưa cài được tool nào.
+
+Nếu bạn muốn bắt đầu M1 ngay, mình có thể đọc README của RestTestGen và BACScan rồi so sánh 3 điểm: cần cài gì, có script chạy lại kết quả paper không, và mất bao lâu. Có kết quả đó thì bạn chọn được paper hôm nay. Nếu kịp cài và chạy ví dụ đầu trước 18h, mình sẽ cập nhật ghi chú W07.
+
+**Prompt log:** Prompt007 đã có đủ output (02:18 → 02:20). Mình thêm Prompt008 cho câu hỏi này và điền đủ các trường. Prompt008 vẫn ghi là `UNFINISHED` vì lượt này chưa xong lúc chạy script. Lần chạy skill sau, script sẽ tự điền nốt output, giữ nguyên số 008.
+
+| ID | Điểm | Căn cứ | Việc cần làm |
+|---|---|---|---|
+| LOG-1 | 2 | Có Prompt001–008, mỗi prompt ghi một lần (`--list` chỉ liệt kê 007 (cập nhật) và 008) | |
+| LOG-2 | 2 | Đúng phiên seminar ngày 6/11 | |
+| LOG-3 | 2 | Prompt và output nguyên văn từ script | |
+| LOG-4 | 2 | Giờ UTC+7, Prompt007: 02:18 → 02:20 | |
+| LOG-5 | 2 | 008 là số tiếp theo sau 007, không đánh số lại | |
+| LOG-6 | 2 | Prompt007 đã hoàn tất; Prompt008 đánh dấu `UNFINISHED` | Chạy lại skill sau lượt này |
+| LOG-12 | 2 | Không có prompt nào bị bỏ | |
+| LOG-7 | 2 | Không còn trường TODO | |
+| LOG-8 | 2 | Không cần ảnh chụp màn hình | |
+| LOG-9 | N/A | Chỉ dùng Claude Code | |
+| LOG-10 | 2 | Transcript chỉ đọc qua script | |
+| LOG-11 | 2 | Có lệnh commit bên dưới | |
+
+Gate: Đạt. Chỉ còn hoàn tất Prompt008 ở lần chạy sau.
+
+**Commit gợi ý** (thay đổi này chưa commit):
+```bash
+cd /home/hg/source/software-testing/seminar/eshop-security-t09-group05
+git add admin/weekly/W07/23120046_prompt_log.md
+git commit -m "[admin] complete Prompt007 and log Prompt008 in Huong week-7 prompt log"
+git push
 ```
+````
 
 - **Used in:** admin/weekly/W07/23120046_prompt_log.md
+
+---
+
+## Prompt009 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:38 06/11/2026
+- **Output received:** 02:38 06/11/2026
+- **Feature / step:** W07 – weekly task check
+- **Purpose:** List what is still left to finish this week
+- **Prompt (verbatim):**
+
+```text
+tuần này còn việc gì cần hoàn thành
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check branch, PR, and W07 folder state
+Bash Verify uncommitted prompt log changes
+Bây giờ là 02:38 T6 6/11. Mình thấy bạn đã chạy lệnh commit và push mình gợi ý (`35ac3e2`). Việc còn lại tuần này:
+
+## Bắt buộc trước 18h hôm nay
+
+| # | Việc | Trạng thái |
+|---|---|---|
+| 1 | **Mở PR `huong/w07` → `main`** để Ngọc gộp vào `Group05-07.zip`. Tuần W06 bạn làm qua PR #19. | ❌ Chưa có PR. Ghi chú và log mới chỉ nằm trên nhánh `huong/w07`, `main` chưa có. |
+| 2 | **Cập nhật log lần cuối:** Prompt008 vẫn ghi là `UNFINISHED`, và câu hỏi này (sẽ là Prompt009) chưa có trong log. Chạy lại skill trước khi mở PR, rồi commit và push. | ⏳ Làm khi bạn đã hỏi xong trong phiên này |
+
+Ghi chú W07 (`23120046.md`) đã đủ 3 mục và phần bổ sung 4.3, không cần làm thêm.
+
+## Không bắt buộc tuần này (đã dời sang W08)
+
+- **M1:** Chọn paper A01, cài tool, chạy ví dụ đầu tiên. Ngọc đã cho dời sang W08. Nếu bạn làm được trước 18h thì cập nhật dòng M1 trong ghi chú.
+
+## Việc chạy suốt kỳ
+
+- Dự các buổi seminar của nhóm khác (ít nhất 8/10 buổi) và điền Google Form sau mỗi buổi. Trong repo không có lịch tuần này có buổi nào, bạn tự kiểm tra.
+
+Bạn muốn mình làm luôn việc 2 rồi việc 1 không? Tức là chạy lại skill để hoàn tất log, commit, push, rồi mở PR. PR sẽ theo định dạng của PR #19 và tạo bằng tài khoản `gh` hiện tại là `thhuon`. Nếu đồng ý, nên để đây là prompt cuối của bạn trong phiên này, để log không còn mục `UNFINISHED`.
+```
+
+- **Used in:** admin/weekly/W07/23120046_prompt_log.md; PR for huong/w07
+
+---
+
+## Prompt010 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 02:40 06/11/2026
+- **Output received:** 02:40 06/11/2026
+- **Feature / step:** A01 / paper (M1) – paper choice
+- **Purpose:** Criteria for choosing the A01 paper and the current options
+- **Prompt (verbatim):**
+
+```text
+tiêu chí để chọn paper cho A01 là gì? các option hiện tại đang có
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check A01 paper code repositories on GitHub
+Bash Read BACScan and RestTestGen README requirements
+## Tiêu chí chọn paper
+
+**Bắt buộc, theo GV** (note 16/10 và 24/10, bản Ngọc chép):
+1. Rank CORE hoặc CCF từ B trở lên.
+2. Xuất bản trong 5 năm gần đây.
+3. Nội dung là phương pháp **phát hiện** lỗ hổng A01 (BFLA, BOLA, BOPLA).
+4. **Có source code công bố**, để chạy lại kết quả của paper rồi thử trên EShop.
+
+**Thực tế, do nhóm tự đặt để chọn cho dễ làm:**
+5. **Không tốn tiền:** Khoa không cấp tài khoản AI trả phí.
+6. **Có sẵn cách chạy lại kết quả paper** (artifact, script, ví dụ mẫu), không phải tự dựng lại benchmark.
+7. **Chạy được trên EShop:** Node/Express, frontend React, đăng nhập bằng JWT.
+8. **Khớp với lỗi A01 của EShop** (#1–#5), để so sánh được với ZAP.
+
+## Các option hiện có
+
+Đây là 3 paper đang trích trong User_Guide §4.5.2. Mình vừa xem README trên GitHub, chưa chạy thử tool nào.
+
+| | [P3] Mass assignment (ICSE'23) | [P1] BACScan (CCS'25) | [P2] BolaRay (CCS'24) |
+|---|---|---|---|
+| Rank, năm | CORE A*, 2023 | CORE A*, 2025 | CORE A*, 2024 |
+| Code | `SeUniVr/RestTestGen` (Java), có Docker. Mass assignment là strategy có sẵn (`MassAssignmentSecurityTestingStrategy`) | `LFYSec/BACScan` (Python, uv, Playwright) | `BolaRay-d/BolaRay` |
+| Chạy lại kết quả paper | **Dễ:** README có sẵn cấu hình mẫu chạy trên API **VAmPI**. Ngoài ra còn gói tái lập trên Zenodo | **Khó:** Repo không có script chạy lại benchmark; phải tự dựng các web app mục tiêu, cấu hình `target.json` và cookie cho từng vai trò | Không xét |
+| Cần thêm | Docker | **Elasticsearch**, Chromium | |
+| Dùng cho EShop | Phải **tự viết `openapi.json`** cho EShop (EShop chưa có file này) | Crawl React SPA có thể khó. Auth được cấu hình bằng file cookie/session theo vai trò, nên với JWT của EShop có thể phải chỉnh (chưa kiểm) | ❌ **Chỉ phân tích PHP**, loại |
+| Lỗi A01 phủ được | Chỉ **#4** (tự gán `role`, BOPLA) | Rộng nhất: đọc và **sửa** trái phép (#1–#4) | (#3 BOLA) |
+| Tốn tiền | Không | Không | |
+
+**Mình đề xuất chọn [P3] RestTestGen.**
+- **Ưu điểm:** Chạy lại kết quả paper dễ nhất (có sẵn ví dụ VAmPI và Docker), không cần LLM, không tốn tiền. Việc viết `openapi.json` cho EShop cũng có ích riêng: nó giải thích được vì sao spider của ZAP không tìm ra các route, và có thể đưa luôn vào phần failure modes.
+- **Hạn chế:** Paper chỉ phủ 1/5 lỗi A01. Nhưng điều này không trái yêu cầu của GV, và bạn có thể ghi rõ hạn chế đó.
+- **Khi nào nên chọn BACScan:** Nếu bạn muốn một tool phủ được nhiều lỗi A01 hơn và chấp nhận tốn công dựng Elasticsearch cùng benchmark.
+
+Ngoài 3 paper trên, mình chưa tìm thêm paper A01 nào khác. Nếu bạn chọn xong, mình ghi vào mục 4.3.2 của ghi chú W07. Nếu muốn so kỹ hơn trước khi chọn, mình có thể đọc tiếp `REQUIREMENTS.md` và gói Zenodo của RestTestGen để biết benchmark của paper gồm những API nào và chạy mất bao lâu.
+```
+
+- **Used in:** admin/weekly/W07/23120046.md (AI usage, mục 4.3.2)
+
+---
+
+## Prompt011 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 20:12 06/11/2026
+- **Output received:** 20:12 06/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** W07 – prompt log, PR
+- **Purpose:** Complete this log and open the huong/w07 PR to close the week
+- **Prompt (verbatim):**
+
+```text
+mở pr để đóng lại task cho tuần này 
+/logging-ai-prompts
+```
+
+- **AI output (verbatim):**
+
+```text
+Skill
+Bash Update log with remaining prompts and read PR #19 format
+```
+
+- **Used in:** admin/weekly/W07/23120046_prompt_log.md; PR for huong/w07
 
 ---
