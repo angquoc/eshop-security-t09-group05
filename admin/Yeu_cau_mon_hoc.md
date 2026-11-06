@@ -113,7 +113,7 @@ Hệ quả: Mọi sản phẩm (slide, video, User_Guide, activity) phải cho n
 
 - **Git:** Việc trong phân công đi qua nhánh + PR (An hoặc Hương duyệt), merge kiểu "Create a merge commit". Chỉ file điều phối trong `admin/` mới commit thẳng `main`. Mỗi bước một commit, message tiếng Anh dạng `[khu vực] mô tả`. Ai làm người đó commit bằng tài khoản của mình.
 - **Kiểm chứng:** Không bịa số liệu; mọi khẳng định trỏ được tới file, lệnh hoặc nguồn gốc; ghi rõ giới hạn (vd lượt chạy AI không độc lập).
-- **Ngôn ngữ:** User_Guide, thuyết minh video, Final_Reflection: tiếng Anh. Slide làm 2 bản EN + VI. Activity viết tiếng Việt, nội dung thẻ giữ tiếng Anh. Bài audit A06/A09/SSRF có 2 bản EN + VI, sửa bản nào sửa luôn bản kia.
+- **Ngôn ngữ:** User_Guide, thuyết minh video, Final_Reflection: tiếng Anh. Slide làm 2 bản EN + VI; chương slide của từng người (`slides/chapters/`) viết EN hoặc VI tùy người, Ngọc dịch bổ sung bản thiếu (Ngọc chốt 6/11). Activity viết tiếng Việt, nội dung thẻ giữ tiếng Anh. Bài audit A06/A09/SSRF có 2 bản EN + VI, sửa bản nào sửa luôn bản kia.
 - **Định dạng:** Không dùng "—" và "·" trong văn bản nhóm tự viết; viết hoa chữ đầu sau dấu ":".
 - **Quyết định 29/10/2026 (Ngọc), cho bản cuối:**
   - **Bỏ giới hạn 15 slide** (Seminar_Guide chỉ là gợi ý) để slide hướng dẫn được người mới, theo mục 1 và 2.3. Lúc trình bày 20 phút vẫn cần một đường đi ngắn qua các slide chính.
