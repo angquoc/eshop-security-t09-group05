@@ -50,7 +50,7 @@ Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h 
 | Ngày | Việc | Ai | Kết quả |
 | --- | --- | --- | --- |
 | T7 31/10 – T2 2/11 | Đọc paper đề xuất cho mảng của mình (phụ lục A) và README repo code, ghi 3–5 dòng: chạy được không, cần gì; bổ sung việc dở của mình vào mục 4.3 | Mỗi người | Ghi chú mang tới họp 3/11 |
-| T7 31/10 – T2 2/11 | M0: Thêm timestamp cho video 7:23 (mô tả YouTube + `demo/Demo_Videos.md`) | Hương | PR `huong/...` |
+| T7 31/10 – T2 2/11 | ~~M0: Thêm timestamp cho video 7:23~~ Bỏ (Hương, ghi chú W07): Video làm lại toàn bộ theo quyết định họp 3/11 | Hương | |
 | T3 3/11 | Họp nhóm. **Đã chốt:** Làm lại toàn bộ video (có cài đặt, từng demo riêng, làm bản dự phòng) và slide (đủ mọi phần, người mới tự làm theo được); thêm kịch bản thuyết trình; activity làm web nếu được, không thì quiz (`admin/Yeu_cau_mon_hoc.md` mục 7). **Chưa chốt:** Các mục ở mục 4 | Cả nhóm | Quyết định đã ghi |
 | T4 4/11 – T6 6/11 | ~~M1: Cài tool của paper đã chọn, chạy được ví dụ đầu tiên~~ Dời sau buổi trình bày (W11–W12, Ngọc chốt 6/11) | Mỗi người | |
 | T4 4/11 – T6 6/11 | M3: Khung deck mới + khuôn chương cho từng tool (phụ lục B) + dàn ý kịch bản thuyết trình (phụ lục E), gửi An và Hương | Ngọc | `slides/` bản khung |
@@ -62,7 +62,7 @@ Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h 
 | Ngày | Việc | Ai | Kết quả |
 | --- | --- | --- | --- |
 | T7 7/11 – T3 10/11 | M3: Viết chương slide của mình theo khuôn 7 mục (`slides/Khung_deck.md`) + slide audit lỗ hổng mảng mình, **bản đủ** | An: Semgrep + A05, A10; Hương: ZAP + A01; Ngọc: AI + A06, A09, SSRF + mở đầu, kiến thức chung | Chương bản đủ (PR) |
-| T7 7/11 – T3 10/11 | M4: Kịch bản clip theo 6 loại (phụ lục C), bám từng mục của chương slide | Mỗi người phần mình | Kịch bản clip |
+| T7 7/11 – T3 10/11 | M4: Kịch bản clip theo 6 loại (phụ lục C), bám từng mục của chương slide, cho cả 3 tool + lý thuyết chung (Ngọc chốt 6/11) | Hương | Kịch bản clip |
 | T3 10/11 – T4 11/11 | Ngọc tự cài và chạy Semgrep, ZAP theo chương của An, Hương, làm như người mới; chỗ nào không làm theo được thì ghi lại, gửi hai bạn sửa | Ngọc | Danh sách sửa |
 | T4 11/11 – T6 13/11 | M4: Quay clip đủ 6 loại, tốc độ thường; **gửi Hương trễ nhất T6 13/11** | An: Semgrep, Hương: ZAP, Ngọc: AI + lý thuyết chung | Clip thô + mô tả |
 | T5 12/11 – T6 13/11 | M3: Ghép deck EN (chương tool, audit, tổng hợp, kết thúc); dựng PPTX | Ngọc | Deck EN bản ghép |
@@ -120,7 +120,7 @@ Các mục đã chốt (ngày trình bày, thời lượng, activity, quyết đ
 
 1. **Weekly:** Ghi chú cũ "trừ W12" ứng với tuần nào (hiện tại: nộp mỗi tuần tới 24h T6 11/12).
 2. **Cách chạy paper A06 (YuraScanner):** (a) trả phí OpenAI API, (b) API tương thích miễn phí hoặc model tự chạy, (c) đổi paper. Chi tiết ở phụ lục A.
-3. **An và Hương:** Bổ sung việc dở của mình mà file này chưa thấy (file này chỉ dựa trên repo).
+3. **An và Hương:** Bổ sung việc dở của mình mà file này chưa thấy (file này chỉ dựa trên repo). Hương đã bổ sung trong `admin/weekly/W07/23120046.md` (6/11): Phần DAST chỉ dùng ZAP, không làm Burp (đề T09 mục 3 cho chọn một tool chính, đề xuất S1 đã duyệt); paper A01 chưa chọn giữa RestTestGen, BACScan hoặc paper khác có code; bỏ timestamp video cũ; lời đọc video Lần 2 đã được An, Ngọc duyệt. ⏳ An chưa bổ sung.
 4. **Hỏi GV/TA:** Có cần nộp `Audience_Feedback_Aggregated.md` không.
 
 ## Phụ lục: Chi tiết từng mạch việc
