@@ -11,7 +11,7 @@ Căn cứ: `admin/Yeu_cau_mon_hoc.md` mục 1–4 và 7 (quyết định họp 3
 4. **Không giới hạn số slide**, nhưng có **đường trình bày 15 phút**: Các slide dùng trên lớp đánh dấu ★ ở góc tiêu đề. Phần còn lại để GV và lớp tự đọc.
 5. **Trình bày:** Nền trắng, chữ đen, chữ to (thân ≥ 24 pt, bảng ≥ 18 pt). Mỗi slide một ý, tối đa khoảng 6 dòng. Lệnh dài thì tách dòng.
 6. **Mọi số liệu trỏ về nguồn.** Ghi chú cuối slide (speaker note) ghi mục User_Guide hoặc file trong `scripts/` mà số liệu đó lấy ra. Không đưa số chưa chạy thật.
-7. **Hai bản EN + VI.** Mỗi người viết chương của mình bằng tiếng Anh trước. Bản VI dịch sau khi bản EN đã chốt.
+7. **Hai bản EN + VI.** Mỗi người viết chương của mình bằng tiếng Anh hoặc tiếng Việt tùy thích; thiếu bản nào thì Ngọc dịch bổ sung (Ngọc chốt 6/11). Đặt tên `<tool>.md` (EN) và `<tool>_vi.md` (VI). Khi đã có cả hai bản, sửa bản nào thì sửa luôn bản kia.
 
 ## 2. Cấu trúc deck
 
@@ -88,7 +88,7 @@ Lệnh và số liệu trong ví dụ lấy từ User_Guide §3.1 (lần chạy 
 
 ## 5. Cách làm và hạn
 
-- **File:** Mỗi người viết chương của mình trong file riêng để không đụng nhau: `slides/chapters/semgrep.md` (An), `slides/chapters/zap.md` (Hương), `slides/chapters/ai.md` (Ngọc), viết theo cú pháp Marp giống `slides/Seminar_Slides.md`. Ngọc ghép vào `Seminar_Slides.md` và dựng PPTX; người viết chương không phải sửa `build_deck.js`.
+- **File:** Mỗi người viết chương của mình trong file riêng để không đụng nhau: `slides/chapters/semgrep.md` (An), `slides/chapters/zap.md` (Hương), `slides/chapters/ai.md` + `ai_vi.md` (Ngọc, đã có bản nháp trên nhánh `ngoc/chapter-ai`, dùng làm ví dụ), viết theo cú pháp Marp giống `slides/Seminar_Slides.md`. Bản tiếng Việt thêm đuôi `_vi`. Ngọc ghép vào `Seminar_Slides.md` và dựng PPTX; người viết chương không phải sửa `build_deck.js`.
 - **Nhánh:** Mỗi người một nhánh (`an/slides`, `huong/slides`), một PR khi chương xong.
 - **Hạn (theo Roadmap, lập lại 6/11 theo ngày trình bày 25/11; ngày của An, Hương là đề xuất):** Chương bản đủ (kèm slide audit mảng mình) **T3 10/11**; Ngọc ghép deck EN **T5 12/11 – T6 13/11**; slide video có link + timestamp **CN 15/11** (sau khi video đăng YouTube); xong mọi thứ và tập dượt lần 1 **CN 15/11**.
 - **Cần An, Hương trả lời trước T7 7/11:**

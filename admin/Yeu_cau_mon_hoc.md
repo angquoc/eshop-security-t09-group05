@@ -1,7 +1,7 @@
 # Yêu cầu môn học và quy ước nhóm (Group05, T09 Security Testing)
 
 File gốc để cả nhóm đối chiếu trước khi làm và trước khi nộp. Mỗi yêu cầu ghi nguồn. Khi các nguồn mâu thuẫn, mục 7 ghi nhóm đã chốt theo hướng nào.
-Cập nhật: 30/10/2026 (Ngọc). Có yêu cầu mới thì thêm vào đây trước, rồi mới sửa kế hoạch.
+Cập nhật: 6/11/2026 (Ngọc). Có yêu cầu mới thì thêm vào đây trước, rồi mới sửa kế hoạch.
 
 ## 1. Tinh thần chấm điểm (yêu cầu bổ sung, 24/10/2026)
 
@@ -104,7 +104,10 @@ Hệ quả: Mọi sản phẩm (slide, video, User_Guide, activity) phải cho n
   | W12 | W11 | T7 28/11 – T6 4/12 | Nộp |
   | W13 | W12 | T7 5/12 – T6 11/12 | Nộp, hạn cuối 24h T6 11/12 (00h 12/12); cùng tuần nộp bản cuối 100% |
 
-- **Buổi trình bày của Group05: Thứ Tư 2/12/2026** (WeekID W11 = tuần lý thuyết W12; Ngọc xác nhận 29/10). Mốc tính từ ngày này ở `admin/Roadmap_W06-W12.md` mục 3.
+- **Buổi trình bày của Group05: Thứ Tư 25/11/2026** (WeekID W10 = tuần lý thuyết W11). Nguồn: Bảng đăng ký chủ đề của lớp, T9 (2 nhóm: 2, 5) trình bày tuần lý thuyết 11; Ngọc xác nhận ngày 6/11. Ngày cũ T4 2/12 (ghi 29/10) là sai. Mốc tính từ ngày này ở `admin/Roadmap_W06-W12.md` mục 1 và 3:
+  - Trình bày thử với GVTH: Phải xong trước tuần seminar (23–27/11). Chưa book: Nhóm làm xong mọi thứ rồi mới book (Ngọc 6/11).
+  - Moodle (≥ 3 ngày làm việc trước buổi, tức trước T6 20/11, T2 23/11, T3 24/11): Trễ nhất **T5 19/11**. Gửi slide cho GV (trước 3–4 ngày) cùng ngày.
+  - S8 (5 ngày làm việc sau buổi: 26, 27, 30/11, 1, 2/12): Trễ nhất **T4 2/12**.
 
 ## 7. Quy ước nhóm và quyết định đã chốt
 
@@ -122,4 +125,9 @@ Hệ quả: Mọi sản phẩm (slide, video, User_Guide, activity) phải cho n
   - **Thêm kịch bản thuyết trình:** Gồm những phần nào, trình bày ra sao, thao tác gì ở từng bước.
   - **Activity:** Làm trang web cho lớp thực hành nếu làm được; nếu không thì dùng quiz. Chọn theo nội dung activity (thay cho quyết định 29/10 "activity làm thành trang web").
   - Các mục còn mở khác ở `admin/Roadmap_W06-W12.md` mục 4 chưa chốt trong buổi họp này.
+- **Quyết định 6/11/2026 (Ngọc), sau khi biết ngày trình bày là 25/11:**
+  - **Tập trung vào các yêu cầu chính của seminar.** Chạy lại paper (M1) làm sau buổi trình bày, cho bản cuối 11/12. Kết quả paper đưa vào slide sau khi Ngọc đã xem.
+  - **Deck tập trung vào tool kiểm thử:** Trọng tâm là 3 chương tool + audit Nhóm A; không có phần cài EShop; activity chỉ 1 slide link/QR; kết thúc gọn (`slides/Khung_deck.md`).
+  - **Activity làm sau cùng**, khi Ngọc đã nắm slide, video và cách dùng từng tool, nhưng vẫn xong trước Moodle: **Đẩy lên Moodle bản đúng, không đẩy bản tạm.**
+  - **Trình bày thử với GVTH:** Xong mọi thứ trước, rồi mới book lịch.
 - **Thời lượng trình bày (Ngọc xác nhận 29/10):** Mỗi topic thường có 30 phút (đúng như phiếu đánh giá ghi), nhưng T09 có 2 nhóm nên thầy cho **40 phút cho cả topic, mỗi nhóm 20 phút**. Hai nhóm đã chia: **10 phút lý thuyết chung** + **15 phút demo riêng cho mỗi nhóm**. Phần lý thuyết, công cụ, cách cài do nhóm T09 kia lo; Group05 vẫn chuẩn bị bản dự phòng (mục quyết định ở trên). **15 phút của Group05 đã gồm demo, activity và Q&A**; nếu lố thì **chỉ được lố thêm 3–5 phút**. Tiêu chí "đúng giờ" của phiếu áp cho phần này.
