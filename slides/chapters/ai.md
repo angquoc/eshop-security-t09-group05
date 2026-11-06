@@ -117,7 +117,7 @@ Input: Coupon requirement FR-09 (`eshop-sut/README.md` lines 110–138) + coupon
 | #41 No login; usage checked by a client-sent `user_id` | ✗ | ✗ | ✓ |
 | #42 Usage recorded only if the client calls `/api/coupon-usage` | ✗ | ✗ | ✓ |
 
-About **40 s**, no wrong claim. It did not find #38 (client-trusted checkout total): That handler was not in the input.
+About **40 s**, no wrong claim. It did not find #38 (client-trusted checkout total): That handler was not in the input. Given the checkout handler with FR-08 (6/11), it found #38 in about 27 s.
 
 <!-- Source: User_Guide §4.4 step 3, §5 row 6; scripts/ai_triage/promptD_fr09_claude_output.md -->
 
@@ -203,7 +203,7 @@ This run could read the repository, so it is not used in the agent comparison.
 | Step | On EShop |
 | --- | --- |
 | **AI says** | NEED MORE INFO, or nothing at all |
-| **Reality** | Every disagreement came from missing code. No run saw the race on the login lockout counter (`server.js:35`, `:54`, `:60`, CWE-362): The input skipped those lines. A human found it by reading the whole function. Prompt D missed #38 for the same reason |
+| **Reality** | Every disagreement came from missing code. No run saw the race on the login lockout counter (`server.js:35`, `:54`, `:60`, CWE-362): The input skipped those lines. A human found it by reading the whole function. Prompt D missed #38 for the same reason, and found it once the checkout handler was added |
 | **Guard** | Give whole functions; treat NEED MORE INFO as "go and look", never as "safe" |
 
 <!-- Source: User_Guide §5 row 9, §4.4 step 3; scripts/ai_triage/reference_labels.md §2.1 -->

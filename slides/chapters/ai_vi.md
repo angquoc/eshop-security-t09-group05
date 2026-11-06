@@ -117,7 +117,7 @@ Input: Yêu cầu coupon FR-09 (`eshop-sut/README.md` dòng 110–138) + các ha
 | #41 Không cần đăng nhập; kiểm lượt dùng theo `user_id` client gửi | ✗ | ✗ | ✓ |
 | #42 Chỉ ghi lượt dùng nếu client tự gọi `/api/coupon-usage` | ✗ | ✗ | ✓ |
 
-Khoảng **40 giây**, không có nhận định sai. Không tìm ra #38 (checkout tin tổng tiền client gửi): Handler đó không có trong input.
+Khoảng **40 giây**, không có nhận định sai. Không tìm ra #38 (checkout tin tổng tiền client gửi): Handler đó không có trong input. Khi được đưa handler checkout cùng FR-08 (6/11), AI tìm ra #38 trong khoảng 27 giây.
 
 <!-- Nguồn: User_Guide §4.4 bước 3, §5 dòng 6; scripts/ai_triage/promptD_fr09_claude_output.md -->
 
@@ -203,7 +203,7 @@ Lần chạy này AI đọc được repo, nên không dùng trong phần so sá
 | Bước | Trên EShop |
 | --- | --- |
 | **AI nói** | NEED MORE INFO, hoặc không nói gì |
-| **Thực tế** | Mọi chỗ lệch đều do thiếu code. Không lần chạy nào thấy race condition trên bộ đếm khóa đăng nhập (`server.js:35`, `:54`, `:60`, CWE-362): Input bỏ qua các dòng đó. Người phát hiện ra nhờ đọc cả hàm. Prompt D bỏ sót #38 cũng vì lý do này |
+| **Thực tế** | Mọi chỗ lệch đều do thiếu code. Không lần chạy nào thấy race condition trên bộ đếm khóa đăng nhập (`server.js:35`, `:54`, `:60`, CWE-362): Input bỏ qua các dòng đó. Người phát hiện ra nhờ đọc cả hàm. Prompt D bỏ sót #38 cũng vì lý do này, và tìm ra ngay khi được thêm handler checkout |
 | **Cách phòng** | Đưa nguyên hàm; coi NEED MORE INFO là "phải đi xem", không bao giờ coi là "an toàn" |
 
 <!-- Nguồn: User_Guide §5 dòng 9, §4.4 bước 3; scripts/ai_triage/reference_labels.md §2.1 -->
