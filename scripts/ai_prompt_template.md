@@ -1,6 +1,6 @@
 # AI Prompt Template: Security Finding Triage (Group05, T09)
 
-**Status:** Draft 0.4 (2026-10-23). Prompt A tested on 13 real Semgrep findings with 6 agent/plan combinations, scored against human-reviewed reference labels (sections 6–8). Prompt D run once on the coupon requirement FR-09. Prompts B and C not run yet.
+**Status:** Draft 0.5 (2026-11-06). Prompt A tested on 13 real Semgrep findings with 6 agent/plan combinations, scored against human-reviewed reference labels (sections 6–8). Prompt D run on FR-09 (23/10) and on FR-08, FR-10, FR-19 (06/11). Prompt E (logging review, section 5b) added and run once (06/11). Prompt C run once during the demo recording, not isolated (`scripts/ai_triage/demo_n04_promptC_sqli_output.md`). Prompt B not run yet.
 **Owner:** Ngọc. **Used by:** Whole team, each on their own findings.
 **Main AI:** Claude (Anthropic). **Comparison agents:** ChatGPT (OpenAI), Gemini (Google).
 
@@ -151,6 +151,29 @@ Use only the requirement and code above. If something depends on code not shown,
 ```
 
 **Status:** Run once on 23/10/2026 (Claude, ~40 s) with FR-09 and `backend/server.js` lines 362–454: It reported the four coupon flaws in the group list (#39–#42) with no wrong claims; it did not see the checkout handler, so it could not find #38. Raw answer and comparison: `scripts/ai_triage/promptD_fr09_claude_output.md`.
+**06/11/2026:** Run once per requirement, each with its own handler: FR-08 + checkout (#38 found), FR-10 + cancel (#44 found, but a code comment on line 328 states the rule), FR-19 + admin delete (#43 found, plus the missing role check). No wrong claims. Files: `promptD_fr08_checkout_*`, `promptD_fr10_cancel_*`, `promptD_fr19_admin_delete_*` (`_filled.txt` = exact text sent, `_claude_output.md` = answer + comparison).
+
+---
+
+## 5b. Prompt E: Logging review (missing security events, A09)
+
+**When:** To check whether security events are logged. Scanners report code that exists, not code that is missing, so this needs a reviewer.
+**Tóm tắt (VI):** Đưa các handler liên quan tới bảo mật, AI tự liệt kê sự kiện bảo mật, nói sự kiện nào được log hoặc cảnh báo, và điều tra viên sẽ không dựng lại được gì sau một vụ tấn công. Không liệt kê sẵn sự kiện cần log, để không gợi ý đáp án.
+
+```text
+Here is code from the backend of {APP}, {SHORT DESCRIPTION}. Real line numbers from {FILE}:
+
+{PASTE HANDLERS WITH LINE NUMBERS: login, token check, admin actions}
+
+1. List every security-relevant event that this code handles.
+2. For each event: Is it logged? Is anyone alerted? Answer Logged / Not logged / Cannot tell.
+3. Quote the exact lines that support each answer.
+4. What would an investigator be unable to reconstruct after an attack, based on this code?
+
+Use only the code above. If logging or monitoring may exist in code not shown (middleware, process manager, proxy), say so instead of assuming.
+```
+
+**Status:** Run once on 06/11/2026 (Claude, ~78 s) with `backend/server.js` lines 32–66, 100–110, 504–507: It listed 10 security events and marked all 10 not logged in the code shown, and said that outside logs cannot be ruled out. Raw answer and comparison: `scripts/ai_triage/promptE_a09_logging_claude_output.md`.
 
 ---
 
@@ -167,6 +190,10 @@ Scoring uses the reference labels in `scripts/ai_triage/reference_labels.md` (NI
 | 5 | 23/10/2026 | Ngọc | A | Gemini (web) | Gemini 3.1 Pro, High, Plus (student plan) | `promptA_gemini-3.1-pro_plus_output.md` | 10/11 | F3: NMI (same) |
 | 6 | 23/10/2026 | Ngọc | A | Gemini (web) | Gemini 4 Argon, High, Pro (paid) | `promptA_gemini-4-argon_pro_output.md` | 10/11 | F3: NMI (same) |
 | 7 | 23/10/2026 13:00 | Ngọc | D (FR-09 coupon) | Claude, Claude Code subagent (fresh context, no tools) | `claude-opus-5-5`, Claude Max (paid), effort High | `promptD_fr09_claude_output.md` | 4/4 coupon flaws (#39–#42), no wrong claims | Did not see checkout, so #38 not found |
+| 8 | 06/11/2026 10:42 | Ngọc | D (FR-08 checkout) | Claude, Claude Code subagent (fresh context, no tools) | `claude-opus-5-5`, Claude Max (paid) | `promptD_fr08_checkout_claude_output.md` | #38 found, no wrong claims | None |
+| 9 | 06/11/2026 10:42 | Ngọc | D (FR-10 cancel) | same as run 8 | same as run 8 | `promptD_fr10_cancel_claude_output.md` | #44 found, no wrong claims | Not independent: a code comment (line 328) states the rule |
+| 10 | 06/11/2026 10:42 | Ngọc | D (FR-19 admin delete) | same as run 8 | same as run 8 | `promptD_fr19_admin_delete_claude_output.md` | #43 found (+ A01 #1), no wrong claims | None |
+| 11 | 06/11/2026 10:42 | Ngọc | E (logging review) | same as run 8 | same as run 8 | `promptE_a09_logging_claude_output.md` | #58 found: 10 events, all not logged in the code shown | None |
 
 All files are in `scripts/ai_triage/`. Runs 1 and 3–6 received the exact same text (`promptA_sent_verbatim.txt`). Shared chat links for runs 3–6 are in each output file.
 
@@ -199,7 +226,8 @@ Results feed User_Guide §4.4, slide 10 and the Failure Modes section (§5).
 - **Wrong OWASP ↔ CWE pairs.** 5 of the 5 runs that output OWASP codes paired at least one CWE with a category that does not list it (1 to 9 rows). Always check codes against the official lists on top10.owasp.org.
 - **The label depends on the question asked.** F5 (`user.password === password`) got three different labels across runs. The serious issue on those lines (plaintext passwords) is not what the rule describes.
 - **AI adds issues outside the rule.** Run 1 added: No `expiresIn` on the JWT, the login response returns the whole `SELECT *` user row; run 2 noted the login lockout. All were correct when checked in the code, but they are leads to verify, not findings.
-- **AI cannot see what the input leaves out.** The race on `login_attempts` (CWE-362) was found by a human reading the full handler; the input for F5 skipped those lines, so no run could see it.
+- **AI cannot see what the input leaves out.** The race on `login_attempts` (CWE-362) was found by a human reading the full handler; the input for F5 skipped those lines, so no run could see it. Prompt D missed #38 when the checkout handler was left out (run 7) and found it when the handler was given (run 8).
+- **Code comments can give the answer away.** In run 9 the code had a comment stating the correct rule (`server.js:328`), and the AI quoted it. Such a run does not show that the AI can find the flaw on its own.
 
 **Not observed yet (keep watching):**
 - AI agrees with the scanner's severity without checking the code.
