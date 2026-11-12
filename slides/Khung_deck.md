@@ -94,3 +94,4 @@ Lệnh và số liệu trong ví dụ lấy từ User_Guide §3.1 (lần chạy 
 - **Cần An, Hương trả lời trước T7 7/11:**
   1. Khuôn 7 mục có hợp với tool của bạn không? Mục nào cần đổi?
   2. Phần audit lỗ hổng của bạn (phần 5) muốn viết chung file chương hay file riêng?
+- **Cập nhật 12/11 (Ngọc chốt):** Để slide không bị chặn, Ngọc soạn luôn chương Semgrep (`semgrep.md`) và ZAP (`zap.md`) từ phần An, Hương đã viết trong User_Guide và `scripts/`, cùng slide audit `audit_a05_a10.md` (An) và `audit_a01.md` (Hương), EN + VI. **An và Hương duyệt chương của mảng mình** và sửa nếu có gì khác (sửa thẳng file chương, rồi chạy lại `python slides/build_md_deck.py`). Phần audit viết file riêng. Deck ghép: `slides/Seminar_Slides_final.md` + `_final_vi.md`.
