@@ -17,7 +17,7 @@ Nguyên tắc: Mỗi người **sở hữu một mảng lỗ hổng + một côn
 | --- | --- | --- |
 | Lý thuyết SAST vs DAST, OWASP | Ánh Ngọc | Mỗi người viết lý thuyết cho mảng của mình |
 | Báo cáo (gom) | Ánh Ngọc | Mỗi người nộp phần của mình theo khung chung |
-| Slide (≤15, nền trắng chữ đen) | Ánh Ngọc | |
+| Slide (nền trắng chữ đen) | Ánh Ngọc | Bản cuối (từ 12/11): Ngọc soạn toàn bộ deck, kể cả chương Semgrep, ZAP từ tài liệu của An, Hương; An, Hương góp ý phần mảng mình. Ai sửa file nào: `admin/Roadmap_W06-W12.md` mục 3 |
 | Video demo (5–8 phút) | Hương | Mỗi người quay đoạn mảng của mình, ghép lại |
 | Activity Worksheet (False-Positive Triage Sprint) | Ánh Ngọc | Mỗi người góp vài thẻ từ mảng của mình |
 | Prompt template AI + so sánh agent | Ánh Ngọc | Cả nhóm chạy thử trên lỗi của mình |
