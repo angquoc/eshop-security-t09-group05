@@ -32,6 +32,24 @@ Ngày giao cho An và Hương là đề xuất; hai bạn chỉnh lại cho kh�
 
 ## 3. Kế hoạch từng tuần
 
+### Ai sửa file nào (bản cuối, từ 12/11/2026)
+
+Ngọc chốt 12/11: Ngọc đã soạn toàn bộ slide (cả chương Semgrep, ZAP của An, Hương), nên từ nay **mỗi file chỉ một người sửa**, người khác góp ý; tránh hai người cùng sửa hoặc cùng sinh lại một file rồi xung đột khi merge.
+
+| Hạng mục | File | Người sửa | Người góp ý / duyệt |
+| --- | --- | --- | --- |
+| Slide (chương, deck ghép, PPTX, PDF, script dựng) | `slides/` | **Ngọc** (chỉ Ngọc chạy `build_md_deck.py`, `build_pptx.js` và commit file sinh ra) | An: `semgrep*`, `audit_a05_a10*`; Hương: `zap*`, `audit_a01*` (comment trong PR, Ngọc sửa) |
+| Kịch bản thuyết trình | `slides/Kich_ban_thuyet_trinh.md` | **Ngọc** ghép | An, Hương gửi lệnh + ý nói cho phần demo của mình |
+| Video: kịch bản clip, dựng, YouTube, `Demo_Screencast.mp4`, danh sách video | `demo/` | **Hương** | Mỗi người duyệt lời đọc phần mình |
+| Quay clip | (gửi Hương) | An: Semgrep; Hương: ZAP; Ngọc: AI + lý thuyết chung | Hương |
+| User_Guide (phần chữ) | `report/User_Guide.md` | An: §2.2, §3.1, §4.2, §4.5.1, §4.5.3; Hương: §2.3, §3.2, §4.3, §4.5.2; Ngọc: phần còn lại | Ngọc rà toàn bài |
+| User_Guide PDF | `report/User_Guide.pdf` | **Ngọc** xuất lại sau khi các PR đã merge | |
+| Scripts | `scripts/` | An: `semgrep_eshop_rules.yaml`, `tests/`, `poc_injection.py`, `poc_fix_comparison.md`; Hương: `zap/`; Ngọc: `ai_triage/`, `ai_prompt_template.md` | |
+| Activity | `activity/` + web hoặc quiz | **Ngọc** | An, Hương chạy thử với bạn ngoài nhóm |
+| Ghi chú tuần + log AI | `admin/weekly/W<ID>/<MSSV>*` | Mỗi người file của mình | |
+| File gộp weekly, kế hoạch, yêu cầu | `admin/` (trừ ghi chú tuần) | **Ngọc** | |
+| S8, chạy lại paper (sau buổi trình bày) | Theo template môn; User_Guide §7.1 | Mỗi người phần mình | Ngọc soạn khung S8 |
+
 Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h thứ Sáu**. Mỗi người đẩy ghi chú tuần + log trước tối thứ Năm; Ngọc gộp và nộp trước 24h thứ Sáu.
 
 ### W06 (T7 24/10 – T6 30/10): Tổng hợp yêu cầu, sửa sai nhỏ
@@ -57,15 +75,16 @@ Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h 
 | T5 5/11 – T6 6/11 | ~~M5: Thiết kế activity~~ Dời sang T5 12/11, sau khi Ngọc đã nắm slide, clip và cách dùng từng tool (Ngọc chốt 6/11) | Ngọc | |
 | **T6 6/11 (24h)** | **Weekly W07** (An, Hương bỏ file trước 18h) | Cả nhóm | `Group05-07.zip` |
 
-### W08 (T7 7/11 – T6 13/11): Viết chương slide, quay clip
+### W08 (T7 7/11 – T6 13/11): Slide bản đủ, quay clip
 
 | Ngày | Việc | Ai | Kết quả |
 | --- | --- | --- | --- |
-| T7 7/11 – T3 10/11 | M3: Viết chương slide của mình theo khuôn 7 mục (`slides/Khung_deck.md`) + slide audit lỗ hổng mảng mình, **bản đủ** | Ngọc soạn tất cả (AI, A06, A09, SSRF, mở đầu, kiến thức chung: 6/11; Semgrep + A05, A10 và ZAP + A01 từ tài liệu của An, Hương: 12/11, Ngọc chốt để slide không bị chặn); **An duyệt Semgrep + A05, A10; Hương duyệt ZAP + A01** | Chương bản đủ (PR) |
+| T7 7/11 – T3 10/11 | M3: Viết chương slide của mình theo khuôn 7 mục (`slides/Khung_deck.md`) + slide audit lỗ hổng mảng mình, **bản đủ** | Ngọc soạn tất cả (AI, A06, A09, SSRF, mở đầu, kiến thức chung: 6/11; Semgrep + A05, A10 và ZAP + A01 từ tài liệu của An, Hương: 12/11, Ngọc chốt để slide không bị chặn) | Xong 12/11, PR `ngoc/chapter-tools` |
+| T6 13/11 – T7 14/11 | Góp ý chương slide của mảng mình bằng comment trong PR `ngoc/chapter-tools` (không sửa thẳng file trong `slides/`); Ngọc sửa và dựng lại deck | An: `semgrep*`, `audit_a05_a10*`; Hương: `zap*`, `audit_a01*` | Danh sách góp ý trong PR |
 | T7 7/11 – T3 10/11 | M4: Kịch bản clip theo 6 loại (phụ lục C), bám từng mục của chương slide, cho cả 3 tool + lý thuyết chung (Ngọc chốt 6/11) | Hương | Kịch bản clip |
 | T3 10/11 – T6 13/11 | Ngọc tự cài và chạy Semgrep, ZAP theo chương slide, làm như người mới; chỗ nào không làm theo được thì sửa chương | Ngọc | Danh sách sửa |
 | T4 11/11 – T6 13/11 | M4: Quay clip đủ 6 loại, tốc độ thường; **gửi Hương trễ nhất T6 13/11** | An: Semgrep, Hương: ZAP, Ngọc: AI + lý thuyết chung | Clip thô + mô tả |
-| T5 12/11 – T6 13/11 | M3: Ghép deck (chương tool, audit, tổng hợp, kết thúc) bằng `slides/build_md_deck.py`: Xong 12/11, 69 slide EN + VI; PPTX dựng khi nội dung đã chốt | Ngọc | `slides/Seminar_Slides_final.md` + `_vi.md` |
+| T5 12/11 – T6 13/11 | M3: Ghép deck bằng `slides/build_md_deck.py` + dựng PPTX bằng `slides/build_pptx.js`, xuất PDF: Xong 12/11, 69 slide EN + VI | Ngọc | `slides/Seminar_Slides_final*` (md, pptx, pdf) |
 | T5 12/11 – T6 13/11 | M5: Quyết định activity làm gì, web hay quiz, thiết kế (lúc này Ngọc đã nắm chương slide, clip và cách dùng từng tool) | Ngọc | Bản thiết kế |
 | **T6 13/11 (24h)** | **Weekly W08** | Cả nhóm | `Group05-08.zip` |
 
@@ -75,11 +94,12 @@ Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h 
 | --- | --- | --- | --- |
 | T7 14/11 – CN 15/11 | M4: Dựng video từng tool + video tổng quan, thuyết minh EN, timestamp; đăng YouTube; cắt bản `Demo_Screencast.mp4` (5–8 phút, ≤ 100 MB) cho Moodle | Hương (dựng), mỗi người duyệt lời đọc phần mình | Playlist + timestamp + mp4 |
 | T7 14/11 – CN 15/11 | M5: Activity bản đúng (web hoặc quiz) + `activity/Activity_Worksheet.md` và đáp án khớp với bản đó | Ngọc | Link chạy thử |
-| T7 14/11 | M6: Kịch bản thuyết trình bản đủ + kịch bản live demo từng bước (phụ lục E); slide video (link + timestamp); `demo/Demo_Videos.md` | Mỗi người phần mình, Ngọc ghép | Runbook + deck có link video |
+| T7 14/11 | M6: Kịch bản thuyết trình bản đủ + kịch bản live demo từng bước (phụ lục E) | An, Hương gửi lệnh + ý nói phần demo của mình; Ngọc ghép vào `slides/Kich_ban_thuyet_trinh.md` | Runbook |
+| CN 15/11 | Danh sách video + timestamp (`demo/Demo_Videos.md`); Ngọc điền link + timestamp vào slide video, dựng lại deck | Hương (danh sách), Ngọc (slide) | Deck có link video |
 | **CN 15/11** | **Xong mọi thứ; tập dượt lần 1**, bấm giờ 15 phút, chấm bằng phiếu của lớp; chạy thử activity | Cả nhóm | Danh sách sửa |
-| T2 16/11 | Sửa theo tập dượt; rà User_Guide cho khớp slide và video (mỗi người mục của mình); **book lịch trình bày thử với GVTH** | Cả nhóm; Ngọc liên hệ | Lịch hẹn |
+| T2 16/11 | Sửa theo tập dượt; rà User_Guide cho khớp slide và video (mỗi người mục của mình, theo bảng "Ai sửa file nào"); **book lịch trình bày thử với GVTH** | Cả nhóm; Ngọc liên hệ | Lịch hẹn |
 | ⏳ T2 16/11 – T3 17/11 | **Trình bày thử với GVTH** (theo lịch book được) | Cả nhóm | Góp ý GVTH |
-| T4 18/11 | Sửa theo góp ý GVTH; chạy thử activity với 2–3 bạn ngoài nhóm; xuất PPTX/PDF; đóng gói Moodle: User_Guide.md, Demo_Screencast.mp4, Activity_Worksheet.md, Seminar_Slides.pptx | Cả nhóm; Ngọc đóng gói, Hương xuất mp4 | Bộ file |
+| T4 18/11 | Sửa theo góp ý GVTH (slide: Ngọc; User_Guide, scripts: mỗi người phần mình; video: Hương); An, Hương chạy thử activity với 2–3 bạn ngoài nhóm; Ngọc dựng lại PPTX/PDF và xuất lại User_Guide PDF; đóng gói Moodle: User_Guide.md, Demo_Screencast.mp4, Activity_Worksheet.md, Seminar_Slides.pptx | Ngọc đóng gói, Hương xuất mp4 | Bộ file |
 | **T5 19/11** | **Đẩy lên Moodle; gửi slide cho GV** | Ngọc | Đã đăng |
 | **T6 20/11 (24h)** | **Weekly W09** | Cả nhóm | `Group05-09.zip` |
 
@@ -101,7 +121,7 @@ Nếu trễ trong W08–W09: Giữ đủ chương tool, video, activity cho Mood
 | --- | --- | --- | --- |
 | T7 28/11 – T3 1/12 | S8: Hoàn thiện [AI-02]; [AI-03] mỗi người ký tên PDF; [AI-04] + `Final_Reflection.md` (300 từ, tiếng Anh) | Mỗi người | Bộ S8 |
 | **T4 2/12** | **Nộp S8** | Ngọc | Đã nộp |
-| T4 2/12 – T6 4/12 | Sửa slide, User_Guide, video theo góp ý buổi 25/11 và kết quả form; M1: Bắt đầu chạy lại paper (phụ lục A) | Mỗi người phần mình | |
+| T4 2/12 – T6 4/12 | Sửa theo góp ý buổi 25/11 và kết quả form (slide: Ngọc; User_Guide, scripts: mỗi người phần mình; video: Hương); M1: Bắt đầu chạy lại paper (phụ lục A) | Theo bảng "Ai sửa file nào" | |
 | **T6 4/12 (24h)** | **Weekly W11** | Cả nhóm | `Group05-11.zip` |
 
 ### W12 (T7 5/12 – T6 11/12): Bản cuối 100%
@@ -109,7 +129,7 @@ Nếu trễ trong W08–W09: Giữ đủ chương tool, video, activity cho Mood
 | Ngày | Việc | Ai | Kết quả |
 | --- | --- | --- | --- |
 | T7 5/12 – T3 8/12 | M1: Chạy lại paper trên benchmark của paper, thử trên EShop; Ngọc xem kết quả rồi quyết định đưa vào User_Guide và slide ở đâu | Mỗi người | Bảng so sánh + lệnh |
-| T7 5/12 – T3 8/12 | M2 và phần 10% còn lại: PoC A06 #42–#44; A09 thử đăng nhập sai; Prompt C (fix AI vs fix thật) cho A06, A01; `semgrep login` + `fp-check`; bản slide VI | Ngọc, An, Hương | Cho bản cuối |
+| T7 5/12 – T3 8/12 | M2 và phần 10% còn lại: PoC A06 #42–#44, A09 thử đăng nhập sai, Prompt C cho A06 (Ngọc); Prompt C cho A01 (Hương); `semgrep login` + `fp-check` (An); đưa kết quả vào slide (Ngọc) | Ngọc, An, Hương | Cho bản cuối |
 | T4 9/12 – T5 10/12 | Đóng gói bản cuối: 7 hạng mục, chỉ file nộp, xếp theo thứ tự, tên `GroupID_ZipTool`, > 20 MB thì chia | Ngọc | Zip bản cuối |
 | **T6 11/12** | **Nộp bản hiệu chỉnh cuối 100%** | Ngọc | Đã nộp |
 | **T6 11/12 (24h)** | **Weekly W12 (cuối cùng)** | Cả nhóm | `Group05-12.zip` |
