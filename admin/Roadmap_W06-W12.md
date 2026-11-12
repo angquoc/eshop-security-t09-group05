@@ -61,11 +61,11 @@ Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h 
 
 | Ngày | Việc | Ai | Kết quả |
 | --- | --- | --- | --- |
-| T7 7/11 – T3 10/11 | M3: Viết chương slide của mình theo khuôn 7 mục (`slides/Khung_deck.md`) + slide audit lỗ hổng mảng mình, **bản đủ** | An: Semgrep + A05, A10; Hương: ZAP + A01; Ngọc: AI + A06, A09, SSRF + mở đầu, kiến thức chung | Chương bản đủ (PR) |
+| T7 7/11 – T3 10/11 | M3: Viết chương slide của mình theo khuôn 7 mục (`slides/Khung_deck.md`) + slide audit lỗ hổng mảng mình, **bản đủ** | Ngọc soạn tất cả (AI, A06, A09, SSRF, mở đầu, kiến thức chung: 6/11; Semgrep + A05, A10 và ZAP + A01 từ tài liệu của An, Hương: 12/11, Ngọc chốt để slide không bị chặn); **An duyệt Semgrep + A05, A10; Hương duyệt ZAP + A01** | Chương bản đủ (PR) |
 | T7 7/11 – T3 10/11 | M4: Kịch bản clip theo 6 loại (phụ lục C), bám từng mục của chương slide, cho cả 3 tool + lý thuyết chung (Ngọc chốt 6/11) | Hương | Kịch bản clip |
-| T3 10/11 – T4 11/11 | Ngọc tự cài và chạy Semgrep, ZAP theo chương của An, Hương, làm như người mới; chỗ nào không làm theo được thì ghi lại, gửi hai bạn sửa | Ngọc | Danh sách sửa |
+| T3 10/11 – T6 13/11 | Ngọc tự cài và chạy Semgrep, ZAP theo chương slide, làm như người mới; chỗ nào không làm theo được thì sửa chương | Ngọc | Danh sách sửa |
 | T4 11/11 – T6 13/11 | M4: Quay clip đủ 6 loại, tốc độ thường; **gửi Hương trễ nhất T6 13/11** | An: Semgrep, Hương: ZAP, Ngọc: AI + lý thuyết chung | Clip thô + mô tả |
-| T5 12/11 – T6 13/11 | M3: Ghép deck EN (chương tool, audit, tổng hợp, kết thúc); dựng PPTX | Ngọc | Deck EN bản ghép |
+| T5 12/11 – T6 13/11 | M3: Ghép deck (chương tool, audit, tổng hợp, kết thúc) bằng `slides/build_md_deck.py`: Xong 12/11, 69 slide EN + VI; PPTX dựng khi nội dung đã chốt | Ngọc | `slides/Seminar_Slides_final.md` + `_vi.md` |
 | T5 12/11 – T6 13/11 | M5: Quyết định activity làm gì, web hay quiz, thiết kế (lúc này Ngọc đã nắm chương slide, clip và cách dùng từng tool) | Ngọc | Bản thiết kế |
 | **T6 13/11 (24h)** | **Weekly W08** | Cả nhóm | `Group05-08.zip` |
 
