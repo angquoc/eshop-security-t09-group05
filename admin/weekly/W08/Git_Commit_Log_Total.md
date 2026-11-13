@@ -1,7 +1,7 @@
 # Git Commit Log Total: Group05, tuần thực hành 08
 
 - **Repo:** https://github.com/angquoc/eshop-security-t09-group05
-- **Nhánh:** `main` tại `d6eece7`
+- **Nhánh:** `main` tại `6889237`
 - **Tuần W08:** 07/11 đến 13/11/2026 (thứ Bảy đến thứ Sáu)
 - **Lệnh:** `git log main --no-merges --reverse --format="%h %ad %an %s"`; commit merge liệt kê riêng
 
@@ -21,8 +21,8 @@ Merge bấm trên GitHub mang tên hiển thị của tài khoản (`Nguyễn Th
 | --- | --- | --- | --- |
 | Trần Thanh An (23120017) | 6 | 0 | 26 |
 | Hồ Thùy Hương (23120046) | 30 | 3 | 56 |
-| Nguyễn Thị Ánh Ngọc (23120061) | 16 | 2 | 135 |
-| **Tổng** | **52** | **5** | **217** |
+| Nguyễn Thị Ánh Ngọc (23120061) | 19 | 2 | 138 |
+| **Tổng** | **55** | **5** | **220** |
 
 Số commit đo mức hoạt động, không đo công sức; công việc cụ thể xem `Weekly_Report`.
 
@@ -82,6 +82,9 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 50 | `4c76ae1` | 13/11/2026 20:13 | Trần Thanh An | [admin] update An week-8 prompt log |
 | 51 | `09a1add` | 13/11/2026 20:20 | Trần Thanh An | [admin] drop the unfinished-work section from An week-8 note |
 | 52 | `d92ca2a` | 13/11/2026 20:20 | Trần Thanh An | [admin] update An week-8 prompt log |
+| 53 | `1c3f9bd` | 13/11/2026 20:28 | Nguyễn Thị Ánh Ngọc | [admin] add Ngoc week-8 note and prompt log |
+| 54 | `a40580c` | 13/11/2026 20:28 | Nguyễn Thị Ánh Ngọc | [admin] add week-8 weekly report and AI usage declaration |
+| 55 | `6889237` | 13/11/2026 20:28 | Nguyễn Thị Ánh Ngọc | [admin] add week-8 git log and PDF exports of every submitted file |
 
 ## 3. Merge (pull request) trong tuần W08
 
@@ -187,7 +190,7 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 55 | `30a8bd7` | 13/11/2026 19:54 | Hồ Thùy Hương | [admin] add the deck update to Huong week-8 note |
 | 56 | `a9b95bc` | 13/11/2026 19:54 | Hồ Thùy Hương | [admin] log Huong week-8 prompts 019 to 022 |
 
-### Nguyễn Thị Ánh Ngọc (23120061): 135 commit
+### Nguyễn Thị Ánh Ngọc (23120061): 138 commit
 
 | # | Hash | Ngày | Thành viên | Nội dung |
 | --- | --- | --- | --- | --- |
@@ -326,6 +329,9 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 133 | `da6d5ce` | 13/11/2026 19:35 | Nguyễn Thị Ánh Ngọc | [slides] remove the old chapter files and build scripts |
 | 134 | `b88490f` | 13/11/2026 19:35 | Nguyễn Thị Ánh Ngọc | [slides] document how to rebuild the new deck |
 | 135 | `b7d0b27` | 13/11/2026 19:41 | Nguyễn Thị Ánh Ngọc | [admin] record the 13/11 decisions on the final deck |
+| 136 | `1c3f9bd` | 13/11/2026 20:28 | Nguyễn Thị Ánh Ngọc | [admin] add Ngoc week-8 note and prompt log |
+| 137 | `a40580c` | 13/11/2026 20:28 | Nguyễn Thị Ánh Ngọc | [admin] add week-8 weekly report and AI usage declaration |
+| 138 | `6889237` | 13/11/2026 20:28 | Nguyễn Thị Ánh Ngọc | [admin] add week-8 git log and PDF exports of every submitted file |
 
 ## 5. Toàn bộ commit từ đầu dự án (cũ đến mới)
 
@@ -548,3 +554,6 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 215 | `4c76ae1` | 13/11/2026 20:13 | Trần Thanh An | [admin] update An week-8 prompt log |
 | 216 | `09a1add` | 13/11/2026 20:20 | Trần Thanh An | [admin] drop the unfinished-work section from An week-8 note |
 | 217 | `d92ca2a` | 13/11/2026 20:20 | Trần Thanh An | [admin] update An week-8 prompt log |
+| 218 | `1c3f9bd` | 13/11/2026 20:28 | Nguyễn Thị Ánh Ngọc | [admin] add Ngoc week-8 note and prompt log |
+| 219 | `a40580c` | 13/11/2026 20:28 | Nguyễn Thị Ánh Ngọc | [admin] add week-8 weekly report and AI usage declaration |
+| 220 | `6889237` | 13/11/2026 20:28 | Nguyễn Thị Ánh Ngọc | [admin] add week-8 git log and PDF exports of every submitted file |
