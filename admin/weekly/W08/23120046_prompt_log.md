@@ -675,7 +675,7 @@ Prompt010 là lượt này nên đang ghi `UNFINISHED`. Lần sau chạy lại l
 ## Prompt011 – Claude Code (claude-opus-5-5)
 
 - **Prompt sent:** 18:49 13/11/2026
-- **Output received:** 18:51 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Output received:** 18:51 13/11/2026
 - **Feature / step:** W08 – M4 clip script + weekly log
 - **Purpose:** Add member notes to the script, drop fixed demo timings, keep the video links unchanged, log the week's prompts and list what is left
 - **Prompt (verbatim):**
@@ -702,8 +702,145 @@ Giờ chạy skill ghi log prompt như bạn yêu cầu.
 Skill
 Bash Find current transcript and preview new log entries
 Bash Write log entries and list remaining TODO fields
+Bash Fill Prompt011 fields, commit and push
+Bash Read the logging skill rubric
+Mình đã làm xong các yêu cầu, mỗi thay đổi đều commit và push ngay sau khi xong.
+
+**Kịch bản** (nhánh `huong/video-script`)
+- `34edd44`: Thêm khối **"Lưu ý cho các thành viên"** ngay đầu file, gồm 4 ý:
+  1. Kịch bản là bản tham khảo, ai thấy phần nào chưa hợp thì góp ý hoặc sửa phần của mình.
+  2. Mỗi tool đủ 7 video `00`–`06`, đúng nội dung và đúng số thứ tự. Nếu gộp, tách hay bỏ cảnh thì vẫn giữ số thứ tự video, để dễ rà soát.
+  3. Trước phần demo phải nói mục đích dùng tool, lý do chọn tool và tool tìm ra lỗi nào. Khi demo không chỉ chạy lệnh mà không giải thích, nhưng cũng không bắt giải thích mọi bước: dòng "Why" chỉ là gợi ý, mỗi người tự chọn chỗ cần nói.
+  4. Thời lượng chỉ là ước lượng.
+- Cùng commit đó cũng bỏ các ràng buộc giờ cứng:
+  - Ghi chú "chưa đo thời gian chạy `run_a01.sh`" trong ô live demo ZAP.
+  - Câu "mỗi phần chỉ 2,5 phút", "bấm giờ", "lệnh lỗi quá 20 giây".
+  - Câu "lố giờ thì cắt".
+- `52fb56e`: Hoàn lại `demo/Demo_Videos.md` về đúng bản trên `main`, chỉ còn link video 7:23. Bảng playlist và cả mục link Drive của clip đều đã bỏ.
+  - Mục 4 của kịch bản vẫn ghi clip Lần 2 nào dùng cho cảnh nào.
+  - Mục 4 cũng ghi playlist và link do các thành viên tự cập nhật sau khi quay xong.
+
+**Báo cáo tuần** (nhánh `huong/w08`)
+- `1aa109c`: Ghi chú tuần sửa cho khớp. Bỏ phần nói về file link video, thêm commit lưu ý cho thành viên.
+- `9a866e8`: Prompt log thêm Prompt011 và cập nhật lại Prompt010 cho đầy đủ.
+  - Prompt011 là lượt này nên đang ghi `UNFINISHED`. Trước khi mở PR, bạn nhắn mình chạy lại log một lần để có câu trả lời đầy đủ.
+  - Prompt008 sẽ luôn ghi `UNFINISHED` vì lượt đó bị ngắt giữa chừng. Câu trả lời của nó nằm ở Prompt009, và mình đã ghi chú điều này trong log.
+
+**Việc tuần này còn lại (ngoài PR `huong/w08`):**
+1. **Góp ý chương slide `zap*`, `audit_a01*`** (hạn T7 14/11). Đây là việc duy nhất của tuần còn mở. Ngọc vẫn chưa mở PR cho `ngoc/chapter-tools`, nên bạn cần nhắn Ngọc mở PR. Mình chưa rà nội dung hai chương này với tư cách người phụ trách. Nếu cần, mình rà và soạn sẵn danh sách góp ý để bạn dán vào PR.
+2. **Báo nhóm về kịch bản** (không bắt buộc nhưng nên làm): Gửi link nhánh `huong/video-script` cho An và Ngọc. Nhờ họ duyệt phần của mình và kiểm ô "Live demo trên lớp" của mình.
+
+Từ T7 14/11 là việc của tuần sau (dựng video, phần live demo ZAP gửi Ngọc), không tính vào tuần này.
+
+**Tự rà theo rubric của skill logging-ai-prompts:**
+
+| ID | Điểm | Bằng chứng | Việc cần làm |
+|---|---|---|---|
+| LOG-1 | 2 | `--list` ra 3 dòng: thêm Prompt011, cập nhật Prompt008 và 010; không có số trùng | |
+| LOG-2 | 2 | Chỉ phiên seminar `a924b1e1` từ 07/11. Hai phiên khác (HW03) không ghi, như đã thống nhất từ đầu | |
+| LOG-3 | 2 | Prompt và output lấy nguyên văn từ script | |
+| LOG-4 | 2 | Giờ UTC+7, ví dụ Prompt011 gửi 18:49 13/11/2026 | |
+| LOG-5 | 2 | Số thứ tự tăng liên tục 001–011, không đánh số lại | |
+| LOG-6 | 1 | Prompt011 ghi `UNFINISHED` | Chạy lại skill trước khi mở PR |
+| LOG-12 | N/A | Không có prompt nào bạn dặn không ghi log | |
+| LOG-7 | 2 | Không còn `TODO` trong Prompt011 | |
+| LOG-8 | 2 | Không cần ảnh chụp | |
+| LOG-9 | N/A | Chỉ dùng Claude Code | |
+| LOG-10 | 2 | Chỉ đọc transcript qua script | |
+| LOG-11 | 2 | Đã commit và push `9a866e8` theo kiểu `[area]` của repo nhóm, không có `Co-Authored-By` | |
+
+Gate: passed (LOG-6 chỉ cần chạy lại log sau lượt này).
 ```
 
 - **Used in:** `demo/Video_Script.md` (34edd44), `demo/Demo_Videos.md` reverted (52fb56e), `admin/weekly/W08/23120046.md` (1aa109c), this log
+
+---
+
+## Prompt012 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 18:53 13/11/2026
+- **Output received:** 18:54 13/11/2026
+- **Feature / step:** W08 – demo file names
+- **Purpose:** Find who owns each demo file and rename the files to lowercase English names
+- **Prompt (verbatim):**
+
+```text
+file Ngoc_ly_thuye_va_clip là của ai, các file như Demo_Videos, Kich_ban_quay_video là của ai, hãy đổi tên sang tiếng anh, và kí tự lowcase cho đồng bộ
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Check demo files on disk and who authored each
+Bạn đã đổi tay `Demo_Videos.md` thành `demo-videos.md` trên nhánh `huong/w08`. Mình kiểm nội dung trước khi chuyển việc đổi tên sang đúng nhánh.
+Bash Compare the renamed file and find references to old names
+Bash Restore w08 tree, rename demo files and update references
+Bash Review staged rename diff
+Bash Commit and push renames, check weekly note references
+Bash Update weekly note links, commit and push
+Mình đã đổi 5 file trong `demo/` sang tên tiếng Anh viết thường, cách nhau bằng dấu gạch ngang giống tên `demo-videos.md` bạn tự đặt. Các link trỏ tới những file này cũng đã được sửa, và mọi thứ đã commit, push.
+
+**Ai sở hữu file nào** (theo lịch sử git):
+
+| File cũ | Người tạo | Tên mới |
+|---|---|---|
+| `Ngoc_ly_thuyet_va_clip.md` | Ngọc (3 commit, 23/10): ý lý thuyết + danh sách clip AI của Ngọc cho video Lần 2 | `ngoc-theory-and-clips.md` |
+| `Demo_Videos.md` | Ngọc tạo (23/10). Từ 12/11, Roadmap giao danh sách video trong `demo/` cho bạn | `demo-videos.md` |
+| `Kich_ban_quay_video.md` | Bạn (23/10): kịch bản quay Lần 2 | `recording-script-round2.md` |
+| `Video_Script.md` | Bạn (tuần này) | `video-script.md` |
+| `video/Kich_ban_loi_thuyet_minh.md` | Bạn (23/10): lời đọc video 7:23 | `video/narration-script.md` |
+
+**Đã làm:**
+- `dd43bfc` (nhánh `huong/video-script`): Đổi tên bằng `git mv` nên file giữ được lịch sử commit. Cùng commit này sửa mọi link tới tên cũ trong `demo/`, gồm cả các ghi chú trong `plan.ts`.
+- Bạn đã tự đổi tên `demo-videos.md` trên nhánh `huong/w08`. Nội dung giống hệt file cũ, nên mình đưa nhánh đó về như cũ và gộp việc đổi tên vào commit trên.
+  - Vì vậy file `demo/demo-videos.md` bạn đang mở trong IDE giờ chỉ còn ở nhánh `huong/video-script`.
+- `e0712a8` (nhánh `huong/w08`): Ghi chú tuần trỏ sang tên mới.
+
+**Không đổi tên:**
+- `README.md`: GitHub tự hiển thị file này khi mở thư mục, nên giữ chữ in hoa theo quy ước chung.
+- `SeminarVideo.tsx`, `gen_tts.py`: Đây là code. Tên component và hướng dẫn dựng lại video trong `demo/video/README.md` đang dùng đúng tên này; đổi tên dễ làm hỏng lúc chép sang project Remotion.
+
+**Còn link tên cũ ở file của người khác:** Mình không sửa vì nhóm quy định mỗi file chỉ một người sửa.
+- `admin/Roadmap_W06-W12.md` dòng 98 và 183 (`demo/Demo_Videos.md`): File của Ngọc. Nên nhắn Ngọc sửa khi merge.
+- Bản ghi Lần 2 (`admin/seminar/Lan2/`) và deck Lần 2 (`slides/Seminar_Slides*`, `build_deck.js`, file `.pptx`): Đây là tài liệu đã nộp. Link tên cũ trong đó ghi đúng trạng thái lúc nộp, nên để nguyên.
+- Ghi chú tuần và prompt log của các tuần trước: Prompt log phải giữ nguyên văn nên không sửa.
+
+Hai nhánh `huong/video-script` và `huong/w08` đều đã khớp với remote.
+```
+
+- **Used in:** `demo/` renames (dd43bfc), `admin/weekly/W08/23120046.md` (e0712a8)
+
+---
+
+## Prompt013 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 18:56 13/11/2026
+- **Output received:** 18:57 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** W08 – demo files + weekly report + PRs
+- **Purpose:** Merge the per-member theory file into one file, update the log and the weekly note, open the week-8 and script PRs
+- **Prompt (verbatim):**
+
+```text
+các phần lý thuyết của từng thành viên được viết vào 1 file tập trung và chia part cho từng thành viên chứ ko phải mỗi  người một file
+đổi sang branch scripts để tôi check tên file bạn đã thực hiện thay đổi
+phần kịch bản sẽ mở pr riêng bên cạnh pr báo cáo cho tuần 8
+update log cho tuần này, hoàn thiện các báo cáo cho tuần sau đó mở pr, và cũng mở pr cho branch kịch bản
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Read Ngọc's theory file and the Lần 2 script's Ngọc part
+Bash Merge Ngọc's file into the round-2 script and fix links
+Bash Check whether the failed command changed anything
+Phần gộp nội dung đã chạy, các bước sau thì chưa. Mình chạy tiếp các bước còn lại.
+Bash Remove Ngọc's separate file and update links
+Bash Commit and push the merge
+Giờ hoàn thiện ghi chú tuần, xem lại mẫu PR tuần trước và kiểm tài khoản `gh`.
+Bash Check gh account and previous PR format
+Bash Update weekly note, commit and push
+```
+
+- **Used in:** `demo/recording-script-round2.md` (45b0dfc), `admin/weekly/W08/23120046.md` (390770a), this log, PRs for `huong/w08` and `huong/video-script`
 
 ---
