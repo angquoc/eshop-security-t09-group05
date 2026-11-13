@@ -1,12 +1,18 @@
 # Kịch bản video demo bản cuối: Group05 T09 Security Testing (SAST / DAST)
 
 **Điều phối video:** Hồ Thùy Hương (23120046).  
-**Bản nháp:** 13/11/2026, chờ Hương review, sau đó An và Ngọc tự duyệt lại phần của mình.
+**Bản nháp:** 13/11/2026, **bản tham khảo**: Hương review, sau đó An và Ngọc góp ý và chỉnh phần của mình (xem lưu ý bên dưới).
 **Căn cứ:** `admin/Yeu_cau_mon_hoc.md` (mục 1, 2, quyết định 29/10 và họp 3/11), `admin/Roadmap_W06-W12.md` (phụ lục C), `slides/Khung_deck.md` §3, các chương slide `slides/chapters/{intro,semgrep,zap,ai}.md` (nhánh `ngoc/chapter-tools`, 12/11).
 **Thay cho:** `demo/Kich_ban_quay_video.md` (kịch bản 1 video 7:23 của Lần 2, giữ lại làm bản ghi).
 
 > **Ngôn ngữ:** Lời đọc và chữ "Why" trong mục 1–3 đang viết **tiếng Việt** để cả nhóm đọc và duyệt nội dung trước. Video phải thuyết minh tiếng Anh, nên sau khi duyệt xong sẽ dịch lời đọc sang tiếng Anh để sinh giọng TTS (mục 5.6). Bản nháp tiếng Anh đầu tiên nằm ở commit `8f4dbb5`.
 > Thuật ngữ của tool (spider, passive scan, checkpoint, ruleset, finding, triage...) giữ nguyên tiếng Anh, vì người xem sẽ gặp đúng các chữ này trên màn hình tool.
+
+> **Lưu ý cho các thành viên**
+> 1. **Đây là bản tham khảo.** Phần nào chưa hợp với tool hoặc cách làm của bạn thì cứ góp ý hoặc sửa phần của mình (báo Hương để cập nhật bảng mục 4). Lời đọc phần nào do người phụ trách phần đó duyệt.
+> 2. **Đủ video, đúng nội dung, đúng số thứ tự.** Mỗi tool đủ 7 video `00`–`06`, mỗi video đúng loại nội dung ở bảng mục 0.3, tên file đúng `<tool>_<nn>_<type>`, clip thô đúng `<video>_s<cảnh>`. Nếu gộp, tách hay bỏ cảnh thì vẫn giữ số thứ tự video và ghi lại thay đổi, để lúc rà soát dò được video nào ứng với phần nào.
+> 3. **Giải thích thân thiện với người mới.** Trước phần demo của mỗi tool phải nói được mục đích dùng tool, lý do chọn tool và tool giúp tìm ra lỗi nào (video `00_why`). Khi demo, đừng chỉ chạy lệnh hay thao tác mà không nói gì: Nói ngắn đang làm gì, vì sao, kết quả nghĩa là gì. **Không cần giải thích cứng nhắc mọi bước:** Dòng "Why" chỉ là gợi ý; bước nào hiển nhiên thì bỏ qua, bước nào người xem dễ vướng thì nói kỹ hơn. Bạn tự chọn, miễn người xem hiểu được vấn đề.
+> 4. **Thời lượng chỉ là ước lượng.** Không cần bấm giờ cứng, chỉ cần làm đủ các phần cần thiết và người xem dễ hiểu.
 
 ---
 
@@ -92,7 +98,7 @@ Mọi cảnh đều có lời đọc tiếng Anh bằng TTS (Edge `en-US-AndrewN
 
 ### 0.6 Dùng cho buổi thuyết trình (live demo)
 
-Kịch bản này dùng cho **cả video lẫn live demo trên lớp**: Trên lớp chạy lại đúng các cảnh `[REC]` của video, còn video là **bản dự phòng** khi lệnh lỗi hoặc mất mạng. Khung giờ theo `slides/Kich_ban_thuyet_trinh.md` (Ngọc ghép): Semgrep 0:30–3:00 (An), ZAP 3:00–5:30 (Hương), AI 5:30–8:00 (Ngọc). Mỗi phần chỉ khoảng 2,5 phút, nên mỗi người chỉ chạy live vài cảnh, ghi trong ô **"Live demo trên lớp"** ở đầu phần của mình.
+Kịch bản này dùng cho **cả video lẫn live demo trên lớp**: Trên lớp chạy lại đúng các cảnh `[REC]` của video, còn video là **bản dự phòng** khi lệnh lỗi hoặc mất mạng. Khung giờ theo `slides/Kich_ban_thuyet_trinh.md` (Ngọc ghép): Semgrep 0:30–3:00 (An), ZAP 3:00–5:30 (Hương), AI 5:30–8:00 (Ngọc). Khung giờ chỉ là gợi ý: Mỗi người chạy live những cảnh cần thiết để lớp hiểu được vấn đề, gợi ý trong ô **"Live demo trên lớp"** ở đầu phần của mình.
 
 **Thứ tự mỗi phần trên lớp:** Nói câu "Trên lớp" ở cuối video `00_why` (mục đích, vì sao chọn tool, tìm ra lỗi nào; khoảng 15 s) → chạy các cảnh live → 1 câu kết quả.
 
@@ -102,14 +108,13 @@ Kịch bản này dùng cho **cả video lẫn live demo trên lớp**: Trên l�
 - Terminal mở sẵn ở thư mục gốc repo, lệnh dán sẵn trong một file ghi chú; theme sáng, font ≥ 20; tắt thông báo của máy.
 - Token gán sẵn vào biến, không `echo` lên màn hình.
 - Video dự phòng mở sẵn đúng cảnh trong một tab, và có bản mp4 trên máy phòng khi mất mạng.
-- Chạy thử trọn phần của mình ở buổi tập dượt CN 15/11 và bấm giờ.
+- Chạy thử trọn phần của mình ở buổi tập dượt CN 15/11.
 
 **Trong lúc demo:**
 - Nói trước kết quả mong đợi rồi mới Enter, để lớp biết nhìn vào đâu.
 - Trong lúc chờ lệnh chạy, nói dòng "Why" của cảnh đó.
 - Nếu con số khác kịch bản, đọc con số thật trên màn hình.
-- Lệnh lỗi quá 20 giây thì chuyển ngay sang video dự phòng, không sửa lỗi trước lớp.
-- Lố giờ thì cắt theo thứ tự ở `slides/Kich_ban_thuyet_trinh.md` §4.
+- Lệnh lỗi mà không sửa nhanh được thì chuyển sang video dự phòng, không sửa lỗi lâu trước lớp.
 
 ---
 
@@ -617,7 +622,6 @@ Why: *Kiểm điều kiện để tấn công xảy ra: CSRF cần cookie, timin
 >   - Sau khi áp patch phải **khởi động lại backend**, nếu không lần chạy "sau" vẫn lệch như trước.
 >   - Nhìn positive control `GET /api/users/me` → 200. Nếu mọi request đều 403 thì token không được thay vào header (`zap_06` cảnh 2): Dừng lại và chuyển sang video.
 >   - Demo xong chạy `git apply -R` để trả EShop về bản còn lỗi.
->   - Chưa đo thời gian 2 lần chạy `run_a01.sh`: Bấm giờ ở buổi tập. Nếu quá 2,5 phút, chỉ chạy live lần "trước", lần "sau" mở `scripts/zap/out/after/zap_a01_run.txt`.
 > - **Dự phòng:** Video `zap_04_complex_demo` cảnh 3–7; output đã lưu `scripts/zap/out/before/zap_a01_run.txt`, `scripts/zap/out/after/zap_a01_run.txt`.
 
 ### 3.0 `zap_00_why`: Dùng ZAP để làm gì, vì sao chọn, tìm ra lỗi nào (1:30)
@@ -892,8 +896,8 @@ Why: *Positive control phải đạt trong cùng lần chạy; nếu nó trượ
 
 ## 4. Theo dõi
 
-**Clip:** Phần demo chính của cả 3 tool **đã quay** từ Lần 2 (23/10/2026, 28 file: An 8, Hương 15, Ngọc 5) và dùng lại được ngay cho các video mới. Link Drive của clip và bảng clip → video nằm ở **`demo/Demo_Videos.md`**, mục "Sources and raw clips" (nơi duy nhất ghi link video; file này không chép lại link).
-**Quay bổ sung:** Mỗi người có thể quay lại phần của mình **chậm hơn, có chú thích từng bước** và bổ sung sau, không chặn việc dựng; cột "Quay bổ sung" ghi các cảnh mới của kịch bản này mà clip Lần 2 chưa có. Bản mới đặt cùng thư mục Drive, đặt tên theo mục 0.3.
+**Clip:** Phần demo chính của cả 3 tool **đã quay** từ Lần 2 (23/10/2026, 28 file: An 8, Hương 15, Ngọc 5) và dùng lại được ngay cho các video mới; cột "Clip Lần 2 dùng lại" ghi clip nào dùng cho cảnh nào.
+**Quay bổ sung:** Mỗi người có thể quay lại phần của mình **chậm hơn, có chú thích từng bước** và bổ sung sau, không chặn việc dựng; cột "Quay bổ sung" ghi các cảnh mới của kịch bản này mà clip Lần 2 chưa có. Gửi Hương như Lần 2, đặt tên theo mục 0.3. Playlist và link video do các thành viên tạo và cập nhật vào `demo/Demo_Videos.md` sau khi quay xong.
 
 | Video | Người quay | Cảnh `[REC]` | Clip Lần 2 dùng lại | Quay bổ sung | Lời đọc duyệt bởi | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
