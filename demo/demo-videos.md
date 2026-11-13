@@ -22,7 +22,7 @@ Group05, CS423/CSC13003 Software Testing (AI-First 2026).
 
 - Video source code, scene plan and narration script: `demo/video/` (built by Hồ Thùy Hương with Remotion; voice by Edge TTS, `en-US-AndrewNeural`).
 - Recording script for each member: `demo/recording-script-round2.md`.
-- Ngọc's raw AI clips and their descriptions: `demo/ngoc-theory-and-clips.md`; saved Claude answers: `scripts/ai_triage/demo_n02_*.md`, `demo_n04_*.md`, `demo_n05_*.md`.
+- Ngọc's raw AI clips and their descriptions: `demo/recording-script-round2.md` §4.3; saved Claude answers: `scripts/ai_triage/demo_n02_*.md`, `demo_n04_*.md`, `demo_n05_*.md`.
 
 ## Correction
 
