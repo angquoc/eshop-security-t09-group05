@@ -545,7 +545,7 @@ Bạn muốn mình làm việc nào trước:
 ## Prompt010 – Claude Code (claude-opus-5-5)
 
 - **Prompt sent:** 18:31 13/11/2026
-- **Output received:** 18:42 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Output received:** 18:43 13/11/2026
 - **Feature / step:** W08 – M4 clip script + video links
 - **Purpose:** Record the Lần 2 clips as done, fill the theory gaps, add why-this-tool videos and live-demo notes, centralise video links
 - **Prompt (verbatim):**
@@ -615,8 +615,95 @@ Read /home/hg/source/software-testing/seminar/eshop-security-t09-group05/admin/w
 Bash Update weekly note, commit and push
 Cuối cùng là cập nhật prompt log (thay Prompt006 đang dở và thêm các lượt mới).
 Bash Preview prompt log entries to add
+Bash Write prompt log entries
+Bash Check the updated Prompt006 header fields
+Bash Fill log fields, commit and push
+Mình đã làm xong cả 4 yêu cầu. Mỗi thay đổi đều commit và push ngay, cả hai nhánh đã khớp với remote. Hạn bỏ file tuần (18h) đã qua lúc mình làm xong. Nhánh `huong/w08` vẫn chưa có PR, nên Ngọc chưa gộp được ghi chú tuần của bạn. Bạn muốn mình mở PR ngay không?
+
+## Video nào cần upload
+- **Video gộp 7:23 (Lần 2):** Không cần upload lại. Video đã có trên YouTube và link đã nằm sẵn trong `demo/Demo_Videos.md`.
+- **Clip thô:**
+  - An và Ngọc đã có thư mục Drive từ Lần 2 (mình tìm thấy link trong repo). Hai link đó đã được chuyển vào `demo/Demo_Videos.md`. Bạn nên mở thử xem hai thư mục còn chia sẻ không.
+  - **Chỉ còn 15 clip ZAP của bạn chưa có trên Drive.** Bạn tải cả thư mục `huong_d01`–`huong_d08` lên (khoảng 575 MB, nằm ở `fit-video-template/public/clips/T09Demo/huong_*.mp4`), rồi dán **một link thư mục** vào ô ⏳ của dòng Hương.
+- **22 video bản cuối:** Sau khi đăng YouTube (CN 15/11), dán link playlist và link từng video vào bảng có sẵn trong cùng file.
+- **Bản quay lại** (chậm hơn, có chú thích): Bỏ vào thư mục Drive của từng người, không cần thêm link mới.
+
+Về chỗ tập trung link: Mình dùng file `demo/Demo_Videos.md` có sẵn thay vì tạo file mới. Roadmap đã giao file này làm danh sách video do bạn phụ trách, và nó đang chứa link 7:23. Tạo thêm file thì link lại nằm ở hai nơi. Đầu file giờ có một câu nói đây là nơi duy nhất ghi link, và kịch bản cũng như ghi chú tuần chỉ trỏ về đây.
+
+## Đã sửa trong kịch bản
+- **Clip được tính là đã quay:**
+  - Bảng theo dõi (mục 4) ghi clip Lần 2 nào dùng cho cảnh nào. Video có quay màn hình ghi "Đã quay (Lần 2)", kể cả phần của An và Ngọc.
+  - Cột "Quay bổ sung" chỉ liệt kê các cảnh mới mà clip cũ chưa có. Cột này không làm chậm việc dựng.
+  - Mục 0.5 thêm cách quay lại: thao tác chậm hơn, còn chú thích sẽ chèn lên màn hình lúc dựng.
+- **Lý thuyết còn thiếu:** Bổ sung đủ các ý đã liệt kê lần trước:
+  - Nghĩa của 6 nguyên lý.
+  - Điểm mù của SAST, DAST, IAST, SCA.
+  - Lý thuyết lỗ hổng của từng người: A05 và A10 trong `semgrep_01`, A06, A09 và SSRF trong `ai_01`, phần A01 trong `zap_01` được làm đủ hơn.
+  - Cảnh tổng kết "tool nào tìm ra lỗi nào" ở cuối playlist.
+- **Video mới `00_why` cho cả 3 tool:** Trước đây chưa tool nào có phần lý do chọn tool.
+  - Mỗi video `00_why` dài khoảng 1:30, gồm mục đích dùng tool, vì sao chọn và tìm ra lỗi nào.
+  - Lý do chọn tool lấy từ đề xuất S1 của nhóm.
+  - Cuối mỗi video có một câu khoảng 15 giây để người đó nói trên lớp trước khi demo.
+  - Tổng số video tăng từ 19 lên 22.
+- **Live demo:** Mục 0.6 mới ghi chung việc chuẩn bị và cách xử lý khi lệnh lỗi. Mỗi người có một ô "Live demo trên lớp" ghi cảnh nào chạy live, điều cần nhớ, và video dự phòng nào.
+
+## Bạn cần kiểm
+- Ô live demo ZAP: Mình **chưa đo** thời gian 2 lần chạy `run_a01.sh`. Ô ghi phương án nếu quá 2,5 phút: chỉ chạy live lần "trước", lần "sau" mở output đã lưu.
+- Video `ai_00_why` có câu so sánh Claude 11/11 với các AI khác 10/11. Mỗi cách chỉ chạy một lần, nên lời đọc nói rõ đây không phải xếp hạng. Ngọc nên xác nhận câu này.
+- An và Ngọc cần kiểm lại ô live demo của mình (mục 5.7).
+
+## Commit
+
+| Nhánh | Commit |
+|---|---|
+| `huong/video-script` | `561f077` phần bạn tự sửa trong `zap_01` (commit riêng) |
+| | `05dc7a5` bổ sung lý thuyết |
+| | `410f87a` 3 video `00_why` |
+| | `022dfa6` ghi chú live demo |
+| | `c368038` `Demo_Videos.md` thành nơi duy nhất ghi link |
+| | `83eb7bf` bảng theo dõi clip |
+| `huong/w08` | `cbebd91` cập nhật ghi chú tuần |
+| | `0ee6dac` thêm Prompt007–010 vào prompt log |
+
+Prompt010 là lượt này nên đang ghi `UNFINISHED`. Lần sau chạy lại log thì entry đó sẽ được thay đúng chỗ.
 ```
 
 - **Used in:** `demo/Video_Script.md` (561f077, 05dc7a5, 410f87a, 022dfa6, 83eb7bf), `demo/Demo_Videos.md` (c368038), `admin/weekly/W08/23120046.md` (cbebd91)
+
+---
+
+## Prompt011 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 18:49 13/11/2026
+- **Output received:** 18:51 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** W08 – M4 clip script + weekly log
+- **Purpose:** Add member notes to the script, drop fixed demo timings, keep the video links unchanged, log the week's prompts and list what is left
+- **Prompt (verbatim):**
+
+```text
+- thêm note cho các thành viên là đảm bảo đủ các video theo nội dung tương ứng và đúng số thứ tự, tránh gây khó khăn trong việc rà soát lại nội dung video
+ở từng phần tool demo tôi có nhắc nhở là phải trình bày được mục đích dùng tool, lý do chọn tool,...giải thích nói chung thân thiện với người mứoi bắt đầu, ko chỉ chạy lệnh hoặc thao tác mà ko có giải thích làm cho người xem khó hiểu nhưng ko có nghĩa là phải cứng nhắc giải thích cho toàn bộ phần, có thể giải thích hoặc ko cần nếu thành viên đó thấy phù hợp giups cho người xem hiểu được vấn đề, và tất nhiên phần kịch bản hiện tại chỉ là phiên bản tham khảo, thành viên có thể đóng góp ý kiến và chỉnh sửa nếu cảm thấy phần kịch bản nào đó chưa phù hợp
+- ko cần quá cứng nhăc thời gian chạy cho demo chỉ cần thực hiện đủ các phần cần thiết và dễ hiểu cho ngừoi xem là được -> ko cần đo lại thời gian demo zap, mất thời gian
+- tóm lại chưa cần tạo link sẵn cho playlist, cứ để nguyên link cho video của tuần trước, khi nào các thành viên quay xong thì sẽ tự tạo playlist và cập nhật sau, tuần này ko thêm link hay chỉnh sửa gì nữa, chỉ chỉnh sửa/bổ sung kịch bản demo
+- /logging-ai-prompts và commit vào branch báo cáo tiến độ tuần 08 
+- tới đây thì phần việc tuần này còn gì chưa được hoàn thành ko, ngoài việc mở pr cho tuần 08, việc này tôi sẽ làm sau khi hoàn thành công việc chính
+```
+
+- **AI output (verbatim):**
+
+```text
+Mình chuyển sang nhánh kịch bản để thêm lưu ý cho thành viên, bỏ các chỗ ràng buộc thời gian cứng và hoàn lại thay đổi ở file link.
+Bash Switch to script branch and locate lines to change
+Bash Add member notes and remove rigid timing rules
+Bash Commit script notes, revert Demo_Videos change, push
+`Demo_Videos.md` đã giống hệt bản trên `main`, chỉ còn link video 7:23 của tuần trước. Giờ mình sửa ghi chú tuần cho khớp.
+Bash Update weekly note, commit and push
+Giờ chạy skill ghi log prompt như bạn yêu cầu.
+Skill
+Bash Find current transcript and preview new log entries
+Bash Write log entries and list remaining TODO fields
+```
+
+- **Used in:** `demo/Video_Script.md` (34edd44), `demo/Demo_Videos.md` reverted (52fb56e), `admin/weekly/W08/23120046.md` (1aa109c), this log
 
 ---
