@@ -34,6 +34,7 @@ Lời đọc ngắn: Mỗi cảnh 15–45 từ, một ý mỗi câu. Người xe
 | Slide tóm tắt từng video | Yêu cầu bổ sung (mục 2.3) | Mỗi video có dòng "Tóm tắt cho slide" để Ngọc dán vào slide video |
 | Failure Modes (thiếu bị trừ tự động) | Seminar_Guide, đề T09 | Video `06_failure_modes` cho mỗi tool, ≥ 2 trường hợp có bằng chứng EShop |
 | Rule of pairing: 1 tool truyền thống + 1 AI | Đề T09 | Chuỗi Semgrep/ZAP rồi AI đọc output của chính hai tool đó |
+| Live demo trên lớp, video làm dự phòng | Họp 3/11, `slides/Kich_ban_thuyet_trinh.md` | Mục 0.6 + ô "Live demo trên lớp" ở đầu phần của mỗi người |
 | Nền trắng chữ đen, thuyết minh rõ, tiếng Anh | Yêu cầu chung | Mục 0.5; lời đọc dịch sang tiếng Anh sau khi duyệt, sinh giọng TTS |
 | Sửa câu sai của video cũ | Roadmap phụ lục C | #42 ghi "xác nhận bằng cách đọc code" (`ai_04`) |
 | Trước mỗi phần demo: Mục đích dùng tool, lý do chọn tool, tool tìm ra lỗi nào | Hương yêu cầu 13/11 | Video `00_why` cho mỗi tool + câu nói ngắn "Trên lớp" ở cuối video đó |
@@ -87,6 +88,27 @@ Mọi cảnh đều có lời đọc tiếng Anh bằng TTS (Edge `en-US-AndrewN
 - Chỉ quay trên EShop local, dữ liệu seed; reseed trước khi quay (`node database.js` trong `eshop-sut/backend`).
 - Không để lộ token, khóa, MSSV trên màn hình: Gán vào biến, không `echo`.
 - Gửi kèm mỗi clip 1–2 dòng: Clip cho thấy gì, con số nào. **Lời đọc chỉ được nói con số mà clip cho thấy**; nếu lần quay ra số khác số trong kịch bản, ghi lại số thật để sửa lời đọc.
+
+### 0.6 Dùng cho buổi thuyết trình (live demo)
+
+Kịch bản này dùng cho **cả video lẫn live demo trên lớp**: Trên lớp chạy lại đúng các cảnh `[REC]` của video, còn video là **bản dự phòng** khi lệnh lỗi hoặc mất mạng. Khung giờ theo `slides/Kich_ban_thuyet_trinh.md` (Ngọc ghép): Semgrep 0:30–3:00 (An), ZAP 3:00–5:30 (Hương), AI 5:30–8:00 (Ngọc). Mỗi phần chỉ khoảng 2,5 phút, nên mỗi người chỉ chạy live vài cảnh, ghi trong ô **"Live demo trên lớp"** ở đầu phần của mình.
+
+**Thứ tự mỗi phần trên lớp:** Nói câu "Trên lớp" ở cuối video `00_why` (mục đích, vì sao chọn tool, tìm ra lỗi nào; khoảng 15 s) → chạy các cảnh live → 1 câu kết quả.
+
+**Chuẩn bị trước buổi (cả nhóm):**
+- EShop chạy sẵn (API `:3000`, web `:5173`), database vừa reseed (`node database.js` trong `eshop-sut/backend`).
+- Docker image tải sẵn (`semgrep/semgrep:1.180.0`, `ghcr.io/zaproxy/zaproxy:stable` khoảng 1,5 GB): Tải trên mạng của lớp sẽ mất vài phút.
+- Terminal mở sẵn ở thư mục gốc repo, lệnh dán sẵn trong một file ghi chú; theme sáng, font ≥ 20; tắt thông báo của máy.
+- Token gán sẵn vào biến, không `echo` lên màn hình.
+- Video dự phòng mở sẵn đúng cảnh trong một tab, và có bản mp4 trên máy phòng khi mất mạng.
+- Chạy thử trọn phần của mình ở buổi tập dượt CN 15/11 và bấm giờ.
+
+**Trong lúc demo:**
+- Nói trước kết quả mong đợi rồi mới Enter, để lớp biết nhìn vào đâu.
+- Trong lúc chờ lệnh chạy, nói dòng "Why" của cảnh đó.
+- Nếu con số khác kịch bản, đọc con số thật trên màn hình.
+- Lệnh lỗi quá 20 giây thì chuyển ngay sang video dự phòng, không sửa lỗi trước lớp.
+- Lố giờ thì cắt theo thứ tự ở `slides/Kich_ban_thuyet_trinh.md` §4.
 
 ---
 
@@ -143,6 +165,12 @@ Hình: 3 cột Semgrep (An, A05 + A10) / ZAP (Hương, A01) / AI (Ngọc, A06 + 
 > "Mỗi tool mở đầu bằng một video ngắn: Vì sao chọn tool đó và nó tìm ra lỗi nào. Sau đó là 6 video: Khái niệm, cài đặt, demo đơn giản, demo phức tạp, data-driven, và những trường hợp tool không xử lý được. An trình bày Semgrep và các lỗi A05, A10. Hương trình bày ZAP và lỗi A01. Ngọc trình bày AI và các lỗi A06, A09, SSRF. Bắt đầu với Semgrep."
 
 ---
+
+> **Live demo trên lớp: AI (Ngọc, 5:30–8:00)**
+> - **Mở đầu (~15 s):** Câu "Trên lớp" của `ai_00_why`.
+> - **Chạy live:** `ai_04` cảnh 2 (gửi Prompt D với FR-09 trong một phiên mới, khoảng 40 s; trong lúc chờ thì giải thích prompt), cảnh 3 (đọc 4 lỗi), cảnh 4 (1 request PowerShell xác nhận #40, #41).
+> - **Ghi nhớ:** Đăng nhập Claude trước buổi và cần mạng. Câu trả lời mỗi lần chạy có thể khác bản đã lưu: Đọc câu trả lời thật, rồi đối chiếu với bản đã lưu. Request PowerShell cần backend đang chạy và database vừa reseed.
+> - **Dự phòng:** Câu trả lời đã lưu `scripts/ai_triage/promptD_fr09_claude_output.md`; video `ai_04_complex_demo` cảnh 2–4.
 
 ### 1.1 `ai_00_why`: Dùng AI để làm gì, vì sao chọn Claude, tìm ra lỗi nào (1:30)
 
@@ -371,6 +399,12 @@ Why: *Video cuối của playlist; người xem cần một bức tranh chung đ
 
 ## 2. An: Semgrep (SAST)
 
+> **Live demo trên lớp: Semgrep (An, 0:30–3:00)**
+> - **Mở đầu (~15 s):** Câu "Trên lớp" của `semgrep_00_why`.
+> - **Chạy live:** `semgrep_03` cảnh 1–2 (quét `p/owasp-top-ten`, đọc dòng `3 findings`), `semgrep_04` cảnh 1 (mở `server.js:144`) và cảnh 4 (chạy custom rule).
+> - **Ghi nhớ:** `--config p/owasp-top-ten` tải rule từ registry của Semgrep nên cần mạng; nếu mạng yếu thì nói kết quả của ruleset bằng slide và chỉ chạy custom rule (file rule nằm trong repo). Thêm `--metrics=off`. Trong Git Bash nhớ `MSYS_NO_PATHCONV=1` và `$(pwd -W)`.
+> - **Dự phòng:** Video `semgrep_03_simple_demo` và `semgrep_04_complex_demo` cảnh 4.
+
 ### 2.0 `semgrep_00_why`: Dùng Semgrep để làm gì, vì sao chọn, tìm ra lỗi nào (1:30)
 
 **Mục tiêu:** Trước khi xem demo, biết Semgrep giải quyết việc gì, vì sao nhóm chọn nó, và trên EShop nó giúp tìm ra lỗi nào.
@@ -573,6 +607,17 @@ Why: *Kiểm điều kiện để tấn công xảy ra: CSRF cần cookie, timin
 ---
 
 ## 3. Hương: OWASP ZAP (DAST)
+
+> **Live demo trên lớp: ZAP (Hương, 3:00–5:30)**
+> - **Mở đầu (~15 s):** Câu "Trên lớp" của `zap_00_why`.
+> - **Chạy live:** `zap_04` cảnh 3 (mở plan, chỉ `responseCode: 403`), cảnh 4–5 (chạy `run_a01.sh`, đọc `Expected : 403 Received : 200`), cảnh 7 (áp `fix_a01.patch`, khởi động lại backend, chạy lại → `Automation plan succeeded!`). Kết quả baseline (0/5) chỉ nói bằng slide, không chạy live.
+> - **Ghi nhớ:**
+>   - Backend phải chạy ở `:3000`. Ghi output ra thư mục tạm (`scripts/zap/run_a01.sh eshop-sut /tmp/zap_rec`) để không ghi đè `scripts/zap/out/`.
+>   - Sau khi áp patch phải **khởi động lại backend**, nếu không lần chạy "sau" vẫn lệch như trước.
+>   - Nhìn positive control `GET /api/users/me` → 200. Nếu mọi request đều 403 thì token không được thay vào header (`zap_06` cảnh 2): Dừng lại và chuyển sang video.
+>   - Demo xong chạy `git apply -R` để trả EShop về bản còn lỗi.
+>   - Chưa đo thời gian 2 lần chạy `run_a01.sh`: Bấm giờ ở buổi tập. Nếu quá 2,5 phút, chỉ chạy live lần "trước", lần "sau" mở `scripts/zap/out/after/zap_a01_run.txt`.
+> - **Dự phòng:** Video `zap_04_complex_demo` cảnh 3–7; output đã lưu `scripts/zap/out/before/zap_a01_run.txt`, `scripts/zap/out/after/zap_a01_run.txt`.
 
 ### 3.0 `zap_00_why`: Dùng ZAP để làm gì, vì sao chọn, tìm ra lỗi nào (1:30)
 
@@ -879,6 +924,7 @@ Why: *Positive control phải đạt trong cùng lần chạy; nếu nó trượ
 4. **Con số khi quay lại:** Mọi con số trong lời đọc lấy từ slide (lần chạy 16/10–6/11). Nếu lần quay mới ra số khác, ghi số thật vào clip mô tả để sửa lời đọc trước khi sinh giọng.
 5. **Bản Moodle `Demo_Screencast.mp4` (5–8 phút, ≤ 100 MB):** Ghép từ các video `03_simple_demo` và `04_complex_demo` sau khi dựng xong; không cần kịch bản riêng.
 6. **Dịch lời đọc sang tiếng Anh:** Sau khi cả nhóm duyệt bản tiếng Việt, dịch lời đọc và chữ "Why" sang tiếng Anh (bám bản nháp tiếng Anh ở commit `8f4dbb5`), rồi mới sinh giọng TTS.
+7. **Kịch bản thuyết trình (Ngọc):** Cột "Thao tác" và "Dự phòng" của phần demo trong `slides/Kich_ban_thuyet_trinh.md` có thể trỏ thẳng về ô "Live demo trên lớp" của từng người trong file này, để hai file không lệch nhau. An, Ngọc kiểm lại ô của mình (cảnh nào chạy live, điều cần nhớ) trước T7 14/11.
 
 ## 6. Khai báo (AI Usage Declaration + `demo/Demo_Videos.md`)
 
