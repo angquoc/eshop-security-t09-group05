@@ -87,6 +87,7 @@ Mọi cảnh đều có lời đọc tiếng Anh bằng TTS (Edge `en-US-AndrewN
 - **Tốc độ thường.** Gõ lệnh hoặc dán lệnh rồi **dừng 3 giây trước khi Enter** để người xem đọc; dừng 3 giây ở kết quả. Đoạn chờ dài (Docker pull, quét) thì cắt đi khi dựng, không tua nhanh phần thao tác.
 - Chỉ quay trên EShop local, dữ liệu seed; reseed trước khi quay (`node database.js` trong `eshop-sut/backend`).
 - Không để lộ token, khóa, MSSV trên màn hình: Gán vào biến, không `echo`.
+- **Bản quay lại** (thay clip Lần 2): Thao tác chậm hơn, dừng ở mỗi kết quả; chú thích từng bước (dòng "Why" của cảnh) được chèn lên màn hình khi dựng, người quay không cần gõ chú thích.
 - Gửi kèm mỗi clip 1–2 dòng: Clip cho thấy gì, con số nào. **Lời đọc chỉ được nói con số mà clip cho thấy**; nếu lần quay ra số khác số trong kịch bản, ghi lại số thật để sửa lời đọc.
 
 ### 0.6 Dùng cho buổi thuyết trình (live demo)
@@ -891,34 +892,37 @@ Why: *Positive control phải đạt trong cùng lần chạy; nếu nó trượ
 
 ## 4. Theo dõi
 
-| Video | Người quay | Clip `[REC]` cần quay | Hạn gửi clip | Lời đọc duyệt bởi | Trạng thái |
-| --- | --- | --- | --- | --- | --- |
-| `theory_01` | Ngọc | 0 (toàn animation) | | Ngọc | Chưa |
-| `semgrep_00` | An | 0 (toàn animation) | | An | Chưa |
-| `semgrep_01` | An | 0 | | An | Chưa |
-| `semgrep_02` | An | s2, s3 | ⏳ | An | Chưa |
-| `semgrep_03` | An | s1–s3 | ⏳ | An | Chưa |
-| `semgrep_04` | An | s1–s4, s6 | ⏳ | An | Chưa |
-| `semgrep_05` | An | s2–s4 | ⏳ | An | Chưa |
-| `semgrep_06` | An | s3 | ⏳ | An | Chưa |
-| `zap_00` | Hương | 0 (toàn animation) | | Hương | Chưa |
-| `zap_01` | Hương | 0 | | Hương | Chưa |
-| `zap_02` | Hương | s2–s4, s6 | ⏳ | Hương | Chưa |
-| `zap_03` | Hương | s2–s6 | ⏳ | Hương | Chưa |
-| `zap_04` | Hương | s1, s3–s7 | ⏳ | Hương | Chưa |
-| `zap_05` | Hương | s2–s6 | ⏳ | Hương | Chưa |
-| `zap_06` | Hương | s1, s3 | ⏳ | Hương | Chưa |
-| `ai_00` | Ngọc | 0 (toàn animation) | | Ngọc | Chưa |
-| `ai_01` | Ngọc | 0 | | Ngọc | Chưa |
-| `ai_02` | Ngọc | s1–s3 | ⏳ | Ngọc | Chưa |
-| `ai_03` | Ngọc | s1–s4 | ⏳ | Ngọc | Chưa |
-| `ai_04` | Ngọc | s2–s4, s6 | ⏳ | Ngọc | Chưa |
-| `ai_05` | Ngọc | s2–s4 | ⏳ | Ngọc | Chưa |
-| `ai_06` | Ngọc | s2 | ⏳ | Ngọc | Chưa |
+**Clip:** Phần demo chính của cả 3 tool **đã quay** từ Lần 2 (23/10/2026, 28 file: An 8, Hương 15, Ngọc 5) và dùng lại được ngay cho các video mới. Link Drive của clip và bảng clip → video nằm ở **`demo/Demo_Videos.md`**, mục "Sources and raw clips" (nơi duy nhất ghi link video; file này không chép lại link).
+**Quay bổ sung:** Mỗi người có thể quay lại phần của mình **chậm hơn, có chú thích từng bước** và bổ sung sau, không chặn việc dựng; cột "Quay bổ sung" ghi các cảnh mới của kịch bản này mà clip Lần 2 chưa có. Bản mới đặt cùng thư mục Drive, đặt tên theo mục 0.3.
+
+| Video | Người quay | Cảnh `[REC]` | Clip Lần 2 dùng lại | Quay bổ sung | Lời đọc duyệt bởi | Trạng thái |
+| --- | --- | --- | --- | --- | --- | --- |
+| `theory_01` | Ngọc | 0 (toàn animation) |  |  | Ngọc | Animation, không cần quay |
+| `semgrep_00` | An | 0 (toàn animation) |  |  | An | Animation, không cần quay |
+| `semgrep_01` | An | 0 (toàn animation) |  |  | An | Animation, không cần quay |
+| `semgrep_02` | An | s2, s3 | `an_a01` (s2) | s3 | An | Đã quay (Lần 2) |
+| `semgrep_03` | An | s1–s3 | `an_a02` |  | An | Đã quay (Lần 2) |
+| `semgrep_04` | An | s1–s4, s6 | `an_a03` (s4), `an_a07`, `an_a08` (s6) | s1–s3 | An | Đã quay (Lần 2) |
+| `semgrep_05` | An | s2–s4 | `an_a04`, `an_a05`, `an_a06` |  | An | Đã quay (Lần 2) |
+| `semgrep_06` | An | s3 | `an_a03` (s1) | s3 | An | Đã quay (Lần 2) |
+| `zap_00` | Hương | 0 (toàn animation) |  |  | Hương | Animation, không cần quay |
+| `zap_01` | Hương | 0 (toàn animation) |  |  | Hương | Animation, không cần quay |
+| `zap_02` | Hương | s2–s4, s6 | `huong_d01` (s2, s3, s6) | s4 | Hương | Đã quay (Lần 2) |
+| `zap_03` | Hương | s2–s6 | `huong_d02` (s3, s4, s6) | s2, s5 | Hương | Đã quay (Lần 2) |
+| `zap_04` | Hương | s1, s3–s7 | `huong_d03`, `huong_d04` (s1), `huong_d05` (s3–s5), `huong_d07` (s6), `huong_d08` (s7) |  | Hương | Đã quay (Lần 2) |
+| `zap_05` | Hương | s2–s6 | `huong_d06` (s2–s4, s6), `huong_d08` (s4 sau) | s5 | Hương | Đã quay (Lần 2) |
+| `zap_06` | Hương | s1, s3 | `huong_d02` + `huong_d05` (s1) | s3 | Hương | Đã quay (Lần 2) |
+| `ai_00` | Ngọc | 0 (toàn animation) |  |  | Ngọc | Animation, không cần quay |
+| `ai_01` | Ngọc | 0 (toàn animation) |  |  | Ngọc | Animation, không cần quay |
+| `ai_02` | Ngọc | s1–s3 | `ngoc_n01` (s1), `ngoc_n02` (s3) | s2 | Ngọc | Đã quay (Lần 2) |
+| `ai_03` | Ngọc | s1–s4 | `ngoc_n02` |  | Ngọc | Đã quay (Lần 2) |
+| `ai_04` | Ngọc | s2–s4, s6 | `ngoc_n04` (s6) | s2–s4 | Ngọc | Đã quay (Lần 2) |
+| `ai_05` | Ngọc | s2–s4 | `ngoc_n05` (s3), `ngoc_n03` (s4) | s2 | Ngọc | Đã quay (Lần 2) |
+| `ai_06` | Ngọc | s2 |  | s2 | Ngọc | Đã quay (Lần 2) |
 
 ## 5. Còn mở ⏳
 
-1. **Hạn gửi clip:** Roadmap ghi T6 13/11, nhưng kịch bản này mới có ngày 13/11. Cần nhóm chốt hạn mới (đề xuất: Sáng T7 14/11, để Hương dựng kịp CN 15/11).
+1. **Clip:** Đã có clip Lần 2 cho phần demo chính của cả 3 tool (mục 4), nên Hương dựng được ngay từ T7 14/11. Các cảnh ở cột "Quay bổ sung" và bản quay lại chậm hơn có chú thích: Mỗi người gửi khi xong, Hương thay vào video; cảnh nào chưa có thì tạm dùng animation cùng lời đọc.
 2. **Slide video (Ngọc):** Mục 7 của mỗi chương đang là 1 video + bảng timestamp. Với video riêng, bảng đổi thành 7 dòng `video | link | tóm tắt` (`00`–`06`) (dùng dòng "Tóm tắt cho slide" ở trên).
 3. **Prompt template:** Slide ghi 4 prompt A–D, nhưng `scripts/ai_prompt_template.md` đã có thêm Prompt E (review log A09, 6/11). Ngọc quyết định có nhắc Prompt E trong `ai_01` không.
 4. **Con số khi quay lại:** Mọi con số trong lời đọc lấy từ slide (lần chạy 16/10–6/11). Nếu lần quay mới ra số khác, ghi số thật vào clip mô tả để sửa lời đọc trước khi sinh giọng.
