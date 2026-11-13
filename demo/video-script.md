@@ -483,7 +483,7 @@ Why: *Windows không chạy Semgrep trực tiếp; ghim phiên bản thì mọi 
 
 **2. [REC] Kiểm phiên bản** (~30 s)
 Hình: Git Bash, `docker run --rm semgrep/semgrep:1.180.0 semgrep --version` → `1.180.0`.
-> "Trong Git Bash, ở thư mục gốc của repo, chạy image và hỏi phiên bản. Lần đầu sẽ tải image về. Output phải là 1.180.0."
+> "Trong Git Bash, ở thư mục gốc của repo, chạy image và hỏi phiên bản. Output phải là 1.180.0."
 
 **3. [REC] Lỗi hay gặp** (~30 s)
 Hình: Tắt Docker Desktop, chạy lại → `failed to connect to the docker API`; bật lại, chạy lại thành công.
@@ -530,7 +530,7 @@ flowchart LR
 ```
 
 **1. [REC] Phát hiện thủ công** (~40 s)
-Hình: Mở `eshop-sut/backend/server.js:144`, câu SQL template string có `${req.query.search}`.
+Hình: Mở `eshop-sut/backend/server.js:144`, câu SQL template string có `${searchQuery}`; biến này lấy từ `req.query.search` ở dòng 142.
 Why: *Rule bắt đầu từ một lỗi thật mà bạn hiểu.*
 > "Bắt đầu từ một lỗi bạn hiểu. Ở server dòng 144, chữ người dùng tìm kiếm đi thẳng vào câu SQL template string. Ruleset công khai bỏ sót chỗ này, nên nhóm viết rule cho đúng sink này, rồi rule sẽ tìm ra mọi chỗ tương tự."
 
@@ -552,9 +552,9 @@ Hình: `p/owasp-top-ten` 0 trong phạm vi → custom rule 20, 0 lỗi parse.
 > "Trước: 0 finding trong phạm vi của nhóm. Sau 3 custom rule: 20 finding, 0 lỗi parse."
 
 **6. [REC] Xác nhận bằng PoC** (~45 s)
-Hình: EShop đang chạy; `python scripts/poc_injection.py`; dừng ở dòng PASS/FAIL của SQLi. *(An điền con số thật từ output lúc quay.)*
+Hình: EShop đang chạy; `python scripts/poc_injection.py`; dừng ở dòng PASS/FAIL của các ca SQLi-0 đến SQLi-3.
 Why: *Finding tĩnh là giả thuyết cho tới khi một request chứng minh nó.*
-> "Finding tĩnh chỉ là giả thuyết, nên nhóm chứng minh trên app đang chạy. Script PoC gửi payload injection vào endpoint tìm kiếm và kiểm kết quả. [An: Số dòng trả về, lấy từ clip.]"
+> "Finding tĩnh chỉ là giả thuyết, nên nhóm chứng minh trên app đang chạy. Script PoC gửi payload injection vào endpoint tìm kiếm và kiểm kết quả. Tìm kiếm bình thường trả về 1 sản phẩm. Payload OR 1 bằng 1 trả về cả 5 sản phẩm. Payload UNION trả về email và mật khẩu của mọi user, kể cả admin."
 
 ### 2.5 `semgrep_05_data_driven`: Record & Playback, `semgrep --test`, `--error` (3:00)
 
@@ -579,7 +579,7 @@ Why: *Mỗi dòng có nhãn là một dòng dữ liệu: Thêm ca test bằng c�
 
 **3. [REC] Chạy `semgrep --test`** (~40 s)
 Hình: Hai lệnh, mỗi lệnh một file → `2/2: ✓ All tests passed`, `1/1: ✓ All tests passed`.
-> "Mỗi lệnh chạy một file test. Rule SQL đạt 2 trên 2, rule XSS đạt 1 trên 1. Nhớ chạy từng file một: Nếu đưa cả thư mục, semgrep test bị lỗi IndexError, ở cả bản 1.180.0 và 1.182.1."
+> "Mỗi lệnh chạy một file test, và semgrep test đếm theo rule, không theo dòng. File thứ nhất kiểm 2 rule, SQL injection và lộ lỗi SQL: Đạt cả 2. File thứ hai kiểm rule XSS: Đạt. Nhớ chạy từng file một: Nếu đưa cả thư mục, semgrep test bị lỗi IndexError, ở cả bản 1.180.0 và 1.182.1."
 
 **4. [REC] Checkpoint `--error`** (~40 s)
 Hình: Lệnh quét custom rule thêm `--error`, sau đó `echo $?` → khác 0.
