@@ -27,7 +27,7 @@ Lời đọc ngắn: Mỗi cảnh 15–45 từ, một ý mỗi câu. Người xe
 
 | Yêu cầu | Nguồn | Kịch bản đáp ứng ra sao |
 | --- | --- | --- |
-| Nhiều video bao gồm: Setup, khái niệm, demo đơn giản, demo phức tạp, tool không xử lý được, data-driven | Yêu cầu bổ sung 24/10 (mục 2.2) | Mỗi tool 6 video riêng, đúng 6 loại, số thứ tự `01`–`06` theo mục của chương slide |
+| Nhiều video bao gồm: Setup, khái niệm, demo đơn giản, demo phức tạp, tool không xử lý được, data-driven | Yêu cầu bổ sung 24/10 (mục 2.2) | Mỗi tool 6 video riêng, đúng 6 loại, số thứ tự `01`–`06` theo mục của chương slide, cộng video mở đầu `00_why` |
 | Người mới tự làm theo được | Yêu cầu GV (mục 1), quyết định 29/10 | Tốc độ thường; lệnh chép từ slide; mỗi bước có "Why"; diagram cho khái niệm |
 | Có cài đặt, demo riêng từng phần, dùng làm dự phòng | Họp 3/11 | Video `02_setup` cho mỗi tool; mỗi video xem độc lập được |
 | Phần lý thuyết dự phòng cho nhóm T09 kia | Quyết định 29/10 | `theory_01_security_testing_basics` + video `01_concepts` của từng tool |
@@ -36,29 +36,33 @@ Lời đọc ngắn: Mỗi cảnh 15–45 từ, một ý mỗi câu. Người xe
 | Rule of pairing: 1 tool truyền thống + 1 AI | Đề T09 | Chuỗi Semgrep/ZAP rồi AI đọc output của chính hai tool đó |
 | Nền trắng chữ đen, thuyết minh rõ, tiếng Anh | Yêu cầu chung | Mục 0.5; lời đọc dịch sang tiếng Anh sau khi duyệt, sinh giọng TTS |
 | Sửa câu sai của video cũ | Roadmap phụ lục C | #42 ghi "xác nhận bằng cách đọc code" (`ai_04`) |
+| Trước mỗi phần demo: Mục đích dùng tool, lý do chọn tool, tool tìm ra lỗi nào | Hương yêu cầu 13/11 | Video `00_why` cho mỗi tool + câu nói ngắn "Trên lớp" ở cuối video đó |
 
 ### 0.3 Quy định cho tên video và playlist
 
-- **Tên file:** `<tool>_<nn>_<type>.mp4`, `nn` theo thứ tự xem. Ví dụ `zap_03_simple_demo.mp4`.
-- **Tiêu đề YouTube:** `Group05 T09 <Tool> <n>/6: <Type>, <nội dung>`. Ví dụ `Group05 T09 ZAP 3/6: Simple demo, baseline scan on EShop`.
-- **Playlist** `Group05 T09 Security Testing (SAST / DAST)`, theo thứ tự: `theory_01` → Semgrep 1–6 → ZAP 1–6 → AI 1–6 (cùng thứ tự chương trong deck).
+- **Tên file:** `<tool>_<nn>_<type>.mp4`, `nn` theo thứ tự xem. Ví dụ `zap_03_simple_demo.mp4`. Video `00_why` mở đầu mỗi tool: Mục đích dùng tool, vì sao chọn, tìm ra lỗi nào; `01`–`06` là 6 loại video bắt buộc.
+- **Tiêu đề YouTube:** `Group05 T09 <Tool> <n>/6: <Type>, <nội dung>`. Ví dụ `Group05 T09 ZAP 3/6: Simple demo, baseline scan on EShop`. Video `00`: `Group05 T09 <Tool> intro: Why <Tool>`.
+- **Playlist** `Group05 T09 Security Testing (SAST / DAST)`, theo thứ tự: `theory_01` → Semgrep 0–6 → ZAP 0–6 → AI 0–6 (cùng thứ tự chương trong deck).
 - **Clip thô** (gửi Hương): `<tên video>_s<số cảnh>.mp4`, ví dụ `zap_03_simple_demo_s2.mp4`; chỉ cảnh `[REC]` mới cần quay.
 
 | Video | Người quay | Bám slide | Thời lượng ước |
 | --- | --- | --- | --- |
 | `theory_01_security_testing_basics` | Ngọc (gần như toàn animation) | `intro.md` | 4:30 |
+| `semgrep_00_why` | An | `semgrep.md` mục 1 (bảng dùng được) + đề xuất S1 | 1:30 |
 | `semgrep_01_concepts` | An | `semgrep.md` mục 1 + `audit_a05_a10.md` | 3:15 |
 | `semgrep_02_setup` | An | mục 2 | 2:00 |
 | `semgrep_03_simple_demo` | An | mục 3 | 3:00 |
 | `semgrep_04_complex_demo` | An | mục 4 | 4:00 |
 | `semgrep_05_data_driven` | An | mục 5 | 3:00 |
 | `semgrep_06_failure_modes` | An | mục 6 | 2:30 |
+| `zap_00_why` | Hương | `zap.md` mục 1 + đề xuất S1 | 1:30 |
 | `zap_01_concepts` | Hương | `zap.md` mục 1 + `audit_a01.md` | 3:30 |
 | `zap_02_setup` | Hương | mục 2 | 2:30 |
 | `zap_03_simple_demo` | Hương | mục 3 | 3:30 |
 | `zap_04_complex_demo` | Hương | mục 4 | 4:30 |
 | `zap_05_data_driven` | Hương | mục 5 | 3:00 |
 | `zap_06_failure_modes` | Hương | mục 6 | 2:30 |
+| `ai_00_why` | Ngọc | `ai.md` mục 1 + đề xuất S1, `comparison_6_runs.md` | 1:30 |
 | `ai_01_concepts` | Ngọc | `ai.md` mục 1 + `audit_a06_a09_ssrf.md` | 3:15 |
 | `ai_02_setup` | Ngọc | mục 2 | 3:00 |
 | `ai_03_simple_demo` | Ngọc | mục 3 | 3:00 |
@@ -135,12 +139,37 @@ Hình: Danh sách A01–A10, tô đậm A01, A05, A06, A09, A10 (+ SSRF trong A0
 > "Tester tìm điểm yếu và chứng minh những lỗi thật. Developer sửa nguyên nhân gốc, không chỉ chặn một payload. SOC giám sát hệ thống thật, nên cần log bảo mật. Hãy nhớ: Một finding tĩnh chưa có PoC thì chỉ là giả thuyết."
 
 **8. [ANIM] Cách xem playlist và ai trình bày phần nào** (~25 s)
-Hình: 3 cột Semgrep (An, A05 + A10) / ZAP (Hương, A01) / AI (Ngọc, A06 + A09 + SSRF), mỗi cột 6 ô 01–06.
-> "Mỗi tool có 6 video ngắn: Khái niệm, cài đặt, demo đơn giản, demo phức tạp, data-driven, và những trường hợp tool không xử lý được. An trình bày Semgrep và các lỗi A05, A10. Hương trình bày ZAP và lỗi A01. Ngọc trình bày AI và các lỗi A06, A09, SSRF. Bắt đầu với Semgrep."
+Hình: 3 cột Semgrep (An, A05 + A10) / ZAP (Hương, A01) / AI (Ngọc, A06 + A09 + SSRF), mỗi cột 7 ô 00–06.
+> "Mỗi tool mở đầu bằng một video ngắn: Vì sao chọn tool đó và nó tìm ra lỗi nào. Sau đó là 6 video: Khái niệm, cài đặt, demo đơn giản, demo phức tạp, data-driven, và những trường hợp tool không xử lý được. An trình bày Semgrep và các lỗi A05, A10. Hương trình bày ZAP và lỗi A01. Ngọc trình bày AI và các lỗi A06, A09, SSRF. Bắt đầu với Semgrep."
 
 ---
 
-### 1.1 `ai_01_concepts`: AI làm được gì và không làm được gì (3:15)
+### 1.1 `ai_00_why`: Dùng AI để làm gì, vì sao chọn Claude, tìm ra lỗi nào (1:30)
+
+**Mục tiêu:** Trước khi xem demo, biết AI giải quyết việc gì, vì sao nhóm chọn Claude, và trên EShop nó giúp tìm ra lỗi nào.
+**Tóm tắt cho slide:** Mục đích: Triage output của scanner và rà quy tắc nghiệp vụ mà scanner không có rule. Vì sao Claude: Một prompt template dùng chung cho output của mọi tool, không phụ thuộc nền tảng, khớp nhãn tham chiếu 11/11 khi so với ChatGPT, Gemini. Lỗi tìm ra: Gán nhãn 13 finding Semgrep, 7 lỗi A06, thiếu log A09.
+
+**1. [ANIM] Mục đích** (~25 s)
+Hình: Một chồng finding của scanner → hàng đợi "phải kiểm tay"; bên cạnh là tài liệu yêu cầu mà scanner không đọc.
+Why: *Scanner cho ra nhiều finding nhưng không biết cái nào thật, và không đọc yêu cầu nghiệp vụ.*
+> "Scanner cho ra rất nhiều finding, và người phải xem từng cái. Scanner cũng không đọc tài liệu yêu cầu, nên lỗi logic nghiệp vụ không bao giờ được báo. Nhóm dùng AI cho hai việc này: Triage output của scanner, và đối chiếu code với yêu cầu."
+
+**2. [ANIM] Vì sao chọn Claude** (~35 s)
+Hình: Bảng 3 dòng (từ đề xuất S1 `Group05_Tool_Survey_Proposal.md` mục 2–4 và `scripts/ai_triage/comparison_6_runs.md`): Một template cho mọi tool | Không cần nền tảng hay SCM, không giới hạn 60 credit như Semgrep Multimodal | 11/11 so với 10/11 của ChatGPT, Gemini (mỗi cách chạy 1 lần).
+> "Vì sao Claude? Thứ nhất, nó nhận output của bất kỳ tool nào qua một prompt template cố định, nên cùng một template dùng được cho cả Semgrep và ZAP. Thứ hai, không phụ thuộc nền tảng: AI có sẵn trong Semgrep cần nền tảng cloud và chỉ có 60 credit mỗi tháng. Thứ ba, nhóm chạy cùng một prompt trên ChatGPT và Gemini: Claude khớp nhãn tham chiếu 11 trên 11, các cách còn lại 10. Mỗi cách chỉ chạy một lần, nên đây không phải bảng xếp hạng."
+
+**3. [ANIM] Tìm ra lỗi nào trên EShop** (~25 s)
+Hình: Bảng: 13 finding Semgrep → nhãn khớp 11/11 | A06 #38–#44 (Prompt D) | A09 thiếu log (review log) | alert ZAP (cùng Prompt A).
+> "Trên EShop, AI gán nhãn cho 13 finding của Semgrep và cho alert của ZAP. Nó tìm ra 7 lỗi thiết kế A06, như checkout tin tổng tiền của client và các luật coupon sai, và chỉ ra rằng không sự kiện bảo mật nào được ghi log. Mọi kết luận đều được một thành viên kiểm lại."
+
+**4. [ANIM] Lộ trình** (~5 s)
+> "Sáu video tiếp theo đi từ khái niệm tới những lần AI dẫn sai."
+
+**Trên lớp (Ngọc nói trước phần demo AI, khoảng 15 s):** "AI dùng để triage output của scanner và tìm lỗi logic mà scanner không có rule. Nhóm chọn Claude vì một template dùng cho mọi tool và khớp nhãn tham chiếu 11/11. Demo: Prompt D tìm 4 lỗi coupon mà Semgrep và ZAP bỏ sót."
+
+---
+
+### 1.2 `ai_01_concepts`: AI làm được gì và không làm được gì (3:15)
 
 **Mục tiêu:** Biết AI làm được gì và không làm được gì trong security testing, 4 khái niệm dùng trong 5 video sau, và các lỗi A06, A09, SSRF là gì.
 **Tóm tắt cho slide:** AI gán nhãn cho finding của scanner và rà code theo quy tắc nghiệp vụ, nhưng không thấy được code không được đưa vào và không chứng minh được gì. Bốn khái niệm: Prompt template, input, nhãn tham chiếu, human in the loop. A06, A09, SSRF: Không có mẫu code để scanner bắt.
@@ -184,7 +213,7 @@ Why: *Đây là các lỗi không có mẫu code để scanner bắt, nên AI (�
 
 ---
 
-### 1.2 `ai_02_setup`: Chuẩn bị input cho AI (3:00)
+### 1.3 `ai_02_setup`: Chuẩn bị input cho AI (3:00)
 
 **Mục tiêu:** Tạo được file input gồm 13 finding thật của EShop, sẵn sàng gửi cho AI.
 **Tóm tắt cho slide:** Quét EShop bằng 13 ruleset của Semgrep, gộp 13 file JSON thành một input có code thật (13 finding không trùng, F1 đến F13), và các luật an toàn khi gửi prompt.
@@ -217,7 +246,7 @@ Hình: 3 dòng: Không secret, token, MSSV; ≤ 20 finding mỗi prompt; lưu m�
 
 ---
 
-### 1.3 `ai_03_simple_demo`: Prompt A trên 13 finding của Semgrep (3:00)
+### 1.4 `ai_03_simple_demo`: Prompt A trên 13 finding của Semgrep (3:00)
 
 **Mục tiêu:** Gửi Prompt A, đọc câu trả lời, biết việc nào người phải kiểm.
 **Tóm tắt cho slide:** Một phiên Claude mới nhận Prompt A cùng 13 finding; khoảng 52 giây là gán nhãn xong. Nhãn khớp nhãn tham chiếu 11/11 finding được chấm; cột "Human check" trở thành danh sách việc của tester.
@@ -246,7 +275,7 @@ Hình: 11/11 khớp; F5, F13 không chấm; cột "Human check" thành checklist
 
 ---
 
-### 1.4 `ai_04_complex_demo`: Logic nghiệp vụ, request thật, bản sửa của AI (4:30)
+### 1.5 `ai_04_complex_demo`: Logic nghiệp vụ, request thật, bản sửa của AI (4:30)
 
 **Mục tiêu:** Dùng Prompt D tìm lỗi logic mà Semgrep và ZAP bỏ sót, xác nhận bằng request thật, so bản sửa của AI với bản sửa thật.
 **Tóm tắt cho slide:** Prompt D đọc yêu cầu coupon FR-09 và các handler của nó: Khoảng 40 giây ra 4 lỗi (#39 đến #42) mà Semgrep và ZAP baseline bỏ sót. Request thật xác nhận #39 đến #41; #42 xác nhận bằng cách đọc code. Bản sửa của Prompt C được so với bản sửa thật của An.
@@ -287,7 +316,7 @@ Why: *Bản sửa chỉ được nhận khi lần chạy thật cho thấy tấn
 
 ---
 
-### 1.5 `ai_05_data_driven`: Một prompt, nhiều input (3:00)
+### 1.6 `ai_05_data_driven`: Một prompt, nhiều input (3:00)
 
 **Mục tiêu:** Áp 3 phần môn yêu cầu (Record & Playback, Data-driven, Checkpoints) cho AI; thấy cùng prompt chạy trên output ZAP.
 **Tóm tắt cho slide:** Prompt gửi đi được lưu nguyên văn và chạy lại y hệt; cùng Prompt A chạy trên 4 alert của ZAP mà không sửa gì; mỗi câu trả lời được chấm theo nhãn tham chiếu. Sáu cách chạy: 0 kết luận ngược.
@@ -312,7 +341,7 @@ Hình: `scripts/ai_triage/comparison_6_runs.md`; animation bảng 6 cột.
 
 ---
 
-### 1.6 `ai_06_failure_modes`: Khi AI dẫn sai + tổng kết playlist (3:20)
+### 1.7 `ai_06_failure_modes`: Khi AI dẫn sai + tổng kết playlist (3:20)
 
 **Mục tiêu:** Nhận ra 2 kiểu AI dẫn sai và cách phòng.
 **Tóm tắt cho slide:** Lời lẽ chắc chắn nhưng mã OWASP/CWE sai; và câu trả lời chỉ tốt bằng input (một race condition ở đăng nhập và lỗi #38 bị bỏ sót vì không đưa code vào). Cuối video: Tổng kết cả playlist, tool nào tìm ra lỗi nào.
@@ -341,6 +370,29 @@ Why: *Video cuối của playlist; người xem cần một bức tranh chung đ
 ---
 
 ## 2. An: Semgrep (SAST)
+
+### 2.0 `semgrep_00_why`: Dùng Semgrep để làm gì, vì sao chọn, tìm ra lỗi nào (1:30)
+
+**Mục tiêu:** Trước khi xem demo, biết Semgrep giải quyết việc gì, vì sao nhóm chọn nó, và trên EShop nó giúp tìm ra lỗi nào.
+**Tóm tắt cho slide:** Mục đích: Tìm mẫu code nguy hiểm trong source code mà không cần chạy app. Vì sao Semgrep CE: Miễn phí, chạy local trong vài giây, có ruleset OWASP, custom rule viết bằng YAML, kết quả lặp lại được. Lỗi tìm ra: Khóa JWT viết cứng, SQL injection, 4 sink XSS, lộ lỗi SQL (A10).
+
+**1. [ANIM] Mục đích** (~20 s)
+Hình: Source code EShop → kính lúp → các dòng nguy hiểm sáng lên.
+Why: *Phần lớn lỗ hổng của EShop nằm ngay trong source code, nên đọc code là cách tìm sớm và rẻ nhất.*
+> "Phần lớn lỗ hổng của EShop nằm ngay trong source code: SQL ghép chuỗi, khóa bí mật viết cứng, HTML thô. Semgrep dùng để tìm các mẫu code đó ngay từ source, trước khi app chạy."
+
+**2. [ANIM] Vì sao chọn Semgrep CE** (~35 s)
+Hình: Bảng tiêu chí của đề xuất S1 (`Group05_Tool_Survey_Proposal.md` mục 3): Chi phí, độ khó học, độ phù hợp EShop; Semgrep CE so với Snyk Code (dự phòng) và Semgrep Multimodal.
+> "Vì sao Semgrep CE? Nó miễn phí và mã nguồn mở. Nó chạy local, quét cả EShop trong vài giây mà không cần dựng app. Nó có sẵn ruleset OWASP, và khi ruleset bỏ sót thì tự viết rule bằng YAML, dễ học. Kết quả lặp lại được, nên so sánh được giữa các thành viên. Nhóm cũng xem Snyk Code làm dự phòng, và Semgrep Multimodal có AI tích hợp nhưng cần nền tảng cloud."
+
+**3. [ANIM] Tìm ra lỗi nào trên EShop** (~30 s)
+Hình: Bảng: Khóa JWT viết cứng (ruleset) | SQLi `server.js:144` (custom rule) | 4 sink XSS (custom rule) | lộ lỗi SQL A10 (custom rule) | ✗ phân quyền, logic nghiệp vụ, thiếu log.
+> "Trên EShop, ruleset tìm ra khóa JWT viết cứng. Custom rule tìm ra lỗi SQL injection ở ô tìm kiếm, cả 4 sink XSS, và chỗ gửi lỗi SQL về client. Semgrep không tìm ra lỗi phân quyền, lỗi logic hay việc thiếu log: Những lỗi đó là phần của ZAP và AI."
+
+**4. [ANIM] Lộ trình** (~5 s)
+> "Sáu video tiếp theo đi từ khái niệm tới những lần Semgrep dẫn sai."
+
+**Trên lớp (An nói trước phần demo Semgrep, khoảng 15 s):** "Semgrep đọc source code để tìm mẫu code nguy hiểm, không cần chạy app. Nhóm chọn nó vì miễn phí, quét vài giây, và tự viết rule được. Demo: Ruleset OWASP bỏ sót lỗi injection, custom rule thì bắt được."
 
 ### 2.1 `semgrep_01_concepts`: Semgrep là gì (3:15)
 
@@ -521,6 +573,29 @@ Why: *Kiểm điều kiện để tấn công xảy ra: CSRF cần cookie, timin
 ---
 
 ## 3. Hương: OWASP ZAP (DAST)
+
+### 3.0 `zap_00_why`: Dùng ZAP để làm gì, vì sao chọn, tìm ra lỗi nào (1:30)
+
+**Mục tiêu:** Trước khi xem demo, biết ZAP giải quyết việc gì, vì sao nhóm chọn nó, và trên EShop nó giúp tìm ra lỗi nào.
+**Tóm tắt cho slide:** Mục đích: Test app đang chạy qua HTTP, phần mà SAST không thấy. Vì sao OWASP ZAP: Miễn phí, mã nguồn mở, gửi lại request với danh tính khác, Automation Framework chạy headless lặp lại được. Lỗi tìm ra: Cả 5 lỗi A01 (với checkpoint) và các header cấu hình sai.
+
+**1. [ANIM] Mục đích** (~20 s)
+Hình: Trình duyệt → ZAP → EShop đang chạy; ô "Semgrep không thấy: ai đang gọi request này?".
+Why: *Lỗi phân quyền chỉ lộ ra khi app chạy và có người gọi với danh tính sai; đọc code đơn thuần khó thấy.*
+> "Có những lỗi chỉ lộ ra khi app đang chạy: Một user thường gọi được route admin, hay đọc được đơn của người khác. Source code không nói ai đang gọi. ZAP dùng để test chính app đang chạy, qua HTTP, đúng như kẻ tấn công nhìn thấy."
+
+**2. [ANIM] Vì sao chọn OWASP ZAP** (~35 s)
+Hình: 4 dòng: Miễn phí, mã nguồn mở | Proxy: ghi lại và gửi lại request với token khác | Automation Framework: plan YAML chạy headless, có checkpoint | Docker image có sẵn add-on. Ghi chú nhỏ: Burp do nhóm T09 kia trình bày.
+> "Vì sao OWASP ZAP? Nó miễn phí và mã nguồn mở, phủ nửa động của đề tài. Nó là proxy: Ghi lại mọi request và gửi lại với một token khác, đúng thứ cần để test phân quyền. Automation Framework biến bài test tay thành một plan YAML có checkpoint, chạy headless và lặp lại được. Burp do nhóm T09 kia trình bày, nên nhóm tập trung vào ZAP."
+
+**3. [ANIM] Tìm ra lỗi nào trên EShop** (~30 s)
+Hình: Bảng: Baseline → header thiếu, CORS `*`, `X-Powered-By` (thật) | Plan có checkpoint → 5 lỗi A01: route admin, ghi sản phẩm không cần đăng nhập, đọc đơn người khác, tự đặt `role`, lộ `password` | ✗ SQL injection, logic nghiệp vụ (baseline không gửi tấn công, không đăng nhập).
+> "Trên EShop, baseline scan tìm ra các header cấu hình sai, như CORS mở cho mọi nguồn. Plan có checkpoint tìm ra cả 5 lỗi phân quyền: User thường gọi route admin, tạo sản phẩm không cần đăng nhập, đọc đơn của người khác, tự đặt role admin, và API trả về cả mật khẩu. Baseline không gửi tấn công và không đăng nhập, nên nó không thấy các lỗi này."
+
+**4. [ANIM] Lộ trình** (~5 s)
+> "Sáu video tiếp theo đi từ khái niệm tới những lần ZAP dẫn sai."
+
+**Trên lớp (Hương nói trước phần demo ZAP, khoảng 15 s):** "ZAP test app đang chạy qua HTTP, phần mà Semgrep không thấy. Nhóm chọn ZAP vì miễn phí, gửi lại được request với danh tính khác, và chạy được plan có checkpoint. Demo: Baseline báo 0 lỗi phân quyền, plan có checkpoint tìm ra cả 5, sau khi sửa thì tất cả đạt."
 
 ### 3.1 `zap_01_concepts`: ZAP là gì và các ý cần biết trước (3:30)
 
@@ -774,18 +849,21 @@ Why: *Positive control phải đạt trong cùng lần chạy; nếu nó trượ
 | Video | Người quay | Clip `[REC]` cần quay | Hạn gửi clip | Lời đọc duyệt bởi | Trạng thái |
 | --- | --- | --- | --- | --- | --- |
 | `theory_01` | Ngọc | 0 (toàn animation) | | Ngọc | Chưa |
+| `semgrep_00` | An | 0 (toàn animation) | | An | Chưa |
 | `semgrep_01` | An | 0 | | An | Chưa |
 | `semgrep_02` | An | s2, s3 | ⏳ | An | Chưa |
 | `semgrep_03` | An | s1–s3 | ⏳ | An | Chưa |
 | `semgrep_04` | An | s1–s4, s6 | ⏳ | An | Chưa |
 | `semgrep_05` | An | s2–s4 | ⏳ | An | Chưa |
 | `semgrep_06` | An | s3 | ⏳ | An | Chưa |
+| `zap_00` | Hương | 0 (toàn animation) | | Hương | Chưa |
 | `zap_01` | Hương | 0 | | Hương | Chưa |
 | `zap_02` | Hương | s2–s4, s6 | ⏳ | Hương | Chưa |
 | `zap_03` | Hương | s2–s6 | ⏳ | Hương | Chưa |
 | `zap_04` | Hương | s1, s3–s7 | ⏳ | Hương | Chưa |
 | `zap_05` | Hương | s2–s6 | ⏳ | Hương | Chưa |
 | `zap_06` | Hương | s1, s3 | ⏳ | Hương | Chưa |
+| `ai_00` | Ngọc | 0 (toàn animation) | | Ngọc | Chưa |
 | `ai_01` | Ngọc | 0 | | Ngọc | Chưa |
 | `ai_02` | Ngọc | s1–s3 | ⏳ | Ngọc | Chưa |
 | `ai_03` | Ngọc | s1–s4 | ⏳ | Ngọc | Chưa |
@@ -796,7 +874,7 @@ Why: *Positive control phải đạt trong cùng lần chạy; nếu nó trượ
 ## 5. Còn mở ⏳
 
 1. **Hạn gửi clip:** Roadmap ghi T6 13/11, nhưng kịch bản này mới có ngày 13/11. Cần nhóm chốt hạn mới (đề xuất: Sáng T7 14/11, để Hương dựng kịp CN 15/11).
-2. **Slide video (Ngọc):** Mục 7 của mỗi chương đang là 1 video + bảng timestamp. Với 6 video riêng, bảng đổi thành 6 dòng `video | link | tóm tắt` (dùng dòng "Tóm tắt cho slide" ở trên).
+2. **Slide video (Ngọc):** Mục 7 của mỗi chương đang là 1 video + bảng timestamp. Với video riêng, bảng đổi thành 7 dòng `video | link | tóm tắt` (`00`–`06`) (dùng dòng "Tóm tắt cho slide" ở trên).
 3. **Prompt template:** Slide ghi 4 prompt A–D, nhưng `scripts/ai_prompt_template.md` đã có thêm Prompt E (review log A09, 6/11). Ngọc quyết định có nhắc Prompt E trong `ai_01` không.
 4. **Con số khi quay lại:** Mọi con số trong lời đọc lấy từ slide (lần chạy 16/10–6/11). Nếu lần quay mới ra số khác, ghi số thật vào clip mô tả để sửa lời đọc trước khi sinh giọng.
 5. **Bản Moodle `Demo_Screencast.mp4` (5–8 phút, ≤ 100 MB):** Ghép từ các video `03_simple_demo` và `04_complex_demo` sau khi dựng xong; không cần kịch bản riêng.
