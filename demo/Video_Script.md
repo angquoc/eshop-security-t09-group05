@@ -5,6 +5,9 @@
 **Căn cứ:** `admin/Yeu_cau_mon_hoc.md` (mục 1, 2, quyết định 29/10 và họp 3/11), `admin/Roadmap_W06-W12.md` (phụ lục C), `slides/Khung_deck.md` §3, các chương slide `slides/chapters/{intro,semgrep,zap,ai}.md` (nhánh `ngoc/chapter-tools`, 12/11).
 **Thay cho:** `demo/Kich_ban_quay_video.md` (kịch bản 1 video 7:23 của Lần 2, giữ lại làm bản ghi).
 
+> **Ngôn ngữ:** Lời đọc và chữ "Why" trong mục 1–3 đang viết **tiếng Việt** để cả nhóm đọc và duyệt nội dung trước. Video phải thuyết minh tiếng Anh, nên sau khi duyệt xong sẽ dịch lời đọc sang tiếng Anh để sinh giọng TTS (mục 5.6). Bản nháp tiếng Anh đầu tiên nằm ở commit `8f4dbb5`.
+> Thuật ngữ của tool (spider, passive scan, checkpoint, ruleset, finding, triage...) giữ nguyên tiếng Anh, vì người xem sẽ gặp đúng các chữ này trên màn hình tool.
+
 ---
 
 ## 0. Quy ước chung
@@ -31,8 +34,8 @@ Lời đọc ngắn: Mỗi cảnh 15–45 từ, một ý mỗi câu. Người xe
 | Slide tóm tắt từng video | Yêu cầu bổ sung (mục 2.3) | Mỗi video có dòng "Tóm tắt cho slide" để Ngọc dán vào slide video |
 | Failure Modes (thiếu bị trừ tự động) | Seminar_Guide, đề T09 | Video `06_failure_modes` cho mỗi tool, ≥ 2 trường hợp có bằng chứng EShop |
 | Rule of pairing: 1 tool truyền thống + 1 AI | Đề T09 | Chuỗi Semgrep/ZAP rồi AI đọc output của chính hai tool đó |
-| Nền trắng chữ đen, thuyết minh rõ, tiếng Anh | Yêu cầu chung | Mục 0.5; lời đọc tiếng Anh bằng TTS |
-| Sửa câu sai của video cũ | Roadmap phụ lục C | #42 ghi "confirmed by reading the code" (`ai_04`) |
+| Nền trắng chữ đen, thuyết minh rõ, tiếng Anh | Yêu cầu chung | Mục 0.5; lời đọc dịch sang tiếng Anh sau khi duyệt, sinh giọng TTS |
+| Sửa câu sai của video cũ | Roadmap phụ lục C | #42 ghi "xác nhận bằng cách đọc code" (`ai_04`) |
 
 ### 0.3 Quy định cho tên video và playlist
 
@@ -85,667 +88,667 @@ Mọi cảnh đều có lời đọc tiếng Anh bằng TTS (Edge `en-US-AndrewN
 
 ## 1. Ngọc: Lý thuyết chung + AI
 
-### 1.0 `theory_01_security_testing_basics`: Security testing basics (4:00)
+### 1.0 `theory_01_security_testing_basics`: Kiến thức nền về security testing (4:00)
 
 **Mục tiêu:** Người xem biết security testing tìm gì, 6 nguyên lý bảo mật, SAST và DAST khác nhau ở đâu, và playlist này dẫn đi đâu.
-**Tóm tắt cho slide:** Why security testing, the six security principles with an EShop example each, SAST vs DAST vs IAST vs SCA, and where AI fits. Backup for the shared theory part.
+**Tóm tắt cho slide:** Vì sao cần security testing, 6 nguyên lý bảo mật kèm một ví dụ EShop cho mỗi nguyên lý, SAST, DAST, IAST, SCA khác nhau thế nào và AI đứng ở đâu. Bản dự phòng cho phần lý thuyết chung.
 
 ```mermaid
 flowchart LR
-  Code["Source code"] -->|"SAST reads it, app not running"| S["Semgrep"]
-  App["Running app"] -->|"DAST attacks it over HTTP"| D["OWASP ZAP"]
-  Libs["Third-party libraries"] -->|"SCA checks known CVEs"| C["npm audit"]
+  Code["Source code"] -->|"SAST đọc code, app không chạy"| S["Semgrep"]
+  App["App đang chạy"] -->|"DAST tấn công qua HTTP"| D["OWASP ZAP"]
+  Libs["Thư viện bên thứ ba"] -->|"SCA tra CVE đã biết"| C["npm audit"]
   S --> F["Findings"]
   D --> F
-  F -->|"AI reads findings + code"| AI["Claude: label, PoC draft, fix draft"]
-  AI -->|"every label is a hypothesis"| H["Human checks with a real request"]
+  F -->|"AI đọc finding + code"| AI["Claude: gán nhãn, nháp PoC, nháp fix"]
+  AI -->|"mỗi nhãn chỉ là giả thuyết"| H["Người kiểm bằng request thật"]
 ```
 
 **1. [ANIM] Câu hỏi mở đầu** (~25 s)
 Hình: Request `POST /api/checkout {"total_amount": 1}` → "Checkout successful" → đơn hàng tổng 1. Bên dưới: Semgrep 0 findings, ZAP baseline 0 alerts.
-> "A logged-in user sends a checkout request with their own total: one. EShop saves an order that costs one. Semgrep and the ZAP baseline both stayed silent. So which tool finds which bug, and what must you still check by hand?"
+> "Một người dùng đã đăng nhập gửi request thanh toán với tổng tiền do chính họ đặt: 1 đồng. EShop lưu đơn hàng giá 1 đồng. Semgrep và ZAP baseline đều im lặng. Vậy tool nào tìm ra lỗi nào, và việc gì bạn vẫn phải tự kiểm bằng tay?"
 
 **2. [ANIM] Security testing là gì** (~25 s)
-Hình: 3 chữ: Assets → Threats and weaknesses → Risk → Fix.
-> "Security testing is non-functional testing that uncovers vulnerabilities, threats and risks. The goal is simple: Find the bug before an attacker does, then drive the fix."
+Hình: Chuỗi chữ: Assets → Threats and weaknesses → Risk → Fix.
+> "Security testing là kiểm thử phi chức năng, nhằm tìm lỗ hổng, mối đe dọa và rủi ro của ứng dụng. Mục tiêu rất đơn giản: Tìm ra lỗi trước kẻ tấn công, rồi đẩy việc sửa lỗi."
 
 **3. [ANIM] Tìm ra mới là nửa dễ** (~30 s)
-Hình: 13 findings tách thành 9 real (3 root causes), 2 false positives, 2 real but insignificant.
-Why: *A tool's count is not the number of bugs.*
-> "On EShop, thirteen Semgrep rulesets gave thirteen findings. Nine were real, but they came from only three root causes. Two were false positives. So the core skill is triage: Real, false positive or need more info, then prove the real ones."
+Hình: 13 findings tách thành 9 real (3 nguyên nhân gốc), 2 false positive, 2 real nhưng không đáng kể.
+Why: *Số finding của tool không phải số lỗi.*
+> "Trên EShop, 13 ruleset của Semgrep cho ra 13 finding. 9 cái là thật, nhưng chỉ đến từ 3 nguyên nhân gốc. 2 cái là false positive. Vì vậy kỹ năng cốt lõi là triage: Thật, false positive hay cần thêm thông tin, rồi chứng minh những lỗi thật."
 
 **4. [ANIM] 6 nguyên lý bảo mật** (~60 s, mỗi dòng hiện lần lượt)
 Hình: Bảng 6 nguyên lý, mỗi dòng 1 ví dụ EShop (slide "Six security principles").
-> "Six principles, each broken somewhere in EShop. Confidentiality: Any order can be read without login. Integrity: Checkout stores the client's total. Authentication: The JWT key is in the source, so anyone can forge a login. Authorization: No route checks the role. Availability: Two wrong passwords lock an account for three minutes. Non-repudiation: No security event is logged."
+> "Sáu nguyên lý, nguyên lý nào cũng bị vi phạm ở đâu đó trong EShop. Bảo mật: Ai cũng đọc được đơn hàng mà không cần đăng nhập. Toàn vẹn: Checkout lưu tổng tiền do client gửi. Xác thực: Khóa JWT nằm trong source code, nên ai cũng giả được đăng nhập. Phân quyền: Không route nào kiểm tra role. Sẵn sàng: Sai mật khẩu hai lần là tài khoản bị khóa 3 phút. Chống chối bỏ: Không có sự kiện bảo mật nào được ghi log."
 
 **5. [ANIM] SAST, DAST, IAST, SCA và AI** (~50 s)
 Hình: Diagram trên, mỗi nhánh sáng lên khi đọc tới.
-Why: *Each approach sees a different part of the system, so each misses a different part.*
-> "SAST reads source code at rest; we use Semgrep. DAST attacks the running app over HTTP; we use OWASP ZAP. IAST combines both inside the app, and SCA checks third-party libraries. AI sits on top: It reads the scanners' output plus the code. Its labels are hypotheses until a person checks them."
+Why: *Mỗi cách nhìn thấy một phần khác của hệ thống, nên mỗi cách bỏ sót một phần khác.*
+> "SAST đọc source code khi app không chạy; nhóm dùng Semgrep. DAST tấn công app đang chạy qua HTTP; nhóm dùng OWASP ZAP. IAST kết hợp cả hai bên trong app, còn SCA kiểm tra thư viện bên thứ ba. AI đứng phía trên: Nó đọc output của các scanner cùng với code. Nhãn của AI chỉ là giả thuyết cho tới khi có người kiểm."
 
 **6. [ANIM] OWASP Top 10:2025 và phạm vi nhóm** (~25 s)
 Hình: Danh sách A01–A10, tô đậm A01, A05, A06, A09, A10 (+ SSRF trong A01).
-> "We use OWASP Top 10, 2025 edition. Our group covers A01 Broken Access Control, A05 Injection, A06 Insecure Design, A09 Logging and A10 Exceptional Conditions. The other T09 team covers the rest."
+> "Nhóm dùng OWASP Top 10 bản 2025. Group05 phụ trách A01 Broken Access Control, A05 Injection, A06 Insecure Design, A09 Logging và A10 Mishandling of Exceptional Conditions. Nhóm T09 còn lại phụ trách các mục khác."
 
 **7. [ANIM] Tester, developer, SOC** (~25 s)
-> "A tester finds weaknesses and proves the real ones. A developer fixes the root cause, not one payload. A SOC watches production, which needs security logs. Remember: A static finding without a proof of concept is only a hypothesis."
+> "Tester tìm điểm yếu và chứng minh những lỗi thật. Developer sửa nguyên nhân gốc, không chỉ chặn một payload. SOC giám sát hệ thống thật, nên cần log bảo mật. Hãy nhớ: Một finding tĩnh chưa có PoC thì chỉ là giả thuyết."
 
 **8. [ANIM] Cách xem playlist** (~15 s)
 Hình: 3 cột Semgrep / ZAP / AI, mỗi cột 6 ô 01–06.
-> "Each tool has six short videos: Concepts, setup, a simple demo, a complex demo, data-driven testing, and the cases the tool cannot handle. Start with Semgrep."
+> "Mỗi tool có 6 video ngắn: Khái niệm, cài đặt, demo đơn giản, demo phức tạp, data-driven, và những trường hợp tool không xử lý được. Bắt đầu với Semgrep."
 
 ---
 
-### 1.1 `ai_01_concepts`: What AI can and cannot do (2:30)
+### 1.1 `ai_01_concepts`: AI làm được gì và không làm được gì (2:30)
 
 **Mục tiêu:** Biết AI làm được gì và không làm được gì trong security testing, và 4 khái niệm dùng trong 5 video sau.
-**Tóm tắt cho slide:** AI labels scanner findings and reviews code against business rules, but cannot see code it was not given and cannot prove anything. Four ideas: Prompt template, input, reference labels, human in the loop.
+**Tóm tắt cho slide:** AI gán nhãn cho finding của scanner và rà code theo quy tắc nghiệp vụ, nhưng không thấy được code không được đưa vào và không chứng minh được gì. Bốn khái niệm: Prompt template, input, nhãn tham chiếu, human in the loop.
 
 ```mermaid
 flowchart LR
-  A["Scanner findings<br/>(Semgrep, ZAP)"] --> P["Prompt template<br/>A triage, B PoC, C fix, D logic"]
-  K["Real code with file:line"] --> P
-  P --> AI["AI answer<br/>REAL / FP / NEED MORE INFO"]
-  AI --> R{"Matches the human<br/>reference label?"}
-  R -->|"yes"| V["Confirm with a real request"]
-  R -->|"no"| G["Go and read the code"]
+  A["Finding của scanner<br/>(Semgrep, ZAP)"] --> P["Prompt template<br/>A triage, B PoC, C fix, D logic"]
+  K["Code thật kèm file:line"] --> P
+  P --> AI["Câu trả lời của AI<br/>REAL / FP / NEED MORE INFO"]
+  AI --> R{"Khớp nhãn tham chiếu<br/>do người gán?"}
+  R -->|"khớp"| V["Xác nhận bằng request thật"]
+  R -->|"không khớp"| G["Đi đọc code"]
 ```
 
 **1. [ANIM] AI làm được / không làm được** (~40 s)
 Hình: Bảng 2 cột (slide "What it can and cannot do").
-> "AI can label each scanner finding as real, false positive or need more info, with a reason that quotes the code. It can check code against a written requirement, and draft a PoC or a fix. It cannot see code you did not give it, and it cannot prove anything."
+> "AI gán được nhãn thật, false positive hoặc cần thêm thông tin cho từng finding của scanner, kèm lý do trích từ code. Nó đối chiếu được code với một yêu cầu viết sẵn, và nháp được PoC hoặc bản sửa. Nhưng nó không thấy code bạn không đưa cho nó, và nó không chứng minh được gì."
 
 **2. [ANIM] Khi nào dùng** (~20 s)
-Why: *AI is fastest right after a scan, and it covers business rules that scanners have no rule for.*
-> "Use it right after a scan, to triage. And use it on business rules, where Semgrep and ZAP stay silent. Our main AI is Claude, compared with ChatGPT and Gemini on the same prompt."
+Why: *AI nhanh nhất ngay sau khi quét, và phủ được quy tắc nghiệp vụ mà scanner không có rule.*
+> "Dùng AI ngay sau khi quét, để triage. Và dùng cho quy tắc nghiệp vụ, chỗ Semgrep và ZAP im lặng. AI chính của nhóm là Claude, đem so với ChatGPT và Gemini trên cùng một prompt."
 
 **3. [ANIM] Ý 1: Prompt template** (~20 s)
-> "One: A prompt template. Four reusable prompts: A for triage, B for a PoC draft, C for a fix draft, D for a business-logic review. The same text is reused, so results can be compared."
+> "Một: Prompt template. Bốn prompt dùng lại được: A để triage, B để nháp PoC, C để nháp bản sửa, D để rà logic nghiệp vụ. Cùng một nội dung được dùng lại, nên kết quả so sánh được với nhau."
 
 **4. [ANIM] Ý 2: Input = finding + code thật** (~25 s)
-Why: *Without login, Semgrep's JSON hides the code ("requires login"), and the AI would guess.*
-> "Two: The input is the finding plus the real code, with file and line. Without login, Semgrep's JSON replaces the code with 'requires login', so we add the code back. Otherwise the AI can only guess."
+Why: *Không đăng nhập thì JSON của Semgrep giấu code ("requires login"), AI chỉ còn cách đoán.*
+> "Hai: Input là finding cộng với code thật, có file và số dòng. Khi không đăng nhập, JSON của Semgrep thay đoạn code bằng chữ 'requires login', nên nhóm phải chép code vào lại. Nếu không, AI chỉ có thể đoán."
 
 **5. [ANIM] Ý 3: Nhãn tham chiếu** (~20 s)
-> "Three: Reference labels. Before judging any AI, a person labels the same findings, using the NIST categories: Real, not a weakness, unknown, true but insignificant."
+> "Ba: Nhãn tham chiếu. Trước khi chấm bất kỳ AI nào, một người gán nhãn cho cùng các finding đó, theo phân loại của NIST: Thật, không phải điểm yếu, chưa rõ, đúng nhưng không đáng kể."
 
 **6. [ANIM] Ý 4: Human in the loop** (~20 s)
 Hình: Diagram trên chạy hết vòng.
-> "Four: Human in the loop. AI output is a draft. A team member checks it against the code or a real EShop response. Next video: Preparing the input."
+> "Bốn: Human in the loop. Output của AI chỉ là bản nháp. Một thành viên kiểm lại với code hoặc với response thật của EShop. Video tiếp theo: Chuẩn bị input."
 
 ---
 
-### 1.2 `ai_02_setup`: Build the AI input (3:00)
+### 1.2 `ai_02_setup`: Chuẩn bị input cho AI (3:00)
 
 **Mục tiêu:** Tạo được file input gồm 13 finding thật của EShop, sẵn sàng gửi cho AI.
-**Tóm tắt cho slide:** Scan EShop with 13 Semgrep rulesets, merge the 13 JSON files into one input with real code (13 unique findings, F1 to F13), and the safety rules for prompts.
+**Tóm tắt cho slide:** Quét EShop bằng 13 ruleset của Semgrep, gộp 13 file JSON thành một input có code thật (13 finding không trùng, F1 đến F13), và các luật an toàn khi gửi prompt.
 
 ```mermaid
 flowchart LR
-  R["13 rulesets"] -->|"one docker run each"| J["13 JSON files"]
+  R["13 ruleset"] -->|"mỗi ruleset một lần docker run"| J["13 file JSON"]
   J -->|"build_semgrep_input.py"| M["semgrep_13_findings_input.md<br/>F1..F13 + code"]
-  M --> P["Prompt A (next video)"]
+  M --> P["Prompt A (video sau)"]
 ```
 
 **1. [REC] Mở prompt template** (~30 s)
 Hình: Mở `scripts/ai_prompt_template.md`, cuộn qua Prompt A–D.
-Why: *Everyone in the team sends the same text, so answers can be compared.*
-> "First, open the shared prompt template. Each prompt has placeholders in braces, like TOOL_NAME. We never rewrite the prompt for one run; we only fill the placeholders."
+Why: *Cả nhóm gửi cùng một nội dung, nên các câu trả lời so sánh được.*
+> "Đầu tiên, mở prompt template dùng chung. Mỗi prompt có chỗ trống trong ngoặc nhọn, như TOOL_NAME. Nhóm không viết lại prompt cho từng lần chạy; chỉ điền vào chỗ trống."
 
 **2. [REC] Quét 13 ruleset** (~45 s, cắt đoạn chờ)
 Hình: Dán vòng lặp `for rs in ...` (slide "AI, step 1"), Enter, kết quả: `ls` ra 13 file `semgrep_*.json`.
-Why: *One run per ruleset shows which ruleset finds what.*
-> "Next, real findings. This loop runs Semgrep once per ruleset, thirteen rulesets, and saves each result as JSON. Separate runs show which ruleset finds what. We get thirteen JSON files."
+Why: *Mỗi ruleset chạy riêng thì thấy được ruleset nào tìm ra gì.*
+> "Tiếp theo là finding thật. Vòng lặp này chạy Semgrep một lần cho mỗi ruleset, tổng cộng 13 ruleset, và lưu từng kết quả thành JSON. Chạy riêng từng cái thì thấy được ruleset nào tìm ra gì. Kết quả là 13 file JSON."
 
 **3. [REC] Ghép input** (~40 s)
 Hình: Chạy `python scripts/ai_triage/build_semgrep_input.py ... --out scripts/ai_triage/semgrep_13_findings_input.md`; mở file kết quả, chỉ F1 và đoạn code có số dòng.
-Why: *Duplicates are removed and the real code is copied in, so the AI reads code instead of guessing.*
-> "This script merges the thirteen files, drops duplicates and copies the real code with line numbers. The result: One Markdown file with thirteen unique findings, F1 to F13. Notice there are no human labels in it, so the AI is not led."
+Why: *Bỏ trùng và chép code thật vào, để AI đọc code thay vì đoán.*
+> "Script này gộp 13 file, bỏ các finding trùng và chép code thật kèm số dòng. Kết quả: Một file Markdown với 13 finding không trùng, từ F1 đến F13. Để ý là trong file không có nhãn của người, để AI không bị dẫn dắt."
 
 **4. [ANIM] Luật an toàn** (~30 s)
-Hình: 3 dòng: No secrets, tokens, student IDs; ≤ 20 findings per prompt; save every prompt and raw answer.
-> "Three rules before sending anything. Never paste secrets, tokens or student IDs. Send at most about twenty findings per prompt. And save every prompt and raw answer in the repo, so anyone can replay it. Next: Sending Prompt A."
+Hình: 3 dòng: Không secret, token, MSSV; ≤ 20 finding mỗi prompt; lưu mọi prompt và câu trả lời gốc.
+> "Ba luật trước khi gửi bất cứ thứ gì. Không bao giờ dán secret, token hay MSSV. Mỗi prompt tối đa khoảng 20 finding. Và lưu mọi prompt cùng câu trả lời gốc vào repo, để ai cũng chạy lại được. Tiếp theo: Gửi Prompt A."
 
 ---
 
-### 1.3 `ai_03_simple_demo`: Prompt A on 13 Semgrep findings (3:00)
+### 1.3 `ai_03_simple_demo`: Prompt A trên 13 finding của Semgrep (3:00)
 
 **Mục tiêu:** Gửi Prompt A, đọc câu trả lời, biết việc nào người phải kiểm.
-**Tóm tắt cho slide:** A new Claude session receives Prompt A with the 13 findings; in about 52 s it labels each one. Labels match the human reference on 11/11 scored findings; the "Human check" column becomes the tester's to-do list.
+**Tóm tắt cho slide:** Một phiên Claude mới nhận Prompt A cùng 13 finding; khoảng 52 giây là gán nhãn xong. Nhãn khớp nhãn tham chiếu 11/11 finding được chấm; cột "Human check" trở thành danh sách việc của tester.
 
 **1. [REC] Mở phiên mới** (~20 s)
-Why: *A new session sees only your prompt, so nothing from earlier work leaks into the answer.*
-> "Open a new chat or a new Claude Code session. A fresh session sees only your prompt, so earlier work cannot influence the answer."
+Why: *Phiên mới chỉ thấy prompt của bạn, nên việc làm trước đó không lẫn vào câu trả lời.*
+> "Mở một chat mới hoặc một phiên Claude Code mới. Phiên mới chỉ thấy prompt của bạn, nên những gì làm trước đó không ảnh hưởng tới câu trả lời."
 
 **2. [REC] Dán Prompt A + input** (~40 s)
 Hình: Dán Prompt A với `{TOOL_NAME}` = Semgrep, rồi nội dung `semgrep_13_findings_input.md`; dừng ở phần luật của prompt.
-Why: *The rules stop the AI from inventing CVEs, files or lines.*
-> "Paste Prompt A with Semgrep as the tool name, then the input file. For each finding it asks for a label, a reason quoting the code, OWASP and CWE only if confident, and what a human must check. It also forbids invented CVEs, files or lines."
+Why: *Các luật trong prompt cấm AI bịa CVE, file hay số dòng.*
+> "Dán Prompt A với tên tool là Semgrep, rồi tới file input. Với mỗi finding, prompt hỏi: Nhãn, lý do trích từ code, mã OWASP và CWE chỉ khi chắc chắn, và việc người phải kiểm. Prompt cũng cấm bịa CVE, file hay số dòng."
 
 **3. [REC] Câu trả lời** (~30 s)
 Hình: Kết quả hiện ra, ghi thời gian (~52 s).
-> "The answer arrives in about fifty-two seconds. One block per finding."
+> "Câu trả lời về sau khoảng 52 giây. Mỗi finding một khối."
 
 **4. [REC + ANIM] Đọc 3 finding mẫu** (~60 s)
 Hình: Chỉ F10, F8, F3 trong câu trả lời; animation đặt cạnh nhãn tham chiếu.
-Why: *Compare every label with the code, not with how confident the wording sounds.*
-> "F10, SQL built from a string at server line 144: Real, because the search parameter goes straight into the query. F8, a timing attack: False positive, because the token is compared with null, not with a secret. F3, missing CSRF protection: False positive, because the token travels in a header, not a cookie."
+Why: *So từng nhãn với code, không tin vào giọng văn chắc chắn.*
+> "F10, câu SQL ghép chuỗi ở server dòng 144: Thật, vì tham số search đi thẳng vào câu truy vấn. F8, tấn công timing: False positive, vì token được so với null, không phải với một secret. F3, thiếu chống CSRF: False positive, vì token đi trong header, không phải cookie."
 
 **5. [ANIM] Kết quả và việc tiếp theo** (~30 s)
 Hình: 11/11 khớp; F5, F13 không chấm; cột "Human check" thành checklist.
-> "Labels matched the human reference on eleven of eleven scored findings. Read the 'Human check' column as your to-do list: Each real label still needs a request on EShop. Next, the AI finds bugs no scanner reports."
+> "Nhãn khớp nhãn tham chiếu 11 trên 11 finding được chấm. Hãy đọc cột 'Human check' như danh sách việc cần làm: Mỗi nhãn thật vẫn cần một request trên EShop. Video sau: AI tìm ra lỗi mà không scanner nào báo."
 
 ---
 
-### 1.4 `ai_04_complex_demo`: Business logic, real request, AI fix (4:30)
+### 1.4 `ai_04_complex_demo`: Logic nghiệp vụ, request thật, bản sửa của AI (4:30)
 
-**Mục tiêu:** Dùng Prompt D tìm lỗi logic mà Semgrep và ZAP bỏ sót, xác nhận bằng request thật, so fix AI với fix thật.
-**Tóm tắt cho slide:** Prompt D reads coupon requirement FR-09 and its handlers: 4 flaws (#39 to #42) in about 40 s that Semgrep and the ZAP baseline missed. A real request confirms #39 to #41; #42 is confirmed by reading the code. Prompt C's fix is compared with An's real fix.
+**Mục tiêu:** Dùng Prompt D tìm lỗi logic mà Semgrep và ZAP bỏ sót, xác nhận bằng request thật, so bản sửa của AI với bản sửa thật.
+**Tóm tắt cho slide:** Prompt D đọc yêu cầu coupon FR-09 và các handler của nó: Khoảng 40 giây ra 4 lỗi (#39 đến #42) mà Semgrep và ZAP baseline bỏ sót. Request thật xác nhận #39 đến #41; #42 xác nhận bằng cách đọc code. Bản sửa của Prompt C được so với bản sửa thật của An.
 
 ```mermaid
 flowchart LR
-  REQ["Requirement FR-09<br/>(README 110-138)"] --> D["Prompt D"]
-  CODE["Coupon handlers<br/>server.js 362-454"] --> D
-  D --> H["4 hypotheses #39-#42"]
-  H -->|"PowerShell request"| OK["#39, #40, #41 confirmed"]
-  H -->|"read the code"| OK2["#42 confirmed by code"]
+  REQ["Yêu cầu FR-09<br/>(README dòng 110-138)"] --> D["Prompt D"]
+  CODE["Handler coupon<br/>server.js 362-454"] --> D
+  D --> H["4 giả thuyết #39-#42"]
+  H -->|"request PowerShell"| OK["#39, #40, #41 xác nhận"]
+  H -->|"đọc code"| OK2["#42 xác nhận bằng code"]
 ```
 
 **1. [ANIM] Vì sao scanner không thấy lỗi logic** (~30 s)
-Why: *A business rule lives in a requirement document; scanners never read it.*
-> "Scanners match code patterns. A coupon rule like 'minimum order of three hundred thousand' lives in the requirements, not in a pattern. So we give the AI both: The requirement and the code."
+Why: *Quy tắc nghiệp vụ nằm trong tài liệu yêu cầu; scanner không bao giờ đọc tài liệu đó.*
+> "Scanner so khớp mẫu code. Một quy tắc coupon như 'đơn tối thiểu 300 nghìn' nằm trong tài liệu yêu cầu, không nằm trong một mẫu code nào. Nên nhóm đưa cho AI cả hai: Yêu cầu và code."
 
 **2. [REC] Gửi Prompt D** (~50 s)
 Hình: Mở `scripts/ai_triage/promptD_fr09_*`: Phần FR-09 (README dòng 110–138) + `server.js:362–454`; gửi trong phiên mới.
-> "Prompt D gets coupon requirement FR-09, lines 110 to 138 of the README, and the coupon handlers, server lines 362 to 454. It asks: Where does the code break the requirement?"
+> "Prompt D nhận yêu cầu coupon FR-09, dòng 110 đến 138 của README, và các handler coupon, server dòng 362 đến 454. Prompt hỏi: Code vi phạm yêu cầu ở đâu?"
 
 **3. [REC + ANIM] Kết quả** (~40 s)
 Hình: Câu trả lời; animation bảng #39–#42 với Semgrep ✗, ZAP ✗, AI ✓.
-> "In about forty seconds, four flaws. The minimum check uses greater-than instead of greater-or-equal. The percent formula is wrong. There is no login, and usage is checked by a user id the client sends. And usage is recorded only if the client calls a second endpoint. Semgrep and the ZAP baseline found none of them."
+> "Khoảng 40 giây, 4 lỗi. Điều kiện tối thiểu dùng dấu lớn hơn thay vì lớn hơn hoặc bằng. Công thức phần trăm sai. Không cần đăng nhập, và số lần dùng được kiểm bằng user id do client gửi. Và lượt dùng chỉ được ghi lại nếu client tự gọi thêm một endpoint khác. Semgrep và ZAP baseline không tìm ra lỗi nào trong số này."
 
 **4. [REC] Xác nhận bằng request thật** (~60 s)
 Hình: PowerShell, lệnh `Invoke-RestMethod` (slide "AI, advanced 2") với `total_amount` 500000, rồi 300000.
-Why: *An AI finding is a hypothesis until a real request shows the behaviour.*
-> "Every AI claim is a hypothesis, so we replay it on a local EShop. No login, no user id, total five hundred thousand: Success, with a discount of minus four million five hundred thousand. Flaws 40 and 41 confirmed. With exactly the minimum, three hundred thousand: HTTP 400. Flaw 39 confirmed. Flaw 42 we confirmed by reading the code."
+Why: *Finding của AI là giả thuyết cho tới khi request thật cho thấy hành vi đó.*
+> "Mọi khẳng định của AI đều là giả thuyết, nên nhóm chạy lại trên EShop local. Không đăng nhập, không user id, tổng 500 nghìn: Thành công, giảm giá âm 4 triệu 500 nghìn. Lỗi 40 và 41 được xác nhận. Đúng bằng mức tối thiểu 300 nghìn: HTTP 400. Lỗi 39 được xác nhận. Lỗi 42 nhóm xác nhận bằng cách đọc code."
 
 **5. [ANIM] Giới hạn của input** (~20 s)
-> "Prompt D missed the client-trusted checkout total, flaw 38, because that handler was not in the input. Given the checkout handler, it found it in about twenty-seven seconds."
+> "Prompt D bỏ sót lỗi 38, checkout tin tổng tiền của client, vì handler đó không có trong input. Khi được đưa handler checkout, nó tìm ra lỗi này trong khoảng 27 giây."
 
-**6. [REC + ANIM] Fix AI vs fix thật (Prompt C)** (~60 s)
+**6. [REC + ANIM] Bản sửa của AI và bản sửa thật (Prompt C)** (~60 s)
 Hình: `scripts/ai_triage/demo_n04_promptC_sqli_output.md` cạnh `scripts/poc_fix_comparison.md` §3.1; animation bảng so sánh.
-Why: *A fix is only accepted after a real run shows the attack no longer works.*
-> "Prompt C drafts a fix for the SQL injection at line 144. Same root-cause fix as An's: A bound parameter and a generic error. But the AI drops the server-side log, and it only predicts that the PoC now fails. An's fix was run on the real database: The normal search returns one row; both injection payloads return zero."
+Why: *Bản sửa chỉ được nhận khi lần chạy thật cho thấy tấn công không còn hiệu quả.*
+> "Prompt C nháp bản sửa cho lỗi SQL injection ở dòng 144. Cùng cách sửa nguyên nhân gốc như bản của An: Truyền tham số và trả lỗi chung chung. Nhưng AI bỏ mất log phía server, và nó chỉ đoán là PoC giờ sẽ thất bại. Bản sửa của An được chạy trên database thật: Tìm kiếm bình thường trả về 1 dòng; cả hai payload injection trả về 0 dòng."
 
 ---
 
-### 1.5 `ai_05_data_driven`: One prompt, many inputs (3:00)
+### 1.5 `ai_05_data_driven`: Một prompt, nhiều input (3:00)
 
 **Mục tiêu:** Áp 3 phần môn yêu cầu (Record & Playback, Data-driven, Checkpoints) cho AI; thấy cùng prompt chạy trên output ZAP.
-**Tóm tắt cho slide:** The exact prompt is saved and replayed unchanged; the same Prompt A runs on 4 ZAP alerts with no change; each answer is scored against the reference labels. Six setups: 0 opposite conclusions.
+**Tóm tắt cho slide:** Prompt gửi đi được lưu nguyên văn và chạy lại y hệt; cùng Prompt A chạy trên 4 alert của ZAP mà không sửa gì; mỗi câu trả lời được chấm theo nhãn tham chiếu. Sáu cách chạy: 0 kết luận ngược.
 
 **1. [ANIM] 3 phần với AI** (~30 s)
 Hình: Bảng R&P / Data-driven / Checkpoints (slide "AI: Record & Playback...").
-> "Three parts the course asks for. Record and playback: The exact prompt is saved and replayed unchanged. Data-driven: One template, many inputs. Checkpoints: Every answer is scored against the reference labels."
+> "Ba phần môn học yêu cầu. Record and playback: Prompt gửi đi được lưu nguyên văn và chạy lại y hệt. Data-driven: Một template, nhiều input. Checkpoints: Mọi câu trả lời được chấm theo nhãn tham chiếu."
 
 **2. [REC] Record & Playback** (~30 s)
 Hình: Mở `scripts/ai_triage/promptA_sent_verbatim.txt`.
-Why: *Replaying the identical text is the only fair way to compare agents.*
-> "This file is the exact text we sent. Replaying it unchanged on other agents is the only fair comparison."
+Why: *Chạy lại đúng nội dung y hệt là cách duy nhất để so các agent cho công bằng.*
+> "File này là đúng nội dung nhóm đã gửi. Chạy lại y hệt trên các agent khác là cách so sánh công bằng duy nhất."
 
 **3. [REC] Data-driven: Prompt A trên alert ZAP** (~50 s)
 Hình: Mở `scripts/ai_triage/promptA_zap_filled.txt`: Chỉ `{TOOL_NAME}` = OWASP ZAP và input là 4 alert; mở câu trả lời `demo_n05_promptA_zap_output.md`.
-Why: *If the template works for SAST and DAST output alike, it is reusable.*
-> "Now the same Prompt A, with ZAP as the tool name and four ZAP alerts as input. Nothing else changed. The template works on DAST output as well as SAST output, so it is reusable."
+Why: *Template dùng được cho cả output SAST lẫn DAST thì mới gọi là dùng lại được.*
+> "Giờ là cùng Prompt A, tên tool là ZAP, input là 4 alert của ZAP. Không đổi gì khác. Template chạy được trên output DAST cũng như SAST, nên dùng lại được."
 
 **4. [REC + ANIM] Checkpoints: 6 cách chạy** (~50 s)
 Hình: `scripts/ai_triage/comparison_6_runs.md`; animation bảng 6 cột.
-> "Checkpoints: Each run is scored against the reference. Claude agreed on eleven of eleven, the five other setups on ten. Zero opposite conclusions and zero invented files or CVEs. Every disagreement was 'need more info' caused by missing code. One run each, so this describes these runs, not a ranking."
+> "Checkpoints: Mỗi lần chạy được chấm theo nhãn tham chiếu. Claude khớp 11 trên 11, năm cách chạy còn lại khớp 10. Không có kết luận ngược, không bịa file hay CVE. Mọi chỗ khác nhau đều là 'cần thêm thông tin' do thiếu code. Mỗi cách chỉ chạy một lần, nên đây là mô tả các lần chạy này, không phải xếp hạng."
 
 ---
 
-### 1.6 `ai_06_failure_modes`: When AI misleads (2:30)
+### 1.6 `ai_06_failure_modes`: Khi AI dẫn sai (2:30)
 
 **Mục tiêu:** Nhận ra 2 kiểu AI dẫn sai và cách phòng.
-**Tóm tắt cho slide:** Confident wording and wrong OWASP/CWE codes; and answers that are only as good as the input (a login race and #38 missed because the code was not given).
+**Tóm tắt cho slide:** Lời lẽ chắc chắn nhưng mã OWASP/CWE sai; và câu trả lời chỉ tốt bằng input (một race condition ở đăng nhập và lỗi #38 bị bỏ sót vì không đưa code vào).
 
 **1. [ANIM] Lời chắc chắn, mã sai** (~50 s)
 Hình: Bảng "AI says / Reality / Guard" (slide "When AI misleads (1)").
-> "First: Confident words. Four of six runs called the HTTP-to-localhost finding 'safe', in absolute terms. The reference says true but insignificant, in this local script only. And every run that gave OWASP and CWE codes had at least one wrong pair; on ZAP output, two of four."
+> "Thứ nhất: Lời lẽ chắc chắn. Bốn trên sáu lần chạy gọi finding HTTP tới localhost là 'an toàn', nói một cách tuyệt đối. Nhãn tham chiếu ghi là đúng nhưng không đáng kể, và chỉ trong script test local này. Và mọi lần chạy có đưa mã OWASP với CWE đều sai ít nhất một cặp; trên output ZAP, sai 2 trên 4."
 
 **2. [REC] Kiểm mã OWASP** (~25 s)
 Hình: Trình duyệt mở top10.owasp.org, tra một mã sai trong output.
-Why: *A code is a fact: Look it up, never copy it from the AI.*
-> "The guard: Look up every code on the OWASP site. A category code is a fact you can check in seconds."
+Why: *Mã phân loại là thông tin kiểm được: Tự tra, đừng chép từ AI.*
+> "Cách phòng: Tra mọi mã trên trang OWASP. Mã phân loại là thông tin bạn kiểm được trong vài giây."
 
 **3. [ANIM] Chỉ tốt bằng input** (~50 s)
 Hình: `server.js:35, :54, :60` sáng lên, không nằm trong input.
-> "Second: AI is only as good as its input. No run saw the race on the login lockout counter, because the input skipped those lines. A person found it by reading the whole function. Prompt D missed flaw 38 for the same reason."
+> "Thứ hai: AI chỉ tốt bằng input của nó. Không lần chạy nào thấy race condition trên bộ đếm khóa đăng nhập, vì input bỏ qua các dòng đó. Một người tìm ra nó bằng cách đọc cả hàm. Prompt D bỏ sót lỗi 38 cũng vì lý do này."
 
 **4. [ANIM] Cách phòng** (~20 s)
-> "Give whole functions, score AI against reviewed labels, and treat 'need more info' as 'go and look', never as 'safe'."
+> "Đưa nguyên cả hàm, chấm AI theo nhãn đã được duyệt, và coi 'cần thêm thông tin' là 'phải đi xem', không bao giờ là 'an toàn'."
 
 ---
 
 ## 2. An: Semgrep (SAST)
 
-### 2.1 `semgrep_01_concepts`: What Semgrep is (2:30)
+### 2.1 `semgrep_01_concepts`: Semgrep là gì (2:30)
 
 **Mục tiêu:** Hiểu Semgrep đọc code thế nào, khi nào dùng, khi nào không, và 4 khái niệm rule, ruleset, finding, triage.
-**Tóm tắt cho slide:** Semgrep reads source code without running the app and reports code that matches a rule. It cannot see business rules or missing code. On EShop the OWASP ruleset found 0 of 7 A05/A10 bugs; 3 custom rules found 5 of them (20 findings).
+**Tóm tắt cho slide:** Semgrep đọc source code mà không chạy app và báo những đoạn code khớp với rule. Nó không thấy quy tắc nghiệp vụ hay code bị thiếu. Trên EShop, ruleset OWASP tìm ra 0 trong 7 lỗi A05/A10; 3 custom rule tìm ra 5 lỗi (20 finding).
 
 ```mermaid
 flowchart LR
-  SRC["server.js, App.jsx"] -->|"parse"| T["Syntax tree"]
-  RULE["Rule (YAML):<br/>pattern + message + CWE"] --> M{"Pattern matches?"}
+  SRC["server.js, App.jsx"] -->|"parse"| T["Cây cú pháp"]
+  RULE["Rule (YAML):<br/>pattern + message + CWE"] --> M{"Khớp pattern?"}
   T --> M
-  M -->|"yes"| F["Finding:<br/>rule id, file:line, code"]
+  M -->|"khớp"| F["Finding:<br/>rule id, file:line, code"]
   F --> TR["Triage: REAL / FP / NEED MORE INFO"]
 ```
 
 **1. [ANIM] SAST đọc code đứng yên** (~30 s)
-Why: *No running app is needed, so Semgrep can check every commit in seconds.*
-> "Semgrep is a SAST tool: It reads source code without running the app. It turns the code into a syntax tree and reports every place that matches a rule. Because nothing runs, it can check every commit in seconds."
+Why: *Không cần app chạy, nên Semgrep kiểm được mọi commit trong vài giây.*
+> "Semgrep là tool SAST: Nó đọc source code mà không chạy app. Nó biến code thành cây cú pháp và báo mọi chỗ khớp với một rule. Vì không cần chạy gì, nó kiểm được mọi commit trong vài giây."
 
 **2. [ANIM] Dùng được / không thấy** (~35 s)
 Hình: Bảng 2 cột (slide đầu chương).
-> "It is good at code patterns: SQL built from strings, dangerous sinks, hardcoded secrets, with an exact file and line. It cannot see business rules, like 'the server must compute the total', or code that is missing, like a role check nobody wrote."
+> "Semgrep mạnh ở các mẫu code: SQL ghép từ chuỗi, sink nguy hiểm, secret viết cứng, kèm chính xác file và số dòng. Nó không thấy quy tắc nghiệp vụ, như 'server phải tự tính tổng tiền', hay code bị thiếu, như một bước kiểm tra role không ai viết."
 
 **3. [ANIM] Rule, ruleset** (~30 s)
 Hình: Diagram trên, ô Rule mở ra thành YAML ngắn.
-> "A rule is a pattern, a message and metadata such as CWE and OWASP, written in YAML. A ruleset is a named group of rules from the registry, like p slash owasp-top-ten. Careful: A ruleset's name says nothing about its coverage."
+> "Rule gồm một pattern, một message và metadata như CWE và OWASP, viết bằng YAML. Ruleset là một nhóm rule có tên trong registry, ví dụ p/owasp-top-ten. Cẩn thận: Tên của ruleset không nói gì về độ phủ của nó."
 
 **4. [ANIM] Finding, triage** (~30 s)
-> "A finding is one match: Rule id, file and line, the matched code. Triage means labelling each finding real, false positive or need more info, and grouping findings by root cause before you count them."
+> "Finding là một chỗ khớp: Rule id, file và số dòng, đoạn code khớp. Triage là gán nhãn thật, false positive hoặc cần thêm thông tin cho từng finding, và gom finding theo nguyên nhân gốc trước khi đếm."
 
 **5. [ANIM] Trên EShop** (~20 s)
-> "On EShop, the OWASP ruleset found none of our seven injection and error-handling bugs. Three custom rules found five of them. The next videos show how."
+> "Trên EShop, ruleset OWASP không tìm ra lỗi nào trong 7 lỗi injection và xử lý lỗi của nhóm. Ba custom rule tìm ra 5 lỗi. Các video sau cho thấy làm thế nào."
 
-### 2.2 `semgrep_02_setup`: Install Semgrep with Docker (2:00)
+### 2.2 `semgrep_02_setup`: Cài Semgrep bằng Docker (2:00)
 
 **Mục tiêu:** Chạy được Semgrep 1.180.0 trên Windows bằng Docker.
-**Tóm tắt cho slide:** Run the pinned image `semgrep/semgrep:1.180.0`, check the version, and fix the most common error (Docker Desktop not running). Fallback: pip.
+**Tóm tắt cho slide:** Chạy image đã ghim phiên bản `semgrep/semgrep:1.180.0`, kiểm phiên bản, và sửa lỗi hay gặp nhất (Docker Desktop chưa chạy). Cách dự phòng: pip.
 
 **1. [ANIM] Vì sao Docker và vì sao ghim phiên bản** (~30 s)
-Why: *Native Windows is not supported; a pinned version gives every member the same findings.*
-> "Semgrep does not run natively on Windows, so we use the official Docker image. We pin the version, 1.180.0, so findings stay comparable between members and weeks."
+Why: *Windows không chạy Semgrep trực tiếp; ghim phiên bản thì mọi thành viên ra cùng kết quả.*
+> "Semgrep không chạy trực tiếp trên Windows, nên nhóm dùng Docker image chính thức. Nhóm ghim phiên bản 1.180.0, để kết quả so sánh được giữa các thành viên và giữa các tuần."
 
 **2. [REC] Kiểm phiên bản** (~30 s)
 Hình: Git Bash, `docker run --rm semgrep/semgrep:1.180.0 semgrep --version` → `1.180.0`.
-> "In Git Bash, at the repo root, run the image and ask for the version. The first run downloads it. The output must say 1.180.0."
+> "Trong Git Bash, ở thư mục gốc của repo, chạy image và hỏi phiên bản. Lần đầu sẽ tải image về. Output phải là 1.180.0."
 
 **3. [REC] Lỗi hay gặp** (~30 s)
 Hình: Tắt Docker Desktop, chạy lại → `failed to connect to the docker API`; bật lại, chạy lại thành công.
-Why: *This is the error a beginner hits first.*
-> "If you see 'failed to connect to the docker API', Docker Desktop is not running. Start it and run the same command again."
+Why: *Đây là lỗi người mới gặp đầu tiên.*
+> "Nếu thấy 'failed to connect to the docker API', tức là Docker Desktop chưa chạy. Bật nó lên rồi chạy lại đúng lệnh đó."
 
 **4. [ANIM] Không có Docker** (~15 s)
-> "Without Docker, install it with pip, Python 3.8 or later. Next: The first scan."
+> "Không có Docker thì cài bằng pip, cần Python 3.8 trở lên. Tiếp theo: Lần quét đầu tiên."
 
-### 2.3 `semgrep_03_simple_demo`: First scan with the OWASP ruleset (3:00)
+### 2.3 `semgrep_03_simple_demo`: Lần quét đầu với ruleset OWASP (3:00)
 
 **Mục tiêu:** Quét EShop bằng `p/owasp-top-ten` và đọc được output.
-**Tóm tắt cho slide:** `p/owasp-top-ten` on EShop: 75 rules on 50 files, 3 findings, all one root cause (the hardcoded JWT key). None of the 7 A05/A10 bugs was reported, although every file was parsed.
+**Tóm tắt cho slide:** `p/owasp-top-ten` trên EShop: 75 rule trên 50 file, 3 finding, cùng một nguyên nhân gốc (khóa JWT viết cứng). Không lỗi nào trong 7 lỗi A05/A10 được báo, dù mọi file đều được đọc.
 
 **1. [REC] Chạy lệnh** (~50 s)
 Hình: Dán lệnh slide "Semgrep, step 2", dừng 3 s, chỉ vào `MSYS_NO_PATHCONV=1`, `$(pwd -W)`, `-v ...:/src -w /src`.
-Why: *Git Bash rewrites paths unless told not to; the mount lets the container see the repo.*
-> "Scan the backend and both frontends with the OWASP ruleset. MSYS_NO_PATHCONV and pwd minus W stop Git Bash from rewriting paths. The minus v option mounts the repo into the container, and minus w scans from there."
+Why: *Git Bash tự đổi đường dẫn nếu không chặn; mount để container thấy được repo.*
+> "Quét backend và hai frontend bằng ruleset OWASP. MSYS_NO_PATHCONV và pwd -W chặn Git Bash tự đổi đường dẫn. Tùy chọn -v gắn repo vào container, còn -w cho Semgrep quét từ thư mục đó."
 
 **2. [REC] Đọc dòng tổng** (~25 s)
 Hình: Dòng `Ran 75 rules on 50 files: 3 findings`; dòng parsed ~100%.
-> "The summary says how much was checked: Seventy-five rules on fifty files, three findings. Parsed lines close to one hundred percent: Every file was read."
+> "Dòng tổng cho biết đã kiểm bao nhiêu: 75 rule trên 50 file, 3 finding. Số dòng đọc được gần 100 phần trăm: Mọi file đều được đọc."
 
 **3. [REC] Đọc từng finding** (~40 s)
 Hình: 3 khối `hardcoded-jwt-secret`: `server.js:51`, `:105`, `test_profile.js:4`; mở `server.js` tại dòng 51.
-Why: *Open the line before you believe the finding.*
-> "Each block is one finding: Rule id, file and line, matched code. Open the line before you believe it. All three are the same rule, hardcoded JWT secret, so this is one root cause: The JWT key is in the source code."
+Why: *Mở đúng dòng code trước khi tin finding.*
+> "Mỗi khối là một finding: Rule id, file và số dòng, đoạn code khớp. Mở dòng đó ra trước khi tin. Cả ba đều cùng một rule, hardcoded JWT secret, nên đây là một nguyên nhân gốc: Khóa JWT nằm trong source code."
 
 **4. [ANIM] Thứ không có trong output** (~35 s)
 Hình: Danh sách 7 lỗi A05/A10 với dấu ✗.
-> "What is missing matters most. None of the seven injection and error-handling bugs in our scope was reported, although every file was parsed. Zero findings never means zero bugs. Next: Writing our own rules."
+> "Điều quan trọng nhất là thứ không có trong output. Không lỗi nào trong 7 lỗi injection và xử lý lỗi thuộc phạm vi nhóm được báo, dù mọi file đều được đọc. 0 finding không bao giờ có nghĩa là 0 lỗi. Tiếp theo: Tự viết rule."
 
-### 2.4 `semgrep_04_complex_demo`: Custom rules, 0 → 20 findings (4:00)
+### 2.4 `semgrep_04_complex_demo`: Custom rule, từ 0 lên 20 finding (4:00)
 
 **Mục tiêu:** Viết và chạy custom rule cho đúng sink mà ruleset công khai bỏ sót; xác nhận bằng PoC.
-**Tóm tắt cho slide:** Three custom rules (`scripts/semgrep_eshop_rules.yaml`) find the SQL injection, all 4 XSS sinks and 15 SQL error leaks: 20 findings, 0 parse errors. `scripts/poc_injection.py` confirms the injection on the running app.
+**Tóm tắt cho slide:** Ba custom rule (`scripts/semgrep_eshop_rules.yaml`) tìm ra lỗi SQL injection, cả 4 sink XSS và 15 chỗ lộ lỗi SQL: 20 finding, 0 lỗi parse. `scripts/poc_injection.py` xác nhận lỗi injection trên app đang chạy.
 
 ```mermaid
 flowchart LR
-  H["Read the code by hand:<br/>server.js:144"] --> W["Write a rule for that sink"]
-  W --> R["Run the rule on the whole codebase"]
-  R --> F["Every place with the same pattern"]
-  F --> P["PoC on the running app"]
+  H["Đọc code bằng tay:<br/>server.js:144"] --> W["Viết rule cho đúng sink đó"]
+  W --> R["Chạy rule trên toàn bộ code"]
+  R --> F["Mọi chỗ có cùng mẫu"]
+  F --> P["PoC trên app đang chạy"]
 ```
 
 **1. [REC] Phát hiện thủ công** (~40 s)
 Hình: Mở `eshop-sut/backend/server.js:144`, câu SQL template string có `${req.query.search}`.
-Why: *A rule starts from one real bug you understand.*
-> "Start from a bug you understand. At server line 144, the search text goes straight into a SQL template string. The public ruleset missed it, so we write a rule for this exact sink, and then it finds every similar place."
+Why: *Rule bắt đầu từ một lỗi thật mà bạn hiểu.*
+> "Bắt đầu từ một lỗi bạn hiểu. Ở server dòng 144, chữ người dùng tìm kiếm đi thẳng vào câu SQL template string. Ruleset công khai bỏ sót chỗ này, nên nhóm viết rule cho đúng sink này, rồi rule sẽ tìm ra mọi chỗ tương tự."
 
 **2. [REC] Đọc rule SQLi** (~45 s)
 Hình: Mở `scripts/semgrep_eshop_rules.yaml`, rule `eshop-sqli-template-string`, chỉ `pattern-regex`, `message`, `metadata`.
-> "The rule has an id, a severity, a message that tells the developer the fix, and CWE and OWASP metadata. The pattern matches a template string that contains a SQL keyword and an interpolated variable."
+> "Rule có id, mức độ nghiêm trọng, một message nói cho developer cách sửa, và metadata CWE, OWASP. Pattern khớp với template string có từ khóa SQL và có biến được chèn vào."
 
 **3. [REC] Rule XSS** (~30 s)
 Hình: Rule `eshop-xss-dangerously-set-innerhtml`, chỉ `pattern-not`.
-Why: *Excluding constants is what a plain grep cannot do.*
-> "The XSS rule matches dangerouslySetInnerHTML with a value that is not a constant, and excludes constants with pattern-not. That is what a plain text search cannot do."
+Why: *Loại hằng số ra là việc mà grep thường không làm được.*
+> "Rule XSS khớp dangerouslySetInnerHTML với giá trị không phải hằng số, và loại hằng số ra bằng pattern-not. Đây là việc mà tìm kiếm chữ thông thường không làm được."
 
-**4. [REC] Chạy custom rules** (~40 s)
+**4. [REC] Chạy custom rule** (~40 s)
 Hình: Lệnh slide "Semgrep, advanced 2"; output; dừng ở các finding.
-> "Run the rule file on the same folders. One SQL injection at line 144. Four raw-HTML sinks, in both frontends. And fifteen places that send the SQL error message to the client."
+> "Chạy file rule trên cùng các thư mục. Một lỗi SQL injection ở dòng 144. Bốn sink HTML thô, ở cả hai frontend. Và 15 chỗ gửi thông báo lỗi SQL về cho client."
 
 **5. [ANIM] Trước / sau** (~20 s)
-Hình: `p/owasp-top-ten` 0 in scope → custom rules 20, 0 parse errors.
-> "Before: Zero findings in our scope. After three custom rules: Twenty, with zero parse errors."
+Hình: `p/owasp-top-ten` 0 trong phạm vi → custom rule 20, 0 lỗi parse.
+> "Trước: 0 finding trong phạm vi của nhóm. Sau 3 custom rule: 20 finding, 0 lỗi parse."
 
 **6. [REC] Xác nhận bằng PoC** (~45 s)
 Hình: EShop đang chạy; `python scripts/poc_injection.py`; dừng ở dòng PASS/FAIL của SQLi. *(An điền con số thật từ output lúc quay.)*
-Why: *A static finding is a hypothesis until a request proves it.*
-> "A static finding is only a hypothesis, so we prove it on the running app. The PoC script sends the injection payloads to the search endpoint and checks the result. [An: Number of rows returned, from the clip.]"
+Why: *Finding tĩnh là giả thuyết cho tới khi một request chứng minh nó.*
+> "Finding tĩnh chỉ là giả thuyết, nên nhóm chứng minh trên app đang chạy. Script PoC gửi payload injection vào endpoint tìm kiếm và kiểm kết quả. [An: Số dòng trả về, lấy từ clip.]"
 
 ### 2.5 `semgrep_05_data_driven`: Record & Playback, `semgrep --test`, `--error` (3:00)
 
 **Mục tiêu:** Làm 3 phần môn yêu cầu với Semgrep.
-**Tóm tắt cho slide:** The rule file plus the pinned image replays the same scan for anyone; `semgrep --test` checks each rule against labelled lines (`// ruleid:` must match, `// ok:` must not); `--error` gives a non-zero exit code so CI can stop a merge.
+**Tóm tắt cho slide:** File rule cộng image đã ghim phiên bản giúp ai cũng chạy lại được đúng lần quét đó; `semgrep --test` kiểm từng rule trên các dòng có gắn nhãn (`// ruleid:` phải khớp, `// ok:` không được khớp); `--error` trả mã thoát khác 0 để CI chặn merge.
 
 ```mermaid
 flowchart LR
-  T["Test file:<br/>// ruleid: line (must match)<br/>// ok: line (must not)"] --> X["semgrep --test"]
-  Y["Rule file"] --> X
-  X --> RES["✓ All tests passed<br/>or which line failed"]
+  T["File test:<br/>dòng // ruleid: (phải khớp)<br/>dòng // ok: (không được khớp)"] --> X["semgrep --test"]
+  Y["File rule"] --> X
+  X --> RES["✓ All tests passed<br/>hoặc dòng nào sai"]
 ```
 
 **1. [ANIM] 3 phần với Semgrep** (~30 s)
 Hình: Bảng (slide "Semgrep: Record & Playback...").
-> "Three parts the course asks for. Record and playback: The rule file plus the pinned image version, so anyone re-runs the same scan. Data-driven: Rule tests on labelled lines. Checkpoints: An exit code that stops a merge."
+> "Ba phần môn học yêu cầu. Record and playback: File rule cộng phiên bản image đã ghim, để ai cũng chạy lại được đúng lần quét đó. Data-driven: Test rule trên các dòng có gắn nhãn. Checkpoints: Mã thoát chặn được việc merge."
 
 **2. [REC] Đọc file test** (~40 s)
 Hình: Mở `scripts/tests/eshop_rules.test.js`: dòng `// ruleid:` và `// ok:`.
-Why: *Each labelled line is one data row: Add a case by adding a line.*
-> "Each test is a labelled line. Under 'ruleid', the unsafe query: The rule must match. Under 'ok', the safe query with a placeholder: The rule must not match. To add a case, add a line."
+Why: *Mỗi dòng có nhãn là một dòng dữ liệu: Thêm ca test bằng cách thêm một dòng.*
+> "Mỗi ca test là một dòng có nhãn. Dưới 'ruleid' là câu truy vấn không an toàn: Rule phải khớp. Dưới 'ok' là câu truy vấn an toàn có placeholder: Rule không được khớp. Muốn thêm ca thì thêm một dòng."
 
 **3. [REC] Chạy `semgrep --test`** (~40 s)
 Hình: Hai lệnh, mỗi lệnh một file → `2/2: ✓ All tests passed`, `1/1: ✓ All tests passed`.
-> "Run one test file per command. Two of two passed for the SQL rule, one of one for the XSS rule. Run one file at a time: With a folder as target, semgrep test crashes with an index error, in 1.180.0 and 1.182.1."
+> "Mỗi lệnh chạy một file test. Rule SQL đạt 2 trên 2, rule XSS đạt 1 trên 1. Nhớ chạy từng file một: Nếu đưa cả thư mục, semgrep test bị lỗi IndexError, ở cả bản 1.180.0 và 1.182.1."
 
 **4. [REC] Checkpoint `--error`** (~40 s)
-Hình: Lệnh quét custom rules thêm `--error`, sau đó `echo $?` → khác 0.
-Why: *CI reads the exit code; a non-zero code blocks the merge.*
-> "Add minus minus error to the scan. When it finds something, the exit code is not zero. A CI pipeline reads that code and blocks the merge."
+Hình: Lệnh quét custom rule thêm `--error`, sau đó `echo $?` → khác 0.
+Why: *CI đọc mã thoát; mã khác 0 thì chặn merge.*
+> "Thêm --error vào lệnh quét. Khi tìm ra lỗi, mã thoát khác 0. Pipeline CI đọc mã này và chặn việc merge."
 
 **5. [ANIM] PoC cũng data-driven** (~15 s)
-> "The PoC script works the same way: Every case is one row of its CASES table, with a pass or fail check."
+> "Script PoC cũng làm theo cách này: Mỗi ca là một dòng trong bảng CASES, kèm một bước kiểm đạt hoặc không đạt."
 
-### 2.6 `semgrep_06_failure_modes`: When Semgrep misleads (2:30)
+### 2.6 `semgrep_06_failure_modes`: Khi Semgrep dẫn sai (2:30)
 
 **Mục tiêu:** Nhận ra 2 kiểu Semgrep dẫn sai và cách phòng.
-**Tóm tắt cho slide:** A ruleset's name is not its coverage (`p/owasp-top-ten` 0 of 7; only `p/expressjs` found the SQLi). Counts, locations and context mislead: 13 findings, 3 root causes, a wrong line range and 2 false positives.
+**Tóm tắt cho slide:** Tên ruleset không phải độ phủ (`p/owasp-top-ten` 0 trên 7; chỉ `p/expressjs` tìm ra SQLi). Số lượng, vị trí và ngữ cảnh dễ gây hiểu sai: 13 finding, 3 nguyên nhân gốc, một khoảng dòng sai và 2 false positive.
 
 **1. [ANIM] Tên ruleset không phải độ phủ** (~45 s)
 Hình: Bảng "Semgrep says / Reality / Guard" (1).
-> "First trap: A ruleset's name is not its coverage. The OWASP Top Ten ruleset found none of our seven bugs, and every file was parsed. Only p slash expressjs found the SQL injection, and none of thirteen rulesets reported the four raw-HTML sinks."
+> "Cái bẫy thứ nhất: Tên ruleset không phải độ phủ. Ruleset OWASP Top Ten không tìm ra lỗi nào trong 7 lỗi của nhóm, dù mọi file đều được đọc. Chỉ p/expressjs tìm ra lỗi SQL injection, và không ruleset nào trong 13 cái báo 4 sink HTML thô."
 
 **2. [ANIM] Số lượng, vị trí, ngữ cảnh** (~50 s)
-Hình: 13 → 9 real → 3 root causes; dòng `server.js:5–66` vs dòng 9.
-> "Second trap: Count, location and context. Thirteen findings, nine real, but only three root causes; seven are the same JWT key. One rule reported the key as lines 5 to 66; the key is on line 9."
+Hình: 13 → 9 real → 3 nguyên nhân gốc; dòng `server.js:5–66` so với dòng 9.
+> "Cái bẫy thứ hai: Số lượng, vị trí và ngữ cảnh. 13 finding, 9 cái thật, nhưng chỉ có 3 nguyên nhân gốc; 7 cái là cùng một khóa JWT. Một rule báo khóa này ở dòng 5 đến 66; thực ra khóa nằm ở dòng 9."
 
 **3. [REC] False positive** (~30 s)
 Hình: Mở `server.js:7` và `server.js:103`.
-Why: *Check the attack's precondition: CSRF needs a cookie, a timing attack needs a secret.*
-> "And two false positives. Missing CSRF middleware: The token travels in a header, not a cookie. A timing attack: The code compares with null, not with a secret."
+Why: *Kiểm điều kiện để tấn công xảy ra: CSRF cần cookie, timing attack cần một secret.*
+> "Và hai false positive. Thiếu middleware chống CSRF: Token đi trong header, không phải cookie. Tấn công timing: Code so với null, không phải với một secret."
 
 **4. [ANIM] Cách phòng** (~20 s)
-> "The guard: Run several rulesets, write rules for your framework's sinks, group by root cause, open every location, and check each attack's precondition."
+> "Cách phòng: Chạy nhiều ruleset, viết rule cho các sink của framework bạn dùng, gom theo nguyên nhân gốc, mở từng vị trí, và kiểm điều kiện cần của từng kiểu tấn công."
 
 ---
 
 ## 3. Hương: OWASP ZAP (DAST)
 
-### 3.1 `zap_01_concepts`: What ZAP is and the ideas you need first (3:00)
+### 3.1 `zap_01_concepts`: ZAP là gì và các ý cần biết trước (3:00)
 
 **Mục tiêu:** Hiểu ZAP đứng ở đâu, spider, passive và active scan, alert, Automation Framework; hiểu A01 là gì và vì sao scanner khó thấy.
-**Tóm tắt cho slide:** ZAP is a proxy between a client and the running app: It finds URLs, inspects responses and replays requests. Four ideas: Spider, passive vs active scan, alert, Automation Framework plan. Access-control bugs need a second identity and an expected answer.
+**Tóm tắt cho slide:** ZAP là proxy đứng giữa client và app đang chạy: Nó tìm URL, xem response và gửi lại request. Bốn ý: Spider, passive và active scan, alert, plan của Automation Framework. Lỗi phân quyền cần một danh tính thứ hai và câu trả lời mong đợi.
 
 ```mermaid
 flowchart LR
-  B["Browser or script"] -->|"request"| Z["ZAP proxy<br/>records every request"]
-  Z -->|"forward"| E["EShop<br/>:5173 web, :3000 API"]
+  B["Trình duyệt hoặc script"] -->|"request"| Z["ZAP proxy<br/>ghi lại mọi request"]
+  Z -->|"chuyển tiếp"| E["EShop<br/>:5173 web, :3000 API"]
   E -->|"response"| Z
   Z -->|"response"| B
-  Z --> AL["Alerts: risk, CWE, URL, evidence"]
+  Z --> AL["Alert: risk, CWE, URL, evidence"]
 ```
 
 **1. [ANIM] DAST và vị trí của ZAP** (~35 s)
-Why: *ZAP sees only real traffic, so it needs the app running.*
-> "OWASP ZAP is a DAST tool. It sits between a client and the running app as a proxy. It finds URLs, inspects every response, and can replay or change requests. It never reads source code, so the app must be running."
+Why: *ZAP chỉ thấy lưu lượng thật, nên app phải đang chạy.*
+> "OWASP ZAP là tool DAST. Nó đứng giữa client và app đang chạy, như một proxy. Nó tìm URL, xem từng response, và có thể gửi lại hoặc sửa request. Nó không bao giờ đọc source code, nên app phải đang chạy."
 
 **2. [ANIM] Dùng được / không thấy** (~30 s)
 Hình: Bảng 2 cột (slide đầu chương).
-> "It is good at real responses: Headers, cookies, CORS, error pages. And at replaying a request with a different identity. It cannot see routes it never reaches, and it cannot judge authorization unless you give it a second identity and the answer you expect."
+> "ZAP mạnh ở response thật: Header, cookie, CORS, trang lỗi. Và ở việc gửi lại một request với danh tính khác. Nó không thấy những route nó không tới được, và không đánh giá được phân quyền, trừ khi bạn đưa cho nó một danh tính thứ hai và câu trả lời bạn mong đợi."
 
 **3. [ANIM] Ý 1: Spider** (~25 s)
 Hình: Spider đi theo link; trang React tạo link bằng JavaScript → AJAX spider.
-Why: *ZAP can only test URLs it knows.*
-> "One: The spider discovers URLs by following links. ZAP can only test URLs it knows. EShop's web shop is a React app that builds links in JavaScript, so it also needs the AJAX spider."
+Why: *ZAP chỉ test được những URL nó biết.*
+> "Một: Spider tìm URL bằng cách đi theo các link. ZAP chỉ test được URL mà nó biết. Trang web của EShop là app React, tạo link bằng JavaScript, nên cần thêm AJAX spider."
 
 **4. [ANIM] Ý 2: Passive và active** (~25 s)
-> "Two: A passive scan only inspects responses, so it is safe anywhere. An active scan sends attack payloads, so use it only on an app you own."
+> "Hai: Passive scan chỉ xem response, nên dùng ở đâu cũng an toàn. Active scan gửi payload tấn công, nên chỉ dùng trên app của chính bạn."
 
 **5. [ANIM] Ý 3: Alert** (~20 s)
-> "Three: An alert has a rule id, a risk level, a CWE, the affected URLs and the evidence. Always open the evidence: It is how you tell a real alert from a false one."
+> "Ba: Một alert có rule id, mức rủi ro, CWE, các URL bị ảnh hưởng và evidence. Luôn mở evidence ra xem: Đó là cách phân biệt alert thật với alert sai."
 
 **6. [ANIM] Ý 4: Automation Framework** (~20 s)
-> "Four: An Automation Framework plan is a YAML file of jobs, such as requests, scripts and reports, that ZAP runs without a window. It is the repeatable form of a manual test."
+> "Bốn: Plan của Automation Framework là một file YAML gồm các job, như request, script và báo cáo, mà ZAP chạy không cần cửa sổ. Đó là dạng lặp lại được của một bài test thủ công."
 
 **7. [ANIM] A01 Broken Access Control** (~35 s)
 Hình: 3 ô: BFLA (user gọi route admin), BOLA (đọc đơn của người khác), BOPLA (tự đặt `role`); mỗi ô một ví dụ EShop.
-Why: *The response looks normal; only "who is asking" makes it wrong.*
-> "Our area is A01, Broken Access Control. A normal user calls an admin function, reads someone else's order, or sets their own role to admin. The response looks perfectly normal; it is wrong only because of who is asking. That is why a scanner needs to be told who may do what."
+Why: *Response trông bình thường; chỉ vì "ai đang hỏi" mà nó thành sai.*
+> "Mảng của Hương là A01, Broken Access Control. Một user thường gọi chức năng của admin, đọc đơn hàng của người khác, hoặc tự đặt role của mình thành admin. Response trông hoàn toàn bình thường; nó sai chỉ vì người đang hỏi là ai. Vì vậy scanner cần được cho biết ai được làm gì."
 
 **8. [ANIM] Trên EShop** (~10 s)
-> "On EShop, the baseline scan found none of the five access-control bugs. A plan with checkpoints found all five. Next: Installing ZAP."
+> "Trên EShop, baseline scan không tìm ra lỗi nào trong 5 lỗi phân quyền. Một plan có checkpoint tìm ra cả 5. Tiếp theo: Cài ZAP."
 
-### 3.2 `zap_02_setup`: Install ZAP (2:30)
+### 3.2 `zap_02_setup`: Cài ZAP (2:30)
 
 **Mục tiêu:** Có ZAP 2.17.0 bằng Docker và ZAP Desktop, nối được tới EShop đang chạy.
-**Tóm tắt cho slide:** Pull `ghcr.io/zaproxy/zaproxy:stable`, check version 2.17.0, use `--network host` (or `host.docker.internal`) to reach EShop, mount a folder for reports, and open ZAP Desktop with Manual Explore.
+**Tóm tắt cho slide:** Tải `ghcr.io/zaproxy/zaproxy:stable`, kiểm phiên bản 2.17.0, dùng `--network host` (hoặc `host.docker.internal`) để tới EShop, gắn một thư mục để lưu báo cáo, và mở ZAP Desktop với Manual Explore.
 
 ```mermaid
 flowchart LR
-  subgraph PC["Your machine"]
-    E["EShop on localhost:3000 / :5173"]
-    subgraph C["ZAP container"]
+  subgraph PC["Máy của bạn"]
+    E["EShop trên localhost:3000 / :5173"]
+    subgraph C["Container ZAP"]
       Z["zap-baseline.py"]
     end
-    W["Current folder<br/>(reports)"]
+    W["Thư mục hiện tại<br/>(báo cáo)"]
   end
   Z -->|"--network host"| E
   Z -->|"-v $PWD:/zap/wrk"| W
 ```
 
 **1. [ANIM] Vì sao Docker** (~20 s)
-Why: *One image already contains every add-on used later, in the same version for everyone.*
-> "We use the official Docker image. It already contains every add-on we need later: Automation Framework, Requester, Fuzzer and JavaScript scripting. Everyone gets the same version."
+Why: *Một image có sẵn mọi add-on dùng về sau, cùng một phiên bản cho cả nhóm.*
+> "Nhóm dùng Docker image chính thức. Image đã có sẵn mọi add-on cần dùng về sau: Automation Framework, Requester, Fuzzer và scripting JavaScript. Ai cũng dùng cùng một phiên bản."
 
 **2. [REC] Tải image** (~25 s, cắt đoạn chờ)
 Hình: `docker pull ghcr.io/zaproxy/zaproxy:stable`.
-> "Pull the stable image. It is about one and a half gigabytes, so the first download takes a while."
+> "Tải image bản stable. Image nặng khoảng 1,5 GB, nên lần tải đầu mất một lúc."
 
 **3. [REC] Kiểm phiên bản** (~20 s)
 Hình: `docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version` → `2.17.0`.
-> "Check the version. The output must say 2.17.0, the version used in every result you will see."
+> "Kiểm phiên bản. Output phải là 2.17.0, phiên bản dùng cho mọi kết quả bạn sẽ thấy."
 
 **4. [REC] EShop đang chạy** (~25 s)
 Hình: `curl -s localhost:3000/api/products | head -c 200`; trình duyệt mở `localhost:5173`.
-Why: *DAST attacks a running app: No app, no test.*
-> "ZAP tests a running app, so start EShop first. The API answers on port 3000, the web shop on port 5173."
+Why: *DAST tấn công app đang chạy: Không có app thì không có gì để test.*
+> "ZAP test app đang chạy, nên khởi động EShop trước. API trả lời ở cổng 3000, trang web ở cổng 5173."
 
 **5. [ANIM] Container nhìn thấy EShop thế nào** (~30 s)
 Hình: Diagram trên.
-Why: *Inside a container, localhost is the container itself, not your machine.*
-> "Inside a container, localhost means the container itself. Minus minus network host lets ZAP reach EShop on your machine. On Docker Desktop for Windows or macOS, use host dot docker dot internal instead. Minus v mounts the current folder so reports land on your disk."
+Why: *Trong container, localhost là chính container, không phải máy của bạn.*
+> "Trong container, localhost là chính container đó. --network host cho ZAP tới được EShop trên máy bạn. Với Docker Desktop trên Windows hoặc macOS, dùng host.docker.internal thay thế. -v gắn thư mục hiện tại vào, để báo cáo được lưu xuống ổ đĩa của bạn."
 
 **6. [REC] ZAP Desktop + Manual Explore** (~40 s)
 Hình: Mở ZAP Desktop (Java 17+) → Quick Start → Manual Explore → URL `http://localhost:5173` → đăng nhập `test@eshop.com`, mở vài trang → tab **History** đầy request.
-Why: *Seeing every request is how you learn which requests to test later.*
-> "For the live demo we also use the desktop app, which needs Java 17. Choose Quick Start, Manual Explore, and open EShop. Log in and click around. Every request appears in the History tab. These are the requests we will replay later."
+Why: *Thấy được mọi request thì mới biết request nào cần test về sau.*
+> "Cho phần live demo, nhóm dùng thêm bản desktop, cần Java 17. Chọn Quick Start, Manual Explore, rồi mở EShop. Đăng nhập và bấm qua vài trang. Mọi request hiện ra trong tab History. Đây là những request nhóm sẽ gửi lại ở các video sau."
 
-### 3.3 `zap_03_simple_demo`: Baseline scan and reading the report (3:30)
+### 3.3 `zap_03_simple_demo`: Baseline scan và cách đọc báo cáo (3:30)
 
 **Mục tiêu:** Chạy baseline scan cho web và API, đọc báo cáo, tách true positive với false positive, và thấy baseline bỏ sót gì.
-**Tóm tắt cho slide:** Baseline = spider + passive scan, no login, about one minute. Web: 45 URLs, 9 WARN; API: 6 URLs, 6 WARN; 0 FAIL. True positives checked with `curl -I`; 3 of 16 are false positives; all 5 access-control bugs missed.
+**Tóm tắt cho slide:** Baseline = spider + passive scan, không đăng nhập, khoảng một phút. Web: 45 URL, 9 WARN; API: 6 URL, 6 WARN; 0 FAIL. True positive được kiểm bằng `curl -I`; 3 trên 16 alert là false positive; cả 5 lỗi phân quyền đều bị bỏ sót.
 
 ```mermaid
 flowchart LR
-  S["Spider (+ AJAX spider -j)"] --> U["URLs found"]
-  U --> P["Passive scan<br/>(reads responses only)"]
-  P --> R["Report: HTML / JSON / MD"]
-  X["Login, other users,<br/>POST/PUT requests"] -.->|"not in a baseline"| P
+  S["Spider (+ AJAX spider -j)"] --> U["Các URL tìm được"]
+  U --> P["Passive scan<br/>(chỉ đọc response)"]
+  P --> R["Báo cáo: HTML / JSON / MD"]
+  X["Đăng nhập, user khác,<br/>request POST/PUT"] -.->|"baseline không có"| P
 ```
 
 **1. [ANIM] Baseline là gì** (~25 s)
-Why: *A baseline is safe and fast, so it is the first look at any app.*
-> "A baseline scan is a spider plus a passive scan. It sends no attacks and does not log in, and it takes about a minute. That makes it the safe first look at any app."
+Why: *Baseline an toàn và nhanh, nên là cái nhìn đầu tiên cho bất kỳ app nào.*
+> "Baseline scan là spider cộng passive scan. Nó không gửi tấn công, không đăng nhập, và chạy khoảng một phút. Vì vậy đây là cái nhìn đầu tiên an toàn cho bất kỳ app nào."
 
 **2. [REC] Baseline web** (~45 s, cắt đoạn chờ)
 Hình: Lệnh baseline web (slide "ZAP, step 2"), dừng 3 s, chỉ `-j`, `-I`, `-r -J -w`.
-> "Scan the web shop. Minus j adds the AJAX spider for the React app. Minus capital I returns exit code zero when there are only warnings. Minus r, J and w write HTML, JSON and Markdown reports."
+> "Quét trang web. -j thêm AJAX spider cho app React. -I trả mã thoát 0 khi chỉ có cảnh báo. -r, -J và -w ghi báo cáo HTML, JSON và Markdown."
 
 **3. [REC] Baseline API** (~30 s, cắt đoạn chờ)
 Hình: Lệnh baseline API với `-t http://localhost:3000/api/products`.
-Why: *The backend has no page at `/`, so the target must be a real API route.*
-> "Then the API. The backend has no page at the root, so we point ZAP at a real route, api slash products."
+Why: *Backend không có trang ở `/`, nên đích quét phải là một route API thật.*
+> "Rồi tới API. Backend không có trang ở địa chỉ gốc, nên nhóm cho ZAP quét một route thật, api/products."
 
 **4. [REC] Đọc báo cáo** (~45 s)
 Hình: Mở `zap_baseline_web.html`: phần Summary, một alert Medium (CSP), mở phần Evidence.
-> "Open the HTML report. The web shop: Forty-five URLs, nine warnings, zero failures, fifty-eight passed checks. The API: Six URLs, six warnings. Highest risk is Medium: No content security policy, no anti-clickjacking header, CORS open to everyone. Each alert shows its evidence."
+> "Mở báo cáo HTML. Trang web: 45 URL, 9 cảnh báo, 0 lỗi, 58 kiểm tra đạt. API: 6 URL, 6 cảnh báo. Mức rủi ro cao nhất là Medium: Không có content security policy, không có header chống clickjacking, CORS mở cho mọi nguồn. Mỗi alert có evidence đi kèm."
 
 **5. [REC] Xác nhận true positive** (~30 s)
 Hình: `curl -I http://localhost:3000/api/products` → `Access-Control-Allow-Origin: *`, `X-Powered-By: Express`.
-Why: *Check the evidence yourself before you report it.*
-> "Check the evidence yourself. One request with curl minus capital I shows the headers: CORS allows any origin, and X-Powered-By reveals Express. These alerts are real."
+Why: *Tự kiểm evidence trước khi báo lỗi.*
+> "Tự kiểm evidence. Một request bằng curl -I cho thấy header: CORS cho phép mọi nguồn, và X-Powered-By để lộ Express. Các alert này là thật."
 
 **6. [REC] False positive** (~30 s)
 Hình: Alert có `?token=` trong WebSocket hot-reload của Vite; alert "suspicious comments" trỏ vào `node_modules`.
-> "Three of sixteen alerts are false positives. A token in the URL is Vite's development hot-reload socket, not EShop's login. Suspicious comments and timestamps are inside third-party libraries."
+> "Ba trên mười sáu alert là false positive. Token trên URL là của socket hot-reload khi phát triển của Vite, không phải token đăng nhập của EShop. Comment và timestamp đáng ngờ nằm trong thư viện bên thứ ba."
 
 **7. [ANIM] Thứ baseline bỏ sót** (~25 s)
 Hình: Danh sách URL spider tìm được trên API: `/`, `/api`, `/api/products`; 5 lỗi A01 với dấu ✗.
-> "And the important part: All five access-control bugs were missed. The API spider reached only three URLs. A baseline never logs in and never asks 'is this user allowed?'. The next video teaches ZAP to ask that."
+> "Và phần quan trọng: Cả 5 lỗi phân quyền đều bị bỏ sót. Spider trên API chỉ tới được 3 URL. Baseline không bao giờ đăng nhập và không bao giờ hỏi 'user này có được phép không?'. Video sau dạy ZAP hỏi câu đó."
 
-### 3.4 `zap_04_complex_demo`: Checkpoints, a custom rule, before and after the fix (4:30)
+### 3.4 `zap_04_complex_demo`: Checkpoint, custom rule, trước và sau bản sửa (4:30)
 
 **Mục tiêu:** Phát hiện lỗi A01 bằng tay, biến thành plan Automation Framework có checkpoint, chạy trước và sau bản sửa.
-**Tóm tắt cho slide:** Replay a request with a normal user's token by hand (200 instead of 403), then turn it into an Automation Framework plan where each request states the secure answer. `run_a01.sh` finds all 5 bugs; after `fix_a01.patch` every checkpoint passes.
+**Tóm tắt cho slide:** Gửi lại một request bằng token của user thường (200 thay vì 403), rồi biến nó thành plan Automation Framework, trong đó mỗi request ghi câu trả lời an toàn. `run_a01.sh` tìm ra cả 5 lỗi; sau `fix_a01.patch` mọi checkpoint đều đạt.
 
 ```mermaid
 flowchart LR
-  Q["Request + identity<br/>(user token, no token)"] --> Z["ZAP sends it"]
-  Z --> A["Actual code<br/>e.g. 200"]
-  X["Expected secure code<br/>e.g. 403"] --> C{"Equal?"}
+  Q["Request + danh tính<br/>(token user, không token)"] --> Z["ZAP gửi đi"]
+  Z --> A["Mã thực tế<br/>vd 200"]
+  X["Mã an toàn mong đợi<br/>vd 403"] --> C{"Bằng nhau?"}
   A --> C
-  C -->|"no"| F["Finding:<br/>Expected 403 Received 200"]
-  C -->|"yes"| OK["Pass"]
+  C -->|"không"| F["Finding:<br/>Expected 403 Received 200"]
+  C -->|"có"| OK["Đạt"]
 ```
 
 **1. [REC] Phát hiện bằng tay trong ZAP Desktop** (~50 s)
 Hình: History → request `GET /api/admin/users` của admin → Open in Requester → đổi header sang token của `test` → Send → `200` + danh sách user.
-Why: *Changing only the identity isolates the access-control check.*
-> "First by hand. In History, take an admin request, the user list, and open it in the Requester. Change only one thing: The token, now a normal user's. Send. The server answers 200 with every user. A normal user must get 403."
+Why: *Chỉ đổi danh tính thì tách riêng được bước kiểm tra phân quyền.*
+> "Làm bằng tay trước. Trong History, lấy một request của admin, danh sách user, và mở trong Requester. Chỉ đổi một thứ: Token, giờ là của user thường. Gửi. Server trả 200 kèm toàn bộ user. Một user thường đáng lẽ phải nhận 403."
 
 **2. [ANIM] Ý tưởng checkpoint** (~30 s)
 Hình: Diagram trên.
-Why: *ZAP cannot know your rules, so each request carries the answer a secure server must give.*
-> "ZAP does not know who may do what, so we tell it. Each request carries the answer a secure server must give. If the actual code differs, that difference is the finding. This is called a checkpoint."
+Why: *ZAP không biết luật của bạn, nên mỗi request phải mang theo câu trả lời mà server an toàn phải đưa ra.*
+> "ZAP không biết ai được làm gì, nên mình phải nói cho nó. Mỗi request mang theo câu trả lời mà một server an toàn phải đưa ra. Nếu mã thực tế khác, chỗ khác đó chính là finding. Cái này gọi là checkpoint."
 
 **3. [REC] Đọc plan** (~40 s)
 Hình: Mở `scripts/zap/a01_access_control.yaml`, request STT1: `url`, `headers`, `responseCode: 403`.
-> "Here is the plan. Request one: The admin user list, with the normal user's token, expected code 403. The plan has seven requests like this, one or more for each bug."
+> "Đây là plan. Request một: Danh sách user của admin, dùng token của user thường, mã mong đợi 403. Plan có 7 request như vậy, mỗi lỗi một hoặc vài request."
 
 **4. [REC] Chạy `run_a01.sh`** (~45 s)
 Hình: Backend đang chạy; `scripts/zap/run_a01.sh eshop-sut /tmp/zap_rec` (thư mục tạm để không ghi đè `scripts/zap/out/`); dừng ở "Orders placed from ...".
-Why: *Reseeding gives the same order ids every run, so results are repeatable.*
-> "One command runs it all. The script reseeds the database, logs in as admin and as the test user, places the test orders, runs ZAP, and reseeds again. Reseeding means the same ids every run, so the results are repeatable."
+Why: *Reseed thì mỗi lần chạy có cùng id đơn hàng, nên kết quả lặp lại được.*
+> "Một lệnh chạy hết. Script reseed database, đăng nhập bằng admin và user test, đặt các đơn hàng test, chạy ZAP, rồi reseed lại. Reseed nghĩa là mỗi lần chạy có cùng id, nên kết quả lặp lại được."
 
 **5. [REC] Đọc kết quả** (~45 s)
 Hình: Khối `Automation plan warnings:`, các dòng `Expected : 403 Received : 200`, `Expected : 401 Received : 200`, `Expected : 400 Received : 200`, dòng `role = admin`.
-> "Read the warnings. Admin lists with a user token: Expected 403, received 200. Creating a product with no token: Expected 401, received 200. Setting your own role: Expected 400, received 200, and afterwards the test user's role really is admin."
+> "Đọc các cảnh báo. Danh sách của admin với token user: Mong đợi 403, nhận 200. Tạo sản phẩm không có token: Mong đợi 401, nhận 200. Tự đặt role cho mình: Mong đợi 400, nhận 200, và sau đó role của user test đúng là admin thật."
 
 **6. [REC] Custom passive rule** (~40 s)
 Hình: Mở `scripts/zap/password_in_response.js`; mở `zap_a01_report.html`, alert **High** "Password field exposed..." trên `GET /api/users/me`.
-Why: *A status code cannot show a leaked field; a passive rule reads the body.*
-> "Status codes cannot show a leaked field, so we added a passive rule in JavaScript. It raises a High alert when a JSON response contains a password key. It fires on the profile endpoint: EShop returns the password column."
+Why: *Mã trạng thái không cho thấy một trường bị lộ; passive rule đọc nội dung response.*
+> "Mã trạng thái không cho thấy được một trường bị lộ, nên nhóm thêm một passive rule viết bằng JavaScript. Nó báo alert High khi response JSON có khóa password. Rule bắn ở endpoint profile: EShop trả về cả cột password."
 
 **7. [REC] Sau bản sửa** (~50 s)
 Hình: `git apply scripts/zap/fix_a01.patch` trong `eshop-sut`, khởi động lại backend, chạy lại `run_a01.sh` → `Automation plan succeeded!`, `0 checkpoint mismatches`, `role = user`; `git apply -R` để trả lại.
-Why: *The same plan proves the fix, then stays as a regression test.*
-> "Now apply the fix and restart the backend. Run the same plan: Automation plan succeeded, zero mismatches, and the role stays user. The same plan proves the fix and stays as a regression test. Finally, revert the patch so EShop is vulnerable again for the next demo."
+Why: *Cùng một plan vừa chứng minh bản sửa, vừa giữ lại làm regression test.*
+> "Giờ áp bản sửa và khởi động lại backend. Chạy lại đúng plan đó: Automation plan succeeded, 0 chỗ lệch, và role vẫn là user. Cùng một plan vừa chứng minh bản sửa, vừa ở lại làm regression test. Cuối cùng, trả patch lại để EShop còn lỗi cho demo sau."
 
 **8. [ANIM] Bảng trước / sau** (~20 s)
 Hình: Bảng slide "ZAP, advanced 2".
-> "Before the fix: Five bugs. After: Every checkpoint passes. Next: Feeding the plan from a CSV file."
+> "Trước bản sửa: 5 lỗi. Sau: Mọi checkpoint đều đạt. Tiếp theo: Cấp dữ liệu cho plan từ file CSV."
 
-### 3.5 `zap_05_data_driven`: Record & Playback, CSV, checkpoints (3:00)
+### 3.5 `zap_05_data_driven`: Record & Playback, CSV, checkpoint (3:00)
 
 **Mục tiêu:** Làm 3 phần môn yêu cầu với ZAP; thêm ca kiểm thử bằng một dòng CSV.
-**Tóm tắt cho slide:** The `requestor` job replays 7 recorded requests; a second job is generated from `a01_bola_orders.csv`, one `GET /api/orders/{id}` per row with the expected code; before the fix `10 rows, 4 checkpoint mismatches`, after `0`. The Fuzzer shows the same pattern but cannot check expected codes.
+**Tóm tắt cho slide:** Job `requestor` gửi lại 7 request đã ghi; job thứ hai sinh từ `a01_bola_orders.csv`, mỗi dòng một `GET /api/orders/{id}` kèm mã mong đợi; trước bản sửa `10 rows, 4 checkpoint mismatches`, sau là `0`. Fuzzer cho cùng kiểu kết quả nhưng không kiểm được mã mong đợi.
 
 ```mermaid
 flowchart LR
-  CSV["a01_bola_orders.csv<br/>order_id, placed_by, expected_code"] --> G["run_a01.sh<br/>one request per row"]
-  T["Request template<br/>GET /api/orders/{id}<br/>user token"] --> G
-  G --> Z["ZAP requestor job"]
-  Z --> S["Summary:<br/>10 rows, N mismatches"]
+  CSV["a01_bola_orders.csv<br/>order_id, placed_by, expected_code"] --> G["run_a01.sh<br/>mỗi dòng một request"]
+  T["Mẫu request<br/>GET /api/orders/{id}<br/>token user"] --> G
+  G --> Z["Job requestor của ZAP"]
+  Z --> S["Tổng kết:<br/>10 dòng, N chỗ lệch"]
 ```
 
 **1. [ANIM] 3 phần với ZAP** (~25 s)
 Hình: Bảng slide "ZAP: Record & Playback, Data-driven, Checkpoints".
-> "Three parts the course asks for. Record and playback: The requestor job replays seven recorded requests. Data-driven: A second job is built from a CSV. Checkpoints: An expected status code on every request."
+> "Ba phần môn học yêu cầu. Record and playback: Job requestor gửi lại 7 request đã ghi. Data-driven: Job thứ hai được tạo từ một file CSV. Checkpoints: Mỗi request có một mã trạng thái mong đợi."
 
 **2. [REC] Đọc CSV** (~40 s)
 Hình: Mở `scripts/zap/a01_bola_orders.csv`, chỉ từng nhóm dòng.
-Why: *The test user's own orders must return 200: That proves the token works, so a 404 elsewhere means "refused", not "broken".*
-> "Each row is one order id, who placed it, and the expected code for the test user. Admin's orders must look like they do not exist: 404. The test user's own orders must return 200; that proves the token works. Ids seven to ten were never created."
+Why: *Đơn của chính user test phải trả 200: Điều đó chứng minh token hoạt động, nên 404 ở chỗ khác nghĩa là "bị từ chối", không phải "hỏng".*
+> "Mỗi dòng là một id đơn hàng, ai đặt đơn đó, và mã mong đợi khi user test hỏi. Đơn của admin phải trông như không tồn tại: 404. Đơn của chính user test phải trả 200; điều này chứng minh token hoạt động. Id 7 đến 10 chưa bao giờ được tạo."
 
 **3. [REC] Từ CSV thành request** (~30 s)
 Hình: `run_a01.sh`, đoạn Python thay `# @BOLA_ROWS@` bằng một request mỗi dòng.
-> "The script turns every row into one request from the same template. The plan itself never changes."
+> "Script biến mỗi dòng thành một request từ cùng một mẫu. Bản thân plan không bao giờ thay đổi."
 
 **4. [REC] Kết quả trước và sau** (~35 s)
-Hình: Output trước: các dòng `orders/1, 3, 4, 6 ... Expected : 404 Received : 200`, dòng `--- data-driven BOLA: 10 rows, 4 checkpoint mismatches`; ảnh output sau: `10 rows, 0 checkpoint mismatches`.
-> "Before the fix: Ten rows, four mismatches. The test user can read all four of admin's orders. After the fix: Ten rows, zero mismatches."
+Hình: Output trước: các dòng `orders/1, 3, 4, 6 ... Expected : 404 Received : 200`, dòng `--- data-driven BOLA: 10 rows, 4 checkpoint mismatches`; output sau: `10 rows, 0 checkpoint mismatches`.
+> "Trước bản sửa: 10 dòng, 4 chỗ lệch. User test đọc được cả 4 đơn của admin. Sau bản sửa: 10 dòng, 0 chỗ lệch."
 
 **5. [REC] Thêm một ca** (~25 s)
 Hình: Thêm dòng `11,none,404` vào CSV, chạy lại, dòng tổng thành `11 rows`. Sau đó xóa dòng.
-Why: *Adding a test case should cost one line, not new code.*
-> "To add a case, add a line. Order eleven, never created, expected 404. Run again: Eleven rows. No change to the plan."
+Why: *Thêm một ca test chỉ nên tốn một dòng, không phải viết code mới.*
+> "Muốn thêm ca thì thêm một dòng. Đơn số 11, chưa từng được tạo, mong đợi 404. Chạy lại: 11 dòng. Plan không đổi gì."
 
 **6. [REC] Fuzzer (tùy chọn)** (~25 s)
 Hình: ZAP Desktop, Fuzzer trên `GET /api/orders/{id}`, payload 1–10; cột Code 200/404.
-> "The Fuzzer in the desktop app shows the same 200 and 404 pattern. But it has no expected-code checkpoint and does not run headless, so we use the plan for testing and the Fuzzer only for exploring."
+> "Fuzzer trong bản desktop cho thấy cùng kiểu 200 và 404. Nhưng nó không có checkpoint mã mong đợi và không chạy headless được, nên nhóm dùng plan để test, còn Fuzzer chỉ để khám phá."
 
-### 3.6 `zap_06_failure_modes`: When ZAP misleads (2:30)
+### 3.6 `zap_06_failure_modes`: Khi ZAP dẫn sai (2:30)
 
 **Mục tiêu:** Nhận ra 2 kiểu ZAP dẫn sai và cách phòng.
-**Tóm tắt cho slide:** A clean baseline is not a secure app (0 access-control alerts, 5 exploitable bugs). A checkpoint plan can test nothing: ZAP did not expand `${USER_TOKEN}` in headers, so every request got 403 and "passed". Guard with positive controls.
+**Tóm tắt cho slide:** Baseline sạch không có nghĩa là app an toàn (0 alert phân quyền, 5 lỗi khai thác được). Plan có checkpoint vẫn có thể không test gì: ZAP không thay `${USER_TOKEN}` trong header, nên mọi request nhận 403 và "đạt". Phòng bằng positive control.
 
 **1. [ANIM + REC] Baseline sạch** (~45 s)
 Hình: Chia đôi màn hình: báo cáo baseline (0 alert phân quyền) | output `run_a01.sh` (5 lỗi).
-Why: *"No alerts" only means "nothing the scan could see".*
-> "First trap: A clean baseline. Zero access-control alerts, yet all five bugs were exploitable. The spider never reached the admin, order or profile routes, and a passive scan cannot compare what different users may do. No alerts never means secure."
+Why: *"Không có alert" chỉ có nghĩa là "không có gì mà lần quét này thấy được".*
+> "Cái bẫy thứ nhất: Baseline sạch. 0 alert phân quyền, nhưng cả 5 lỗi đều khai thác được. Spider không bao giờ tới được route admin, đơn hàng hay profile, và passive scan không so được những gì các user khác nhau được phép làm. Không có alert không bao giờ có nghĩa là an toàn."
 
 **2. [ANIM] Plan không test gì** (~45 s)
 Hình: Header gửi đi là chữ `Bearer ${USER_TOKEN}` nguyên văn → mọi request 403 → "pass" màu xanh giả.
-> "Second trap: A plan that tests nothing. In our first run every authenticated request got 403, so the admin check seemed to pass. But ZAP does not expand variables inside headers. It sent the literal text dollar USER_TOKEN, so the server refused every request for the wrong reason."
+> "Cái bẫy thứ hai: Một plan không test gì cả. Lần chạy đầu, mọi request có đăng nhập đều nhận 403, nên bước kiểm tra admin trông như đạt. Nhưng ZAP không thay biến bên trong header. Nó gửi nguyên văn chữ dollar USER_TOKEN, nên server từ chối mọi request vì một lý do sai."
 
 **3. [REC] Cách phòng** (~35 s)
 Hình: `run_a01.sh` dòng comment "ZAP does not expand ${VAR} inside request headers..."; trong plan, positive control `GET /api/users/me` → 200.
-Why: *A positive control must pass in the same run; if it fails, the whole run is invalid.*
-> "The guard: The script fills real values into a temporary copy of the plan. And a positive control, the user's own profile, must return 200 in the same run. If the positive control fails, no other result can be trusted."
+Why: *Positive control phải đạt trong cùng lần chạy; nếu nó trượt thì cả lần chạy không dùng được.*
+> "Cách phòng: Script điền giá trị thật vào một bản sao tạm của plan. Và một positive control, profile của chính user, phải trả 200 trong cùng lần chạy. Nếu positive control trượt, không kết quả nào khác đáng tin."
 
 **4. [ANIM] Giới hạn còn lại** (~25 s)
-> "Two more limits. Checkpoints compare status codes only: A 403 that still performs the write would pass, so we also read the role back. And the password rule matches only the key 'password'."
+> "Thêm hai giới hạn. Checkpoint chỉ so mã trạng thái: Một response 403 mà vẫn ghi dữ liệu thì vẫn đạt, nên nhóm đọc lại role để kiểm. Và rule password chỉ khớp với khóa tên là 'password'."
 
 ---
 
@@ -780,9 +783,10 @@ Why: *A positive control must pass in the same run; if it fails, the whole run i
 3. **Prompt template:** Slide ghi 4 prompt A–D, nhưng `scripts/ai_prompt_template.md` đã có thêm Prompt E (review log A09, 6/11). Ngọc quyết định có nhắc Prompt E trong `ai_01` không.
 4. **Con số khi quay lại:** Mọi con số trong lời đọc lấy từ slide (lần chạy 16/10–6/11). Nếu lần quay mới ra số khác, ghi số thật vào clip mô tả để sửa lời đọc trước khi sinh giọng.
 5. **Bản Moodle `Demo_Screencast.mp4` (5–8 phút, ≤ 100 MB):** Ghép từ các video `03_simple_demo` và `04_complex_demo` sau khi dựng xong; không cần kịch bản riêng.
+6. **Dịch lời đọc sang tiếng Anh:** Sau khi cả nhóm duyệt bản tiếng Việt, dịch lời đọc và chữ "Why" sang tiếng Anh (bám bản nháp tiếng Anh ở commit `8f4dbb5`), rồi mới sinh giọng TTS.
 
 ## 6. Khai báo (AI Usage Declaration + `demo/Demo_Videos.md`)
 
 - Clip demo: Quay màn hình thật trên EShop local, mỗi người quay video của tool mình.
-- Thuyết minh: Giọng TTS Edge `en-US-AndrewNeural`; lời thuyết minh do Claude soạn từ chương slide và clip, người phụ trách từng video duyệt.
+- Thuyết minh: Giọng TTS Edge `en-US-AndrewNeural`; lời thuyết minh do Claude soạn từ chương slide và clip (bản tiếng Việt để duyệt, bản tiếng Anh để sinh giọng), người phụ trách từng video duyệt.
 - Animation: Code Remotion do Claude Code viết (dựa trên fit-video-template của Cuong IT), Hương điều khiển và duyệt.
