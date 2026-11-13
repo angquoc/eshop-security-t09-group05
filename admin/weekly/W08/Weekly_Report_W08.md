@@ -59,7 +59,7 @@
 | --- | --- |
 | An | Gửi lệnh + ý nói cho phần live demo Semgrep, chốt lệnh chạy live ở buổi tập CN 15/11; chạy thử activity với bạn ngoài nhóm (T4 18/11) |
 | Hương | Dựng video từng tool + bản `Demo_Screencast.mp4` (T7 14 – CN 15/11); danh sách video + link; gửi phần live demo của mình; chạy thử activity với bạn ngoài nhóm |
-| Ngọc | Sửa slide theo góp ý của An, Hương; đối chiếu OWASP Web Security Testing Guide; activity bản đúng (web hoặc quiz); kịch bản thuyết trình bản đủ; điền link video vào slide; book và trình bày thử với GVTH; đẩy lên Moodle T5 19/11 |
+| Ngọc | Tự cài và chạy Semgrep, ZAP như người mới theo deck; quay bổ sung clip AI bản chậm có chú thích; sửa slide theo góp ý của An, Hương; đối chiếu OWASP Web Security Testing Guide; activity bản đúng (web hoặc quiz); kịch bản thuyết trình bản đủ; điền link video vào slide; book và trình bày thử với GVTH; đẩy lên Moodle T5 19/11 |
 | Cả nhóm | Tập dượt lần 1 CN 15/11 (bấm giờ, chấm bằng phiếu của lớp) |
 
 ## 6. Khó khăn và lưu ý
