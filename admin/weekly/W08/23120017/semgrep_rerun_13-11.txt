@@ -62,3 +62,12 @@ $ docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep --
 1/1: ✓ All tests passed
 No tests for fixes found.
 
+
+== Đo thời gian quét (13/11 tối, máy An: Windows 11 + Docker Desktop, image đã có sẵn) ==
+$ time (MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --metrics=off --config p/owasp-top-ten eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin 2>&1 | grep -E "Ran ")
+Ran 75 rules on 50 files: 3 findings.
+real	2m27.850s
+
+$ time (MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --metrics=off --config scripts/semgrep_eshop_rules.yaml eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin 2>&1 | grep -E "Ran ")
+Ran 3 rules on 25 files: 20 findings.
+real	3m11.639s

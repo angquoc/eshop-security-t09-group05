@@ -423,4 +423,208 @@ commit push chuẩn quy định, không dính claude
 
 **Claude:**
 
+Mình đã cập nhật prompt log, commit và push nhánh `an/w08` lên GitHub.
+
+**Prompt log** ([23120017_prompt_log.md](admin/weekly/W08/23120017_prompt_log.md)): đã trích lại từ file log của phiên, giữ phần đầu file như cũ. Giờ có 12 prompt, từ 13:42 đến 17:27 ngày 13/11, dài 426 dòng. Mình đã soát và không thấy email, token hay nội dung hệ thống/IDE nào lọt vào.
+- **Prompt 12 (lệnh vừa rồi) chưa có phần trả lời**, vì log được trích ngay trong lúc mình đang trả lời. Nếu muốn có đủ thì sau phiên chạy lại script rồi commit thêm.
+
+**Commit và push:**
+- Commit `[admin] add An week-8 note, prompt log, paper notes and slide review`, tác giả **Tran Thanh An**.
+- Không có dòng `Co-Authored-By: Claude`, không nhắc đến Claude.
+- Gồm 6 file: ghi chú tuần, prompt log, `paper_notes.md`, `gop_y_slide.md` và 2 file output chạy lại Semgrep. `draft/` không bị commit vì nằm trong gitignore.
+
+**Còn một bước bạn tự làm:** mở PR vào `main` tại https://github.com/angquoc/eshop-security-t09-group05/pull/new/an/w08. Mình chưa mở PR vì bạn chỉ yêu cầu commit và push.
+
+## Prompt 13 — 17:33 13/11/2026 (kèm ảnh)
+
+```text
+tại sao hôm nay tôi thấy quay video bị mờ
+```
+
+**Claude:**
+
+Mình chỉ thấy được giao diện OBS nên chưa biết chắc nguyên nhân. Dưới đây là 4 chỗ hay gây mờ, xếp theo khả năng từ cao đến thấp. Kiểm từng mục:
+
+**1. Khung xem trước trong OBS chỉ đang hiện 43% (góc dưới: `43%`, `Scale to Window`)**
+Khung này thu nhỏ hình nên chữ luôn trông mờ, nhưng file quay ra có thể vẫn nét. Muốn biết thật thì quay thử 5 giây, mở file MP4 ở chế độ toàn màn hình rồi xem.
+
+**2. Chữ trên màn hình quá nhỏ so với khung 1080p (nguyên nhân hay gặp nhất)**
+Trong ảnh, VS Code đang dùng font mặc định và khung Claude chiếm nửa phải màn hình, nên chữ rất nhỏ. Nếu màn hình laptop có độ phân giải cao hơn 1080p (ví dụ 2560×1600), OBS phải thu cả màn hình xuống 1920×1080, và chữ nhỏ sẽ bị nhòe. Cách sửa (giống mục 0.1 của kịch bản):
+- VS Code: đặt `"editor.fontSize": 20`, `"terminal.integrated.fontSize": 20`, hoặc nhấn `Ctrl+=` 2–3 lần.
+- Đóng khung Claude, Explorer và minimap khi quay.
+- Chuyển sang theme sáng `Light+`. Ảnh đang dùng theme tối, mà kịch bản yêu cầu theme sáng.
+
+**3. Cấu hình Video trong OBS (Settings → Video)**
+- **Base (Canvas) Resolution**: đặt bằng độ phân giải thật của màn hình (xem trong Windows Settings → Display).
+- **Output (Scaled) Resolution**: `1920x1080`.
+- **Downscale Filter**: chọn `Lanczos` (sắc nét nhất cho chữ), không dùng `Bilinear`.
+- Nếu màn hình là 16:10 mà canvas đặt 1920×1080 (16:9), hình bị co méo và mờ. Khi đó nên giữ đúng tỉ lệ, ví dụ 1920×1200.
+
+**4. Chất lượng ghi hình (Settings → Output)**
+- Chế độ Simple: **Recording Quality** chọn `Indistinguishable Quality` (hoặc `High Quality`), không để `Same as stream`.
+- Chế độ Advanced: Rate Control chọn `CQP`/`CRF` với giá trị khoảng **18**. Bitrate thấp (khoảng 2500 kbps) sẽ làm chữ vỡ.
+- Recording Format nên chọn `mkv` để không mất file khi OBS bị tắt đột ngột, quay xong dùng File → Remux Recordings để đổi sang MP4.
+
+**Hai điểm khác trong ảnh:**
+- Mic/Aux và Desktop Audio đều đã tắt (loa đỏ), đúng như kịch bản.
+- Khung Claude đang hiện trên màn hình: phải đóng trước khi quay để không lộ nội dung chat.
+
+Nếu đã làm cả 4 mục mà file vẫn mờ, gửi mình ảnh chụp Settings → Video và Settings → Output để mình xem tiếp.
+
+## Prompt 14 — 19:52 13/11/2026 (kèm ảnh)
+
+```text
+đọc lại repo tôi vừa fetch và các nhánh khác và cho tôi biết giờ cần làm gì. Tôi đã quay video theo kịch bản cũ nhưng chưa gửi. Chưa đụng code
+```
+
+**Claude:**
+
+Mình đã đọc xong kịch bản mới của Hương. Giờ xem nhanh deck mới của Ngọc rồi tổng hợp việc cần làm.
+
+Mình đã đọc lại repo sau khi fetch (`main`, `huong/video-script`, `ngoc/chapter-tools`) và chưa sửa file nào. Từ chiều 13/11 đến giờ có 3 thay đổi ảnh hưởng tới phần của bạn.
+
+## Đã thay đổi gì
+
+1. **Hương** (PR #26, nhánh `huong/video-script`):
+   - Đổi tên `demo/Video_Script.md` thành **`demo/video-script.md`**.
+   - Thêm video **`semgrep_00_why`** (toàn animation, bạn duyệt lời đọc) và ô **"Live demo trên lớp"** ở đầu mục 2.
+   - Mục 4 tính clip Lần 2 (`an_a01`–`an_a08`) là **đã quay**. Các cảnh cần quay bổ sung: `semgrep_02` s3, `semgrep_04` s1–s3, `semgrep_06` s3.
+   - Đã áp dụng góp ý lời đọc của bạn (commit `fa6bb9d`).
+2. **Ngọc** (nhánh `ngoc/chapter-tools`, 19:35):
+   - **Bỏ hẳn deck 69 slide cũ** (`slides/chapters/semgrep.md`, `audit_a05_a10.md`) và thay bằng **deck mới 46 slide**, sinh từ `slides/deck/content.js`.
+   - Quyết định 13/11 trên `main` (`admin/Yeu_cau_mon_hoc.md`): slide ít chữ, lệnh đầy đủ để trong speaker notes.
+   - Ngọc nhắn "slide 15 trang thì cũ rồi" là đúng: bạn phải góp ý cho **deck mới**.
+3. **Góp ý L1 của bạn sai số dòng.** `searchQuery = req.query.search` nằm ở **dòng 142**, không phải 141. Mình đã kiểm lại `eshop-sut/backend/server.js`, Hương nói đúng.
+
+## Việc cần làm (theo thứ tự)
+
+**A. Sửa PR #24 theo góp ý của Hương** (sửa file rồi commit thêm vào `an/w08`):
+- [23120017.md](admin/weekly/W08/23120017.md):
+  - Đổi `demo/Video_Script.md` thành `demo/video-script.md` ở 3 mục "AI usage", "Duyệt lời đọc" và "Chưa xong".
+  - Sửa mục "Chưa xong": bỏ "Chưa quay", dùng câu Hương đề xuất. Vì bạn đã quay bản mới, ghi đúng thực tế: "Đã quay lại 14 cảnh theo kịch bản, chậm hơn; gửi Hương [ngày]".
+  - Mục góp ý slide đang nói về chương cũ. Nên ghi rõ: góp ý cho bản 12/11, và deck đã được thay ngày 13/11.
+- [gop_y_slide.md](admin/weekly/W08/23120017/gop_y_slide.md) dòng 36: sửa 141 thành **142**. Tên file video-script trong file này cũng cần sửa.
+- Commit bằng tài khoản của bạn, không có trailer Claude, rồi trả lời comment của Hương trên PR.
+
+**B. Gửi clip cho Hương (đang chặn việc dựng video, nên ưu tiên):**
+- Clip bạn đã quay theo kịch bản cũ **vẫn dùng được**. Đánh số cảnh trong kịch bản mới không đổi, và đã bao gồm các cảnh cần quay bổ sung (02 s3, 04 s1–s3, 06 s3).
+- Gửi kèm bảng mục 7, đã điền dòng `04_s6` như lần trước. Ghi chú để Hương làm mờ dòng `Author: ... (23120017)` và token ở ca XSS-1.
+- Nếu clip bị mờ thì sửa OBS theo hướng dẫn lần trước rồi quay lại những cảnh đó trước khi gửi.
+
+**C. Góp ý deck mới của Ngọc (hạn T7 14/11):**
+- Các slide Semgrep ở `content.js` dòng 129–217: là gì, làm thử, kết quả thật, custom rule, failure modes; thêm các slide lỗ hổng A05, A10.
+- Phần lớn góp ý cũ không còn áp dụng: deck mới không có lệnh `semgrep --test` bản pip, và đã ghi "mỗi lệnh chạy một file".
+- Cần rà lại từ đầu: số liệu trên slide, slide PoC A05 (`5/5`, có ca SQLi-0 không), và slide A10 so với kết luận về paper. Đọc xong thì comment trong PR của Ngọc.
+
+**D. Duyệt nội dung mới trong `demo/video-script.md`:**
+- Lời đọc `semgrep_00_why` (mục 2.0).
+- Ô "Live demo trên lớp" của bạn: Hương nhờ kiểm trước **T7 14/11**.
+
+**E. Mốc tiếp theo:** tập dượt **CN 15/11**. Bạn chạy live `semgrep_03` s1–s2 và `semgrep_04` s1, s4.
+
+Bạn muốn mình làm việc A (sửa 2 file trên `an/w08` rồi commit) hay việc C (rà deck mới và soạn góp ý vào draft) trước?
+
+## Prompt 15 — 20:00 13/11/2026 (kèm ảnh)
+
+```text
+vậy là có cần quay thêm video mới hay điều chỉnh video không
+```
+
+**Claude:**
+
+**Không cần quay thêm video mới.** Thư mục Drive đã có đủ 14 clip, đúng tên theo quy tắc, và khớp toàn bộ cảnh `[REC]` của Semgrep trong kịch bản mới của Hương (`demo/video-script.md`):
+
+| Video | Cảnh `[REC]` theo kịch bản mới | Clip trong Drive |
+| --- | --- | --- |
+| `semgrep_00_why`, `semgrep_01` | Không có (toàn animation) | Không cần |
+| `semgrep_02` | s2, s3 | ✓ s2, s3 |
+| `semgrep_03` | s1–s3 | ✓ s1, s2, s3 |
+| `semgrep_04` | s1–s4, s6 | ✓ s1, s2, s3, s4, s6 |
+| `semgrep_05` | s2–s4 | ✓ s2, s3, s4 |
+| `semgrep_06` | s3 | ✓ s3 |
+
+Kịch bản mới chỉ thêm video `00_why` (animation) và đổi chữ trong lời đọc, nên không có cảnh quay nào mới. Riêng `04_s1`, lời đọc mới ghi `req.query.search` ở **dòng 142**. Nếu trong clip bạn cuộn lên thấy được dòng 142 thì đã khớp.
+
+**Chỉ cần điều chỉnh nếu gặp 3 trường hợp sau.** Mình không xem được nội dung clip, nên bạn tự mở ra kiểm:
+1. **`04_s6`**: ảnh bạn gửi trước đó có dòng `Author: Tran Thanh An (23120017)` và token JWT ở ca XSS-1. Nếu clip có hai dòng này thì chọn một trong hai cách:
+   - Ghi chú trong bảng mục 7 để Hương làm mờ, kèm thời điểm (giây thứ mấy) xuất hiện. Cách này nhanh hơn.
+   - Hoặc quay lại cảnh đó: bắt đầu quay sau khi dòng Author đã cuộn khỏi màn hình, và cuộn nhanh qua đoạn XSS-1.
+2. **Clip bị mờ:** mở từng clip ở chế độ toàn màn hình. Clip nào không đọc rõ chữ thì quay lại riêng cảnh đó, sau khi đã sửa cài đặt OBS và tăng cỡ chữ.
+3. **Thông tin cá nhân khác:** lọt thông báo, tên user trên prompt Git Bash, hoặc khung chat Claude.
+
+**Ba lưu ý về thư mục Drive:**
+- Ba clip dài (`03_s1` 143 MB, `04_s4` 146 MB, `05_s4` 137 MB) có đoạn chờ quét. Kịch bản cho phép để vậy, Hương sẽ cắt; nếu muốn bạn có thể ghi chú thêm.
+- Thư mục đang chia sẻ (biểu tượng người). Kiểm lại xem chỉ chia sẻ cho Hương và nhóm, không để "Bất kỳ ai có đường liên kết".
+- File `Kich_ban_quay_Semgrep_An.md` trên Drive là bản lúc 17:24. Trước khi gửi Hương, cập nhật mục 7 cho đủ: dòng `04_s6` và các ô còn trống (`02_s2`: `1.180.0`, `05_s3`: `2/2, 1/1`).
+
+Kiểm xong 3 điểm trên thì gửi link thư mục cho Hương. Sau đó cập nhật mục "Chưa xong" trong ghi chú W08 (việc A ở câu trả lời trước).
+
+## Prompt 16 — 20:04 13/11/2026
+
+```text
+Giờ làm hoàn thành các việc cần làm. Sau đó thông báo checklist cho tôi và việc tôi cần tự làm
+```
+
+**Claude:**
+
+Mình bắt đầu bằng việc đọc phần Semgrep và A05/A10 trong deck mới của Ngọc, sau đó sửa các file.
+
+Giờ mình cập nhật bảng mục 7 của kịch bản quay và tin nhắn nhóm (file nháp).
+
+Bảng mục 7 bạn đã tự điền gần đủ. Mình chỉ thêm ghi chú làm mờ dòng Author vào ô của `04_s6`.
+
+Mình đã làm xong phần việc trên repo, commit và push 3 commit lên `an/w08`. PR #24 tự cập nhật theo; các commit đứng tên Tran Thanh An, không có dòng Claude.
+
+## Đã làm
+
+**1. Sửa PR #24 theo góp ý của Hương** ([23120017.md](admin/weekly/W08/23120017.md), [gop_y_slide.md](admin/weekly/W08/23120017/gop_y_slide.md))
+- [x] Đổi đường dẫn `Video_Script.md` thành `video-script.md`.
+- [x] Sửa góp ý L1: dòng 141 thành **142**, có ghi Hương là người phát hiện.
+- [x] Viết lại mục "Chưa xong": bỏ "Chưa quay". Thêm mục "Quay 14 clip" vào "Công việc đã làm", ghi rõ đã có đủ các cảnh quay bổ sung.
+- [x] Phần AI usage có thêm việc rà deck mới và số liệu PoC từ lần bạn quay (2 dòng credential, 5/5).
+
+**2. Rà deck mới 46 slide của Ngọc** (phần 1 trong `gop_y_slide.md`)
+- [x] Chạy lại mọi lệnh trên slide A05 và A10. Tất cả khớp: grep SQL ra `:144`, grep XSS ra 4 dòng, đếm `err` ra `14`, grep `BEGIN` không in ra gì, `server.js:149` đúng.
+- [x] Soạn 8 ý góp ý, trong đó có 1 ý nên sửa (**D1**): notes bản tiếng Việt của slide A05 PoC còn sót một câu tiếng Anh. Các ý khác:
+  - D2: slide ghi 6 dòng credential, nhưng DB vừa reseed chỉ ra 2.
+  - D3: ghi rõ đây là self-XSS.
+  - D4: thêm CWE-460.
+  - D5: thêm lệnh cho khối 1 của slide A10.
+  - D6: thêm `--error` vào slide tự động hóa.
+  - D7: chữ "in seconds" không đúng khi chạy qua Docker.
+  - D8: số dòng 799/801.
+- [x] Phần góp ý cho deck cũ ngày 12/11 được giữ làm lịch sử, có ghi chú là deck đã được thay.
+
+**3. Rà kịch bản video mới của Hương** (phần 2)
+- [x] **Phát hiện quan trọng:** mình đo trên máy bạn, lệnh quét bằng ruleset OWASP mất **2 phút 28 giây**, lệnh custom rule mất **3 phút 12 giây**. Khung live demo 2,5 phút không đủ. Mình đã đề xuất cách chạy, và lưu kết quả đo vào `semgrep_rerun_13-11.txt`.
+- [x] Lời đọc `semgrep_00_why` khớp với đề xuất chọn tool. Câu "trong vài giây" cần sửa.
+
+**4. Prompt log:** đã cập nhật lên 16 prompt. Phần trả lời của lượt này chưa có trong log vì log được trích trong lúc mình đang trả lời.
+
+**5. Hai file nháp** (không commit):
+- `draft/Kich_ban_quay_Semgrep_An.md`: thêm ghi chú làm mờ dòng Author vào ô `04_s6`.
+- `draft/Tin_nhan_nhom_W08.md`: viết lại tin nhắn nhóm theo tình hình mới.
+
+## Việc bạn cần tự làm
+
+1. **Kiểm 14 clip rồi gửi Hương (làm ngay):**
+   - Mở từng clip, kiểm chữ có rõ không, có lộ thông tin cá nhân không.
+   - Cập nhật file `Kich_ban_quay_Semgrep_An.md` trên Drive bằng bản local mới, và điền giây xuất hiện dòng Author và token trong clip `04_s6`.
+   - Kiểm quyền chia sẻ thư mục Drive (chỉ nhóm được xem).
+2. **Gửi tin nhắn nhóm:** chép từ `draft/Tin_nhan_nhom_W08.md` và dán link Drive vào mục 1.
+3. **Trả lời comment của Hương trên PR #24.** Gợi ý:
+   > Cảm ơn Hương. An đã sửa: Đường dẫn `video-script.md`, mục "Chưa xong" (14 clip đã quay, gồm cả các cảnh bổ sung), và L1 thành dòng 142 (commit `52f181b`, `1cddda5`). Góp ý cho bản mới của `video-script.md` ở `gop_y_slide.md` phần 2 (V1: Khung live demo không đủ thời gian quét).
+4. **Comment góp ý vào PR #26 của Hương** (phần 2) và **PR của Ngọc** khi Ngọc mở (phần 1). Hạn T7 14/11.
+5. **Nhờ một bạn duyệt PR #24.** PR cần ít nhất 1 approve mới merge được.
+6. **CN 15/11, tập dượt:** thử chạy live theo cách đã đề xuất: Enter lệnh custom rule ngay đầu phần, nói phần mở đầu trong lúc chờ kết quả.
+7. *(Tùy chọn)* Sau phiên này, chạy lại script trích log rồi commit để prompt log có đủ phần trả lời của lượt này.
+
+## Prompt 17 — 20:19 13/11/2026
+
+```text
+bỏ phần chưa xong trong 23120017.md. Cập nhật prompt log. Commit và push
+```
+
+**Claude:**
+
 
