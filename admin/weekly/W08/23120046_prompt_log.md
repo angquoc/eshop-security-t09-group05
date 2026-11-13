@@ -1094,7 +1094,7 @@ Bạn muốn mình lưu bảng này thành `admin/weekly/W08/23120046/slide-revi
 ## Prompt018 – Claude Code (claude-opus-5-5)
 
 - **Prompt sent:** 19:21 13/11/2026
-- **Output received:** 19:22 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Output received:** 19:23 13/11/2026
 - **Feature / step:** W08 – slide review + weekly log
 - **Purpose:** Save the agreed slide review and update the prompt log
 - **Prompt (verbatim):**
@@ -1112,8 +1112,238 @@ Bash Fix table pipe, commit and push the slide review
 Bash Update weekly note with the slide review, commit and push
 Giờ mình cập nhật prompt log.
 Bash Update the week-8 prompt log
+Bash Show the first prompt lines of the new entries
+Bash Show first prompt line of each new entry
+Bash Fill log fields, commit and push
+Mình đã lưu bản góp ý slide và cập nhật prompt log. Cả hai đã push lên nhánh `huong/w08`, nên tự vào PR #25.
+
+**Góp ý slide:** [admin/weekly/W08/23120046/slide-review.md](admin/weekly/W08/23120046/slide-review.md) (commit `a80c6c7`).
+- File có 8 ý theo bảng mình đã gửi, trong đó 3 ý nên sửa là Z1, Z2 và A1. Cuối file có thêm phần "Đã kiểm, đúng".
+- Cấu trúc file giống file góp ý của An, để Ngọc đọc quen.
+- Sau khi commit, file trên ổ đĩa có thay đổi. Nếu bạn vừa sửa file, thay đổi đó **chưa nằm trong commit**: bạn nhắn mình để commit riêng.
+
+**Ghi chú tuần** (`405b77b`):
+- Thêm mục "Góp ý chương slide của mảng mình", tóm tắt 3 ý nên sửa.
+- Mục "Chưa xong" giờ chỉ còn việc dán góp ý vào PR `ngoc/chapter-tools`, đang chờ Ngọc mở PR.
+
+**Prompt log** (`1606516`):
+- Thêm Prompt014–018, các trường đã điền đủ.
+- Prompt013 đã có câu trả lời đầy đủ.
+- Prompt018 là lượt này nên đang ghi `UNFINISHED`.
+
+Khi Ngọc mở PR cho `ngoc/chapter-tools`, bạn dán các ý trong `slide-review.md` thành comment (hạn T7 14/11).
 ```
 
 - **Used in:** `admin/weekly/W08/23120046/slide-review.md` (a80c6c7), `admin/weekly/W08/23120046.md` (405b77b), this log
+
+---
+
+## Prompt019 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:34 13/11/2026
+- **Output received:** 19:34 13/11/2026
+- **Feature / step:** W08 – PR review
+- **Purpose:** Check An's week-8 PR #24
+- **Prompt (verbatim):**
+
+```text
+check pr của an
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Show An's PR status, commits and body
+Bash Read An's week-8 note and check the missing W07 files
+Bash Check An's prompt log and paper notes
+Bash Verify An's CWE claim and PR file list
+PR #24 của An **merge được ngay, không đụng file nào của bạn**: PR chỉ thêm file vào `admin/weekly/W08/23120017*`. Nhưng PR **đang bị chặn vì cần một người review**. Nhánh `main` bắt buộc có approve, và PR #25, #26 của bạn cũng vậy. Hiện PR chưa có comment hay review nào.
+
+**PR gồm gì** (1 commit `929a484`, push lúc 17:27 13/11, trước hạn 18h):
+- Ghi chú tuần, đúng mẫu ba mục AI usage / Công việc / Minh chứng.
+- Prompt log 12 lượt, trích từ transcript bằng script.
+- `paper_notes.md`: Graph.js cho A05, ESSS cho A10.
+- `gop_y_slide.md`: góp ý chương Semgrep và A05/A10, kèm phần duyệt lời đọc Semgrep trong kịch bản.
+- Output chạy lại Semgrep ngày 13/11.
+
+Mình kiểm thử vài ý trong góp ý slide của An và thấy đúng:
+- Slide `--test` gọi bản pip.
+- Bảng PoC thiếu ca SQLi-0.
+- User_Guide §4.5.3 có ghi CWE-460.
+- Kịch bản có đủ 14 cảnh quay màn hình cho Semgrep.
+
+**Chỗ cần An sửa:**
+
+| # | Vấn đề | Mức |
+|---|---|---|
+| 1 | **Chưa bổ sung ghi chú W07.** README W08 yêu cầu An thêm `admin/weekly/W07/23120017.md` và `23120017_prompt_log.md` (ghi "không dùng AI"). Prompt đầu tiên của An có nói sẽ bù W07, nhưng PR không có hai file này. | Nên sửa |
+| 2 | **Ghi chú tuần đã cũ so với kịch bản hiện tại.** Mục "Chưa xong" vẫn ghi clip Semgrep "Chưa quay" và trỏ tới đề xuất dời hạn ở `demo/Video_Script.md` mục 5.1. Từ khi An viết, nhóm đã tính clip Lần 2 (`an_a01`–`an_a08`) là đã quay, các cảnh mới và bản quay lại chậm hơn bổ sung sau. File cũng đã đổi tên thành `demo/video-script.md`. | Nên sửa, để khớp với ghi chú của bạn |
+| 3 | Góp ý L1 ghi biến `searchQuery` ở dòng 141, nhưng trong EShop (commit `85af3ba`) là **dòng 142**. Kịch bản đã sửa đúng 142. | Nhỏ |
+| 4 | Phần mô tả PR để trống. Các PR tuần trước có mục "What" và "For Ngọc". | Nhỏ |
+| 5 | Một commit gồm 6 file khác mục đích (ghi chú, log, paper, góp ý, output). Nhóm không bắt buộc, nhưng khác cách bạn và Ngọc chia commit. | Nhỏ, tùy nhóm |
+
+Bạn muốn xử lý thế nào:
+- **Comment lên PR #24** các ý 1–3 (gửi từ tài khoản `thhuon` của bạn). Mình soạn nội dung cho bạn xem trước rồi mới gửi.
+- **Approve PR #24** nếu bạn thấy 3 ý trên không cần chặn merge.
+- **Chỉ nhắn An** qua kênh nhóm, mình soạn sẵn tin nhắn.
+```
+
+- **Used in:** not used (findings reported; two of them commented in the next prompt)
+
+---
+
+## Prompt020 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:41 13/11/2026
+- **Output received:** 19:42 13/11/2026
+- **Feature / step:** W08 – PR review
+- **Purpose:** Comment two findings on An's PR #24
+- **Prompt (verbatim):**
+
+```text
+comment mục số 2 và 3 vào pr của an
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Post the two review points as a comment on An's PR
+Mình đã comment 2 ý vào PR #24 của An bằng tài khoản `thhuon`: https://github.com/angquoc/eshop-security-t09-group05/pull/24#issuecomment-6853239502
+
+1. **Ghi chú tuần của An đã cũ so với kịch bản hiện tại.**
+   - Clip Lần 2 (`an_a01`–`an_a08`) đã được tính là đã quay.
+   - Đường dẫn kịch bản giờ là `demo/video-script.md`.
+   - Comment có kèm câu đề xuất để An thay vào mục "Chưa xong". Câu đó nêu rõ các cảnh mới An cần quay bổ sung sau: `semgrep_02` s3, `semgrep_04` s1–s3, `semgrep_06` s3. Danh sách này khớp với cột "Quay bổ sung" ở mục 4 của kịch bản.
+2. **Số dòng của biến `searchQuery` là 142, không phải 141.** Comment chỉ thêm commit `fa6bb9d` trong PR #26, nơi kịch bản đã sửa theo góp ý của An.
+
+Comment chỉ là góp ý, mình không chọn "Request changes" hay "Approve". Vì vậy PR #24 vẫn cần một người approve mới merge được.
+```
+
+- **Used in:** Comment on PR #24 (weekly note out of date, `searchQuery` on line 142)
+
+---
+
+## Prompt021 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:43 13/11/2026
+- **Output received:** 19:45 13/11/2026
+- **Feature / step:** W08 – deck check
+- **Purpose:** Compare Ngọc's new 46-slide deck with the old chapters and with the video script
+- **Prompt (verbatim):**
+
+```text
+ngọc đã commit slide mới, hãy check lại nếu có sự thay đổi gì so với slide cũ và ko đồng nhất với kịch bản\
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Fetch and list Ngọc's new slide commits
+Bash Show new slide commits and the 13/11 decision commit
+Bash Read the new deck README and content.js structure
+Bash Export the new EN deck and list slide titles
+Bash Read the background slides of the new deck
+Bash Read the ZAP chapter of the new deck
+Bash Read the Semgrep chapter of the new deck
+Bash Read the AI chapter of the new deck
+Bash Read the vulnerabilities and wrap-up slides
+Bash Read the wrap-up slides including the video and R&P slides
+Bash Check principles slide, Semgrep checkpoint definition, presentation script changes
+Bash Read Khung_deck update and Semgrep checkpoint in User_Guide
+Mình đã đọc hết deck mới. Tóm tắt: Ngọc làm lại deck theo một thiết kế khác hẳn, và có vài chỗ kịch bản giờ không còn khớp.
+
+## Slide thay đổi gì so với bản 12/11
+- **Bỏ hẳn `slides/chapters/`.** Deck 69 slide được thay bằng deck **46 slide**, sinh từ một nguồn duy nhất `slides/deck/content.js`, cả bản EN lẫn VI. Ngọc ghi lại các quyết định này trong `admin/Yeu_cau_mon_hoc.md` trên `main` (commit `b7d0b27`).
+- **Slide để trình chiếu:** Ít chữ, tiêu đề là câu kết luận, kết quả dùng ảnh thật. Lệnh đầy đủ và nguồn chuyển xuống speaker notes. Slide khái niệm không nhảy sang ví dụ EShop.
+- **Một slide video chung ở cuối deck.** Slide này liệt kê **4 video**: "Install Semgrep and OWASP ZAP", "Semgrep on EShop", "OWASP ZAP on EShop", "AI on EShop".
+- **Một slide chung cho Record & Playback / Data-driven / Checkpoints** của cả 3 tool. Đây là bản thử, Ngọc sẽ chốt sau.
+- **Failure modes: ít nhất 3 trường hợp cho mỗi tool.**
+- **Phần lỗ hổng** đổi tên thành "Vulnerabilities on EShop". Mỗi lỗ hổng đi theo thứ tự: dấu hiệu → lệnh tìm, có output thật → PoC → cách sửa.
+- **Bỏ** slide "Tester, developer, SOC" và slide mở đầu "đơn hàng giá 1 đồng". Ví dụ đơn hàng 1 đồng chuyển xuống làm PoC của A06.
+- **Thêm** slide "Three labels for every tool result" (REAL / FALSE POSITIVE / NEED MORE INFO).
+
+**Về góp ý slide của bạn:** Phần lớn 8 ý đã tự hết hiệu lực, vì `zap.md` và `audit_a01.md` không còn nữa. Ngọc cũng đã sửa vài chỗ: lệnh Docker và Windows giờ nằm trong notes, slide video riêng của mỗi chương đã bỏ. File `slide-review.md` cần soạn lại theo deck mới.
+
+## Chỗ kịch bản không còn khớp
+
+| # | Chỗ trong kịch bản | Vấn đề | Đề xuất |
+|---|---|---|---|
+| K1 | Đầu file, cột "Bám slide" ở mục 0.3, và nhiều dòng "Hình" (ví dụ "slide 'ZAP, step 2'", "slide 'Six security principles'") | Đang trỏ tới `slides/chapters/*.md` và tên slide cũ, giờ đã bị xóa | Trỏ sang `slides/deck/content.js` và tên slide mới |
+| K2 | Mục 5.2 và dòng "Tóm tắt cho slide" của mỗi video | Ngọc đã chốt chỉ một slide video chung, không còn slide video trong từng chương | Bỏ mục 5.2. Đổi "Tóm tắt cho slide" thành "Tóm tắt (mô tả YouTube)" |
+| K3 | **`zap_06`** | Mới có 2 failure mode, deck yêu cầu 3. Còn thiếu "baseline không bao giờ tới được luồng nghiệp vụ": chỉ gửi GET, không đăng nhập, chưa từng thử checkout hay coupon | Thêm 1 cảnh hình động |
+| K4 | `semgrep_06`, `ai_06` | Nội dung đã đủ 3 trường hợp giống deck, nhưng mục tiêu và tóm tắt vẫn ghi "2 kiểu". `ai_06` đang gộp "chắc chắn quá mức" với "mã OWASP/CWE sai" vào một cảnh | Đổi thành 3 kiểu, tách cảnh của `ai_06` cho khớp deck |
+| K5 | Video `05_data_driven` của 3 tool | Đang trỏ tới slide R&P riêng của từng chương, giờ là một slide chung | Trỏ sang slide chung "Record & Playback, Data-driven, Checkpoints" |
+| K6 | **Checkpoint của Semgrep: 3 nguồn ghi 3 kiểu** | Kịch bản (`semgrep_05`) ghi checkpoint là mã thoát `--error`. Deck mới ghi `semgrep --test` (2/2, 1/1). User_Guide §4.1 lại ghi bước `check` PASS/FAIL của script PoC | **An và Ngọc cần chốt một cách.** Kịch bản sẽ sửa theo |
+| K7 | **Video `theory_01` và số lượng video** | Slide video chung chỉ có 4 video. Kịch bản có 22 video riêng, bám quyết định họp 3/11 là "mỗi demo một video riêng" | **Cần nhóm chốt.** Đề xuất: slide giữ 4 nhóm nhưng mỗi nhóm trỏ tới các video trong playlist, kèm QR của playlist |
+| K8 | `theory_01` cảnh 5 | Chưa nói điểm mù của IAST (deck: "code không chạy tới") | Thêm nửa câu |
+| K9 | Các video `01_concepts` (cảnh lỗ hổng) | Deck dạy "dấu hiệu → cách tìm" cho từng lỗ hổng, kịch bản mới nói lỗ hổng là gì | Thêm "dấu hiệu" của từng lỗ hổng vào lời đọc, khớp bảng "What to look for" của deck. Không cần quay thêm |
+
+**Hai chỗ kịch bản khác deck nhưng nên giữ:**
+- Cảnh "Tester, developer, SOC" và ví dụ đơn hàng 1 đồng ở `theory_01`: Video lý thuyết là bản dự phòng cho phần lý thuyết chung, nên giữ lại cũng có ích.
+- Các video khái niệm có nhắc kết quả trên EShop: Quy tắc "không nhảy sang EShop" là quy tắc cho slide trình chiếu, video không bắt buộc theo.
+
+**Đã khớp với deck:**
+- Các con số: Prompt A 11/11 trong 52 s, Prompt D 4 lỗi trong khoảng 40 s, 6 lần chạy với Claude 11/11 và các cách còn lại 10/11, custom rule 20 finding, checkpoint ZAP 6 chỗ lệch + `10 rows, 4 checkpoint mismatches` rồi sau khi sửa còn `0`, A09 có 10 sự kiện không được ghi log.
+- Lệnh `run_a01.sh`.
+- Các CVE.
+- Định nghĩa BFLA, BOLA, BOPLA.
+
+Bạn muốn mình làm gì tiếp:
+- **Sửa kịch bản ngay** cho K1–K5, K8, K9 (commit mới sẽ tự vào PR #26). K6 và K7 cần nhóm chốt, nên mình chỉ ghi vào mục 5 "Còn mở".
+- **Soạn lại `slide-review.md`** theo deck mới, gồm cả K6 và K7.
+- **Lấy lại bản deck mới** về `draft/`, vì bản đang có ở đó là bản 12/11 đã cũ.
+```
+
+- **Used in:** not used (list K1–K9 agreed in the next prompt)
+
+---
+
+## Prompt022 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:47 13/11/2026
+- **Output received:** 19:54 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** W08 – M4 clip script + slide review
+- **Purpose:** Remind Ngọc of the renamed demo files, align the script with the new deck, rewrite the slide review, refresh the local deck copy
+- **Prompt (verbatim):**
+
+```text
+- comment nhắc ngọc là đã đổi tên
+- còn lại tôi đồng ý với các đề xuất của bạn
+```
+
+- **AI output (verbatim):**
+
+```text
+Mình làm theo thứ tự: tìm các chỗ Ngọc còn dùng tên file cũ để comment nhắc, sửa kịch bản, soạn lại góp ý slide, lấy lại deck mới về `draft/`.
+Bash Find old demo file names in Ngọc's branch and main
+Bash Post a rename reminder as a comment on Ngọc's deck commit
+Bash Post the rename reminder on Ngọc's commit
+Comment đã gửi. Giờ mình sửa kịch bản, trước hết tìm mọi chỗ còn trỏ tới slide cũ.
+Bash List script lines that reference old slides
+Bash Read the three failure-mode videos
+Mình đã đọc xong 3 video failure mode. Giờ sửa kịch bản một lượt cho K1–K5, K8, K9, còn K6 và K7 ghi vào mục "Còn mở".
+Bash Apply K1, K2, K8 edits and check for leftover old slide names
+Bash Show the vulnerability scenes to extend
+Bash Apply K3, K4, K9 edits, tracking updates and open items
+Bash Check the updated video table and leftovers
+Bash Commit and push the script alignment
+Giờ lấy deck mới về `draft/`. Bản 12/11 mình đổi tên thư mục để giữ lại, không xóa.
+Bash Archive old snapshot and export the new deck into draft
+Bash Check command spacing in the deck source, YAML header format and patch excerpt
+Bash Find where the spaces inside commands come from
+Bash Read the ZAP steps entry in the deck source
+Bash Read the speaker notes of the A01 slides
+Bash Check whether the committed slide review differs from my version
+Bash Switch to the weekly branch
+Read /home/hg/source/software-testing/seminar/eshop-security-t09-group05/admin/weekly/W08/23120046/slide-review.md
+Mình đang viết lại file góp ý slide theo deck mới 46 slide. Ý nào đã hết hiệu lực được ghi rõ trong file, các ý còn lại được kiểm lại với deck mới.
+Write /home/hg/source/software-testing/seminar/eshop-security-t09-group05/admin/weekly/W08/23120046/slide-review.md
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/admin/weekly/W08/23120046/slide-review.md
+Bash Commit the rewritten review and the weekly note update
+Cuối cùng là cập nhật prompt log.
+Bash Update the prompt log and list the new entries
+```
+
+- **Used in:** Commit comment on `577e38f`; `demo/video-script.md` (6352490); `admin/weekly/W08/23120046/slide-review.md` (08b083e); `admin/weekly/W08/23120046.md` (30a8bd7); `draft/ngoc-chapter-tools/` (local)
 
 ---
