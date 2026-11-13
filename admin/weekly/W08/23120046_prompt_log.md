@@ -297,7 +297,7 @@ Gate: passed. Mục 3 chỉ còn chờ bạn chọn kiểu message.
 ## Prompt006 – Claude Code (claude-opus-5-5)
 
 - **Prompt sent:** 07:13 13/11/2026
-- **Output received:** 07:20 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Output received:** 07:22 13/11/2026
 - **Feature / step:** W08 – M4 clip script + weekly note
 - **Purpose:** Translate the member parts of the script to Vietnamese, commit, log this week's prompts and write the week note
 - **Prompt (verbatim):**
@@ -333,8 +333,290 @@ Bash Read W07 prompt log format and list recent session transcripts
 Bash Preview prompts in this week's other sessions
 Bash List this week's prompts in the other sessions
 Bash Show raw list output for each session this week
+Bash Create W08 branch and write this session's prompts to the log
+Bash Fill log fields, commit and push the week-8 prompt log
+Write /home/hg/source/software-testing/seminar/eshop-security-t09-group05/admin/weekly/W08/23120046.md
+Bash Commit and push the week-8 note
+Mình đã làm xong cả 3 việc, mỗi thay đổi đều commit và push ngay sau khi xong.
+
+**Commit:**
+
+| Nhánh | Commit |
+|---|---|
+| `huong/video-script` | `86851f3 [demo] reword the video script conventions and the review note` (phần bạn tự sửa, commit riêng) |
+| `huong/video-script` | `de1752d [demo] translate the member sections of the video script to Vietnamese` |
+| `huong/w08` (nhánh mới) | `411d14b [admin] add Huong week-8 prompt log` |
+| `huong/w08` | `3b4d7dc [admin] add Huong week-8 note` |
+
+Cả hai nhánh đã khớp với remote, không còn thay đổi nào chưa commit.
+
+**1. Bản tiếng Việt của kịch bản**
+- Toàn bộ mục 1–3 đã sang tiếng Việt: lời đọc, dòng "Why", mục tiêu, tóm tắt cho slide và nhãn trong diagram. Thuật ngữ của tool (spider, checkpoint, ruleset...) giữ tiếng Anh, vì người xem sẽ gặp đúng các chữ đó trên màn hình tool.
+- Phần đầu file và mục 0 bạn sửa vẫn giữ nguyên. Mình chỉ thêm một ghi chú ngôn ngữ ở đầu file và sửa 2 dòng trong bảng 0.2 cho khớp.
+- Bản tiếng Anh vẫn còn trong commit `8f4dbb5`. Mục 5.6 ghi việc dịch lại sang tiếng Anh sau khi nhóm duyệt, vì video bắt buộc thuyết minh tiếng Anh.
+
+**2. Prompt log** ([23120046_prompt_log.md](seminar/eshop-security-t09-group05/admin/weekly/W08/23120046_prompt_log.md))
+- Có Prompt001–006, đều của phiên hôm nay. Các phiên AI khác trong tuần (8–11/11) là HW03, không thuộc seminar nên không ghi.
+- Prompt006 là lượt hiện tại nên đang ghi `UNFINISHED`. Muốn có câu trả lời đầy đủ thì sau lượt này bạn nhắn mình chạy lại log; entry sẽ được thay đúng chỗ, giữ nguyên số.
+
+**3. Ghi chú tuần** ([23120046.md](seminar/eshop-security-t09-group05/admin/weekly/W08/23120046.md))
+Ghi chú theo mẫu W07, gồm 3 mục: AI usage, Công việc đã làm, Minh chứng.
+
+**Bạn cần kiểm trước 18h:**
+- Mục **"Chưa xong trong tuần"** mình ghi theo những gì thấy trên repo: clip ZAP theo kịch bản mới chưa quay, góp ý slide đang chờ Ngọc mở PR. Nếu bạn đã quay clip ngoài repo thì báo mình để sửa.
+- **Ngọc cần merge `huong/w08` để gộp weekly.** Tuần W07 nhóm làm bằng PR. Bạn muốn mình mở PR cho `huong/w08` (và PR cho `huong/video-script` sau khi review xong) không?
+
+Ghi chú nhỏ: Dòng bạn sửa ở mục 0.4 có lỗi chính tả "bên dứoi". Mình không sửa vì đó là phần của bạn.
+
+**Tự rà theo rubric của skill git-commit-conventions:**
+
+| # | Điểm | Bằng chứng | Việc cần làm |
+|---|---|---|---|
+| 1 | 2 | Mỗi commit một mục đích: phần bạn sửa, bản dịch, log, ghi chú | |
+| 2 | 2 | Phần bạn sửa nằm trong commit riêng `86851f3` | |
+| 3 | 1 | Message theo kiểu `[area]` của repo nhóm | Vẫn chờ bạn chọn kiểu message |
+| 4 | 2 | Không ghi người làm, không có `Co-Authored-By` | |
+| 5 | 2 | Mỗi lần chỉ stage file cụ thể | |
+| 6 | 2 | Không có link nào bị gãy | |
+| 7 | 2 | Push sau từng commit; cả 2 nhánh khớp remote | |
+| 8 | 2 | Không force push hay amend | |
+| 9 | 2 | Đã liệt kê ở trên | |
+
+Gate: passed. Mục 3 chỉ còn chờ bạn chọn kiểu message.
 ```
 
 - **Used in:** demo/Video_Script.md (commits 86851f3, de1752d); this log; admin/weekly/W08/23120046.md
+
+---
+
+## Prompt007 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 16:39 13/11/2026
+- **Output received:** 16:40 13/11/2026
+- **Feature / step:** W08 – slide review status
+- **Purpose:** Check new commits and whether Ngọc opened a PR for the new slide chapters
+- **Prompt (verbatim):**
+
+```text
+check lại git commit và pr nếu angquoc đã mở pr cho phần slide mới cho lý thuyết
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Fetch remote, list recent commits and PRs
+Bash Show latest commit per Ngọc branch and what chapter-tools adds
+Bash Check theory chapter status on main
+Ngọc (angquoc) **chưa mở PR** cho phần slide mới. Repo hiện không có PR nào đang mở; PR gần nhất là #23, đã merge ngày 6/11.
+
+**Tình trạng slide:**
+
+| Phần | Ở đâu | Lần đổi cuối | PR |
+|---|---|---|---|
+| Lý thuyết chung (`intro.md`, `intro_vi.md`) | Đã có trên `main` | 06/11 11:26 (`877a5fd`) | Đã merge trong #23 |
+| AI, A06/A09/SSRF (`ai*`, `audit_a06_a09_ssrf*`) | Đã có trên `main` | 06/11 | Đã merge trong #23 |
+| Semgrep, ZAP, A01, A05/A10, phần kết, deck cuối (PPTX và PDF) | Chỉ có trên nhánh `ngoc/chapter-tools`, gồm 7 commit chưa vào `main` | 12/11 21:53 (`7bc3af2`) | **Chưa có** |
+
+**Commit mới nhất:**
+- Từ 12/11 22:00 đến giờ, Ngọc không đẩy thêm commit nào. 4 commit cuối của Ngọc trên `main` (từ `3bd0c5f` đến `b5aa423`) chỉ là admin: tạo thư mục W08, phân công file, ghi quyết định ngày 12/11.
+- Sau đó chỉ có 5 commit của bạn, đều đã push:
+  - `8f4dbb5`, `86851f3`, `de1752d` trên `huong/video-script`
+  - `411d14b`, `3b4d7dc` trên `huong/w08`
+
+**Ảnh hưởng tới việc của bạn:**
+- Kịch bản video dựa trên `ngoc/chapter-tools` ở commit `7bc3af2`, và nhánh này chưa đổi gì sau đó, nên kịch bản vẫn khớp với slide hiện tại.
+- Ghi chú tuần đã viết "Chờ Ngọc mở PR cho nhánh `ngoc/chapter-tools` để comment (hạn T7 14/11)". Câu này vẫn đúng.
+- Nếu muốn góp ý chương `zap*` / `audit_a01*` trước hạn T7 14/11, bạn nhắn Ngọc mở PR. Hoặc bạn comment thẳng lên commit trên GitHub: chương ZAP là `92d21c0`, chương A01 là `a5e8360`.
+
+Bạn vẫn chưa mở PR cho `huong/w08` (ghi chú tuần, hạn 18h hôm nay). Bạn muốn mình mở luôn không?
+```
+
+- **Used in:** not used (status only; no PR open, noted in the reply)
+
+---
+
+## Prompt008 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 16:51 13/11/2026
+- **Output received:** 16:51 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** W08 – M4 clip script review
+- **Purpose:** Compare the script's theory with the members' slide chapters, ask whether the script serves the live demo, list the week's remaining tasks
+- **Prompt (verbatim):**
+
+```text
+check lại phần lý thuyết nền tảng được trình bày bởi các thành viên khác cho phần tương ứng cùa họ và so sánh với phần lý thuyết trong kịch bản hiện tại, nếu có dư/thiếu thì hãy list ra
+kịch bản này được dùng cho cả việc quay vĩdeo  và cả demo thuyết trình luôn đúng ko?
+và công việc tuần này của tôi ngoài việc viết kịch bản còn việc gì cần thực hiện nữa không?
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Show the video script outline
+Failed to authenticate. API Error: 403 Attention Required! | Cloudflare
+```
+
+- **Used in:** answered in Prompt009 (the turn was interrupted)
+
+---
+
+## Prompt009 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 16:59 13/11/2026
+- **Output received:** 17:01 13/11/2026
+- **Feature / step:** W08 – M4 clip script review
+- **Purpose:** Continue Prompt008: list missing/extra theory per video, the live-demo relation and the remaining W08 tasks
+- **Prompt (verbatim):**
+
+```text
+tiếp tục
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Print the theory parts of the video script
+Bash Read the intro chapter and the deck outline
+Bash Print the opening concept slides of the three tool chapters
+Bash Print the audit chapters
+Bash Search script for vulnerability theory keywords; read closing chapter
+Bash Read W08 tasks, roadmap lines and find the presentation script
+Bash Read W08-W09 roadmap rows and the presentation script outline
+Tóm tắt nhanh: Phần lý thuyết trong kịch bản đã có đủ ý chính của các chương slide, chỉ thiếu vài chi tiết. Điểm lệch lớn nhất là chỉ video ZAP có cảnh giải thích lỗ hổng. Kịch bản này chỉ dùng để quay video, không dùng cho buổi thuyết trình. Tuần này bạn còn 4 việc ngoài kịch bản.
+
+## 1. Lý thuyết trong kịch bản so với slide của từng người
+
+Mình so 4 video lý thuyết trong kịch bản với các chương slide trên `main` và nhánh `ngoc/chapter-tools`.
+
+| Video | So với slide | Thiếu | Dư |
+|---|---|---|---|
+| `theory_01` (Ngọc, `intro.md`) | Đủ 7 ý | Phần 6 nguyên lý chỉ đọc ví dụ EShop, không nói nguyên lý đó **nghĩa là gì** (slide có cột "Meaning"). Phần SAST/DAST/IAST/SCA không đọc **điểm mù** của từng cách (ví dụ: DAST baseline chỉ gửi GET, không đăng nhập). Không nêu tên 3 nguyên nhân gốc (khóa JWT viết cứng, mã reset yếu, 1 SQLi). Không giới thiệu ai phụ trách tool nào. | Cảnh 8 "Cách xem playlist". Cảnh này chỉ cần cho video, nên giữ. |
+| `ai_01` (Ngọc, `ai.md`) | Đủ phần "làm được / không làm được" và 4 khái niệm | Thiếu một ý "không làm được": **AI không thay được scanner**, vì nó đọc output của scanner. | Không |
+| `semgrep_01` (An, `semgrep.md`) | Đủ bảng "dùng được / không thấy" và 4 khái niệm | Thiếu ý "không thấy lỗi mà không rule nào mô tả". Ví dụ "code bị thiếu" chỉ nhắc kiểm role, chưa nhắc thiếu log. **Không nói 2 lỗi còn lại phải review code tay** (import CSV không có transaction, `err` bị bỏ qua). Đây là ý chính về giới hạn của SAST. | Không |
+| `zap_01` (bạn, `zap.md`) | Đủ 4 khái niệm | Chỉ nói ZAP "không thấy route nó không tới được" mà **không nói vì sao** (không đăng nhập, không có API spec). Đây chính là lý do baseline bỏ sót cả 5 lỗi A01. Còn thiếu: dùng ZAP cho regression test, và 4 mức rủi ro High/Medium/Low/Informational. | Cảnh 7 (A01) không có trong `zap.md`. Nó lấy từ `audit_a01.md`, nhưng thiếu so với slide audit: nguyên lý bị vi phạm (Authorization, Confidentiality, Integrity), CVE-2025-29927, và các tên BFLA/BOLA/BOPLA (chỉ có trên hình, lời đọc không nhắc). |
+
+**Lệch giữa các thành viên (quan trọng nhất):** Chỉ `zap_01` có cảnh giải thích lỗ hổng của người đó (A01). `semgrep_01` không giải thích SQLi, XSS, A10 là gì; `ai_01` cũng không giải thích A06, A09, SSRF. `theory_01` chỉ đọc tên các mục.
+- Roadmap phụ lục C không bắt video phải có phần lý thuyết lỗ hổng, nên đây là lựa chọn của nhóm.
+- Mình đề xuất thêm một cảnh khoảng 30 giây vào `semgrep_01` (A05, A10) và vào `ai_01` (A06, A09, SSRF), lấy ý từ slide audit. Như vậy 3 tool có cùng cấu trúc, và đúng hướng "người mới hiểu lý thuyết" bạn đặt ra. Cách khác là bỏ cảnh 7 khỏi `zap_01` và để phần lỗ hổng cho slide.
+
+**Thêm một chỗ chưa rõ:** Không video nào có bảng tổng kết "tool nào tìm ra lỗi nào" và "tool dẫn sai thế nào" (`closing.md`). Roadmap W09 có nhắc "video tổng quan", nhưng không rõ đó là `theory_01` hay một video tổng kết riêng. Nên hỏi Ngọc.
+
+Mình chưa sửa gì trong kịch bản. Bạn chọn cách nào thì mình sửa theo.
+
+## 2. Kịch bản này có dùng cho buổi thuyết trình không?
+
+**Không.** Có hai tài liệu riêng:
+
+| | Kịch bản video (`demo/Video_Script.md`) | Kịch bản thuyết trình (`slides/Kich_ban_thuyet_trinh.md`) |
+|---|---|---|
+| Ai phụ trách | Bạn | Ngọc ghép; An và bạn gửi lệnh + ý nói phần demo của mình |
+| Dùng để | Quay 19 video, đăng YouTube | Live demo 15 phút ngày 25/11 |
+| Phần ZAP | 6 video, khoảng 19 phút | 2,5 phút (3:00–5:30): chạy Automation Framework trước và sau khi sửa |
+| Hạn | Đã xong, đang chờ duyệt | Bản đủ T7 14/11 |
+
+Hai tài liệu liên quan ở một chỗ: Video `zap_04_complex_demo` là **video dự phòng** cho đoạn live demo của bạn. Kịch bản thuyết trình ghi rõ "live demo trên terminal thật, không phát video thay cho live". Phần bạn gửi Ngọc có thể rút từ các bước của `zap_04`, nhưng phải gọn lại còn 2,5 phút.
+
+## 3. Việc tuần này của bạn ngoài kịch bản
+
+Bảng W08 của Roadmap và README W08 ghi các việc sau:
+
+| Việc | Hạn | Tình trạng |
+|---|---|---|
+| Ghi chú tuần + prompt log | **18h hôm nay** | File đã xong trên nhánh `huong/w08`, nhưng **chưa có PR** nên Ngọc chưa gộp được. Prompt log cần chạy lại để thêm lượt này. |
+| Quay 6 clip ZAP | T6 13/11 (hôm nay) | Chưa quay. Kịch bản mục 5.1 đề xuất dời sang sáng T7 14/11; cần nhóm đồng ý. |
+| Nhận clip của An (Semgrep) và Ngọc (AI + lý thuyết chung) | T6 13/11 | Chưa thấy clip nào trên repo. Nên nhắc hai bạn, kèm link kịch bản. |
+| Góp ý chương `zap*` và `audit_a01*` bằng comment trong PR | T6 13/11 – T7 14/11 | Đang bị chặn vì Ngọc chưa mở PR cho `ngoc/chapter-tools`. Các điểm thiếu ở mục 1 cũng dùng được làm góp ý cho slide. |
+
+Việc sắp tới (W09):
+- T7 14/11: Gửi Ngọc lệnh + ý nói cho live demo ZAP.
+- T7 14/11 – CN 15/11: Dựng video, thuyết minh tiếng Anh, đăng YouTube, cắt `Demo_Screencast.mp4`.
+- CN 15/11: Hoàn thành `demo/Demo_Videos.md`.
+
+Bạn muốn mình làm việc nào trước:
+- Mở PR cho `huong/w08` (gấp nhất, hạn 18h).
+- Sửa phần lý thuyết theo hướng bạn chọn ở mục 1.
+- Soạn tin nhắn nhóm (nhắc gửi clip, đề xuất dời hạn, nhờ Ngọc mở PR).
+```
+
+- **Used in:** gap list used for `demo/Video_Script.md` (commit 05dc7a5)
+
+---
+
+## Prompt010 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 18:31 13/11/2026
+- **Output received:** 18:42 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** W08 – M4 clip script + video links
+- **Purpose:** Record the Lần 2 clips as done, fill the theory gaps, add why-this-tool videos and live-demo notes, centralise video links
+- **Prompt (verbatim):**
+
+```text
+- có thể commit các video cũ tôi đã quay cho zap để ghi nhận thành quả, và vì nội dung phần demo zap của tôi sẽ ko thay đổi quá nhiều và chỉ quay chậm hơn, thêm chú thích giải thích các bước thực hiện để thân thiện hơn với ngừoi mới bắt đầu nên tôi có thể quay lại và bổ sung video mới sau -> vẫn hoàn thành việc quay video hôm nay, tương tự với các video của an và ngọc, ko đánh dấu là họ chưa hoàn thành việc quay video mới -
+- từ các phần kiến thức còn thiếu được liệt kê bên trên thì hãy chỉnh sửa/bổ sung kịch bản cho các phần còn thiếu
+- kịch bản video và kịch bản demo trên lớp tôi nghĩ là ko có sự khác biệt, vì quay video demo chỉ đề phòng trường hợp demo trực tiếp ko diễn ra như mong đợi và vẫn như là một option backup, có thể ghi chú cần ghi nhớ gì đó trong quá trình demo thực tế 
+- trước mỗi phần demo của từng thành viên yêu cầu trình bày rõ mục đích sử dụng tool, lý do chọn tool và tool giúp tìm ra các lỗi nào -> thành viên nào chưa có thì yêu cầu bổ sung video trong kịch bản
+```
+
+- **AI output (verbatim):**
+
+```text
+Mình đang tìm các clip ZAP cũ và đọc thêm nguồn (lý do chọn tool, slide audit A10/A09/SSRF, kịch bản thuyết trình) trước khi sửa kịch bản.
+Bash Find video files and check what demo files are tracked
+Bash Compare untracked script copy with the committed version
+Bạn đã sửa một dòng trong `zap_01` (lúc 07:28, khi đang ở nhánh `huong/w08`). Mình chuyển sang nhánh kịch bản và commit riêng phần bạn sửa trước.
+Bash Move user edit to script branch, commit and push
+Bash List clip sizes and read the demo video list
+Bash Read the presentation script and the A10 audit slides
+Bash Read the A09 and SSRF audit slides
+Bash Find tool selection reasons in User_Guide and proposal
+Read /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Read /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Read /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Read /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Mình đã có đủ nguồn. Còn cần xem kịch bản cũ để ghép đúng clip Lần 2 vào các video mới.
+Bash Map old clips to scenes and get clip durations
+Bash Read old per-member clip list
+Giờ mình sửa kịch bản. Đầu tiên là các phần lý thuyết còn thiếu.
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Bash Update durations, goals and slide summaries for edited videos
+Giờ thêm cảnh tổng kết 3 tool vào video cuối của playlist (`ai_06`).
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Edit /home/hg/source/software-testing/seminar/eshop-security-t09-group05/demo/Video_Script.md
+Bash Update ai_06 length, commit and push the theory additions
+Tiếp theo, mình thêm video `00` "Vì sao chọn tool" cho cả 3 tool, vì chưa video nào nói lý do chọn tool.
+Bash Insert the three why-this-tool videos and update tables
+Bash Check video counts and block junction
+Bash Fix counts, commit and push the new opening videos
+Tiếp theo là phần ghi chú cho live demo. Mình kiểm vài file sẽ trỏ tới trước khi viết.
+Bash Verify referenced files and run script behavior
+Bash Insert live demo conventions and per-member live boxes
+Bash Add open item, commit and push live demo notes
+Còn phần clip cũ. Mình thử nén một clip để ước lượng dung lượng nếu commit vào repo nhóm.
+Bash Test-compress one clip to estimate size
+AskUserQuestion
+Bash Find every place that links to videos
+An và Ngọc đã có sẵn link Drive cho clip của họ. Mình lấy hai link đó để gom về cùng một chỗ.
+Bash Find existing Drive links for raw clips
+Bash Make Demo_Videos.md the single list of all video links
+Bash Make placeholders visible, commit and push the link list
+Giờ cập nhật bảng theo dõi trong kịch bản: Clip Lần 2 tính là đã quay, phần quay chậm hơn có chú thích sẽ bổ sung sau.
+Bash Update tracking table and clip notes, commit and push
+Tiếp theo, cập nhật ghi chú tuần trên nhánh `huong/w08`.
+Bash Switch to the weekly-note branch
+Read /home/hg/source/software-testing/seminar/eshop-security-t09-group05/admin/weekly/W08/23120046.md
+Bash Update weekly note, commit and push
+Cuối cùng là cập nhật prompt log (thay Prompt006 đang dở và thêm các lượt mới).
+Bash Preview prompt log entries to add
+```
+
+- **Used in:** `demo/Video_Script.md` (561f077, 05dc7a5, 410f87a, 022dfa6, 83eb7bf), `demo/Demo_Videos.md` (c368038), `admin/weekly/W08/23120046.md` (cbebd91)
 
 ---
