@@ -1,7 +1,7 @@
 # Yêu cầu môn học và quy ước nhóm (Group05, T09 Security Testing)
 
 File gốc để cả nhóm đối chiếu trước khi làm và trước khi nộp. Mỗi yêu cầu ghi nguồn. Khi các nguồn mâu thuẫn, mục 7 ghi nhóm đã chốt theo hướng nào.
-Cập nhật: 6/11/2026 (Ngọc). Có yêu cầu mới thì thêm vào đây trước, rồi mới sửa kế hoạch.
+Cập nhật: 13/11/2026 (Ngọc). Có yêu cầu mới thì thêm vào đây trước, rồi mới sửa kế hoạch.
 
 ## 1. Tinh thần chấm điểm (yêu cầu bổ sung, 24/10/2026)
 
@@ -113,7 +113,7 @@ Hệ quả: Mọi sản phẩm (slide, video, User_Guide, activity) phải cho n
 
 - **Git:** Việc trong phân công đi qua nhánh + PR (An hoặc Hương duyệt), merge kiểu "Create a merge commit". Chỉ file điều phối trong `admin/` mới commit thẳng `main`. Mỗi bước một commit, message tiếng Anh dạng `[khu vực] mô tả`. Ai làm người đó commit bằng tài khoản của mình.
 - **Kiểm chứng:** Không bịa số liệu; mọi khẳng định trỏ được tới file, lệnh hoặc nguồn gốc; ghi rõ giới hạn (vd lượt chạy AI không độc lập).
-- **Ngôn ngữ:** User_Guide, thuyết minh video, Final_Reflection: tiếng Anh. Slide làm 2 bản EN + VI; chương slide của từng người (`slides/chapters/`) viết EN hoặc VI tùy người, Ngọc dịch bổ sung bản thiếu (Ngọc chốt 6/11). Activity viết tiếng Việt, nội dung thẻ giữ tiếng Anh. Bài audit A06/A09/SSRF có 2 bản EN + VI, sửa bản nào sửa luôn bản kia.
+- **Ngôn ngữ:** User_Guide, thuyết minh video, Final_Reflection: tiếng Anh. Slide làm 2 bản EN + VI, sinh từ cùng một nguồn `slides/deck/content.js` (Ngọc làm, 13/11). Cách cũ (mỗi người viết chương trong `slides/chapters/`, Ngọc chốt 6/11) đã bỏ cùng thư mục đó. Activity viết tiếng Việt, nội dung thẻ giữ tiếng Anh. Bài audit A06/A09/SSRF có 2 bản EN + VI, sửa bản nào sửa luôn bản kia.
 - **Định dạng:** Không dùng "—" và "·" trong văn bản nhóm tự viết; viết hoa chữ đầu sau dấu ":".
 - **Quyết định 29/10/2026 (Ngọc), cho bản cuối:**
   - **Bỏ giới hạn 15 slide** (Seminar_Guide chỉ là gợi ý) để slide hướng dẫn được người mới, theo mục 1 và 2.3. Lúc trình bày 20 phút vẫn cần một đường đi ngắn qua các slide chính.
@@ -130,4 +130,10 @@ Hệ quả: Mọi sản phẩm (slide, video, User_Guide, activity) phải cho n
   - **Deck tập trung vào tool kiểm thử:** Trọng tâm là 3 chương tool + audit Nhóm A; không có phần cài EShop; activity chỉ 1 slide link/QR; kết thúc gọn (`slides/Khung_deck.md`).
   - **Activity làm sau cùng**, khi Ngọc đã nắm slide, video và cách dùng từng tool, nhưng vẫn xong trước Moodle: **Đẩy lên Moodle bản đúng, không đẩy bản tạm.**
   - **Trình bày thử với GVTH:** Xong mọi thứ trước, rồi mới book lịch.
+- **Quyết định 13/11/2026 (Ngọc), khi duyệt deck bản cuối (46 slide, `slides/README.md`):**
+  - **Slide để trình chiếu:** Ít chữ, tiêu đề là câu kết luận, kết quả dùng ảnh thật (có ảnh thì ưu tiên ảnh, trừ các bước cài tool); lệnh đầy đủ và nguồn để trong speaker notes. Thay cho cách "slide là tài liệu tự học, nhiều chữ" của họp 3/11; phần hướng dẫn chi tiết nằm ở notes và User_Guide.
+  - **Dạy cách tìm, không khoe kết quả:** GV không chấm theo số lỗi tìm được (mục 1). Phần lỗ hổng đổi tên "Lỗ hổng trên EShop" (không dùng "Nhóm A" trên slide), mở bằng bảng "dấu hiệu → cách tìm", mỗi lỗ hổng có slide cách tìm (lệnh + output thật) rồi PoC.
+  - **Một slide video chung** ở cuối deck, không có slide video trong từng chương. **Một slide Record & Playback, Data-driven, Checkpoints chung** cho 3 tool (bản thử, chốt sau).
+  - **Failure modes:** ≥ 3 trường hợp mỗi tool, lấy từ User_Guide §5.
+  - **Việc treo (W09):** Đối chiếu OWASP Web Security Testing Guide với cách tìm từng loại lỗi; thiếu thì bổ sung vào slide và User_Guide.
 - **Thời lượng trình bày (Ngọc xác nhận 29/10):** Mỗi topic thường có 30 phút (đúng như phiếu đánh giá ghi), nhưng T09 có 2 nhóm nên thầy cho **40 phút cho cả topic, mỗi nhóm 20 phút**. Hai nhóm đã chia: **10 phút lý thuyết chung** + **15 phút demo riêng cho mỗi nhóm**. Phần lý thuyết, công cụ, cách cài do nhóm T09 kia lo; Group05 vẫn chuẩn bị bản dự phòng (mục quyết định ở trên). **15 phút của Group05 đã gồm demo, activity và Q&A**; nếu lố thì **chỉ được lố thêm 3–5 phút**. Tiêu chí "đúng giờ" của phiếu áp cho phần này.
