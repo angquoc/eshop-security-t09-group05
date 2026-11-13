@@ -507,8 +507,8 @@ Why: *Kiểm điều kiện để tấn công xảy ra: CSRF cần cookie, timin
 
 ### 3.1 `zap_01_concepts`: ZAP là gì và các ý cần biết trước (3:00)
 
-**Mục tiêu:** Hiểu ZAP đứng ở đâu, spider, passive và active scan, alert, Automation Framework; hiểu A01 là gì và vì sao scanner khó thấy.
-**Tóm tắt cho slide:** ZAP là proxy đứng giữa client và app đang chạy: Nó tìm URL, xem response và gửi lại request. Bốn ý: Spider, passive và active scan, alert, plan của Automation Framework. Lỗi phân quyền cần một danh tính thứ hai và câu trả lời mong đợi.
+**Mục tiêu:** Hiểu ZAP đứng ở đâu, spider, passive và active scan, alert, Automation Framework; hiểu A01 là gì và vì sao scanner khó thấy.  
+**Tóm tắt cho slide:** ZAP là proxy đứng giữa client và app đang chạy: Nó tìm URL, xem response và gửi lại request. Trình bày được 4 ý: Spider, passive và active scan, alert, plan của Automation Framework. Lỗi phân quyền cần một danh tính thứ hai và câu trả lời mong đợi.
 
 ```mermaid
 flowchart LR
