@@ -1,6 +1,6 @@
 # demo/video/ — Mã nguồn dựng video demo T09
 
-**Người dựng:** Hồ Thùy Hương (23120046) · **Ngày:** 23/10/2026 · **Bản render:** `T09Demo_final.mp4`, 7:23, 1920×1080 (file video không commit, link YouTube ở `demo/Demo_Videos.md`).
+**Người dựng:** Hồ Thùy Hương (23120046) · **Ngày:** 23/10/2026 · **Bản render:** `T09Demo_final.mp4`, 7:23, 1920×1080 (file video không commit, link YouTube ở `demo/demo-videos.md`).
 
 Video = **animation lý thuyết** (Remotion) xen kẽ **clip quay màn hình thật** của từng thành viên; mọi cảnh có **thuyết minh TTS** tiếng Anh. Thứ tự: Mở đầu → Semgrep (An) → OWASP ZAP (Hương) → Claude/AI (Ngọc) → Tổng kết.
 
@@ -10,7 +10,7 @@ Video = **animation lý thuyết** (Remotion) xen kẽ **clip quay màn hình th
 | `SeminarVideo.tsx` | Composition Remotion: nền trắng chữ đen, phụ đề 1 dòng, clip demo có dải phụ đề riêng, giữ khung cuối nếu lời đọc dài hơn clip |
 | `generate-t09demo-audio.ts` | Tạo `manifest.json` + `audioData.ts` (thời lượng từng cảnh) từ file giọng đọc |
 | `gen_tts.py` | Sinh giọng đọc bằng Python `edge-tts` 7.3.1 (`en-US-AndrewNeural`, +10%) |
-| `Kich_ban_loi_thuyet_minh.md` | Bản đọc duyệt của toàn bộ lời đọc, ghi người duyệt từng cảnh (tự sinh từ `plan.ts`) |
+| `narration-script.md` | Bản đọc duyệt của toàn bộ lời đọc, ghi người duyệt từng cảnh (tự sinh từ `plan.ts`) |
 
 **Tái tạo video** (project Remotion `fit-video-template`, Node 22; clip của 3 người đặt ở `public/clips/T09Demo/`):
 

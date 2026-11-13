@@ -28,7 +28,7 @@ export type Scene = TheoryScene | DemoScene;
 export const demoSpeedup = 1.5;
 
 export const plan: Scene[] = [
-  // ---------- 1. Opening (Ngọc: demo/Ngoc_ly_thuyet_va_clip.md §1, User_Guide §1) ----------
+  // ---------- 1. Opening (Ngọc: demo/ngoc-theory-and-clips.md §1, User_Guide §1) ----------
   {
     id: "t00_intro",
     kind: "theory",
@@ -381,7 +381,7 @@ export const plan: Scene[] = [
       "After the patch, the same plan succeeds: zero mismatches, and the test user stays a user.",
   },
 
-  // ---------- 4. AI / Claude (Ngọc: demo/Ngoc_ly_thuyet_va_clip.md §2, User_Guide §4.4) ----------
+  // ---------- 4. AI / Claude (Ngọc: demo/ngoc-theory-and-clips.md §2, User_Guide §4.4) ----------
   {
     id: "t30_ai_template",
     kind: "theory",
@@ -395,7 +395,7 @@ export const plan: Scene[] = [
     narration:
       "Our AI part reuses one prompt template for both SAST and DAST output. For each finding, the model answers real, false positive or need more info, and its reason must quote the code.",
   },
-  // Ngọc's clips (2022x1080; descriptions in demo/Ngoc_ly_thuyet_va_clip.md on ngoc/demo).
+  // Ngọc's clips (2022x1080; descriptions in demo/ngoc-theory-and-clips.md on ngoc/demo).
   {
     id: "n_n01_template",
     kind: "demo",

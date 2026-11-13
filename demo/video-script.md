@@ -3,7 +3,7 @@
 **Điều phối video:** Hồ Thùy Hương (23120046).  
 **Bản nháp:** 13/11/2026, **bản tham khảo**: Hương review, sau đó An và Ngọc góp ý và chỉnh phần của mình (xem lưu ý bên dưới).
 **Căn cứ:** `admin/Yeu_cau_mon_hoc.md` (mục 1, 2, quyết định 29/10 và họp 3/11), `admin/Roadmap_W06-W12.md` (phụ lục C), `slides/Khung_deck.md` §3, các chương slide `slides/chapters/{intro,semgrep,zap,ai}.md` (nhánh `ngoc/chapter-tools`, 12/11).
-**Thay cho:** `demo/Kich_ban_quay_video.md` (kịch bản 1 video 7:23 của Lần 2, giữ lại làm bản ghi).
+**Thay cho:** `demo/recording-script-round2.md` (kịch bản 1 video 7:23 của Lần 2, giữ lại làm bản ghi).
 
 > **Ngôn ngữ:** Lời đọc và chữ "Why" trong mục 1–3 đang viết **tiếng Việt** để cả nhóm đọc và duyệt nội dung trước. Video phải thuyết minh tiếng Anh, nên sau khi duyệt xong sẽ dịch lời đọc sang tiếng Anh để sinh giọng TTS (mục 5.6). Bản nháp tiếng Anh đầu tiên nằm ở commit `8f4dbb5`.
 > Thuật ngữ của tool (spider, passive scan, checkpoint, ruleset, finding, triage...) giữ nguyên tiếng Anh, vì người xem sẽ gặp đúng các chữ này trên màn hình tool.
@@ -897,7 +897,7 @@ Why: *Positive control phải đạt trong cùng lần chạy; nếu nó trượ
 ## 4. Theo dõi
 
 **Clip:** Phần demo chính của cả 3 tool **đã quay** từ Lần 2 (23/10/2026, 28 file: An 8, Hương 15, Ngọc 5) và dùng lại được ngay cho các video mới; cột "Clip Lần 2 dùng lại" ghi clip nào dùng cho cảnh nào.
-**Quay bổ sung:** Mỗi người có thể quay lại phần của mình **chậm hơn, có chú thích từng bước** và bổ sung sau, không chặn việc dựng; cột "Quay bổ sung" ghi các cảnh mới của kịch bản này mà clip Lần 2 chưa có. Gửi Hương như Lần 2, đặt tên theo mục 0.3. Playlist và link video do các thành viên tạo và cập nhật vào `demo/Demo_Videos.md` sau khi quay xong.
+**Quay bổ sung:** Mỗi người có thể quay lại phần của mình **chậm hơn, có chú thích từng bước** và bổ sung sau, không chặn việc dựng; cột "Quay bổ sung" ghi các cảnh mới của kịch bản này mà clip Lần 2 chưa có. Gửi Hương như Lần 2, đặt tên theo mục 0.3. Playlist và link video do các thành viên tạo và cập nhật vào `demo/demo-videos.md` sau khi quay xong.
 
 | Video | Người quay | Cảnh `[REC]` | Clip Lần 2 dùng lại | Quay bổ sung | Lời đọc duyệt bởi | Trạng thái |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -934,7 +934,7 @@ Why: *Positive control phải đạt trong cùng lần chạy; nếu nó trượ
 6. **Dịch lời đọc sang tiếng Anh:** Sau khi cả nhóm duyệt bản tiếng Việt, dịch lời đọc và chữ "Why" sang tiếng Anh (bám bản nháp tiếng Anh ở commit `8f4dbb5`), rồi mới sinh giọng TTS.
 7. **Kịch bản thuyết trình (Ngọc):** Cột "Thao tác" và "Dự phòng" của phần demo trong `slides/Kich_ban_thuyet_trinh.md` có thể trỏ thẳng về ô "Live demo trên lớp" của từng người trong file này, để hai file không lệch nhau. An, Ngọc kiểm lại ô của mình (cảnh nào chạy live, điều cần nhớ) trước T7 14/11.
 
-## 6. Khai báo (AI Usage Declaration + `demo/Demo_Videos.md`)
+## 6. Khai báo (AI Usage Declaration + `demo/demo-videos.md`)
 
 - Clip demo: Quay màn hình thật trên EShop local, mỗi người quay video của tool mình.
 - Thuyết minh: Giọng TTS Edge `en-US-AndrewNeural`; lời thuyết minh do Claude soạn từ chương slide và clip (bản tiếng Việt để duyệt, bản tiếng Anh để sinh giọng), người phụ trách từng video duyệt.

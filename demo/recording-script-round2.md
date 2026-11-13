@@ -106,10 +106,10 @@ Mọi cảnh đều có thuyết minh EN bằng TTS (Edge `en-US-AndrewNeural`).
 | 19:00 | Gửi clip thô + mô tả + ý lý thuyết cho Hương | An, Ngọc, Hương |
 | 20:30 | Hương gửi lời thuyết minh từng đoạn để duyệt | Hương |
 | 21:00 | Duyệt xong lời thuyết minh | Từng người |
-| 22:30 | Render, đăng YouTube (unlisted), điền `demo/Demo_Videos.md` | Hương |
+| 22:30 | Render, đăng YouTube (unlisted), điền `demo/demo-videos.md` | Hương |
 | 23:00 | Gắn link video vào slide | Ngọc |
 
-## 7. Khai báo (AI Usage Declaration + `demo/Demo_Videos.md`)
+## 7. Khai báo (AI Usage Declaration + `demo/demo-videos.md`)
 
 - Clip demo: quay màn hình thật trên EShop local, mỗi người quay đoạn của mình.
 - Thuyết minh: giọng TTS Edge `en-US-AndrewNeural`; lời thuyết minh do Claude soạn từ clip, người phụ trách từng đoạn duyệt.

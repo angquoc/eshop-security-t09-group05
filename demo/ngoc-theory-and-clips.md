@@ -1,7 +1,7 @@
 # Phần của Ngọc cho video demo: Ý lý thuyết + clip AI
 
 **Gửi:** Hương (điều phối video). **Từ:** Nguyễn Thị Ánh Ngọc (23120061). **Ngày:** 23/10/2026.
-**Căn cứ:** `demo/Kich_ban_quay_video.md` mục 4.3 và mục 5 (cảnh t00, t30).
+**Căn cứ:** `demo/recording-script-round2.md` mục 4.3 và mục 5 (cảnh t00, t30).
 Lời thuyết minh viết bằng tiếng Anh (thuyết minh video bắt buộc tiếng Anh). Mọi con số dưới đây lấy từ file trong repo, có ghi nguồn để Hương kiểm.
 
 ---
