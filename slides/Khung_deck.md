@@ -3,6 +3,14 @@
 Bản khung: 6/11/2026 (Ngọc). Gửi An, Hương góp ý trước khi viết chương ở W08. Buổi trình bày: **T4 25/11/2026**; Moodle trễ nhất T5 19/11 (`admin/Roadmap_W06-W12.md` mục 1).
 Căn cứ: `admin/Yeu_cau_mon_hoc.md` mục 1–4 và 7 (quyết định họp 3/11), `admin/Roadmap_W06-W12.md` phụ lục B, C, E. Kịch bản lúc lên lớp: `slides/Kich_ban_thuyet_trinh.md`.
 
+> **Cập nhật 13/11 (Ngọc duyệt deck mới, 46 slide):** Deck bản cuối giờ dựng từ một nguồn duy nhất `slides/deck/content.js` (xem `slides/README.md`); thư mục `chapters/` và slide ★ đã bỏ. Những điểm khác với khung dưới đây:
+> - **Slide để trình chiếu:** Ít chữ, tiêu đề là câu kết luận, kết quả dùng ảnh thật; lệnh đầy đủ và nguồn để trong speaker notes (thay nguyên tắc 1 và 5).
+> - **Video:** Một slide video chung ở cuối deck, không có slide video cuối mỗi chương (thay nguyên tắc 3 và mục 7 của khuôn chương).
+> - **Record & Playback, Data-driven, Checkpoints:** Một slide chung cho cả 3 tool ở phần tổng kết, không lặp trong từng chương (bản thử, Ngọc chốt sau).
+> - **Failure modes:** ≥ 3 trường hợp mỗi tool, lấy từ User_Guide §5, tiêu đề "Khi nào kết quả X dễ gây hiểu lầm".
+> - **Phần 5 đổi tên "Lỗ hổng trên EShop"** (không dùng "Nhóm A", vì người nghe không biết quy ước chia việc): Mở bằng bảng "dấu hiệu → cách tìm", mỗi lỗ hổng có slide cách tìm (lệnh + output thật) rồi PoC; danh sách mã lỗi và CVE để trong notes.
+> - **Việc treo (W09):** Đối chiếu OWASP Web Security Testing Guide với cách tìm từng mục, thiếu thì bổ sung.
+
 ## 1. Nguyên tắc
 
 1. **Deck là tài liệu tự học.** GV đọc mọi thứ bắt đầu từ slide, và người mới phải làm theo được từng bước chỉ với deck + repo. Mỗi slide hướng dẫn phải có: Lệnh chép được, kết quả mong đợi (ảnh hoặc output thật) và cách đọc kết quả.
