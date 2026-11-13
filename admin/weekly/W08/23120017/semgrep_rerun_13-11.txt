@@ -1,0 +1,64 @@
+# Chạy lại các lệnh của clip Semgrep: 13/11/2026, Windows 11, Git Bash, Docker Desktop 29.9.2, image semgrep/semgrep:1.180.0.
+# Lệnh do Claude Code chạy qua Bash (MSYS_NO_PATHCONV=1 đã export), An xem lại output. Output dán nguyên văn (bỏ dòng nhắc nâng cấp Semgrep).
+
+$ docker run --rm semgrep/semgrep:1.180.0 semgrep --version
+1.180.0
+
+
+$ docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --config p/owasp-top-ten eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin 2>&1 | sed -n "/Code Findings/,\$p"
+│ 3 Code Findings │
+└─────────────────┘
+                               
+    eshop-sut/backend/server.js
+    ❯❱ javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret
+          ❰❰ Blocking ❱❱
+          A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
+          this risks secrets being leaked and used by either an internal or external malicious adversary. It 
+          is recommended to use environment variables to securely provide credentials or retrieve credentials
+          from a secure vault or HSM (Hardware Security Module).                                             
+          Details: https://sg.run/4xN9                                                                       
+                                                                                                             
+           51┆ const token = jwt.sign({ id: user.id, role: user.role }, SECRET_KEY);
+            ⋮┆----------------------------------------
+          105┆ jwt.verify(token, SECRET_KEY, (err, user) => {
+                                     
+    eshop-sut/backend/test_profile.js
+    ❯❱ javascript.jsonwebtoken.security.jwt-hardcode.hardcoded-jwt-secret
+          ❰❰ Blocking ❱❱
+          A hard-coded credential was detected. It is not recommended to store credentials in source-code, as
+          this risks secrets being leaked and used by either an internal or external malicious adversary. It 
+          is recommended to use environment variables to securely provide credentials or retrieve credentials
+          from a secure vault or HSM (Hardware Security Module).                                             
+          Details: https://sg.run/4xN9                                                                       
+                                                                                                             
+            4┆ const token = jwt.sign({ id: 2, role: 'user' },
+               'super_secret_key_that_should_not_be_here');   
+
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 3 (3 blocking)
+ • Rules run: 75
+ • Targets scanned: 50
+ • Parsed lines: ~100.0%
+ • Scan skipped: 
+   ◦ Files matching .semgrepignore patterns: 1794
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 75 rules on 50 files: 3 findings.
+
+
+$ docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --metrics=off --error --config scripts/semgrep_eshop_rules.yaml eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin > /dev/null 2>&1; echo "exit=$?"
+exit=1
+
+$ docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js 2>&1 | tail -2
+2/2: ✓ All tests passed
+No tests for fixes found.
+
+$ docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_xss.test.jsx 2>&1 | tail -2
+1/1: ✓ All tests passed
+No tests for fixes found.
+
