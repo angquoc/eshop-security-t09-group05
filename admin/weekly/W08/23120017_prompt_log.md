@@ -572,3 +572,59 @@ Mình bắt đầu bằng việc đọc phần Semgrep và A05/A10 trong deck m�
 Giờ mình cập nhật bảng mục 7 của kịch bản quay và tin nhắn nhóm (file nháp).
 
 Bảng mục 7 bạn đã tự điền gần đủ. Mình chỉ thêm ghi chú làm mờ dòng Author vào ô của `04_s6`.
+
+Mình đã làm xong phần việc trên repo, commit và push 3 commit lên `an/w08`. PR #24 tự cập nhật theo; các commit đứng tên Tran Thanh An, không có dòng Claude.
+
+## Đã làm
+
+**1. Sửa PR #24 theo góp ý của Hương** ([23120017.md](admin/weekly/W08/23120017.md), [gop_y_slide.md](admin/weekly/W08/23120017/gop_y_slide.md))
+- [x] Đổi đường dẫn `Video_Script.md` thành `video-script.md`.
+- [x] Sửa góp ý L1: dòng 141 thành **142**, có ghi Hương là người phát hiện.
+- [x] Viết lại mục "Chưa xong": bỏ "Chưa quay". Thêm mục "Quay 14 clip" vào "Công việc đã làm", ghi rõ đã có đủ các cảnh quay bổ sung.
+- [x] Phần AI usage có thêm việc rà deck mới và số liệu PoC từ lần bạn quay (2 dòng credential, 5/5).
+
+**2. Rà deck mới 46 slide của Ngọc** (phần 1 trong `gop_y_slide.md`)
+- [x] Chạy lại mọi lệnh trên slide A05 và A10. Tất cả khớp: grep SQL ra `:144`, grep XSS ra 4 dòng, đếm `err` ra `14`, grep `BEGIN` không in ra gì, `server.js:149` đúng.
+- [x] Soạn 8 ý góp ý, trong đó có 1 ý nên sửa (**D1**): notes bản tiếng Việt của slide A05 PoC còn sót một câu tiếng Anh. Các ý khác:
+  - D2: slide ghi 6 dòng credential, nhưng DB vừa reseed chỉ ra 2.
+  - D3: ghi rõ đây là self-XSS.
+  - D4: thêm CWE-460.
+  - D5: thêm lệnh cho khối 1 của slide A10.
+  - D6: thêm `--error` vào slide tự động hóa.
+  - D7: chữ "in seconds" không đúng khi chạy qua Docker.
+  - D8: số dòng 799/801.
+- [x] Phần góp ý cho deck cũ ngày 12/11 được giữ làm lịch sử, có ghi chú là deck đã được thay.
+
+**3. Rà kịch bản video mới của Hương** (phần 2)
+- [x] **Phát hiện quan trọng:** mình đo trên máy bạn, lệnh quét bằng ruleset OWASP mất **2 phút 28 giây**, lệnh custom rule mất **3 phút 12 giây**. Khung live demo 2,5 phút không đủ. Mình đã đề xuất cách chạy, và lưu kết quả đo vào `semgrep_rerun_13-11.txt`.
+- [x] Lời đọc `semgrep_00_why` khớp với đề xuất chọn tool. Câu "trong vài giây" cần sửa.
+
+**4. Prompt log:** đã cập nhật lên 16 prompt. Phần trả lời của lượt này chưa có trong log vì log được trích trong lúc mình đang trả lời.
+
+**5. Hai file nháp** (không commit):
+- `draft/Kich_ban_quay_Semgrep_An.md`: thêm ghi chú làm mờ dòng Author vào ô `04_s6`.
+- `draft/Tin_nhan_nhom_W08.md`: viết lại tin nhắn nhóm theo tình hình mới.
+
+## Việc bạn cần tự làm
+
+1. **Kiểm 14 clip rồi gửi Hương (làm ngay):**
+   - Mở từng clip, kiểm chữ có rõ không, có lộ thông tin cá nhân không.
+   - Cập nhật file `Kich_ban_quay_Semgrep_An.md` trên Drive bằng bản local mới, và điền giây xuất hiện dòng Author và token trong clip `04_s6`.
+   - Kiểm quyền chia sẻ thư mục Drive (chỉ nhóm được xem).
+2. **Gửi tin nhắn nhóm:** chép từ `draft/Tin_nhan_nhom_W08.md` và dán link Drive vào mục 1.
+3. **Trả lời comment của Hương trên PR #24.** Gợi ý:
+   > Cảm ơn Hương. An đã sửa: Đường dẫn `video-script.md`, mục "Chưa xong" (14 clip đã quay, gồm cả các cảnh bổ sung), và L1 thành dòng 142 (commit `52f181b`, `1cddda5`). Góp ý cho bản mới của `video-script.md` ở `gop_y_slide.md` phần 2 (V1: Khung live demo không đủ thời gian quét).
+4. **Comment góp ý vào PR #26 của Hương** (phần 2) và **PR của Ngọc** khi Ngọc mở (phần 1). Hạn T7 14/11.
+5. **Nhờ một bạn duyệt PR #24.** PR cần ít nhất 1 approve mới merge được.
+6. **CN 15/11, tập dượt:** thử chạy live theo cách đã đề xuất: Enter lệnh custom rule ngay đầu phần, nói phần mở đầu trong lúc chờ kết quả.
+7. *(Tùy chọn)* Sau phiên này, chạy lại script trích log rồi commit để prompt log có đủ phần trả lời của lượt này.
+
+## Prompt 17 — 20:19 13/11/2026
+
+```text
+bỏ phần chưa xong trong 23120017.md. Cập nhật prompt log. Commit và push
+```
+
+**Claude:**
+
+
