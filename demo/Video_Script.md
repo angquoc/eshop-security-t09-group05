@@ -1,6 +1,7 @@
 # Kịch bản video demo bản cuối: Group05 T09 Security Testing (SAST / DAST)
 
-**Điều phối video:** Hồ Thùy Hương (23120046). **Bản nháp:** 13/11/2026, chờ Hương review, sau đó An và Ngọc duyệt phần của mình.
+**Điều phối video:** Hồ Thùy Hương (23120046).  
+**Bản nháp:** 13/11/2026, chờ Hương review, sau đó An và Ngọc tự duyệt lại phần của mình.
 **Căn cứ:** `admin/Yeu_cau_mon_hoc.md` (mục 1, 2, quyết định 29/10 và họp 3/11), `admin/Roadmap_W06-W12.md` (phụ lục C), `slides/Khung_deck.md` §3, các chương slide `slides/chapters/{intro,semgrep,zap,ai}.md` (nhánh `ngoc/chapter-tools`, 12/11).
 **Thay cho:** `demo/Kich_ban_quay_video.md` (kịch bản 1 video 7:23 của Lần 2, giữ lại làm bản ghi).
 
@@ -8,13 +9,13 @@
 
 ## 0. Quy ước chung
 
-### 0.1 Video phải làm được gì
+### 0.1 Nội dung video cần truyền tải
 
-Người xem chưa từng dùng tool, xem xong phải **tự làm lại được trên EShop và hiểu vì sao mỗi bước cho ra kết quả đó**. Vì vậy mỗi video theo cùng một khuôn:
+Giả định người xem chưa từng dùng tool, xem xong phải **tự làm lại được trên EShop và hiểu vì sao mỗi bước cho ra kết quả đó**. Vì vậy mỗi video theo cùng một khuôn mẫu như sau:
 
-1. **Mục tiêu (1 câu):** Xem xong video này bạn làm được gì.
-2. **Kiến thức cần trước (diagram):** Chỉ những khái niệm cần cho video này, giải thích bằng hình, không đọc định nghĩa dài.
-3. **Các bước:** Mỗi bước gồm *làm gì* (lệnh, thao tác), *vì sao làm* (1 câu) và *kết quả nghĩa là gì* (đọc con số, dòng output).
+1. **Mục tiêu:** Xem xong video này bạn làm được gì và tại sao bạn lại cần phải thực hiện bước này.
+2. **Kiến thức nền tảng:** Chỉ những khái niệm cần cho video này, giải thích bằng diagram, khái niệm khi cần thiết.
+3. **Các bước:** Mỗi bước gồm *làm gì* (lệnh, thao tác), *vì sao làm* và *kết quả có ý nghĩa là gì* (đọc con số, dòng output).
 4. **Tóm tắt (1 câu) + video tiếp theo.**
 
 Lời đọc ngắn: Mỗi cảnh 15–45 từ, một ý mỗi câu. Người xem chỉ cần nắm "làm gì, vì sao, thấy gì".
@@ -23,7 +24,7 @@ Lời đọc ngắn: Mỗi cảnh 15–45 từ, một ý mỗi câu. Người xe
 
 | Yêu cầu | Nguồn | Kịch bản đáp ứng ra sao |
 | --- | --- | --- |
-| Nhiều video: Setup, khái niệm, demo đơn giản, demo phức tạp, tool không xử lý được, data-driven | Yêu cầu bổ sung 24/10 (mục 2.2) | Mỗi tool 6 video riêng, đúng 6 loại, số thứ tự `01`–`06` theo mục của chương slide |
+| Nhiều video bao gồm: Setup, khái niệm, demo đơn giản, demo phức tạp, tool không xử lý được, data-driven | Yêu cầu bổ sung 24/10 (mục 2.2) | Mỗi tool 6 video riêng, đúng 6 loại, số thứ tự `01`–`06` theo mục của chương slide |
 | Người mới tự làm theo được | Yêu cầu GV (mục 1), quyết định 29/10 | Tốc độ thường; lệnh chép từ slide; mỗi bước có "Why"; diagram cho khái niệm |
 | Có cài đặt, demo riêng từng phần, dùng làm dự phòng | Họp 3/11 | Video `02_setup` cho mỗi tool; mỗi video xem độc lập được |
 | Phần lý thuyết dự phòng cho nhóm T09 kia | Quyết định 29/10 | `theory_01_security_testing_basics` + video `01_concepts` của từng tool |
@@ -33,7 +34,7 @@ Lời đọc ngắn: Mỗi cảnh 15–45 từ, một ý mỗi câu. Người xe
 | Nền trắng chữ đen, thuyết minh rõ, tiếng Anh | Yêu cầu chung | Mục 0.5; lời đọc tiếng Anh bằng TTS |
 | Sửa câu sai của video cũ | Roadmap phụ lục C | #42 ghi "confirmed by reading the code" (`ai_04`) |
 
-### 0.3 Tên video và playlist
+### 0.3 Quy định cho tên video và playlist
 
 - **Tên file:** `<tool>_<nn>_<type>.mp4`, `nn` theo thứ tự xem. Ví dụ `zap_03_simple_demo.mp4`.
 - **Tiêu đề YouTube:** `Group05 T09 <Tool> <n>/6: <Type>, <nội dung>`. Ví dụ `Group05 T09 ZAP 3/6: Simple demo, baseline scan on EShop`.
@@ -69,7 +70,7 @@ Lời đọc ngắn: Mỗi cảnh 15–45 từ, một ý mỗi câu. Người xe
 | `[ANIM]` | Hình động: diagram, bảng, chữ. **Không** vẽ lại terminal hay trình duyệt | Hương dựng (Remotion, agent sinh hình theo diagram trong file này) |
 | `[REC]` | Quay màn hình thật trên EShop local, không tiếng | Người quay của video đó |
 
-Mọi cảnh đều có lời đọc tiếng Anh bằng TTS (Edge `en-US-AndrewNeural`). Mỗi bước demo có một dòng **"Why:"** hiện ở góc màn hình trong lúc đọc, để người xem không bỏ lỡ lý do.
+Mọi cảnh đều có lời đọc tiếng Anh bằng TTS (Edge `en-US-AndrewNeural`). Mỗi bước demo có một dòng bên dứoi tóm tắt được những ý quan trọng (bước đó đang làm gì/ tại sao lại cần thực hiện bước đó/ kết quả cho ra có ý nghĩa gì).
 
 ### 0.5 Chuẩn quay (cho mọi cảnh `[REC]`)
 
