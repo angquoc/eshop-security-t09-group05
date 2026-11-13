@@ -815,7 +815,7 @@ Hai nhánh `huong/video-script` và `huong/w08` đều đã khớp với remote.
 ## Prompt013 – Claude Code (claude-opus-5-5)
 
 - **Prompt sent:** 18:56 13/11/2026
-- **Output received:** 18:57 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Output received:** 18:58 13/11/2026
 - **Feature / step:** W08 – demo files + weekly report + PRs
 - **Purpose:** Merge the per-member theory file into one file, update the log and the weekly note, open the week-8 and script PRs
 - **Prompt (verbatim):**
@@ -829,7 +829,7 @@ update log cho tuần này, hoàn thiện các báo cáo cho tuần sau đó m�
 
 - **AI output (verbatim):**
 
-```text
+````text
 Bash Read Ngọc's theory file and the Lần 2 script's Ngọc part
 Bash Merge Ngọc's file into the round-2 script and fix links
 Bash Check whether the failed command changed anything
@@ -839,8 +839,281 @@ Bash Commit and push the merge
 Giờ hoàn thiện ghi chú tuần, xem lại mẫu PR tuần trước và kiểm tài khoản `gh`.
 Bash Check gh account and previous PR format
 Bash Update weekly note, commit and push
+Bash Update the week-8 prompt log
+Bash Fill log fields, commit and push
+Giờ mở 2 PR, viết theo mẫu PR #22 tuần trước.
+Bash List commits of each branch against main
+Bash Open the week-8 report PR and the script PR
+Bash Switch to the script branch for the user to check
+Mình đã làm xong cả 4 việc. Repo đang ở nhánh **`huong/video-script`** để bạn kiểm tên file.
+
+**1. Gộp lý thuyết về một file**
+- Kịch bản mới `demo/video-script.md` vốn đã là một file chia phần theo từng người (§1 Ngọc, §2 An, §3 Hương).
+- File riêng duy nhất còn lại là `ngoc-theory-and-clips.md`, chứa lý thuyết và clip Ngọc gửi cho video Lần 2.
+- Mình gộp nguyên nội dung file đó vào phần Ngọc (§4.3) của `demo/recording-script-round2.md`, file này đã chia phần An / Hương / Ngọc sẵn. Sau đó mình xóa file riêng và sửa các link trỏ tới nó (commit `45b0dfc`).
+- Nội dung gốc là của Ngọc, nên bạn nhắn Ngọc biết chỗ mới của nó.
+
+**2. Tên file hiện tại trong `demo/`**
+
+```
+demo/
+  README.md
+  demo-videos.md
+  recording-script-round2.md
+  video-script.md
+  video/
+    README.md  SeminarVideo.tsx  gen_tts.py  generate-t09demo-audio.ts
+    narration-script.md  plan.ts
 ```
 
+**3. Hai PR đã mở riêng nhau** (cả hai đều vào `main`):
+- Ghi chú tuần 8: https://github.com/angquoc/eshop-security-t09-group05/pull/25
+- Kịch bản: https://github.com/angquoc/eshop-security-t09-group05/pull/26
+
+Mỗi PR có phần "For Ngọc" (PR kịch bản ghi "For An and Ngọc") ghi các việc cần họ làm:
+- Ngọc mở PR cho `ngoc/chapter-tools` để bạn góp ý slide.
+- Roadmap của Ngọc còn 2 chỗ trỏ tới tên cũ `Demo_Videos.md`.
+- An và Ngọc duyệt phần của mình trong kịch bản.
+
+**4. Log và ghi chú tuần** (nhánh `huong/w08`, đã push)
+- `390770a`: Ghi chú tuần thêm commit gộp file và nhắc tới PR kịch bản.
+- `885b9e9`: Prompt log có thêm Prompt012 và 013, các trường đã điền đủ.
+  - Prompt013 là lượt này nên đang ghi `UNFINISHED`. PR #25 đã ghi rõ điều này.
+  - Nếu muốn entry đầy đủ trước khi Ngọc merge, bạn nhắn mình chạy lại log; commit mới sẽ tự vào PR #25.
+````
+
 - **Used in:** `demo/recording-script-round2.md` (45b0dfc), `admin/weekly/W08/23120046.md` (390770a), this log, PRs for `huong/w08` and `huong/video-script`
+
+---
+
+## Prompt014 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:02 13/11/2026
+- **Output received:** 19:03 13/11/2026
+- **Feature / step:** W08 – slide review status
+- **Purpose:** Check whether Ngọc pushed the slides and how An reviewed them and opened a PR
+- **Prompt (verbatim):**
+
+```text
+ngoc đã push phần slide lên chưa, sao an có thể review và mở pr
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Fetch remote and check Ngọc's slide branch and PRs
+Bash Read An's PR #24 and its files
+Bash Read An's slide review file
+Bash Read An's notes on the Semgrep narration
+**Ngọc đã push slide nhưng chưa mở PR.** Các chương Semgrep, ZAP, A01, A05/A10, phần kết và deck cuối nằm trên nhánh `ngoc/chapter-tools`. Ngọc push nhánh này lúc 21:53 ngày 12/11, sau đó không có commit nào thêm. Repo vẫn chưa có PR cho nhánh này.
+
+**An không review qua PR slide.**
+- Nhánh đã push thì ai cũng đọc được, nên An đọc thẳng nhánh `ngoc/chapter-tools` (bản 12/11).
+- An ghi góp ý vào file `admin/weekly/W08/23120017/gop_y_slide.md`, trong thư mục tuần của An.
+- **PR #24 là PR báo cáo tuần 8 của An** (ghi chú tuần, prompt log, góp ý slide, ghi chú paper, output chạy lại Semgrep). Đây không phải PR slide.
+- File góp ý ghi rõ An sẽ dán các ý vào PR `ngoc/chapter-tools` khi Ngọc mở PR, vì theo Roadmap An không được sửa thẳng `slides/`.
+
+Bạn có thể làm giống An cho `zap*` và `audit_a01*`: đọc thẳng nhánh, ghi góp ý vào thư mục tuần của mình, chờ Ngọc mở PR thì dán vào.
+
+**An cũng đã duyệt lời đọc phần Semgrep trong kịch bản.** Các con số đều khớp lần chạy lại ngày 13/11, nhưng có 2 chỗ sai cần bạn sửa:
+- **L1** (`semgrep_04` cảnh 1, dòng "Hình"): Câu SQL ở `server.js:144` dùng `${searchQuery}`, không phải `${req.query.search}`. Biến này lấy từ `req.query.search` ở dòng 141.
+- **L2** (`semgrep_05` cảnh 3, lời đọc): `semgrep --test` đếm theo **rule**, không đếm theo dòng test. File thứ nhất kiểm 2 rule (SQL injection và lộ lỗi SQL) nên ra 2/2. File thứ hai kiểm rule XSS nên ra 1/1.
+
+An còn đề xuất 2 chỗ:
+- Bỏ câu "Lần đầu sẽ tải image về" ở `semgrep_02` cảnh 2, vì An sẽ tải image trước khi quay.
+- Điền câu còn trống ở `semgrep_04` cảnh 6: tìm kiếm bình thường trả về 1 sản phẩm, `' OR '1'='1` trả về cả 5 sản phẩm, payload UNION lộ email và mật khẩu của mọi user.
+
+Góp ý của An dựa trên bản trước khi đổi tên, nên vẫn ghi `demo/Video_Script.md`. Các cảnh đó không đổi nội dung.
+
+Bạn muốn mình sửa 4 chỗ này vào kịch bản luôn không? Commit mới sẽ tự vào PR #26.
+```
+
+- **Used in:** not used (status only; An's notes on the Semgrep narration were applied in the next prompt)
+
+---
+
+## Prompt015 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:06 13/11/2026
+- **Output received:** 19:06 13/11/2026
+- **Feature / step:** W08 – M4 clip script + slide links
+- **Purpose:** Confirm An read Ngọc's branch, apply An's review to the Semgrep narration, link Ngọc's slide files
+- **Prompt (verbatim):**
+
+```text
+tức là an đọc từ commit của ngoc có đúng ko?
+chỉnh sửa lại kịch bản theo review của an 
+file đó của ngoc là file nào, hãy dẫn link để tôi đọc và góp ý luôn
+```
+
+- **AI output (verbatim):**
+
+```text
+Đúng vậy, An đọc từ nhánh của Ngọc. Mình sửa kịch bản theo góp ý của An trước, rồi gửi link các file slide.
+Bash Locate the lines An flagged and check the SUT source
+Bash Verify exact line numbers of the search query
+Bash Verify semgrep test files and PoC cases
+Đã xác nhận cả 2 lỗi An chỉ ra. Riêng biến `searchQuery` được gán ở **dòng 142** (EShop commit `85af3ba`), không phải dòng 141 như An ghi, nên mình dùng số 142.
+Bash Apply An's review to the Semgrep part, commit and push
+Mình đã sửa kịch bản theo góp ý của An (commit `fa6bb9d`, đã push nên tự vào PR #26).
+
+**Đúng là An đọc từ nhánh của Ngọc.** An đọc nhánh `ngoc/chapter-tools` ở commit mới nhất `7bc3af2` (bản 12/11 21:53), không qua PR. An còn chạy lại các lệnh trên slide ngày 13/11 để đối chiếu con số.
+
+**Đã sửa trong kịch bản:**
+- **L1** (`semgrep_04` cảnh 1): Câu SQL dùng `${searchQuery}`, biến này lấy từ `req.query.search`. An ghi biến ở dòng 141, nhưng mình kiểm trong EShop (commit `85af3ba`) thì nó ở **dòng 142**, nên kịch bản ghi dòng 142. Bạn báo An số dòng này để An sửa luôn trong góp ý slide.
+- **L2** (`semgrep_05` cảnh 3): Lời đọc giờ nói `semgrep --test` đếm theo rule, không đếm theo dòng. File thứ nhất kiểm 2 rule nên đạt cả 2, file thứ hai kiểm rule XSS nên đạt.
+- `semgrep_02` cảnh 2: Bỏ câu "Lần đầu sẽ tải image về", vì An tải image trước khi quay.
+- `semgrep_04` cảnh 6: Điền câu còn trống bằng 3 kết quả PoC. Tìm kiếm bình thường trả về 1 sản phẩm, `' OR '1'='1` trả về cả 5, payload UNION lộ email và mật khẩu của mọi user. Theo đề xuất của An, lời đọc không nói số dòng của ca UNION, vì số đó tăng sau mỗi lần chạy.
+
+**Các file slide của phần bạn** (nhánh `ngoc/chapter-tools`):
+
+| File | Nội dung | Link |
+|---|---|---|
+| `slides/chapters/zap.md` | Chương OWASP ZAP (EN) | https://github.com/angquoc/eshop-security-t09-group05/blob/ngoc/chapter-tools/slides/chapters/zap.md |
+| `slides/chapters/zap_vi.md` | Chương OWASP ZAP (VI) | https://github.com/angquoc/eshop-security-t09-group05/blob/ngoc/chapter-tools/slides/chapters/zap_vi.md |
+| `slides/chapters/audit_a01.md` | Audit A01 (EN) | https://github.com/angquoc/eshop-security-t09-group05/blob/ngoc/chapter-tools/slides/chapters/audit_a01.md |
+| `slides/chapters/audit_a01_vi.md` | Audit A01 (VI) | https://github.com/angquoc/eshop-security-t09-group05/blob/ngoc/chapter-tools/slides/chapters/audit_a01_vi.md |
+| `slides/Seminar_Slides_final.pdf` | Deck ghép bản cuối, để xem slide trông thế nào | https://github.com/angquoc/eshop-security-t09-group05/blob/ngoc/chapter-tools/slides/Seminar_Slides_final.pdf |
+
+Nếu muốn xem đúng thay đổi của Ngọc: chương ZAP ở commit https://github.com/angquoc/eshop-security-t09-group05/commit/92d21c0, slide audit A01 ở commit https://github.com/angquoc/eshop-security-t09-group05/commit/a5e8360.
+
+**Cách góp ý giống An:** Theo Roadmap, bạn không sửa thẳng file trong `slides/`.
+- Ghi góp ý vào thư mục tuần của bạn, ví dụ `admin/weekly/W08/23120046/slide-review.md`. File này sẽ tự vào PR #25.
+- Khi Ngọc mở PR cho `ngoc/chapter-tools`, bạn dán các ý đó thành comment trong PR.
+- Ngọc mở PR ở link này: https://github.com/angquoc/eshop-security-t09-group05/compare/main...ngoc/chapter-tools
+
+Khi đọc xong, bạn đưa góp ý cho mình. Mình sẽ đối chiếu với `scripts/zap/` và output thật như An đã làm, rồi soạn file góp ý cho bạn.
+```
+
+- **Used in:** `demo/video-script.md` (fa6bb9d)
+
+---
+
+## Prompt016 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:09 13/11/2026
+- **Output received:** 19:09 13/11/2026
+- **Feature / step:** W08 – slide review
+- **Purpose:** Copy Ngọc's slide Markdown files locally for reading
+- **Prompt (verbatim):**
+
+```text
+lấy các file md slide của ngoc về local để tôi có thể đọc dễ dàng
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Export Ngọc's slide markdown files into the ignored draft folder
+Bash Check which files were exported
+Mình đã lấy toàn bộ file Markdown slide trên nhánh `ngoc/chapter-tools` (bản mới nhất, commit `7bc3af2`) về thư mục **[draft/ngoc-chapter-tools/slides/](draft/ngoc-chapter-tools/slides/)**. Lệnh lấy file báo lỗi một mẫu tên file, nhưng mình đã kiểm lại và đủ 23 file.
+
+**4 file thuộc phần bạn:**
+- [zap.md](draft/ngoc-chapter-tools/slides/chapters/zap.md) và [zap_vi.md](draft/ngoc-chapter-tools/slides/chapters/zap_vi.md): Chương OWASP ZAP.
+- [audit_a01.md](draft/ngoc-chapter-tools/slides/chapters/audit_a01.md) và [audit_a01_vi.md](draft/ngoc-chapter-tools/slides/chapters/audit_a01_vi.md): Audit A01.
+
+**Các file còn lại để tham khảo:**
+- Các chương khác trong `chapters/`: `intro`, `semgrep`, `ai`, `audit_a05_a10`, `audit_a06_a09_ssrf`, `closing`, mỗi chương có bản EN và VI.
+- [Seminar_Slides_final.md](draft/ngoc-chapter-tools/slides/Seminar_Slides_final.md): Deck ghép bản cuối.
+- [Khung_deck.md](draft/ngoc-chapter-tools/slides/Khung_deck.md): Khuôn 7 mục cho mỗi chương.
+- [Kich_ban_thuyet_trinh.md](draft/ngoc-chapter-tools/slides/Kich_ban_thuyet_trinh.md): Kịch bản thuyết trình.
+
+Bạn cứ đọc và ghi chú thoải mái trong thư mục này:
+- `draft/` nằm trong `.gitignore` nên sẽ không bị commit nhầm. Repo vẫn sạch, vẫn ở nhánh `huong/video-script`.
+- Đây là bản chụp lúc 12/11. Nếu Ngọc push thêm, bạn nhắn mình lấy lại bản mới.
+```
+
+- **Used in:** `draft/ngoc-chapter-tools/` (local, not committed)
+
+---
+
+## Prompt017 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:17 13/11/2026
+- **Output received:** 19:19 13/11/2026
+- **Feature / step:** W08 – slide review
+- **Purpose:** Review Ngọc's ZAP and A01 slide chapters against scripts, outputs and the User_Guide
+- **Prompt (verbatim):**
+
+```text
+tôi ko có gì cần góp ý, bạn hãy check slide của ngọc giúp tôi
+```
+
+- **AI output (verbatim):**
+
+```text
+Mình sẽ rà 4 file thuộc phần bạn (`zap*`, `audit_a01*`). Mỗi lệnh và con số sẽ được đối chiếu với `scripts/zap/`, output đã lưu và User_Guide, và bản VI được so với bản EN. Đầu tiên mình đọc chương ZAP.
+Read /home/hg/source/software-testing/seminar/eshop-security-t09-group05/draft/ngoc-chapter-tools/slides/chapters/zap.md
+Read /home/hg/source/software-testing/seminar/eshop-security-t09-group05/draft/ngoc-chapter-tools/slides/chapters/audit_a01.md
+Bash List ZAP scripts, read CSV and run script header
+Bash Read the requests and checkpoints in the ZAP plan
+Bash Extract checkpoint results before and after the fix
+Bash Check custom rule alerts and patch size
+Bash Verify the server.js line numbers cited on the A01 slides
+Bash Check Windows support and baseline numbers in sources
+Bash Check baseline table and alert count in sources
+Mình đã đối chiếu xong bản EN với script, output và User_Guide. Giờ so bản VI với bản EN.
+Bash Compare code blocks and numbers between EN and VI slides
+Mình đã rà xong 4 file slide thuộc phần bạn (`zap.md`, `zap_vi.md`, `audit_a01.md`, `audit_a01_vi.md`). Mỗi lệnh và con số đều được đối chiếu với `scripts/zap/`, output trước/sau khi sửa, `server.js` của EShop (commit `85af3ba`), User_Guide và file triage W04.
+
+**Kết luận:** Nội dung và con số đều đúng, bản VI khớp bản EN. Có **3 chỗ nên sửa** vì người mới làm theo sẽ bị kẹt hoặc hiểu sai, và **5 chỗ nhỏ**.
+
+### Nên sửa
+
+| # | Slide | Vấn đề | Đề xuất |
+|---|---|---|---|
+| Z1 | `zap.md` "step 1", "step 2", "advanced 1" | Lệnh chỉ chắc chắn chạy được trên Linux, và repo chưa có lần chạy nào trên Windows. Trên Git Bash, `-v "$PWD":/zap/wrk` dễ bị đổi sai đường dẫn (chương Semgrep đã phải thêm `MSYS_NO_PATHCONV=1` và `$(pwd -W)`). `--network host` trên Docker Desktop không chạy mặc định. URL `localhost` lại viết cứng trong `a01_access_control.yaml`. `run_a01.sh` còn cần `bash`, `curl`, `python3`, `node`, nhưng slide không ghi. | Ghi rõ các lệnh đã chạy trên Linux. Thêm một dòng cho Windows: lệnh dạng `MSYS_NO_PATHCONV=1 ... -v "$(pwd -W)":/zap/wrk`, bật host networking của Docker Desktop hoặc thay `localhost` bằng `host.docker.internal`, và liệt kê các công cụ cần có. Tốt nhất nhờ An hoặc Ngọc chạy thử một lần trên Windows. |
+| Z2 | `zap.md` "advanced 1" | Chạy `scripts/zap/run_a01.sh` không kèm tham số sẽ ghi output vào `scripts/zap/out/`, ngay cạnh output trước/sau khi sửa đã commit. Người mới sẽ thấy file lạ trong repo. | Ghi lệnh kèm thư mục output: `scripts/zap/run_a01.sh eshop-sut /tmp/zap_run`. |
+| A1 | `audit_a01.md` "PoC", dòng 3 | Ghi "**4/10 readable** → 0/10" dễ hiểu sai: 2 đơn của chính user test (2, 5) vẫn đọc được cả trước lẫn sau khi sửa, và đó là đúng. Thực tế là 4/4 đơn của admin đọc được, sau khi sửa còn 0/4. Dòng này cũng thiếu ca không có token (401) mà plan có kiểm. | Đổi thành "Đơn của admin đọc được: 4/4 → 0/4 (đơn của chính user 2, 5 vẫn 200)". Thêm ca "không token → 401". |
+
+### Nhỏ
+
+| # | Slide | Vấn đề | Đề xuất |
+|---|---|---|---|
+| Z3 | "first scan: Read the report" | Ghi "3 of 16" nhưng bảng ngay trên có tổng WARN là 9 + 6 = 15. Số 16 là số loại alert (web 10, API 6, theo `zap_triage.md`). | "3 of 16 alerts (web 10, API 6)" |
+| Z4 | "data-driven" | Bản trích CSV có chú thích `# ...`, nhưng CSV không có chú thích. Nếu chép nguyên dòng, `run_a01.sh` sẽ đọc "`404   # ...`" làm mã mong đợi. | Ghi rõ chú thích không nằm trong file, hoặc đưa ra cột riêng. |
+| Z5 | "step 1: Install" | Khung deck §3 mục 2 yêu cầu có "lỗi cài hay gặp", nhưng slide cài ZAP chưa có (chương Semgrep có). | Lấy từ User_Guide §6: spider báo 404 ở `/` thì quét `/api/products`; lỗi YAML `mapping values` thì đặt `engine` trong dấu nháy. |
+| Z6 | "Video: OWASP ZAP on EShop" | Vẫn là 1 video + bảng timestamp, trong khi kịch bản mới có 7 video (`00_why`–`06`). | Bảng 7 dòng `video | link | tóm tắt` (đề xuất 5.2 của kịch bản, An đã đồng ý). |
+| A2 | `audit_a01.md` slide đầu, #1 | `:100–110` là middleware `authenticateToken`, không phải route admin. | Thêm dòng của các route admin: `:199`, `:249–269`, `:457–525`. |
+
+### Đã kiểm, đúng
+- **Cài đặt và baseline:** Image khoảng 1,5 GB, ZAP 2.17.0. Kết quả baseline: web 45 URL / 9 WARN / 58 PASS, API 6 / 6 / 61. Spider API chỉ tới `/`, `/api`, `/api/products`.
+- **Plan và checkpoint:** Plan có 7 request với đúng mã mong đợi. Lần chạy trước có 10 chỗ lệch, gồm 6 checkpoint và 4 dòng CSV (`10 rows, 4 checkpoint mismatches`, `role = admin`). Lần chạy sau ra `Automation plan succeeded!`, `0 mismatches`, `role = user`.
+- **Rule password:** Báo alert High ở `/api/users/me` trước khi sửa, sau khi sửa thì hết.
+- **Bản sửa `fix_a01.patch`:** Đổi 51 dòng (29 dòng thêm, 22 dòng bỏ). `requireAdmin` gắn đúng 10 route admin và danh mục cùng 3 route ghi sản phẩm.
+- **Số dòng trong `server.js`** của #2–#5 đều đúng, lệnh `grep` liệt kê route chạy đúng.
+- **Bản VI:** Cùng 12 + 4 slide, cùng số liệu và lệnh, chỉ dịch phần chú thích. Các góp ý trên áp dụng cho cả bản `_vi`.
+
+Bạn muốn mình lưu bảng này thành `admin/weekly/W08/23120046/slide-review.md` giống cách An làm, rồi commit vào `huong/w08` không? Commit đó sẽ tự vào PR #25. Khi Ngọc mở PR cho `ngoc/chapter-tools`, bạn dán các ý này thành comment (hạn T7 14/11).
+```
+
+- **Used in:** `admin/weekly/W08/23120046/slide-review.md` (a80c6c7)
+
+---
+
+## Prompt018 – Claude Code (claude-opus-5-5)
+
+- **Prompt sent:** 19:21 13/11/2026
+- **Output received:** 19:22 13/11/2026 (UNFINISHED – run the skill again after this turn to complete)
+- **Feature / step:** W08 – slide review + weekly log
+- **Purpose:** Save the agreed slide review and update the prompt log
+- **Prompt (verbatim):**
+
+```text
+ok  tôi đồng ý với các review của bạn, cập nhật prompt log luôn
+```
+
+- **AI output (verbatim):**
+
+```text
+Bash Switch to the weekly branch and find the slide review line
+Write /home/hg/source/software-testing/seminar/eshop-security-t09-group05/admin/weekly/W08/23120046/slide-review.md
+Bash Fix table pipe, commit and push the slide review
+Bash Update weekly note with the slide review, commit and push
+Giờ mình cập nhật prompt log.
+Bash Update the week-8 prompt log
+```
+
+- **Used in:** `admin/weekly/W08/23120046/slide-review.md` (a80c6c7), `admin/weekly/W08/23120046.md` (405b77b), this log
 
 ---
