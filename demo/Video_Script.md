@@ -46,25 +46,25 @@ Lời đọc ngắn: Mỗi cảnh 15–45 từ, một ý mỗi câu. Người xe
 
 | Video | Người quay | Bám slide | Thời lượng ước |
 | --- | --- | --- | --- |
-| `theory_01_security_testing_basics` | Ngọc (gần như toàn animation) | `intro.md` | 4:00 |
-| `semgrep_01_concepts` | An | `semgrep.md` mục 1 | 2:30 |
+| `theory_01_security_testing_basics` | Ngọc (gần như toàn animation) | `intro.md` | 4:30 |
+| `semgrep_01_concepts` | An | `semgrep.md` mục 1 + `audit_a05_a10.md` | 3:15 |
 | `semgrep_02_setup` | An | mục 2 | 2:00 |
 | `semgrep_03_simple_demo` | An | mục 3 | 3:00 |
 | `semgrep_04_complex_demo` | An | mục 4 | 4:00 |
 | `semgrep_05_data_driven` | An | mục 5 | 3:00 |
 | `semgrep_06_failure_modes` | An | mục 6 | 2:30 |
-| `zap_01_concepts` | Hương | `zap.md` mục 1 | 3:00 |
+| `zap_01_concepts` | Hương | `zap.md` mục 1 + `audit_a01.md` | 3:30 |
 | `zap_02_setup` | Hương | mục 2 | 2:30 |
 | `zap_03_simple_demo` | Hương | mục 3 | 3:30 |
 | `zap_04_complex_demo` | Hương | mục 4 | 4:30 |
 | `zap_05_data_driven` | Hương | mục 5 | 3:00 |
 | `zap_06_failure_modes` | Hương | mục 6 | 2:30 |
-| `ai_01_concepts` | Ngọc | `ai.md` mục 1 | 2:30 |
+| `ai_01_concepts` | Ngọc | `ai.md` mục 1 + `audit_a06_a09_ssrf.md` | 3:15 |
 | `ai_02_setup` | Ngọc | mục 2 | 3:00 |
 | `ai_03_simple_demo` | Ngọc | mục 3 | 3:00 |
 | `ai_04_complex_demo` | Ngọc | mục 4 | 4:30 |
 | `ai_05_data_driven` | Ngọc | mục 5 | 3:00 |
-| `ai_06_failure_modes` | Ngọc | mục 6 | 2:30 |
+| `ai_06_failure_modes` | Ngọc | mục 6 + `closing.md` | 3:20 |
 
 ### 0.4 Hai loại cảnh
 
@@ -88,7 +88,7 @@ Mọi cảnh đều có lời đọc tiếng Anh bằng TTS (Edge `en-US-AndrewN
 
 ## 1. Ngọc: Lý thuyết chung + AI
 
-### 1.0 `theory_01_security_testing_basics`: Kiến thức nền về security testing (4:00)
+### 1.0 `theory_01_security_testing_basics`: Kiến thức nền về security testing (4:30)
 
 **Mục tiêu:** Người xem biết security testing tìm gì, 6 nguyên lý bảo mật, SAST và DAST khác nhau ở đâu, và playlist này dẫn đi đâu.
 **Tóm tắt cho slide:** Vì sao cần security testing, 6 nguyên lý bảo mật kèm một ví dụ EShop cho mỗi nguyên lý, SAST, DAST, IAST, SCA khác nhau thế nào và AI đứng ở đâu. Bản dự phòng cho phần lý thuyết chung.
@@ -115,16 +115,17 @@ Hình: Chuỗi chữ: Assets → Threats and weaknesses → Risk → Fix.
 **3. [ANIM] Tìm ra mới là nửa dễ** (~30 s)
 Hình: 13 findings tách thành 9 real (3 nguyên nhân gốc), 2 false positive, 2 real nhưng không đáng kể.
 Why: *Số finding của tool không phải số lỗi.*
-> "Trên EShop, 13 ruleset của Semgrep cho ra 13 finding. 9 cái là thật, nhưng chỉ đến từ 3 nguyên nhân gốc. 2 cái là false positive. Vì vậy kỹ năng cốt lõi là triage: Thật, false positive hay cần thêm thông tin, rồi chứng minh những lỗi thật."
+> "Trên EShop, 13 ruleset của Semgrep cho ra 13 finding. 9 cái là thật, nhưng chỉ đến từ 3 nguyên nhân gốc: Khóa JWT viết cứng trong code, mã reset mật khẩu yếu, và một lỗi SQL injection. 2 cái là false positive. Vì vậy kỹ năng cốt lõi là triage: Thật, false positive hay cần thêm thông tin, rồi chứng minh những lỗi thật."
 
-**4. [ANIM] 6 nguyên lý bảo mật** (~60 s, mỗi dòng hiện lần lượt)
-Hình: Bảng 6 nguyên lý, mỗi dòng 1 ví dụ EShop (slide "Six security principles").
-> "Sáu nguyên lý, nguyên lý nào cũng bị vi phạm ở đâu đó trong EShop. Bảo mật: Ai cũng đọc được đơn hàng mà không cần đăng nhập. Toàn vẹn: Checkout lưu tổng tiền do client gửi. Xác thực: Khóa JWT nằm trong source code, nên ai cũng giả được đăng nhập. Phân quyền: Không route nào kiểm tra role. Sẵn sàng: Sai mật khẩu hai lần là tài khoản bị khóa 3 phút. Chống chối bỏ: Không có sự kiện bảo mật nào được ghi log."
+**4. [ANIM] 6 nguyên lý bảo mật** (~75 s, mỗi dòng hiện lần lượt)
+Hình: Bảng 3 cột "Nguyên lý | Nghĩa là | Ví dụ EShop" (slide "Six security principles"), mỗi dòng hiện lần lượt.
+Why: *Biết nguyên lý nào bị vi phạm thì biết lỗi đó gây hại gì, và ưu tiên sửa lỗi nào trước.*
+> "Sáu nguyên lý, nguyên lý nào cũng bị vi phạm ở đâu đó trong EShop. Bảo mật, nghĩa là chỉ người được phép mới xem được dữ liệu: Ở EShop, ai cũng đọc được đơn hàng mà không cần đăng nhập. Toàn vẹn, nghĩa là người không có quyền thì không sửa được dữ liệu: Checkout lại lưu tổng tiền do client gửi. Xác thực, nghĩa là kiểm được ai đang truy cập: Khóa JWT nằm trong source code, nên ai cũng giả được đăng nhập. Phân quyền, nghĩa là quyền truy cập đi theo vai trò: Không route nào kiểm tra role. Sẵn sàng, nghĩa là hệ thống dùng được khi cần: Sai mật khẩu hai lần là tài khoản bị khóa 3 phút. Chống chối bỏ, nghĩa là không ai chối được việc mình đã làm: Không có sự kiện bảo mật nào được ghi log."
 
-**5. [ANIM] SAST, DAST, IAST, SCA và AI** (~50 s)
-Hình: Diagram trên, mỗi nhánh sáng lên khi đọc tới.
+**5. [ANIM] SAST, DAST, IAST, SCA và AI** (~60 s)
+Hình: Diagram trên, mỗi nhánh sáng lên khi đọc tới; cạnh mỗi nhánh hiện ô "Điểm mù" (slide "Four approaches", cột "Blind spot seen on EShop").
 Why: *Mỗi cách nhìn thấy một phần khác của hệ thống, nên mỗi cách bỏ sót một phần khác.*
-> "SAST đọc source code khi app không chạy; nhóm dùng Semgrep. DAST tấn công app đang chạy qua HTTP; nhóm dùng OWASP ZAP. IAST kết hợp cả hai bên trong app, còn SCA kiểm tra thư viện bên thứ ba. AI đứng phía trên: Nó đọc output của các scanner cùng với code. Nhãn của AI chỉ là giả thuyết cho tới khi có người kiểm."
+> "SAST đọc source code khi app không chạy; nhóm dùng Semgrep. Điểm mù của nó: Quy tắc nghiệp vụ, code bị thiếu, và lỗi mà nó không có rule. DAST tấn công app đang chạy qua HTTP; nhóm dùng OWASP ZAP. Điểm mù: Những luồng nó không tới được; baseline scan chỉ gửi GET và không đăng nhập. IAST kết hợp cả hai bên trong app; dự án này chỉ nhắc tới, không dùng. SCA tra thư viện bên thứ ba với các CVE đã biết, ví dụ npm audit; các lỗi của nhóm không đến từ thư viện. AI đứng phía trên: Nó đọc output của các scanner cùng với code. Nhãn của AI chỉ là giả thuyết cho tới khi có người kiểm."
 
 **6. [ANIM] OWASP Top 10:2025 và phạm vi nhóm** (~25 s)
 Hình: Danh sách A01–A10, tô đậm A01, A05, A06, A09, A10 (+ SSRF trong A01).
@@ -133,16 +134,16 @@ Hình: Danh sách A01–A10, tô đậm A01, A05, A06, A09, A10 (+ SSRF trong A0
 **7. [ANIM] Tester, developer, SOC** (~25 s)
 > "Tester tìm điểm yếu và chứng minh những lỗi thật. Developer sửa nguyên nhân gốc, không chỉ chặn một payload. SOC giám sát hệ thống thật, nên cần log bảo mật. Hãy nhớ: Một finding tĩnh chưa có PoC thì chỉ là giả thuyết."
 
-**8. [ANIM] Cách xem playlist** (~15 s)
-Hình: 3 cột Semgrep / ZAP / AI, mỗi cột 6 ô 01–06.
-> "Mỗi tool có 6 video ngắn: Khái niệm, cài đặt, demo đơn giản, demo phức tạp, data-driven, và những trường hợp tool không xử lý được. Bắt đầu với Semgrep."
+**8. [ANIM] Cách xem playlist và ai trình bày phần nào** (~25 s)
+Hình: 3 cột Semgrep (An, A05 + A10) / ZAP (Hương, A01) / AI (Ngọc, A06 + A09 + SSRF), mỗi cột 6 ô 01–06.
+> "Mỗi tool có 6 video ngắn: Khái niệm, cài đặt, demo đơn giản, demo phức tạp, data-driven, và những trường hợp tool không xử lý được. An trình bày Semgrep và các lỗi A05, A10. Hương trình bày ZAP và lỗi A01. Ngọc trình bày AI và các lỗi A06, A09, SSRF. Bắt đầu với Semgrep."
 
 ---
 
-### 1.1 `ai_01_concepts`: AI làm được gì và không làm được gì (2:30)
+### 1.1 `ai_01_concepts`: AI làm được gì và không làm được gì (3:15)
 
-**Mục tiêu:** Biết AI làm được gì và không làm được gì trong security testing, và 4 khái niệm dùng trong 5 video sau.
-**Tóm tắt cho slide:** AI gán nhãn cho finding của scanner và rà code theo quy tắc nghiệp vụ, nhưng không thấy được code không được đưa vào và không chứng minh được gì. Bốn khái niệm: Prompt template, input, nhãn tham chiếu, human in the loop.
+**Mục tiêu:** Biết AI làm được gì và không làm được gì trong security testing, 4 khái niệm dùng trong 5 video sau, và các lỗi A06, A09, SSRF là gì.
+**Tóm tắt cho slide:** AI gán nhãn cho finding của scanner và rà code theo quy tắc nghiệp vụ, nhưng không thấy được code không được đưa vào và không chứng minh được gì. Bốn khái niệm: Prompt template, input, nhãn tham chiếu, human in the loop. A06, A09, SSRF: Không có mẫu code để scanner bắt.
 
 ```mermaid
 flowchart LR
@@ -156,7 +157,7 @@ flowchart LR
 
 **1. [ANIM] AI làm được / không làm được** (~40 s)
 Hình: Bảng 2 cột (slide "What it can and cannot do").
-> "AI gán được nhãn thật, false positive hoặc cần thêm thông tin cho từng finding của scanner, kèm lý do trích từ code. Nó đối chiếu được code với một yêu cầu viết sẵn, và nháp được PoC hoặc bản sửa. Nhưng nó không thấy code bạn không đưa cho nó, và nó không chứng minh được gì."
+> "AI gán được nhãn thật, false positive hoặc cần thêm thông tin cho từng finding của scanner, kèm lý do trích từ code. Nó đối chiếu được code với một yêu cầu viết sẵn, và nháp được PoC hoặc bản sửa. Nhưng nó không thấy code bạn không đưa cho nó, và nó không chứng minh được gì. Nó cũng không thay được scanner: Nó đọc output của scanner, nên vẫn phải quét trước."
 
 **2. [ANIM] Khi nào dùng** (~20 s)
 Why: *AI nhanh nhất ngay sau khi quét, và phủ được quy tắc nghiệp vụ mà scanner không có rule.*
@@ -170,11 +171,16 @@ Why: *Không đăng nhập thì JSON của Semgrep giấu code ("requires login"
 > "Hai: Input là finding cộng với code thật, có file và số dòng. Khi không đăng nhập, JSON của Semgrep thay đoạn code bằng chữ 'requires login', nên nhóm phải chép code vào lại. Nếu không, AI chỉ có thể đoán."
 
 **5. [ANIM] Ý 3: Nhãn tham chiếu** (~20 s)
-> "Ba: Nhãn tham chiếu. Trước khi chấm bất kỳ AI nào, một người gán nhãn cho cùng các finding đó, theo phân loại của NIST: Thật, không phải điểm yếu, chưa rõ, đúng nhưng không đáng kể."
+> "Ba: Nhãn tham chiếu. Trước khi chấm bất kỳ AI nào, một người gán nhãn cho cùng các finding đó, theo phân loại của NIST SP 500-297: Thật, không phải điểm yếu, chưa rõ, đúng nhưng không đáng kể."
 
 **6. [ANIM] Ý 4: Human in the loop** (~20 s)
 Hình: Diagram trên chạy hết vòng.
-> "Bốn: Human in the loop. Output của AI chỉ là bản nháp. Một thành viên kiểm lại với code hoặc với response thật của EShop. Video tiếp theo: Chuẩn bị input."
+> "Bốn: Human in the loop. Output của AI chỉ là bản nháp. Một thành viên kiểm lại với code hoặc với response thật của EShop."
+
+**7. [ANIM] Các lỗi Ngọc phụ trách: A06, A09, SSRF** (~50 s)
+Hình: 3 ô, mỗi ô: Tên lỗi, nguyên lý bị vi phạm, 1 ví dụ EShop, 1 CVE thật (slide `audit_a06_a09_ssrf.md`): A06 checkout lưu tổng tiền của client (#38), CVE-2025-6025; A09 không ghi log sự kiện bảo mật nào, CVE-2022-30305; SSRF không có chỗ nào server gọi URL do người dùng gửi, CVE-2025-57822.
+Why: *Đây là các lỗi không có mẫu code để scanner bắt, nên AI (đọc yêu cầu cạnh code) và người (grep, đọc code) là cách chính để tìm.*
+> "Các lỗi Ngọc phụ trách. A06 Insecure Design: Code chạy đúng nhưng thiết kế sai, ví dụ server lấy tổng tiền do client gửi thay vì tự tính; vi phạm toàn vẹn. A09 Logging và Alerting: Đăng nhập sai hay truy cập bị từ chối không để lại dấu vết, nên tấn công không ai thấy; vi phạm chống chối bỏ. SSRF: Server gọi tới một URL do người dùng điều khiển; EShop không có chỗ nào như vậy, và chỉ grep mới chứng minh được điều đó. Scanner không có mẫu code cho cả ba loại này. Video tiếp theo: Chuẩn bị input."
 
 ---
 
@@ -306,10 +312,10 @@ Hình: `scripts/ai_triage/comparison_6_runs.md`; animation bảng 6 cột.
 
 ---
 
-### 1.6 `ai_06_failure_modes`: Khi AI dẫn sai (2:30)
+### 1.6 `ai_06_failure_modes`: Khi AI dẫn sai + tổng kết playlist (3:20)
 
 **Mục tiêu:** Nhận ra 2 kiểu AI dẫn sai và cách phòng.
-**Tóm tắt cho slide:** Lời lẽ chắc chắn nhưng mã OWASP/CWE sai; và câu trả lời chỉ tốt bằng input (một race condition ở đăng nhập và lỗi #38 bị bỏ sót vì không đưa code vào).
+**Tóm tắt cho slide:** Lời lẽ chắc chắn nhưng mã OWASP/CWE sai; và câu trả lời chỉ tốt bằng input (một race condition ở đăng nhập và lỗi #38 bị bỏ sót vì không đưa code vào). Cuối video: Tổng kết cả playlist, tool nào tìm ra lỗi nào.
 
 **1. [ANIM] Lời chắc chắn, mã sai** (~50 s)
 Hình: Bảng "AI says / Reality / Guard" (slide "When AI misleads (1)").
@@ -327,14 +333,19 @@ Hình: `server.js:35, :54, :60` sáng lên, không nằm trong input.
 **4. [ANIM] Cách phòng** (~20 s)
 > "Đưa nguyên cả hàm, chấm AI theo nhãn đã được duyệt, và coi 'cần thêm thông tin' là 'phải đi xem', không bao giờ là 'an toàn'."
 
+**5. [ANIM] Tổng kết cả playlist: Tool nào tìm ra lỗi nào** (~50 s)
+Hình: Bảng "Who found what?" (slide `closing.md`): Hàng A05, A10, A01, A06, A09; cột Thủ công / Semgrep / ZAP / AI; sau đó 3 dòng "Takeaways".
+Why: *Video cuối của playlist; người xem cần một bức tranh chung để biết khi nào dùng tool nào.*
+> "Tổng kết cả playlist. Semgrep chỉ tìm ra lỗi injection sau khi có custom rule. ZAP chỉ tìm ra 5 lỗi phân quyền khi có checkpoint với danh tính thứ hai. Lỗi thiết kế và thiếu log thì không scanner nào thấy; AI tìm ra khi được đưa yêu cầu cạnh code. Ba điều cần nhớ. Một: Mỗi tool chỉ thấy một phần lỗi. Hai: Triage tốn công hơn quét. Ba: AI nhanh, nhưng mọi kết luận phải được kiểm bằng request thật."
+
 ---
 
 ## 2. An: Semgrep (SAST)
 
-### 2.1 `semgrep_01_concepts`: Semgrep là gì (2:30)
+### 2.1 `semgrep_01_concepts`: Semgrep là gì (3:15)
 
-**Mục tiêu:** Hiểu Semgrep đọc code thế nào, khi nào dùng, khi nào không, và 4 khái niệm rule, ruleset, finding, triage.
-**Tóm tắt cho slide:** Semgrep đọc source code mà không chạy app và báo những đoạn code khớp với rule. Nó không thấy quy tắc nghiệp vụ hay code bị thiếu. Trên EShop, ruleset OWASP tìm ra 0 trong 7 lỗi A05/A10; 3 custom rule tìm ra 5 lỗi (20 finding).
+**Mục tiêu:** Hiểu Semgrep đọc code thế nào, khi nào dùng, khi nào không, 4 khái niệm rule, ruleset, finding, triage, và các lỗi A05, A10 là gì.
+**Tóm tắt cho slide:** Semgrep đọc source code mà không chạy app và báo những đoạn code khớp với rule. Nó không thấy quy tắc nghiệp vụ hay code bị thiếu. Trên EShop, ruleset OWASP tìm ra 0 trong 7 lỗi A05/A10; 3 custom rule tìm ra 5 lỗi (20 finding); 2 lỗi còn lại phải đọc code.
 
 ```mermaid
 flowchart LR
@@ -351,7 +362,7 @@ Why: *Không cần app chạy, nên Semgrep kiểm được mọi commit trong v
 
 **2. [ANIM] Dùng được / không thấy** (~35 s)
 Hình: Bảng 2 cột (slide đầu chương).
-> "Semgrep mạnh ở các mẫu code: SQL ghép từ chuỗi, sink nguy hiểm, secret viết cứng, kèm chính xác file và số dòng. Nó không thấy quy tắc nghiệp vụ, như 'server phải tự tính tổng tiền', hay code bị thiếu, như một bước kiểm tra role không ai viết."
+> "Semgrep mạnh ở các mẫu code: SQL ghép từ chuỗi, sink nguy hiểm, secret viết cứng, kèm chính xác file và số dòng. Nó không thấy quy tắc nghiệp vụ, như 'server phải tự tính tổng tiền', hay code bị thiếu, như một lệnh ghi log hay một bước kiểm tra role không ai viết. Và nó không thấy lỗi mà không rule nào mô tả."
 
 **3. [ANIM] Rule, ruleset** (~30 s)
 Hình: Diagram trên, ô Rule mở ra thành YAML ngắn.
@@ -360,8 +371,14 @@ Hình: Diagram trên, ô Rule mở ra thành YAML ngắn.
 **4. [ANIM] Finding, triage** (~30 s)
 > "Finding là một chỗ khớp: Rule id, file và số dòng, đoạn code khớp. Triage là gán nhãn thật, false positive hoặc cần thêm thông tin cho từng finding, và gom finding theo nguyên nhân gốc trước khi đếm."
 
-**5. [ANIM] Trên EShop** (~20 s)
-> "Trên EShop, ruleset OWASP không tìm ra lỗi nào trong 7 lỗi injection và xử lý lỗi của nhóm. Ba custom rule tìm ra 5 lỗi. Các video sau cho thấy làm thế nào."
+**5. [ANIM] Các lỗi An phụ trách: A05 Injection, A10** (~45 s)
+Hình: 2 ô (slide `audit_a05_a10.md`): A05 với SQLi `server.js:144` và 4 sink XSS `dangerouslySetInnerHTML`, CVE-2023-34362 (MOVEit, SQLi); A10 với lỗi SQL gửi thẳng về client (`server.js:149`), import CSV không có transaction, callback bỏ qua `err`.
+Why: *Biết lỗi trông thế nào trong code thì mới biết rule cần khớp với cái gì.*
+> "Các lỗi An phụ trách. A05 Injection: Input không tin cậy bị hiểu thành code. SQL injection: Ô tìm kiếm ghép chữ người dùng thẳng vào câu SQL, nên input đổi được câu truy vấn. XSS: Chữ người dùng nhập được hiển thị như HTML, nên script chạy trong trình duyệt của nạn nhân. A10 là xử lý lỗi sai: Lỗi SQL bị gửi nguyên văn về client, hoặc dữ liệu bị thay đổi dở dang khi có lỗi. Cả hai vi phạm bảo mật và toàn vẹn."
+
+**6. [ANIM] Trên EShop** (~25 s)
+Hình: 7 lỗi A05/A10: 5 ô xanh (custom rule), 2 ô cam (review code).
+> "Trên EShop, ruleset OWASP không tìm ra lỗi nào trong 7 lỗi injection và xử lý lỗi của nhóm. Ba custom rule tìm ra 5 lỗi, tổng cộng 20 finding. 2 lỗi còn lại, import CSV không có transaction và callback bỏ qua lỗi, phải đọc code mới thấy: Không mẫu code nào cho thấy một bước bị thiếu. Các video sau cho thấy làm thế nào."
 
 ### 2.2 `semgrep_02_setup`: Cài Semgrep bằng Docker (2:00)
 
@@ -505,7 +522,7 @@ Why: *Kiểm điều kiện để tấn công xảy ra: CSRF cần cookie, timin
 
 ## 3. Hương: OWASP ZAP (DAST)
 
-### 3.1 `zap_01_concepts`: ZAP là gì và các ý cần biết trước (3:00)
+### 3.1 `zap_01_concepts`: ZAP là gì và các ý cần biết trước (3:30)
 
 **Mục tiêu:** Hiểu ZAP đứng ở đâu, spider, passive và active scan, alert, Automation Framework; hiểu A01 là gì và vì sao scanner khó thấy.  
 **Tóm tắt cho slide:** ZAP là proxy đứng giữa client và app đang chạy: Nó tìm URL, xem response và gửi lại request. Trình bày được 4 ý: Spider, passive và active scan, alert, plan của Automation Framework. Lỗi phân quyền cần một danh tính thứ hai và câu trả lời mong đợi.
@@ -525,7 +542,7 @@ Why: *ZAP chỉ thấy lưu lượng thật, nên app phải đang chạy.*
 
 **2. [ANIM] Dùng được / không thấy** (~30 s)
 Hình: Bảng 2 cột (slide đầu chương).
-> "ZAP mạnh ở response thật: Header, cookie, CORS, trang lỗi. Và ở việc gửi lại một request với danh tính khác. Nó không thấy những route nó không tới được, và không đánh giá được phân quyền, trừ khi bạn đưa cho nó một danh tính thứ hai và câu trả lời bạn mong đợi."
+> "ZAP mạnh ở response thật: Header, cookie, CORS, trang lỗi. Ở việc gửi lại một request với danh tính khác. Và ở regression test: Chạy lại cùng các request sau mỗi lần sửa code. Nó không thấy những route nó không tới được, vì không đăng nhập hoặc không có tài liệu API. Nó không đánh giá được phân quyền, trừ khi bạn đưa cho nó một danh tính thứ hai và câu trả lời bạn mong đợi. Và khi app không chạy thì nó không thấy gì cả."
 
 **3. [ANIM] Ý 1: Spider** (~25 s)
 Hình: Spider đi theo link; trang React tạo link bằng JavaScript → AJAX spider.
@@ -536,15 +553,15 @@ Why: *ZAP chỉ test được những URL nó biết.*
 > "Hai: Passive scan chỉ xem response, nên dùng ở đâu cũng an toàn. Active scan gửi payload tấn công, nên chỉ dùng trên app của chính bạn."
 
 **5. [ANIM] Ý 3: Alert** (~20 s)
-> "Ba: Một alert có rule id, mức rủi ro, CWE, các URL bị ảnh hưởng và evidence. Luôn mở evidence ra xem: Đó là cách phân biệt alert thật với alert sai."
+> "Ba: Một alert có rule id, mức rủi ro từ cao xuống thấp là High, Medium, Low và Informational, mã CWE, các URL bị ảnh hưởng và evidence. Luôn mở evidence ra xem: Đó là cách phân biệt alert thật với alert sai."
 
 **6. [ANIM] Ý 4: Automation Framework** (~20 s)
 > "Bốn: Plan của Automation Framework là một file YAML gồm các job, như request, script và báo cáo, mà ZAP chạy không cần cửa sổ. Đó là dạng lặp lại được của một bài test thủ công."
 
-**7. [ANIM] A01 Broken Access Control** (~35 s)
-Hình: 3 ô: BFLA (user gọi route admin), BOLA (đọc đơn của người khác), BOPLA (tự đặt `role`); mỗi ô một ví dụ EShop.
+**7. [ANIM] Lỗi Hương phụ trách: A01 Broken Access Control** (~45 s)
+Hình: 3 ô: BFLA (user gọi route admin), BOLA (đọc đơn của người khác), BOPLA (tự đặt `role`); mỗi ô một ví dụ EShop. Dưới cùng: CVE-2025-29927 (Next.js, header bỏ qua middleware phân quyền, CWE-285).
 Why: *Response trông bình thường; chỉ vì "ai đang hỏi" mà nó thành sai.*
-> "Mảng của Hương là A01, Broken Access Control. Một user thường gọi chức năng của admin, đọc đơn hàng của người khác, hoặc tự đặt role của mình thành admin. Response trông hoàn toàn bình thường; nó sai chỉ vì người đang hỏi là ai. Vì vậy scanner cần được cho biết ai được làm gì."
+> "Lỗi Hương phụ trách là A01, Broken Access Control: Server cho người gọi làm việc mà họ không được phép. Có ba dạng. BFLA: User thường gọi chức năng của admin. BOLA: Đọc đối tượng của người khác, như đơn hàng. BOPLA: Tự đặt một trường không được đặt, như role thành admin. Lỗi này vi phạm phân quyền, kéo theo bảo mật và toàn vẹn. Ngoài đời, CVE-2025-29927 của Next.js có cùng nguyên nhân gốc: Một header đặc biệt bỏ qua được middleware phân quyền. Response trông hoàn toàn bình thường; nó sai chỉ vì người đang hỏi là ai. Vì vậy scanner cần được cho biết ai được làm gì."
 
 **8. [ANIM] Trên EShop** (~10 s)
 > "Trên EShop, baseline scan không tìm ra lỗi nào trong 5 lỗi phân quyền. Một plan có checkpoint tìm ra cả 5. Tiếp theo: Cài ZAP."
