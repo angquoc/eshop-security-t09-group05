@@ -93,7 +93,8 @@ available.
 # Docker (primary) — from the repo root; Git Bash needs MSYS_NO_PATHCONV
 docker run --rm semgrep/semgrep:1.180.0 semgrep --version          # -> 1.180.0
 MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src \
-  semgrep/semgrep:1.180.0 semgrep scan --config p/owasp-top-ten eshop-sut/
+  semgrep/semgrep:1.180.0 semgrep scan --config p/owasp-top-ten \
+  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin   # §3.1
 
 # pip fallback (Python 3.8+)
 python -m pip install semgrep && semgrep --version                 # -> 1.182.1 here
@@ -173,6 +174,12 @@ block per finding with `rule-id`, the `file:line`, and the matched code. Our run
 **75 rules, 50 files, 3 findings** — all three were the same rule
 `hardcoded-jwt-secret` (JWT key in `server.js:51/:105` and `test_profile.js:4`).
 
+Expect minutes, not seconds: on Windows through Docker Desktop this scan took
+about 2.5 minutes (2m28s), and the custom rules of §4.2 about 3 minutes (3m12s),
+measured with `time` on 13/11/2026. Adding `--metrics=off` (no usage data sent
+to Semgrep) gives the same result: 75 rules, 50 files, 3 findings. Evidence:
+`admin/weekly/W08/23120017/semgrep_rerun_13-11.txt`.
+
 The important reading is what is **absent**: none of our seven in-scope A05/A10
 bugs were reported, even though `Parsed lines ~100%` means every file was read.
 A ruleset named "OWASP Top 10" does not imply coverage of every OWASP bug class.
@@ -251,6 +258,13 @@ Because `p/owasp-top-ten` missed every in-scope bug, we wrote three rules aimed
 at the exact sinks: [`scripts/semgrep_eshop_rules.yaml`](../scripts/semgrep_eshop_rules.yaml).
 
 ```bash
+# Docker (same image as §2.2), from the repo root in Git Bash
+MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src \
+  semgrep/semgrep:1.180.0 semgrep scan --metrics=off \
+  --config scripts/semgrep_eshop_rules.yaml \
+  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin
+
+# pip fallback: same arguments without the docker part
 semgrep scan --config scripts/semgrep_eshop_rules.yaml \
   eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin
 ```
@@ -268,6 +282,26 @@ rule's AST match beats a plain `grep`, which cannot distinguish a safe constant
 from attacker-controlled data. Evidence:
 `admin/weekly/W05/23120017/semgrep_custom_rules.txt` / `.json` and
 `semgrep_custom_rules_triage.md`.
+
+**Test the rules (data-driven + checkpoint).** Each test file under
+`scripts/tests/` labels code lines: a line under `// ruleid: <rule>` must match,
+a line under `// ok: <rule>` must not. `semgrep --test` checks every label and
+counts per rule. Run **one file per command**: passing the whole folder crashes
+with `IndexError: tuple index out of range` (1.180.0 and 1.182.1).
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js
+# -> 2/2: ✓ All tests passed   (SQLi + error-leak rules)
+MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_xss.test.jsx
+# -> 1/1: ✓ All tests passed   (XSS rule)
+```
+
+Add `--error` to the scan command above and Semgrep exits with a non-zero code
+(here `1`) whenever a rule matches, so a CI job can block the merge. Evidence:
+`scripts/tests/test_output.txt`, `admin/weekly/W08/23120017/semgrep_rerun_13-11.txt`
+(re-run 13/11/2026).
 
 ### 4.3 Advanced ZAP (active scan, fuzzer, scripts)
 The baseline scan cannot see access-control bugs (§3.2). Two ZAP features close the gap without any extra tool. Everything is in `scripts/zap/` and runs with one command:
@@ -372,10 +406,21 @@ Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
    CWE-89). Stored XSS — CVE-2024-4439 (WordPress Core Avatar block, 2024, CWE-79; NVD: CWE-80,
    CVSS 7.2). Both in §7.2.
 
-3. **Manual detection.** A regex grep for a SQL keyword followed by a `${...}`
-   interpolation inside a backtick string finds `server.js:144` only (every other
-   query uses `?` placeholders). `grep -rn dangerouslySetInnerHTML frontend-web
-   frontend-admin` finds the 4 XSS sinks. (Exact commands: `scripts/poc_fix_comparison.md`.)
+3. **Manual detection.** Run inside `eshop-sut/` (re-run 13/11/2026):
+
+   ```bash
+   # SQL keyword + ${...} inside a backtick string -> server.js:144 only
+   # (every other query uses ? placeholders)
+   grep -nE '`(SELECT|INSERT|UPDATE|DELETE)[^`]*\$\{' backend/*.js
+   # raw-HTML sinks -> App.jsx:27, pages/Home.jsx:64, 71, admin App.jsx:801
+   grep -rn "dangerouslySetInnerHTML" frontend-web/src frontend-admin/src
+   ```
+
+   The second grep also shows the value each sink prints (`user.name`, the search
+   text, the SQL error; admin `App.jsx:801` prints `o.shipping_address` on the
+   next line), but it cannot tell a safe constant from user data, so each hit is a
+   lead until the PoC (step 6). More grep checks and how they compare with
+   Semgrep: `admin/weekly/W04/23120017/semgrep_triage.md` §4.
 
 4. **Tool detection (1 traditional + 1 AI).** *Traditional:* `p/owasp-top-ten`
    found 0; our custom rule (§4.2) found the SQLi, the error leak and all 4 XSS
@@ -475,9 +520,22 @@ The fix (`scripts/zap/fix_a01.patch`, 51 added/removed lines in `server.js`):
    generic classes are CWE-209 (error-message disclosure) and CWE-460/754
    (improper error handling).
 
-3. **Manual detection.** Send `search='` and read the 500 body; grep callbacks
-   `(err, x) => {` whose next line never uses `err` (14 in `server.js`); read the
-   CSV import for a missing `BEGIN/ROLLBACK`.
+3. **Manual detection.** Three checks, from the repo root (steps 2 and 3 re-run
+   13/11/2026):
+
+   ```bash
+   # 1. one quote in the search box -> HTTP 500 with the raw SQLITE_ERROR
+   curl -s "http://localhost:3000/api/products?search='"
+   # 2. callbacks that receive err but never use it on the next line -> 14
+   grep -nE -A1 "\(err, ?[A-Za-z_]+\) => \{" eshop-sut/backend/server.js \
+     | awk '/^[0-9]+:/{cb=$0; next} /^[0-9]+-/{ if ($0 !~ /(^|[^A-Za-z_])err([^A-Za-z_]|$)/) print cb }' \
+     | wc -l
+   # 3. a transaction around the CSV import -> prints nothing: there is none
+   grep -nE "BEGIN|ROLLBACK|COMMIT" eshop-sut/backend/server.js
+   ```
+
+   The `awk` part matches the whole word `err`; a looser `/err/` also matches
+   `error:` and finds only 10 of 14 (§5 row 2).
 
 4. **Tool detection (1 traditional + 1 AI).** *Traditional:* custom rule
    `eshop-sql-error-leak` flags the `err.message` send at `server.js:149`;
@@ -494,7 +552,8 @@ The fix (`scripts/zap/fix_a01.patch`, 51 added/removed lines in `server.js`):
    `console.error` server-side + a generic client message. #60 (CSV import without
    a transaction) and #61 (ignored `err`) are read-only findings this round: wrap
    the import in `BEGIN/COMMIT/ROLLBACK`; handle `err` before using the result
-   (`server.js:391` dereferences `result` before the callback at `:390` checks `err`).
+   (the callback at `server.js:390` receives `err` but `:391` reads
+   `result.usage_count` without checking it, so a failed query throws).
 
 7. **Failure modes.** #62 (`200 {}` for a missing product) is a semantic/API bug,
    not a confirmed A10 vulnerability — listed to show that not every anomaly is a
