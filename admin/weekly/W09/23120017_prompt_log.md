@@ -183,3 +183,34 @@ B3: Soạn admin/weekly/W09/23120017.md theo khuôn W08 (AI usage, Công việc 
 Mình soạn tin nhắn nhóm cho B2 trước, vì ghi chú sẽ dẫn tới nội dung này.
 
 Giờ commit từng phần (User_Guide, bảng rà, ghi chú), rồi sinh lại prompt log và commit riêng.
+
+B3 đã xong: mình chia thành 4 commit nhỏ và push lên `origin/an/w09`. Cả 4 commit đứng tên Tran Thanh An, không có dòng Claude, working tree sạch.
+
+| Commit | Nội dung |
+| --- | --- |
+| `8bb2d55` | `[report]` sửa 7 chỗ trong User_Guide, chỉ ở mục của An |
+| `10098c0` | `[admin]` thêm bảng rà [user-guide-review.md](admin/weekly/W09/23120017/user-guide-review.md) |
+| `27cc8d4` | `[admin]` thêm ghi chú [23120017.md](admin/weekly/W09/23120017.md) |
+| `5007407` | `[admin]` thêm prompt log W09 (5 prompt) |
+
+- **Ghi chú W09:** viết theo khuôn W08, gồm AI usage, Công việc đã làm, Minh chứng. Không có mục "chưa xong". Nội dung chỉ có việc trong tuần 14–20/11: rà User_Guide, góp ý video và chốt Checkpoint, cập nhật lịch theo lần lùi lịch.
+- **Prompt log:** mình đã soát, không có email, token, `system-reminder` hay ngữ cảnh IDE trong file. Phần trả lời của lượt này chưa vào log vì log được trích trong lúc mình đang trả lời.
+
+**Ghi chú W09 có một câu nói là đã gửi Hương, Ngọc 3 ý góp ý, nhưng tin nhắn chưa được gửi.** Bạn cần gửi ngay để câu đó đúng: nội dung có sẵn ở [draft/Tin_nhan_nhom_W09.md](draft/Tin_nhan_nhom_W09.md).
+
+**Việc bạn tự làm, trước 18h:**
+1. Gửi tin nhắn nhóm trên, nhớ dán link PR vào mục 1.
+2. Mở PR `an/w09` → `main` trên GitHub, nhờ một bạn approve.
+3. Báo Ngọc là đã bỏ file W09.
+
+Nếu muốn log có đủ phần trả lời của lượt này, cuối ngày bạn bảo mình "cập nhật prompt log, commit push". Mình sẽ thêm một commit riêng trước 24h.
+
+## Prompt 6 — 16:02 20/11/2026
+
+```text
+kiểm tra checklist lại công việc w09 đã xong hết chưa. cập nhật prompt log, commit push
+```
+
+**Claude:**
+
+
