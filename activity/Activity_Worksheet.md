@@ -10,19 +10,19 @@ Các bạn sẽ phân loại 12 finding thật mà công cụ SAST **Semgrep** b
 
 ---
 
-## 0. Bản trên lớp (5 phút)
+## 0. Bản trên lớp (5 phút, trên web)
 
-Trên lớp chỉ có 5 phút, nên **không cần** làm hết 12 thẻ.
+Trên lớp làm trên trang web của activity (link và QR ở slide Activity), mỗi người hoặc mỗi nhóm trên máy của mình. Chơi theo nhóm hay cá nhân đều được. Chỉ có 5 phút, nên **không cần** làm hết 12 thẻ.
 
-1. Đọc trước mục 2 (3 nhãn) ở nhà. Chọn một người ghi.
-2. Làm theo **danh sách ưu tiên** bên dưới, từ trên xuống. Làm **ít nhất P1 và P2**. Nhóm nhanh làm tiếp xuống dưới.
-3. Ghi nhãn và một dòng lý do vào phiếu trả lời (mục 5). Chỉ điền các dòng làm tới.
-4. Dừng khi người điều phối báo hết giờ. Thẻ chưa làm không bị trừ điểm.
+1. Đọc trước mục 2 (3 nhãn) ở nhà.
+2. Nhập tên nhóm hoặc tên của bạn, bấm "Bắt đầu". Mỗi tên chỉ nộp được một lần.
+3. Trang hiện từng thẻ theo **danh sách ưu tiên** bên dưới. Chọn một nhãn là sang thẻ sau. Ô lý do không bắt buộc nhưng nên ghi ngắn để so với đáp án. Làm **ít nhất P1 và P2**.
+4. Bước cuối "Tìm lỗi trùng": Tích các thẻ do cùng một chỗ sai trong code gây ra.
+5. Nộp bài. Hết 5 phút trang tự nộp. Trang hiện điểm, thứ hạng và đáp án từng thẻ; người điều phối chiếu bảng xếp hạng chung.
 
-| Thời gian | Bước |
-| --- | --- |
-| 0:00–3:00 | Phân loại thẻ theo thứ tự ưu tiên (thẻ ở mục 4). |
-| 3:00–5:00 | Người điều phối công bố đáp án P1–P4 và cho xem 6 lượt AI đã gắn nhãn các thẻ đó ra sao. Mỗi nhóm nói một heuristic nhận biết false positive. |
+Điểm trên web: Mỗi nhãn được chấp nhận được 1 điểm. Tích đúng nhóm lỗi trùng được thêm 1 điểm, tích thừa thẻ ngoài nhóm thì không được. Bằng điểm thì ai nộp nhanh hơn xếp trên. Lý do không tính vào điểm web; rubric mục 6 vẫn dùng cho bản in và bản đầy đủ.
+
+Mất mạng hoặc web lỗi: Dùng bản in phiếu này. Làm theo danh sách ưu tiên, ghi nhãn và một dòng lý do vào phiếu trả lời (mục 5), người điều phối công bố đáp án P1 đến P4 khi hết giờ.
 
 **Danh sách ưu tiên:**
 
@@ -30,7 +30,7 @@ Trên lớp chỉ có 5 phút, nên **không cần** làm hết 12 thẻ.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Thẻ | C03 | C07 | C05 | C08 | C06 | C04 | C01 | C02 | C11 | C09 | C12 | C10 |
 
-Tự chấm theo rubric ở mục 6, chỉ trên các thẻ đã làm. Bản đầy đủ (12 thẻ, 25 phút) dùng để luyện ở nhà, bắt đầu từ mục 1.
+Bản in: Tự chấm theo rubric ở mục 6, chỉ trên các thẻ đã làm. Bản đầy đủ (12 thẻ, 25 phút) dùng để luyện ở nhà, bắt đầu từ mục 1.
 
 ---
 
