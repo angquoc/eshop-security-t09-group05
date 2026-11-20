@@ -1,6 +1,6 @@
 # Đáp án: False-Positive Triage Sprint (chỉ người điều phối giữ)
 
-**Không chia sẻ trước buổi hoạt động.** Các nhóm dùng `Activity_Worksheet.md`. Trên lớp (5 phút), người điều phối dùng mục 0; ở bản đầy đủ, file này được mở ở bước 0:13.
+**Không chia sẻ trước buổi hoạt động.** Các nhóm dùng `Activity_Worksheet.md`. Trên lớp (5 phút, trên web), người điều phối dùng mục 0; ở bản đầy đủ, file này được mở ở bước 0:13.
 
 **Căn cứ:** Nhãn cuối theo `scripts/ai_triage/reference_labels.md`, dựng theo các loại cảnh báo của NIST SP 500-297 §2.9 và đã được Group05 duyệt. Mọi lệnh reproducer đã chạy thử trên EShop commit `85af3ba` ngày 23/10/2026; chạy từ thư mục `eshop-sut`. Câu trích nguyên văn của AI và lệnh giữ tiếng Anh.
 
@@ -20,7 +20,9 @@
 | P8–P9 | C02, C11 | REAL rõ; mọi lượt AI đều đồng ý |
 | P10–P12 | C09, C12, C10 | Trùng lỗi gốc với C11 / C04 |
 
-**Kịch bản công bố (3:00–5:00, khoảng 30 giây mỗi thẻ).** Nếu các nhóm chỉ kịp P1 và P2 thì chỉ công bố 2 thẻ đó.
+**Trên web:** Đáp án từng thẻ (nội dung mục 1 đến 3 của file này) hiện trên máy mỗi người sau khi nộp, nên người điều phối không cần công bố từng thẻ. Trong 5 phút, người điều phối chiếu bảng xếp hạng (địa chỉ trang thêm `?board`); còn giờ thì nói 1 câu về P1 theo bảng dưới. Bản web thêm một luật cho điểm thưởng: Tích thừa thẻ ngoài nhóm lỗi trùng thì không được thưởng (cách dựng trang: `activity/web/README.md`).
+
+**Kịch bản công bố khi dùng bản in (mất mạng hoặc web lỗi), khoảng 30 giây mỗi thẻ.** Nếu các nhóm chỉ kịp P1 và P2 thì chỉ công bố 2 thẻ đó.
 
 | Thẻ | Nói gì | AI đã làm gì | Heuristic |
 | --- | --- | --- | --- |
