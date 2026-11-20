@@ -1,6 +1,6 @@
-# Dàn ý kịch bản thuyết trình (buổi T4 25/11/2026)
+# Dàn ý kịch bản thuyết trình (buổi T4 2/12/2026)
 
-Bản dàn ý: 6/11/2026 (Ngọc). Bản đủ (lời nói từng câu, lệnh dán sẵn) làm T7 14/11, chốt sau buổi tập dượt lần 1 CN 15/11 và buổi trình bày thử với GVTH (dự kiến 16–17/11) (`admin/Roadmap_W06-W12.md` mục 1, phụ lục E).
+Bản dàn ý: 6/11/2026 (Ngọc). Bản đủ (lời nói từng câu, lệnh dán sẵn) làm T6 20/11, chốt sau buổi demo nội bộ (tập dượt lần 1) CN 22/11 và buổi trình bày thử với GVTH (book lịch 23–24/11, ngày thử do GVTH xếp; lịch lùi 1 tuần ngày 20/11 vì lớp nghỉ) (`admin/Roadmap_W06-W12.md` mục 1, phụ lục E).
 Các mốc thời gian và phân vai dưới đây là **đề xuất**: Cả nhóm sửa khi tập dượt.
 
 ## 1. Khung thời gian
@@ -46,4 +46,4 @@ Không cắt: Ít nhất 1 tính năng truyền thống + 1 tính năng AI chạ
 
 - ⏳ Activity là web hay quiz (M5, Ngọc quyết T5 12/11 – T6 13/11): Quyết định thao tác ở dòng 8:00–12:00.
 - ⏳ Nội dung demo cụ thể của từng tool: An, Hương góp ý dòng của mình.
-- ⏳ Mốc thời gian: Bấm giờ thật ở buổi tập dượt lần 1 CN 15/11, chấm bằng phiếu của lớp (8 tiêu chí + điểm 1–10).
+- ⏳ Mốc thời gian: Bấm giờ thật ở buổi demo nội bộ (tập dượt lần 1) CN 22/11, chấm bằng phiếu của lớp (8 tiêu chí + điểm 1–10).
