@@ -61,7 +61,6 @@
 
 ## 6. Khó khăn và lưu ý
 
-- Đầu tuần nhóm chưa làm được việc nào trên repo (không có commit từ 14/11 đến sáng 20/11). Việc chuẩn bị dồn vào T6 20/11; ngoài activity và phần rà User_Guide của An, Hương, các việc còn lại của Ngọc chưa xong và phải làm trong T7 21/11 trước buổi demo nội bộ. Slide và kịch bản đã có sườn (deck bản cuối 13/11, dàn ý kịch bản 6/11), nên phần còn lại là sửa theo góp ý có sẵn và viết tiếp trên khung, không làm mới.
-- Video mới chỉ còn T2 23/11 – T4 25/11 để dựng, trong khi `Demo_Screencast.mp4` bắt buộc cho Moodle T5 26/11.
+- Slide và kịch bản đã có sườn (deck bản cuối 13/11, dàn ý kịch bản 6/11), nên phần còn lại là sửa theo góp ý có sẵn và viết tiếp trên khung, không làm mới.
 - Bảng xếp hạng activity cần Apps Script thật; nếu mất mạng trên lớp thì dùng bản in worksheet.
 - Tuần W12 dồn việc: S8 (T4 9/12), chạy lại paper, phần 10% còn lại và đóng gói bản cuối (T6 11/12). Cần chốt có thu gọn phần chạy lại paper không (`admin/Roadmap_W06-W12.md` mục 4.5).
