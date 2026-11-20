@@ -104,10 +104,11 @@ Hệ quả: Mọi sản phẩm (slide, video, User_Guide, activity) phải cho n
   | W12 | W11 | T7 28/11 – T6 4/12 | Nộp |
   | W13 | W12 | T7 5/12 – T6 11/12 | Nộp, hạn cuối 24h T6 11/12 (00h 12/12); cùng tuần nộp bản cuối 100% |
 
-- **Buổi trình bày của Group05: Thứ Tư 25/11/2026** (WeekID W10 = tuần lý thuyết W11). Nguồn: Bảng đăng ký chủ đề của lớp, T9 (2 nhóm: 2, 5) trình bày tuần lý thuyết 11; Ngọc xác nhận ngày 6/11. Ngày cũ T4 2/12 (ghi 29/10) là sai. Mốc tính từ ngày này ở `admin/Roadmap_W06-W12.md` mục 1 và 3:
-  - Trình bày thử với GVTH: Phải xong trước tuần seminar (23–27/11). Chưa book: Nhóm làm xong mọi thứ rồi mới book (Ngọc 6/11).
-  - Moodle (≥ 3 ngày làm việc trước buổi, tức trước T6 20/11, T2 23/11, T3 24/11): Trễ nhất **T5 19/11**. Gửi slide cho GV (trước 3–4 ngày) cùng ngày.
-  - S8 (5 ngày làm việc sau buổi: 26, 27, 30/11, 1, 2/12): Trễ nhất **T4 2/12**.
+- **Buổi trình bày của Group05: Thứ Tư 2/12/2026** (tuần weekly W11). Ngọc báo 20/11: Lớp nghỉ tuần W09 (14–20/11) nên lịch lớp lùi 1 tuần, buổi T4 25/11 dời sang T4 2/12. Trước đó (6/11) ngày trình bày là T4 25/11, theo bảng đăng ký chủ đề của lớp (T9, 2 nhóm: 2, 5, trình bày tuần lý thuyết 11). Mốc tính từ ngày này ở `admin/Roadmap_W06-W12.md` mục 1 và 3:
+  - Trình bày thử với GVTH: Phải xong trước tuần seminar (30/11–4/12). Chưa book: Nhóm làm xong mọi thứ rồi mới book (Ngọc 6/11). Nhóm book lịch T2 23/11 – T3 24/11; ngày trình bày thử do GVTH xếp, chưa biết (Ngọc 20/11).
+  - Moodle (≥ 3 ngày làm việc trước buổi, tức trước T6 27/11, T2 30/11, T3 1/12): Trễ nhất **T5 26/11**. Gửi slide cho GV (trước 3–4 ngày) cùng ngày.
+  - S8 (5 ngày làm việc sau buổi: 3, 4, 7, 8, 9/12): Trễ nhất **T4 9/12**.
+  - Không đổi theo lần lùi lịch (Ngọc 20/11): Bản cuối 100% vẫn nộp T6 11/12; weekly vẫn nộp mỗi tuần tới 12/12, giữ số tuần (tuần nghỉ vẫn nộp `Group05-09.zip`).
 
 ## 7. Quy ước nhóm và quyết định đã chốt
 
@@ -136,4 +137,5 @@ Hệ quả: Mọi sản phẩm (slide, video, User_Guide, activity) phải cho n
   - **Một slide video chung** ở cuối deck, không có slide video trong từng chương. **Một slide Record & Playback, Data-driven, Checkpoints chung** cho 3 tool (bản thử, chốt sau).
   - **Failure modes:** ≥ 3 trường hợp mỗi tool, lấy từ User_Guide §5.
   - **Việc treo (W09):** Đối chiếu OWASP Web Security Testing Guide với cách tìm từng loại lỗi; thiếu thì bổ sung vào slide và User_Guide.
+- **Quyết định 20/11/2026 (Ngọc), khi lớp nghỉ tuần W09:** Lùi mọi mốc chuẩn bị và trình bày 1 tuần (tập dượt lần 1 CN 22/11, book lịch trình bày thử với GVTH T2 23/11 – T3 24/11 (ngày thử do GVTH xếp), Moodle T5 26/11, trình bày T4 2/12, S8 T4 9/12). Bản cuối giữ T6 11/12; weekly giữ số tuần, tuần nghỉ vẫn nộp. Lớp nghỉ nhưng nhóm vẫn làm: Tới CN 22/11 chỉ làm việc cần cho buổi demo nội bộ (tập dượt lần 1); Ngọc làm ngay T6 20/11 để có trong weekly W09: Kịch bản thuyết trình + live demo, sửa slide theo góp ý, activity bản chạy được + worksheet và đáp án, tự cài Semgrep và ZAP như người mới, quay bổ sung clip AI bản chậm; cả nhóm rà User_Guide mục của mình cùng ngày; phần hoàn thiện khác (video, WSTG) làm T2 23/11 – T4 25/11. Kịch bản: Ngọc soạn cả phần demo của An, Hương từ slide, User_Guide, `scripts/` và kịch bản quay đã có, rồi hai bạn review, để không bị chặn; book GVTH sau buổi demo nội bộ, thay cho "xong mọi thứ rồi mới book" của 6/11.
 - **Thời lượng trình bày (Ngọc xác nhận 29/10):** Mỗi topic thường có 30 phút (đúng như phiếu đánh giá ghi), nhưng T09 có 2 nhóm nên thầy cho **40 phút cho cả topic, mỗi nhóm 20 phút**. Hai nhóm đã chia: **10 phút lý thuyết chung** + **15 phút demo riêng cho mỗi nhóm**. Phần lý thuyết, công cụ, cách cài do nhóm T09 kia lo; Group05 vẫn chuẩn bị bản dự phòng (mục quyết định ở trên). **15 phút của Group05 đã gồm demo, activity và Q&A**; nếu lố thì **chỉ được lố thêm 3–5 phút**. Tiêu chí "đúng giờ" của phiếu áp cho phần này.
