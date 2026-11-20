@@ -95,7 +95,7 @@ Tuần tính **từ thứ Bảy đến thứ Sáu**, vì hạn weekly là **24h 
 | T6 20/11 | Lùi lịch W09–W12 thêm 1 tuần vì lớp nghỉ tuần này (Ngọc 20/11). Nhóm vẫn làm tới buổi demo nội bộ CN 22/11, chỉ làm việc cần cho buổi demo; Ngọc làm ngay hôm nay các việc chuẩn bị bên dưới để có trong weekly W09; phần hoàn thiện khác dời sang T2 23/11 trở đi | Ngọc | File này, `admin/Yeu_cau_mon_hoc.md` |
 | T6 20/11 | M6: Kịch bản thuyết trình bản đủ + kịch bản live demo từng bước (phụ lục E) | Ngọc soạn cả phần demo Semgrep, ZAP từ những gì An, Hương đã làm (slide, User_Guide, `scripts/`, `demo/recording-script-round2.md`, `demo/video-script.md`), không chờ hai bạn gửi; An, Hương review phần mình sau | Runbook |
 | T6 20/11 | Slide: Sửa theo góp ý của An, Hương; dựng lại deck | Ngọc | Deck để demo |
-| T6 20/11 | M5: Chọn web hay quiz; activity bản chạy được trên lớp (khoảng 4 phút); `activity/Activity_Worksheet.md` và đáp án khớp bản đó | Ngọc | Link chạy thử |
+| T6 20/11 | M5: Chọn web hay quiz; activity bản chạy được trên lớp (khoảng 5 phút); `activity/Activity_Worksheet.md` và đáp án khớp bản đó | Ngọc | Link chạy thử |
 | T6 20/11 | Rà User_Guide cho khớp slide (mỗi người mục của mình, theo bảng "Ai sửa file nào") | Cả nhóm | Danh sách sửa |
 | T6 20/11 | Tự cài Semgrep, ZAP như người mới theo deck + User_Guide §2–§3; quay bổ sung clip AI bản chậm có chú thích, gửi Hương | Ngọc | Danh sách sửa, clip |
 | **T6 20/11 (24h)** | **Weekly W09** | Cả nhóm | `Group05-09.zip` |
@@ -194,13 +194,13 @@ Thêm 1 video lý thuyết chung + cài đặt (dự phòng). Đăng YouTube th�
 ### D. Activity: Web hoặc quiz (M5)
 Họp 3/11: Làm web nếu làm được, không thì quiz, chọn theo nội dung. Phần dưới mô tả bản web.
 - **Luồng:** 12 thẻ (output Semgrep + 2 dòng code), chọn REAL / FP / NEED MORE INFO + lý do 1 dòng, đồng hồ, thứ tự ưu tiên P1–P12, nộp theo nhóm, đáp án + reproducer có sẵn trên web hoặc quiz (không cần slide đáp án riêng), màn hình tổng hợp kết quả các nhóm để debrief (nếu làm web).
-- **Vào được ngay** bằng QR/link chiếu sẵn, không đăng nhập: activity trên lớp chỉ có khoảng 4 phút.
+- **Vào được ngay** bằng QR/link chiếu sẵn, không đăng nhập: activity trên lớp chỉ có khoảng 5 phút.
 - Giữ worksheet md/pdf làm tài liệu đọc trước và bản in dự phòng.
 - Phiếu đánh giá buổi trình bày là Google Form của Khoa, không làm lại trên web của nhóm.
 
 ### E. Kịch bản thuyết trình, live demo và tập dượt (M6)
 - **Kịch bản thuyết trình (họp 3/11):** Liệt kê từng phần theo thứ tự, ai trình bày, nói ý gì, thao tác gì (mở slide nào, chạy lệnh nào, chuyển sang video dự phòng lúc nào), thời gian mỗi phần. Dàn ý ở W07 cùng khung deck; bản đủ T7 14/11.
-- **Chia 15 phút (đề xuất, chốt khi tập dượt):** Demo + giải thích ~8 phút (Semgrep, ZAP, AI, mỗi phần ~2,5 phút, đủ 1 tính năng truyền thống + 1 tính năng AI) | Activity ~4 phút | Q&A + tổng kết ~3 phút. Phần lố dồn vào Q&A, không kéo dài demo.
+- **Chia 15 phút (Ngọc chốt 20/11, chỉnh khi tập dượt):** Mở đầu + demo ~9 phút (mở đầu 30 giây; Semgrep, ZAP, AI mỗi phần ~2 phút 50 giây, đủ 1 tính năng truyền thống + 1 tính năng AI) | Tổng kết ~30 giây | Activity ~5 phút | Q&A ~30 giây. Tổng kết đặt trước activity để phần trình bày xong hết rồi mới tới activity. Phần lố dồn vào Q&A, không kéo dài demo.
 - Kịch bản live demo từng bước, lệnh dán sẵn, dữ liệu EShop reset trước buổi; video dự phòng nếu mất mạng.
 - Phân vai (gợi ý của Briefing): thuyết trình, demo, điều phối activity, bấm giờ. Tùy chọn: cheat-sheet 1 trang.
 - Mỗi người tự demo được tool của mình mà không cần người khác.
