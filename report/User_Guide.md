@@ -113,6 +113,7 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version   # → 2.17
 ```
 
 - `--network host` lets the container reach EShop on `localhost:3000/5173` (Linux; on Windows/macOS Docker Desktop use `host.docker.internal` instead of `localhost`).
+- Windows (Git Bash): the ZAP commands in this guide were run on Linux only. As for Semgrep (§2.2), prefix them with `MSYS_NO_PATHCONV=1` and mount `$(pwd -W)` instead of `$PWD`, otherwise Git Bash rewrites the `/zap/wrk` path.
 - Results are written to a mounted folder: `-v "$PWD":/zap/wrk:rw`.
 - Add-ons used later are already in the image: Automation Framework, Requester, Fuzzer, Graal.js scripting.
 
@@ -194,12 +195,14 @@ docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:sta
 
 `-I` keeps the exit code 0 when there are only warnings; `-r/-J/-w` write HTML/JSON/Markdown reports.
 
-**Result on EShop (16/10/2026, ZAP 2.17.0):**
+**Result on EShop (16/10/2026 Vietnam time; the report header shows 15/10 in UTC; ZAP 2.17.0):**
 
 | Target | URLs found | WARN | FAIL | PASS | Highest risk |
 | --- | --- | --- | --- | --- | --- |
 | Web `:5173` | 45 | 9 | 0 | 58 | Medium — CSP not set, anti-clickjacking header missing |
 | API `:3000` | 6 | 6 | 0 | 61 | Medium — CORS `*` (Cross-Domain Misconfiguration), CSP |
+
+Alert types in the HTML reports (the screenshots on the slide "Baseline: Header warnings, no access bugs"): web 10 (High 0, Medium 2, Low 4, Informational 4), API 6 (High 0, Medium 2, Low 3, Informational 1).
 
 ![ZAP baseline report — web](img/zap/03_zap_report_web.png)
 
@@ -270,8 +273,11 @@ from attacker-controlled data. Evidence:
 The baseline scan cannot see access-control bugs (§3.2). Two ZAP features close the gap without any extra tool. Everything is in `scripts/zap/` and runs with one command:
 
 ```bash
-scripts/zap/run_a01.sh                 # EShop backend must be running on :3000
+scripts/zap/run_a01.sh [path/to/eshop-sut] [output dir]   # EShop backend must be running on :3000
+scripts/zap/run_a01.sh eshop-sut /tmp/zap_run             # your own run: output outside the repo
 ```
+
+Without arguments the script uses `eshop-sut/` of the repo and writes to `scripts/zap/out/`, next to the committed evidence in `out/before/` and `out/after/`; pass an output folder so a practice run does not add files to the repo.
 
 | File | Purpose |
 | --- | --- |
@@ -399,7 +405,7 @@ Scope: items **#1–#5** of `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md` (STT
 
 | STT | Type (OWASP API 2023) | EShop location | Spec rule broken |
 | --- | --- | --- | --- |
-| 1 | BFLA (API5) — admin APIs check the token but not `role` | `server.js:100-110` (`authenticateToken`), used alone on every `/api/admin/*` and category write route | SEC-03 |
+| 1 | BFLA (API5) — admin APIs check the token but not `role` | `server.js:100-110` (`authenticateToken`), used alone on the 10 admin and category write routes (`:199, 249, 257, 269, 457, 483, 494, 504, 510, 525`) | SEC-03 |
 | 2 | BFLA (API5) — product create/update/delete need no login at all | `server.js:167, 179, 191` | SEC-02 |
 | 3 | BOLA (API1) — any order readable by id, no login, no owner check | `server.js:344-349` | SEC-02 |
 | 4 | BOPLA (API3) — profile update accepts `role` from the body | `server.js:118-129` | SEC-06 |
