@@ -1,7 +1,7 @@
 # Git Commit Log Total: Group05, tuần thực hành 09
 
 - **Repo:** https://github.com/angquoc/eshop-security-t09-group05
-- **Nhánh:** `main` tại `75641e1`
+- **Nhánh:** `main` tại `eb0d075`
 - **Tuần W09:** 14/11 đến 20/11/2026 (thứ Bảy đến thứ Sáu)
 - **Lệnh:** `git log main --no-merges --reverse --format="%h %ad %an %s"`; commit merge liệt kê riêng
 
@@ -21,8 +21,8 @@ Merge bấm trên GitHub mang tên hiển thị của tài khoản (`Nguyễn Th
 | --- | --- | --- | --- |
 | Trần Thanh An (23120017) | 5 | 0 | 31 |
 | Hồ Thùy Hương (23120046) | 3 | 0 | 59 |
-| Nguyễn Thị Ánh Ngọc (23120061) | 10 | 4 | 151 |
-| **Tổng** | **18** | **4** | **241** |
+| Nguyễn Thị Ánh Ngọc (23120061) | 11 | 4 | 152 |
+| **Tổng** | **19** | **4** | **242** |
 
 Số commit đo mức hoạt động, không đo công sức; công việc cụ thể xem `Weekly_Report`.
 
@@ -48,6 +48,7 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 16 | `d90e280` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add the week-9 folder readme |
 | 17 | `2aa6e45` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add Ngoc week-9 note, prompt log and activity screenshots |
 | 18 | `75641e1` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add week-9 weekly report and AI usage declaration |
+| 19 | `eb0d075` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add week-9 git log and PDF exports of every submitted file |
 
 ## 3. Merge (pull request) trong tuần W09
 
@@ -160,7 +161,7 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 58 | `ca45271` | 20/11/2026 15:19 | Hồ Thùy Hương | [admin] add Huong User_Guide review for week 9 |
 | 59 | `38e0297` | 20/11/2026 15:19 | Hồ Thùy Hương | [admin] add Huong week-9 note and prompt log |
 
-### Nguyễn Thị Ánh Ngọc (23120061): 151 commit
+### Nguyễn Thị Ánh Ngọc (23120061): 152 commit
 
 | # | Hash | Ngày | Thành viên | Nội dung |
 | --- | --- | --- | --- | --- |
@@ -315,6 +316,7 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 149 | `d90e280` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add the week-9 folder readme |
 | 150 | `2aa6e45` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add Ngoc week-9 note, prompt log and activity screenshots |
 | 151 | `75641e1` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add week-9 weekly report and AI usage declaration |
+| 152 | `eb0d075` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add week-9 git log and PDF exports of every submitted file |
 
 ## 5. Toàn bộ commit từ đầu dự án (cũ đến mới)
 
@@ -561,3 +563,4 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 239 | `d90e280` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add the week-9 folder readme |
 | 240 | `2aa6e45` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add Ngoc week-9 note, prompt log and activity screenshots |
 | 241 | `75641e1` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add week-9 weekly report and AI usage declaration |
+| 242 | `eb0d075` | 20/11/2026 18:40 | Nguyễn Thị Ánh Ngọc | [admin] add week-9 git log and PDF exports of every submitted file |
