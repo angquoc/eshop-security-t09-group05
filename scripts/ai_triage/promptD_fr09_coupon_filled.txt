@@ -1,0 +1,137 @@
+Answer from the text below only. Do not use any tools and do not read any files.
+
+Here is a functional requirement from the EShop spec:
+
+### FR-09: Mã Giảm Giá (Coupon)
+
+Tại bước Checkout, người dùng có thể nhập mã giảm giá. Hệ thống áp dụng giảm giá dựa trên **5 điều kiện** sau, tất cả phải thỏa mãn:
+
+| #   | Điều kiện              | Mô tả                                                       |
+| --- | ---------------------- | ----------------------------------------------------------- |
+| C1  | **Mã tồn tại**         | Mã phải có trong CSDL và đang hoạt động (`is_active = 1`)   |
+| C2  | **Còn hạn sử dụng**    | Ngày hiện tại phải trước `expired_at`                       |
+| C3  | **Đủ ngưỡng đơn hàng** | Tổng đơn hàng **>= (lớn hơn hoặc bằng)** `min_order_amount` |
+| C4  | **Đã đăng nhập**       | Người dùng phải có JWT Token hợp lệ                         |
+| C5  | **Chưa dùng hết lượt** | Số lần đã dùng mã này của user < `max_uses_per_user`        |
+
+**Công thức tính giảm giá:**
+
+- Loại `percent`: `discount_amount = total × discount_value / 100`
+- Loại `fixed`: `discount_amount = discount_value`
+- `final_amount = total - discount_amount`
+
+**Mã giảm giá mẫu trong hệ thống:**
+
+| Mã        | Loại    | Giá trị   | Ngưỡng tối thiểu | Hạn dùng   | Số lần/người |
+| --------- | ------- | --------- | ---------------- | ---------- | ------------ |
+| `SAVE10`  | percent | 10%       | 300,000 ₫        | 2099-12-31 | 1            |
+| `BIGBUY`  | fixed   | 50,000 ₫  | 500,000 ₫        | 2099-12-31 | 1            |
+| `VIP100`  | fixed   | 100,000 ₫ | 300,000 ₫        | 2099-12-31 | 2            |
+| `EXPIRED` | percent | 20%       | 100,000 ₫        | 2020-01-01 | 1            |
+
+---
+
+Here is the code that implements it (backend/server.js, real line numbers):
+
+```js
+362: // POST apply-coupon
+363: app.post("/api/apply-coupon", (req, res) => {
+364:   const { code, total_amount, user_id } = req.body;
+365:
+366:   if (!code)
+367:     return res.status(400).json({ error: "Vui lòng nhập mã giảm giá" });
+368:
+369:   db.get(
+370:     "SELECT * FROM coupons WHERE code = ? AND is_active = 1",
+371:     [code],
+372:     (err, coupon) => {
+373:       if (!coupon) {
+374:         return res
+375:           .status(404)
+376:           .json({ error: "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa" });
+377:       }
+378:
+379:       if (total_amount > coupon.min_order_amount) {
+380:         const now = new Date();
+381:         const expiry = new Date(coupon.expired_at);
+382:         if (expiry < now) {
+383:           return res.status(400).json({ error: "Mã giảm giá đã hết hạn" });
+384:         }
+385:
+386:         if (user_id) {
+387:           db.get(
+388:             "SELECT COUNT(*) as usage_count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?",
+389:             [coupon.id, user_id],
+390:             (err, result) => {
+391:               if (result.usage_count >= coupon.max_uses_per_user) {
+392:                 return res.status(400).json({
+393:                   error: `Bạn đã sử dụng mã này ${coupon.max_uses_per_user} lần (đã đạt giới hạn)`,
+394:                 });
+395:               }
+396:
+397:               let discount_amount = 0;
+398:               if (coupon.type === "percent") {
+399:                 discount_amount = Math.floor(
+400:                   total_amount * (1 - coupon.discount_value),
+401:                 );
+402:               } else {
+403:                 discount_amount = coupon.discount_value;
+404:               }
+405:
+406:               const final_amount = total_amount - discount_amount;
+407:               return res.json({
+408:                 success: true,
+409:                 coupon_id: coupon.id,
+410:                 discount_amount,
+411:                 final_amount,
+412:                 message: `Áp dụng thành công! Giảm ${coupon.type === "percent" ? coupon.discount_value + "%" : coupon.discount_value.toLocaleString() + " ₫"}`,
+413:               });
+414:             },
+415:           );
+416:         } else {
+417:           let discount_amount = 0;
+418:           if (coupon.type === "percent") {
+419:             discount_amount = Math.floor(
+420:               total_amount * (1 - coupon.discount_value),
+421:             );
+422:           } else {
+423:             discount_amount = coupon.discount_value;
+424:           }
+425:           const final_amount = total_amount - discount_amount;
+426:           return res.json({
+427:             success: true,
+428:             coupon_id: coupon.id,
+429:             discount_amount,
+430:             final_amount,
+431:             message: `Áp dụng thành công! Giảm ${coupon.type === "percent" ? coupon.discount_value + "%" : coupon.discount_value.toLocaleString() + " ₫"}`,
+432:           });
+433:         }
+434:       } else {
+435:         return res.status(400).json({
+436:           error: `Đơn hàng chưa đủ giá trị tối thiểu ${coupon.min_order_amount.toLocaleString()} ₫ để áp dụng mã này`,
+437:         });
+438:       }
+439:     },
+440:   );
+441: });
+442:
+443: // POST save coupon usage (called after successful checkout)
+444: app.post("/api/coupon-usage", authenticateToken, (req, res) => {
+445:   const { coupon_id } = req.body;
+446:   db.run(
+447:     "INSERT INTO coupon_usage (coupon_id, user_id) VALUES (?, ?)",
+448:     [coupon_id, req.user.id],
+449:     function (err) {
+450:       if (err) return res.status(500).json({ error: err.message });
+451:       res.json({ message: "Usage recorded" });
+452:     },
+453:   );
+454: });
+```
+
+1. Does the code enforce every rule in the requirement? List each rule: Enforced / Not enforced / Partly.
+2. For each rule not enforced: How could a user abuse it (one concrete request)?
+3. Is any value trusted from the client that the server should compute or check itself?
+4. Quote the exact lines that support each answer.
+
+Use only the requirement and code above. If something depends on code not shown, say so.
