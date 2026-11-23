@@ -316,7 +316,7 @@ aside.notes{display:none}
 
 <section class="slide main">
   <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 3: Tự viết rule</div>
-  <h2>Dạy Semgrep nhận ra mẫu lỗi của EShop</h2>
+  <h2>Đặt ra rule để Semgrep nhận ra mẫu lỗi của EShop</h2>
   <div class="content">
 <div class="cols c2" style="grid-template-columns:1.05fr 1fr"><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Mô tả mẫu nguy hiểm</div><div class="d">Câu SQL viết trong dấu backtick và có <code>${...}</code>.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Viết lời khuyên cho người sửa</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Chạy lại với file rule</div><div class="d">Thêm <code>--config scripts/semgrep_eshop_rules.yaml</code></div></div></div></div><pre style='font-size:19px;align-self:center'>- id: eshop-sqli-template-string
   languages: [javascript]
