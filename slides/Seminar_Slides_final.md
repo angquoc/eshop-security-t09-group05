@@ -21,6 +21,26 @@ CS423/CSC13003 Software Testing (AI-First 2026)
 <!-- System under test: EShop, commit 85af3ba (Node + Express + SQLite backend, two React frontends). Repo: https://github.com/angquoc/eshop-security-t09-group05. Full guide: report/User_Guide.md. -->
 
 ---
+**INTRODUCTION | OWASP TOP 10:2025**
+
+## OWASP Top 10:2025: We cover five items
+
+- **A01 Broken Access Control** (Group05)
+- A02 Security Misconfiguration
+- A03 Software Supply Chain Failures
+- A04 Cryptographic Failures
+- **A05 Injection** (Group05)
+- **A06 Insecure Design** (Group05)
+- A07 Authentication Failures
+- A08 Software or Data Integrity Failures
+- **A09 Security Logging and Alerting Failures** (Group05)
+- **A10 Mishandling of Exceptional Conditions** (Group05)
+
+*Since 2025, SSRF is part of A01. We also check it on its own.*
+
+<!-- Names checked on https://top10.owasp.org/2025 (06/11/2026). The other T09 group covers A02, A03, A04, A07, A08 (split agreed on 06/10/2026). -->
+
+---
 **INTRODUCTION | AGENDA**
 
 ## The talk in six parts
@@ -108,26 +128,6 @@ CS423/CSC13003 Software Testing (AI-First 2026)
 <!-- Triage = deciding which label each finding gets, with a reason that quotes the code. Our reference labels follow the categories of NIST SP 500-297 (real, not a bug, unknown, real but insignificant). The same three labels are used for the AI prompt and for the class activity. Source: User_Guide §1.1, §4.4; scripts/ai_triage/reference_labels.md. -->
 
 ---
-**BACKGROUND | OWASP TOP 10:2025**
-
-## OWASP Top 10:2025: We cover five items
-
-- **A01 Broken Access Control** (Group05)
-- A02 Security Misconfiguration
-- A03 Software Supply Chain Failures
-- A04 Cryptographic Failures
-- **A05 Injection** (Group05)
-- **A06 Insecure Design** (Group05)
-- A07 Authentication Failures
-- A08 Software or Data Integrity Failures
-- **A09 Security Logging and Alerting Failures** (Group05)
-- **A10 Mishandling of Exceptional Conditions** (Group05)
-
-*Since 2025, SSRF is part of A01. We also check it on its own.*
-
-<!-- Names checked on https://top10.owasp.org/2025 (06/11/2026). The other T09 group covers A02, A03, A04, A07, A08 (split agreed on 06/10/2026). -->
-
----
 **PART 2**
 
 ## 2. Semgrep
@@ -145,7 +145,7 @@ CS423/CSC13003 Software Testing (AI-First 2026)
 **Sees**
 - Dangerous code patterns: SQL built from strings, unsafe HTML, secrets in the code
 - The exact file and line of each problem
-- The whole codebase in seconds, on every commit
+- The whole codebase without running the app, on every commit
 
 **Cannot see**
 - Business rules, e.g. "the server must compute the total"
@@ -153,7 +153,7 @@ CS423/CSC13003 Software Testing (AI-First 2026)
 - Bugs that no rule describes
 
 
-<!-- Semgrep is static analysis (SAST): it reads source code without running the app and reports code that matches a rule. A rule is a pattern over the code's syntax tree plus a message; a ruleset is a named group of rules from the Semgrep registry (for example p/owasp-top-ten). Each match is a finding: rule id, file:line, matched code. Source: User_Guide §1.3, §2.2. -->
+<!-- Semgrep is static analysis (SAST): it reads source code without running the app and reports code that matches a rule. A rule is a pattern over the code's syntax tree plus a message; a ruleset is a named group of rules from the Semgrep registry (for example p/owasp-top-ten). Each match is a finding: rule id, file:line, matched code. Speed: through Docker Desktop on Windows one scan of EShop took 2.5 to 3 minutes (13/11/2026), so do not promise seconds. Source: User_Guide §1.3, §2.2, §3.1. -->
 
 ---
 **SEMGREP | HANDS-ON**
@@ -197,7 +197,7 @@ CS423/CSC13003 Software Testing (AI-First 2026)
 - **4** Unsafe HTML outputs (XSS)
 - **15** Places that leak the SQL error
 
-<!-- Excerpt of the saved output admin/weekly/W05/23120017/semgrep_custom_rules.txt (lines 4, 22, 28, 59, 67; other findings skipped). Rules in scripts/semgrep_eshop_rules.yaml: eshop-sqli-template-string (server.js:144), eshop-xss-dangerously-set-innerhtml (App.jsx:27, Home.jsx:64, 71, admin App.jsx:801; constants are excluded with pattern-not, which grep cannot do), eshop-sql-error-leak (15 places). The public ruleset found 0 of these. Two bugs still need code review: CSV import without a transaction, ignored errors. Data-driven check of the rules: semgrep --test on labelled lines, 2/2 and 1/1 passed (run one file per command). Source: User_Guide §4.1, §4.2; scripts/tests/. -->
+<!-- Excerpt of the saved output admin/weekly/W05/23120017/semgrep_custom_rules.txt (lines 4, 22, 28, 59, 67; other findings skipped). Rules in scripts/semgrep_eshop_rules.yaml: eshop-sqli-template-string (server.js:144), eshop-xss-dangerously-set-innerhtml (App.jsx:27, Home.jsx:64, 71, admin App.jsx:801; constants are excluded with pattern-not, which grep cannot do), eshop-sql-error-leak (15 places). The public ruleset found 0 of these. Two bugs still need code review: CSV import without a transaction, ignored errors. Semgrep prints the JSX element from its first line (799, 68); the sink is on 801, 71. Data-driven check of the rules: semgrep --test on labelled lines, 2/2 and 1/1 passed (run one file per command). Checkpoint: adding --error makes the scan exit with code 1 when a rule matches, so CI blocks the merge. Source: User_Guide §4.1, §4.2; scripts/tests/. -->
 
 ---
 **SEMGREP | FAILURE MODES**
@@ -255,11 +255,11 @@ CS423/CSC13003 Software Testing (AI-First 2026)
 
 ## Three steps: Install, baseline, read
 
-1. **Install**: `docker pull ghcr.io/zaproxy/ zaproxy:stable`. The image has every add-on we use
-2. **Baseline**: `zap-baseline.py -t http://localhost:3000 /api/products -I`. Spider + passive scan, no attacks
+1. **Install**: `docker pull ghcr.io/zaproxy/zaproxy:stable`. The image has every add-on we use
+2. **Baseline**: `zap-baseline.py -t http://localhost:3000/api/products -I`. Spider + passive scan, no attacks
 3. **Read**: `risk level alert name evidence`. Open the evidence before you believe it
 
-<!-- Full command (Git Bash, backend running): docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html -J zap_baseline_api.json -w zap_baseline_api.md. Web shop: -t http://localhost:5173 -j (AJAX spider). -I: exit 0 when there are only warnings. On Docker Desktop use host.docker.internal if localhost does not work. Version check: zap.sh -cmd -version → 2.17.0. The API target is /api/products because the backend has no route at /. For a live demo: ZAP Desktop (Java 17+), Quick Start → Manual Explore, every request appears in History. Source: User_Guide §2.3, §3.2, §6. -->
+<!-- Full command (Git Bash, backend running): docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html -J zap_baseline_api.json -w zap_baseline_api.md. Web shop: -t http://localhost:5173 -j (AJAX spider). -I: exit 0 when there are only warnings. The ZAP commands were run on Linux only. Windows (Git Bash, not tested yet): prefix MSYS_NO_PATHCONV=1 and mount "$(pwd -W)" instead of "$PWD"; Docker Desktop does not route --network host to localhost by default, so use host.docker.internal. Version check: zap.sh -cmd -version → 2.17.0. The API target is /api/products because the backend has no route at /. For a live demo: ZAP Desktop (Java 17+), Quick Start → Manual Explore, every request appears in History. Source: User_Guide §2.3, §3.2, §6. -->
 
 ---
 **OWASP ZAP | REAL RESULT**
@@ -292,7 +292,7 @@ CS423/CSC13003 Software Testing (AI-First 2026)
 ![On EShop: Expected 403, received 200](deck/img/zap_a01_checkpoint_one.png)
 
 
-<!-- One command with the backend running: scripts/zap/run_a01.sh. It resets the database, logs in as admin and test, creates test orders, runs the plan scripts/zap/a01_access_control.yaml, prints a summary and resets the database again. Each request carries responseCode, the answer a secure server must give (401 no login, 403 wrong role, 404 not your object, 400 forbidden field). Screenshot: first lines of report/img/a01/01_zap_a01_checkpoints.png (16/10/2026). Source: User_Guide §4.3. -->
+<!-- One command with the backend running, from the repo root: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run (the second argument keeps the output out of scripts/zap/out/, where the saved before and after runs are). It needs bash, curl, python3, node and Docker; tested on Linux only, and the plan has localhost written in it (on Docker Desktop see the install slide). It resets the database, logs in as admin and test, creates test orders, runs the plan scripts/zap/a01_access_control.yaml, prints a summary and resets the database again. Each request carries responseCode, the answer a secure server must give (401 no login, 403 wrong role, 404 not your object, 400 forbidden field). Screenshot: first lines of report/img/a01/01_zap_a01_checkpoints.png (16/10/2026). Source: User_Guide §4.3. -->
 
 ---
 **OWASP ZAP | FAILURE MODES**
@@ -351,7 +351,7 @@ CS423/CSC13003 Software Testing (AI-First 2026)
 ## Three steps: Scan, build input, prompt
 
 1. **Scan**: `semgrep scan --config p/$rs --json # 13 rulesets`. One JSON file per ruleset
-2. **Input**: `python scripts/ai_triage/ build_semgrep_input.py semgrep_*.json`. Merge, dedupe, copy real code
+2. **Input**: `python scripts/ai_triage/build_semgrep_input.py semgrep_*.json`. Merge, dedupe, copy real code
 3. **Prompt**: `Prompt A + 13 findings → new chat`. Save the prompt and answer verbatim
 
 <!-- Scan loop (Git Bash): for rs in default eslint-plugin-security expressjs insecure-transport javascript jwt nodejsscan owasp-top-ten react secrets security-audit sql-injection xss; do MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --config p/$rs --metrics=off --json -o $OUT/semgrep_$rs.json eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin; done. Input: python scripts/ai_triage/build_semgrep_input.py admin/weekly/W05/23120061/semgrep_*.json --out scripts/ai_triage/semgrep_13_findings_input.md → 13 unique findings F1 to F13, no human labels. Prompt A rules: use only the given code; if evidence is missing answer NEED MORE INFO and say what is missing; never invent CVEs, files or lines. Rules for us: no secrets, tokens or student IDs; at most ~20 findings per prompt. Sent verbatim: scripts/ai_triage/promptA_sent_verbatim.txt. Source: User_Guide §2.4, §3.3. -->
@@ -514,12 +514,12 @@ $ python scripts/poc_injection.py
     CHECKPOINT: PASS — exfiltrated 6 credential rows; admin password present = True
 ```
 
-![XSS: A name with a script runs in the browser and reads the login token](deck/img/xss_stored_banner.png)
+![XSS: A name with a script runs in the browser and reads the login token (self-XSS)](deck/img/xss_stored_banner.png)
 
 
 *After the fix (bound parameter), the same payloads return 0 rows.*
 
-<!-- SQL injection: excerpt of the saved output admin/weekly/W05/23120017/poc_output.txt (23/10/2026; lines skipped); the run ends with 'Total: 5/5 checkpoints passed'. XSS: crop of the real screenshot admin/weekly/W05/23120017/03_xss_stored_alert.png: a user registered with a name containing <img src=x onerror=...>; when the shop shows the name, the script runs and draws this banner with the session token from localStorage (03_xss_evidence.txt). Python 3, standard library only, backend at http://localhost:3000. The script is data-driven: all SQLi/XSS cases come from a CASES table, each with a checkpoint. SQLi-1 (' OR '1'='1) returns all 5 products. SQLi-2 (') → HTTP 500 with the raw SQLITE_ERROR (A10 #59). XSS-1: a name <img src=x onerror=...> is stored and returned unescaped. Fix: LIKE '%' || ? || '%' with a bound value + a generic error message. AI fixes go the right way but often forget the error leak or write LIKE '%?%', which never binds. Source: User_Guide §4.5.1 step 6; scripts/poc_fix_comparison.md §2, §3.1. -->
+<!-- SQL injection: excerpt of the saved output admin/weekly/W05/23120017/poc_output.txt (23/10/2026; lines skipped); the run ends with 'Total: 5/5 checkpoints passed'. The row count grows with every run (the XSS case registers a user); on a freshly seeded database it is 2. XSS: crop of the real screenshot admin/weekly/W05/23120017/03_xss_stored_alert.png: a user registered with a name containing <img src=x onerror=...>; when the shop shows the name, the script runs and draws this banner with the session token from localStorage (03_xss_evidence.txt). Python 3, standard library only, backend at http://localhost:3000. The script is data-driven: all SQLi/XSS cases come from a CASES table, each with a checkpoint. SQLi-1 (' OR '1'='1) returns all 5 products. SQLi-2 (') → HTTP 500 with the raw SQLITE_ERROR (A10 #59). XSS-1: a name <img src=x onerror=...> is stored and returned unescaped. The PoC proves self-XSS only: the script runs in the session of the user who registered the name. Fix: LIKE '%' || ? || '%' with a bound value + a generic error message. AI fixes go the right way but often forget the error leak or write LIKE '%?%', which never binds. Source: User_Guide §4.5.1 step 6; scripts/poc_fix_comparison.md §2, §3.1. -->
 
 ---
 **VULNERABILITY | A10 EXCEPTIONAL CONDITIONS**
@@ -531,6 +531,7 @@ $ python scripts/poc_injection.py
 **1. Send one quote to the search box, read the response**
 
 ```text
+    GET /api/products?search="'"
     response: <h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: "'"</p>
 ```
 
@@ -551,7 +552,7 @@ $
 ```
 
 
-<!-- Step 1 is the PoC case SQLi-2 (admin/weekly/W05/23120017/poc_output.txt). Steps 2 and 3 re-run 13/11/2026 from the repo root; step 3 prints nothing, so the import has no transaction. The awk part matches the whole word err: a first version with /err/ found only 10 of 14 because it also matched 'error:' (User_Guide §5 row 2). Fix: log the error on the server, send a generic message, wrap the import in a transaction, handle err before using the result. Definition: the app reacts to errors in a way that leaks information or leaves data half-changed. Breaks confidentiality and integrity; CWE-209, CWE-754. #59: the SQL error is sent to the client (server.js:149) and then shown as HTML (Home.jsx:71); rule eshop-sql-error-leak. #60: CSV import without BEGIN / ROLLBACK. #61: 14 places in server.js. p/owasp-top-ten reports no A10 bug. AI labels the leak REAL and the ignored err places NEED MORE INFO (no reproducer yet). Not every oddity is a vulnerability: #62 (200 {} for a missing product) is an API bug. Paper: exception-handling bugs in C++, ICSE 2023 (no code; ESSS, USENIX Security 2024, proposed instead, not decided). Source: User_Guide §4.5.3. -->
+<!-- Step 1 is the PoC case SQLi-2 (admin/weekly/W05/23120017/poc_output.txt): the search text is a single quote '. Steps 2 and 3 re-run 13/11/2026 from the repo root; step 3 prints nothing, so the import has no transaction. The awk part matches the whole word err: a first version with /err/ found only 10 of 14 because it also matched 'error:' (User_Guide §5 row 2). Fix: log the error on the server, send a generic message, wrap the import in a transaction, handle err before using the result. Definition: the app reacts to errors in a way that leaks information or leaves data half-changed. Breaks confidentiality and integrity; CWE-209, CWE-460, CWE-754. #59: the SQL error is sent to the client (server.js:149) and then shown as HTML (Home.jsx:71); rule eshop-sql-error-leak. #60: CSV import without BEGIN / ROLLBACK. #61: 14 places in server.js. p/owasp-top-ten reports no A10 bug. AI labels the leak REAL and the ignored err places NEED MORE INFO (no reproducer yet). Not every oddity is a vulnerability: #62 (200 {} for a missing product) is an API bug. Paper: exception-handling bugs in C++, ICSE 2023 (no code; ESSS, USENIX Security 2024, proposed instead, not decided). Source: User_Guide §4.5.3. -->
 
 ---
 **VULNERABILITY | A01 BROKEN ACCESS CONTROL**
@@ -575,11 +576,11 @@ $ grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js
 
 ```text
 $ curl -H "Authorization: Bearer $USER_TOKEN" localhost:3000/api/admin/users
-$ scripts/zap/run_a01.sh
+$ scripts/zap/run_a01.sh eshop-sut /tmp/zap_run
 ```
 
 
-<!-- Definition: the server lets a caller use another role's function (BFLA), touch someone else's object (BOLA) or set a field they may not set (BOPLA). Breaks authorization, plus confidentiality and integrity. Real CVE: CVE-2025-29927 Next.js, a crafted header skips the authorization middleware (CWE-285), same root cause as #1. EShop (server.js): #1 admin routes check the token, never the role (:100–110); #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Step 1 output re-run 13/11/2026 (31 routes, 3 shown). Lines 167 and 344 have no authenticateToken; admin route 494 has authenticateToken but no role check. Step 2: log in as test@eshop.com, copy the token, call admin, order and profile routes with it, with no token, with another user's id, and with an extra role field. Manual: grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js, then replay each request as the wrong identity (curl -H "Authorization: Bearer $USER_TOKEN" localhost:3000/api/admin/users → 200). Fix: scripts/zap/fix_a01.patch (requireAdmin on 10 admin/category routes and 3 product routes; WHERE id = ? AND user_id = ?; reject any body with role; list columns instead of SELECT *). Still open: requireAdmin trusts the role in the JWT, safe only once the hardcoded key is gone; passwords are stored in clear text (A04, other group). Papers: BACScan CCS 2025; BolaRay CCS 2024; mass assignment in REST APIs ICSE 2023. Source: User_Guide §4.5.2. -->
+<!-- Definition: the server lets a caller use another role's function (BFLA), touch someone else's object (BOLA) or set a field they may not set (BOPLA). Breaks authorization, plus confidentiality and integrity. Real CVE: CVE-2025-29927 Next.js, a crafted header skips the authorization middleware (CWE-285), same root cause as #1. EShop (server.js): #1 admin routes check the token, never the role (admin and category routes :199, :249–269, :457–525; the token check itself is the middleware at :100–110); #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Step 1 output re-run 13/11/2026 (31 routes, 3 shown). Lines 167 and 344 have no authenticateToken; admin route 494 has authenticateToken but no role check. Step 2: log in as test@eshop.com, copy the token, call admin, order and profile routes with it, with no token, with another user's id, and with an extra role field. Manual: grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js, then replay each request as the wrong identity (curl -H "Authorization: Bearer $USER_TOKEN" localhost:3000/api/admin/users → 200). Fix: scripts/zap/fix_a01.patch (requireAdmin on 10 admin/category routes and 3 product routes; WHERE id = ? AND user_id = ?; reject any body with role; list columns instead of SELECT *). Still open: requireAdmin trusts the role in the JWT, safe only once the hardcoded key is gone; passwords are stored in clear text (A04, other group). Papers: BACScan CCS 2025; BolaRay CCS 2024; mass assignment in REST APIs ICSE 2023. Source: User_Guide §4.5.2. -->
 
 ---
 **VULNERABILITY | A01 POC**
@@ -591,7 +592,7 @@ $ scripts/zap/run_a01.sh
 ![Our rule: A response contains a password](deck/img/zap_a01_password_alert.png)
 
 
-<!-- report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 mismatches cover bugs #1 to #4 (role = admin shows the role change worked). report/img/a01/02_zap_a01_report.png: our passive rule scripts/zap/password_in_response.js reports bug #5 as the High alert "Password field exposed in API response (EShop custom rule)". The data-driven job also read 4 of 10 orders of another user (10 rows, 4 checkpoint mismatches). Source: User_Guide §4.3, §4.5.2 step 6. -->
+<!-- report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 mismatches cover bugs #1 to #4 (role = admin shows the role change worked). report/img/a01/02_zap_a01_report.png: our passive rule scripts/zap/password_in_response.js reports bug #5 as the High alert "Password field exposed in API response (EShop custom rule)". The data-driven job also let the test user read all 4 of the admin's orders (10 CSV rows, 4 checkpoint mismatches; the test user's own orders 2 and 5 correctly return 200). Source: User_Guide §4.3, §4.5.2 step 6. -->
 
 ---
 **VULNERABILITY | A01 FIX**
@@ -609,7 +610,7 @@ $ scripts/zap/run_a01.sh
 +  if ("role" in req.body) return res.status(400).json({ error: "role cannot be changed" });
 ```
 
-**Run again: scripts/zap/run_a01.sh**
+**Run again: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run**
 
 ```text
 Automation plan succeeded!
@@ -628,7 +629,7 @@ role = user
 **Sign: The server trusts a value it should compute itself**
 
 1. **Match**: `FR-08 → server.js:297 FR-09 → server.js:362`. For each rule, find the server line that enforces it
-2. **Search**: `grep -n "req.body." eshop-sut/backend/ server.js`. Find values the server should compute itself
+2. **Search**: `grep -n "req.body" eshop-sut/backend/server.js`. Find values the server should compute itself
 3. **Tamper**: `{"total_amount": 1} {"total_amount": 300000}`. Own values, edge values, skipped steps
 
 *Scanners know no requirements, so design bugs are found by reading and tampering.*
@@ -710,17 +711,15 @@ eshop-sut/backend/test_profile.js:6:axios.get('http://localhost:3000/api/users/m
 <!-- ZAP ✗ for A05/A10: the baseline is passive and sends no attack. AI ✓ for A06 only when given the requirement and the right handler; for A01, Claude explained why the baseline missed it and drafted the plan, checked by running ZAP. SSRF: no sink, shown by grep only. Every AI ✓ was checked by a person with code or a real request. Source: User_Guide §4.5, §5. -->
 
 ---
-**WRAP-UP | AUTOMATION**
+**WRAP-UP | TAKEAWAYS**
 
-## Record & Playback, Data-driven, Checkpoints
+## Three things to remember in security testing
 
-|  | Semgrep | OWASP ZAP | AI |
-| --- | --- | --- | --- |
-| Record & Playback | Rules saved in a YAML file, run again on every scan | A plan replays 7 recorded access-control requests | The prompt is saved verbatim and sent again to other agents |
-| Data-driven | A test file: each code line is labelled must match or must not | A CSV file: one order and its expected code per row | One prompt, many inputs: Semgrep findings, then ZAP alerts |
-| Checkpoints | `semgrep --test` checks every label: 2/2 and 1/1 passed | An expected status code for every request | Each answer is scored against human labels |
+1. **Each tool sees a part**: SAST reads code, DAST calls the app; neither knows the business rules
+2. **Triage is the real work**: Many findings may be a few bugs; a clean report can hide real ones
+3. **AI is fast, check it**: Give it the requirement and whole handlers, then replay its requests
 
-<!-- TRIAL SLIDE (Ngọc decides whether to keep it). Files: Semgrep scripts/semgrep_eshop_rules.yaml, scripts/tests/eshop_rules.test.js and eshop_xss.test.jsx (ruleid: / ok: labels; run --test one file per command because of a Semgrep crash), output scripts/tests/test_output.txt. ZAP scripts/zap/a01_access_control.yaml (requestor job), scripts/zap/a01_bola_orders.csv (10 rows: before 4 mismatches, after 0), responseCode per request with positive controls. AI scripts/ai_triage/promptA_sent_verbatim.txt, semgrep_13_findings_input.md, promptA_zap_filled.txt, comparison_6_runs.md. Also data-driven + checkpoints: scripts/poc_injection.py (CASES table, PASS/FAIL per case, non-zero exit on failure). Source: User_Guide §4.1, §4.3, §4.4. -->
+<!-- 13 Semgrep findings had only 3 root causes; the ZAP baseline was clean while 5 access-control bugs were exploitable. Source: User_Guide §1.1, §4.4, §5. -->
 
 ---
 **WRAP-UP | ACTIVITY**
@@ -736,29 +735,31 @@ eshop-sut/backend/test_profile.js:6:axios.get('http://localhost:3000/api/users/m
 <!-- TODO activity: link + QR once the activity is done (decision 3/11: web page, or a quiz). Printed backup: activity/Activity_Worksheet.md. -->
 
 ---
-**WRAP-UP | TAKEAWAYS**
+**WRAP-UP | AUTOMATION**
 
-## Three things to remember in security testing
+## Record & Playback, Data-driven, Checkpoints
 
-1. **Each tool sees a part**: SAST reads code, DAST calls the app; neither knows the business rules
-2. **Triage is the real work**: Many findings may be a few bugs; a clean report can hide real ones
-3. **AI is fast, check it**: Give it the requirement and whole handlers, then replay its requests
+|  | Semgrep | OWASP ZAP | AI |
+| --- | --- | --- | --- |
+| Record & Playback | Rules in a YAML file and a pinned image: Every run gives the same 20 findings | A plan replays 7 recorded access-control requests | The prompt is saved verbatim and sent again to other agents |
+| Data-driven | Labelled test lines, checked with `semgrep --test`: 2/2 and 1/1 passed | A CSV file: one order and its expected code per row | One prompt, many inputs: Semgrep findings, then ZAP alerts |
+| Checkpoints | `--error`: Exit code 1 when a rule matches, so CI blocks the merge | An expected status code for every request | Each answer is scored against human labels |
 
-<!-- 13 Semgrep findings had only 3 root causes; the ZAP baseline was clean while 5 access-control bugs were exploitable. Source: User_Guide §1.1, §4.4, §5. -->
+<!-- Files: Semgrep scripts/semgrep_eshop_rules.yaml run with the image semgrep/semgrep:1.180.0 (20 findings), scripts/tests/eshop_rules.test.js and eshop_xss.test.jsx (ruleid: / ok: labels; run --test one file per command because of a Semgrep crash), output scripts/tests/test_output.txt; the same custom-rule scan with --error exits 1 (re-run 13/11/2026). --error only says whether any rule matched; the expected result per case is checked by semgrep --test. ZAP scripts/zap/a01_access_control.yaml (requestor job), scripts/zap/a01_bola_orders.csv (10 rows: before 4 mismatches, after 0), responseCode per request with positive controls. AI scripts/ai_triage/promptA_sent_verbatim.txt, semgrep_13_findings_input.md, promptA_zap_filled.txt, comparison_6_runs.md. Also data-driven + checkpoints: scripts/poc_injection.py (CASES table, PASS/FAIL per case, non-zero exit on failure). Source: User_Guide §4.1, §4.3, §4.4. -->
 
 ---
 **WRAP-UP | VIDEOS**
 
 ## Demo videos: Install and run each tool
 
-1. **Install Semgrep and OWASP ZAP**: Link: to be added
-2. **Semgrep on EShop**: First scan, own rules, testing the rules
-3. **OWASP ZAP on EShop**: Baseline, checkpoints before and after the fix
-4. **AI on EShop**: Prompt A, Prompt D, checking with real requests
+1. **Install Semgrep and OWASP ZAP**: Videos semgrep_02, zap_02
+2. **Semgrep on EShop**: First scan, own rules, testing the rules: semgrep_00 to _06
+3. **OWASP ZAP on EShop**: Baseline, checkpoints before and after the fix: zap_00 to _06
+4. **AI on EShop**: Background, Prompt A, Prompt D, real requests: theory_01, ai_00 to _06
 
 *Playlist QR code (to be added)*
 
-<!-- TODO video link: names, summaries and links once the new videos are recorded (decision 3/11: re-record with install and each demo separately, as a backup for the live demo). List in demo/Demo_Videos.md. -->
+<!-- Video names follow demo/video-script.md (one video per demo, decision 3/11; install videos are semgrep_02_setup and zap_02_setup). TODO: playlist link, QR and timestamps once the videos are uploaded (list in demo/Demo_Videos.md). -->
 
 ---
 **WRAP-UP | REFERENCES**
