@@ -8,6 +8,10 @@
      Phím: ← → / Space chuyển slide, N bật/tắt ghi chú người nói, F toàn màn hình, Home/End.
      In ra PDF: Ctrl+P, khổ ngang, bỏ lề, bật "Background graphics". -->
 <style>
+@font-face{font-family:"LM Sans";src:url("fonts/lmsans10-regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"LM Sans";src:url("fonts/lmsans10-bold.otf") format("opentype");font-weight:700}
+@font-face{font-family:"LM Sans";src:url("fonts/lmsans10-oblique.otf") format("opentype");font-style:italic}
+@font-face{font-family:"LM Mono";src:url("fonts/lmmono10-regular.otf") format("opentype")}
 :root{
   --ink:#111827; --muted:#4b5563; --faint:#6b7280; --line:#d1d5db; --soft:#f3f4f6;
   --accent:#1f2d4d; --accent-soft:#eef1f7; --ok:#15803d; --ok-soft:#e7f6ec;
@@ -16,7 +20,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#e5e7eb;color:var(--ink);
-  font-family:Inter,"Segoe UI","Noto Sans",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  font-family:"LM Sans",Inter,"Segoe UI","Noto Sans",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
 .slide{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;
@@ -36,7 +40,7 @@ p{margin:0}
 ul.big,ol.big{margin:0;padding-left:1.2em;font-size:30px;line-height:1.45}
 ul.big li,ol.big li{margin:4px 0}
 b,strong{font-weight:700}
-code,pre{font-family:"JetBrains Mono","DejaVu Sans Mono",Consolas,monospace}
+code,pre{font-family:"LM Mono","JetBrains Mono","DejaVu Sans Mono",Consolas,monospace}
 code{background:var(--soft);padding:1px 7px;border-radius:5px;font-size:.88em}
 pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:10px;
   padding:14px 18px;font-size:20px;line-height:1.45;white-space:pre;overflow:hidden}
