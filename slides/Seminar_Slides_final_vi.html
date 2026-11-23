@@ -660,7 +660,7 @@ aside.notes{display:none}
 [SQLi-3] #23  UNION injection -&gt; exfiltrate email|password|role from users table
     response: [{"id":1,"name":"<span class="h">admin@eshop.com|Admin123!|admin</span>", ...
     CHECKPOINT: PASS</pre>
-    <div class="shot"><div class="cap">XSS: Tên user chứa script chạy trong trình duyệt và đọc được token (self-XSS)</div><img src="deck/img/xss_stored_banner.png" style="width:100%" alt="Banner XSS"></div>
+    <div class="shot"><div class="cap">XSS: Tên user chứa script chạy trong trình duyệt và đọc được token (self-XSS). Đã che MSSV và token</div><img src="img_html/xss_stored_banner_masked.png" style="width:100%" alt="Banner XSS"></div>
     <div class="box ok"><h3>Cách sửa</h3><p>Bind tham số: <code>LIKE '%' || ? || '%'</code>, trả thông báo lỗi chung. Sau khi sửa, cùng payload trả về 0 dòng.</p></div>
   </div>
   <footer></footer>
