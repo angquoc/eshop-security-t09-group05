@@ -245,6 +245,16 @@ aside.notes{display:none}
   <aside class="notes">Người trình bày: An. Danh sách đầy đủ ở cuối slide.</aside>
 </section>
 
+<section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Loại lỗ hổng</div>
+  <h2>Injection là gì?</h2>
+  <div class="content">
+<p class="lead">Ứng dụng ghép chữ người dùng nhập vào một câu lệnh, nên chữ đó bị hiểu là lệnh. EShop có hai nơi nhận lệnh:</p><table><tr><th style=width:240px>Dạng</th><th style=width:380px>Nơi chạy lệnh</th><th>Câu hỏi cần trả lời</th></tr><tr><td><b>SQL injection</b></td><td>Database</td><td>Chữ người dùng gõ có sửa được câu SQL không?</td></tr><tr><td><b>XSS phản chiếu</b></td><td>Trình duyệt, ngay trong lần gõ đó</td><td>Chữ vừa gõ có bị in ra như HTML không?</td></tr><tr><td><b>XSS lưu trữ</b></td><td>Trình duyệt, mỗi lần dữ liệu được hiển thị</td><td>Dữ liệu đã lưu có bị in ra như HTML không?</td></tr></table>
+  </div>
+  <footer></footer>
+  <aside class="notes">CWE-89 (SQL injection), CWE-79 (XSS). OWASP A05:2025: dữ liệu có thể độc hại bị dùng thẳng hoặc ghép vào câu lệnh. Tài liệu OWASP còn kể OS command, LDAP, NoSQL; trên EShop nhóm kiểm SQL và HTML. Nguồn: User_Guide §4.5.1.</aside>
+</section>
+
 <section class="slide main">
   <div class="kicker">Lỗ hổng 1: Injection | Công cụ</div>
   <h2>Semgrep dùng để làm gì, vì sao chọn?</h2>
