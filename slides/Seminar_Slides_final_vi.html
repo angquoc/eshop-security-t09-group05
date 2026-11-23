@@ -682,13 +682,13 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">Lỗ hổng 3</div><h2>Đơn hàng giá 1 đồng</h2><p>A06 Insecure Design, tìm bằng AI (model Claude Opus 5.5)</p><div class="rule"></div><div class="dl"><div><b>Trang thông tin</b><span><a href="https://top10.owasp.org/2025/A06_2025-Insecure_Design/">OWASP A06:2025 Insecure Design</a>, <a href="https://cwe.mitre.org/data/definitions/602.html">CWE-602</a></span></div><div><b>Lỗ hổng thực tế</b><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-6025">CVE-2025-6025</a> (Order Tip for WooCommerce)</span></div><div><b>Bài báo</b><span>[P5] YuraScanner: Leveraging LLMs for Task-driven Web App Scanning, NDSS 2025, <a href="https://doi.org/10.14722/ndss.2025.240388">doi:10.14722/ndss.2025.240388</a></span></div></div></div>
+  <div class="inner"><div class="num">Lỗ hổng 3</div><h2>Insecure Design</h2><p>A06: Ứng dụng cho phép làm điều mà quy tắc nghiệp vụ cấm</p><div class="rule"></div><div class="dl"><div><b>Trang thông tin</b><span><a href="https://top10.owasp.org/2025/A06_2025-Insecure_Design/">OWASP A06:2025 Insecure Design</a>, <a href="https://cwe.mitre.org/data/definitions/602.html">CWE-602</a></span></div><div><b>Lỗ hổng thực tế</b><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-6025">CVE-2025-6025</a> (Order Tip for WooCommerce)</span></div><div><b>Bài báo</b><span>[P5] YuraScanner: Leveraging LLMs for Task-driven Web App Scanning, NDSS 2025, <a href="https://doi.org/10.14722/ndss.2025.240388">doi:10.14722/ndss.2025.240388</a></span></div></div></div>
   <footer></footer>
   <aside class="notes">Người trình bày: Ngọc. [P5] chỉ khớp một phần: tới được luồng nghiệp vụ nhưng test XSS. Danh sách đầy đủ ở cuối slide.</aside>
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Chuyện gì xảy ra</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Chuyện gì xảy ra</div>
   <h2>Người mua tự quyết định số tiền phải trả</h2>
   <div class="content">
 <p class="lead">Nhóm gửi request thanh toán với tổng tiền tự đặt là 1:</p><div class="shot"><div class="cap">Request gửi đi</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request gửi đi"></div><div class="cols c2"><div class="shot"><div class="cap">Server báo thành công</div><img src="deck/img/a06_checkout_response.png" style="width:430px" alt="Server báo thành công"></div><div class="shot"><div class="cap">Đơn được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:500px" alt="Đơn được lưu với tổng tiền 1"></div></div><p class="take">Code không hề "hỏng". Nó chạy đúng như được viết, chỉ là viết khác yêu cầu.</p>
@@ -698,7 +698,7 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Phân tích</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Phân tích</div>
   <h2>Đặt yêu cầu cạnh code, lỗi hiện ra ngay</h2>
   <div class="content">
 <div class="cols c2"><div class="box "><h3>Yêu cầu FR-08</h3><p>"Backend phải <b>tự tính lại</b> tổng tiền; không chấp nhận giá trị <code>total_amount</code> do client gửi lên."</p></div><div class="box bad"><h3>Code server.js:297</h3><pre style='font-size:17px'>const { <span class=h>total_amount</span>,
@@ -711,7 +711,7 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Công cụ</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Công cụ</div>
   <h2>AI dùng để làm gì, vì sao chọn Claude?</h2>
   <div class="content">
 <div class="cols c2"><div class="box "><h3>Dùng để làm gì</h3><ul><li>Phân loại cảnh báo mà công cụ quét đưa ra</li><li>Đối chiếu code với yêu cầu để tìm lỗi nghiệp vụ, phần công cụ quét không có rule</li><li>Soạn nháp request thử và bản sửa</li></ul></div><div class="box "><h3>Vì sao nhóm chọn</h3><ul><li>Một prompt mẫu dùng cho kết quả của mọi công cụ</li><li>Không phụ thuộc nền tảng riêng</li></ul></div></div>
@@ -721,7 +721,7 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Công cụ</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Công cụ</div>
   <h2>AI giúp được gì và không làm thay được gì</h2>
   <div class="content">
 <div class="cols c2"><div class="box ok"><h3>AI giúp được</h3><ul><li>So từng quy tắc với code, trích đúng dòng</li><li>Gán nhãn cho cảnh báo của công cụ khác</li><li>Soạn nháp request thử và bản sửa</li></ul></div><div class="box bad"><h3>AI không làm thay</h3><ul><li>Không thấy code ta không đưa vào</li><li>Không chứng minh được lỗi có thật</li><li>Không thay Semgrep và ZAP</li></ul></div></div><p class="big">Nhóm viết các prompt dùng lại được, trong đó có <b>A</b> phân loại cảnh báo, <b>C</b> soạn bản sửa và <b>D</b> đối chiếu yêu cầu với code.</p>
@@ -731,7 +731,7 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Demo 1: Chuẩn bị</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Demo 1: Chuẩn bị</div>
   <h2>Cho AI đủ dữ liệu, và chỉ đúng dữ liệu cần</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét EShop bằng 13 ruleset Semgrep, mỗi ruleset một file JSON</div><pre>for rs in owasp-top-ten expressjs react ...; do
@@ -744,7 +744,7 @@ done</pre></div></div><div class="step"><div class="n">2</div><div><div class="t
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Demo 2: Prompt A</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Demo 2: Prompt A</div>
   <h2>Nhờ AI phân loại 13 cảnh báo</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Mở phiên chat mới, dán nguyên văn Prompt A kèm 13 cảnh báo</div><pre>scripts/ai_triage/promptA_sent_verbatim.txt</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">AI trả một dòng cho mỗi cảnh báo: Nhãn, lý do trích code, việc người phải kiểm</div><pre>| F10 | REAL | `req.query.search` is put directly into SQL ...</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">So với nhãn tham chiếu, chấm 11 cảnh báo có đáp án rõ</div></div></div></div><div class="stats"><div><div class="v">11/11</div><div class="l">Nhãn khớp với tham chiếu</div></div><div><div class="v">52 giây</div><div class="l">Cho cả 13 cảnh báo</div></div><div><div class="v">0</div><div class="l">Dòng, file, CVE bịa ra</div></div></div>
@@ -754,7 +754,7 @@ done</pre></div></div><div class="step"><div class="n">2</div><div><div class="t
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Demo 3: Prompt D</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Demo 3: Prompt D</div>
   <h2>Hỏi AI: Code có làm đúng từng quy tắc không?</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Dán yêu cầu mã giảm giá FR-09 và nguyên phần code xử lý, kèm số dòng</div><pre>FR-09: eshop-sut/README.md      Code: eshop-sut/backend/server.js, dòng 362 đến 454</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Đặt bốn câu hỏi</div><pre>1. Does the code enforce every rule in the requirement?
@@ -768,7 +768,7 @@ done</pre></div></div><div class="step"><div class="n">2</div><div><div class="t
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Demo 3: Prompt D</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Demo 3: Prompt D</div>
   <h2>AI chỉ ra bốn chỗ code lệch yêu cầu</h2>
   <div class="content">
 <table><tr><th>Yêu cầu nói</th><th>Code làm</th><th style=width:110px>Lỗi</th></tr><tr><td>Tổng đơn <b>&gt;=</b> mức tối thiểu</td><td>Dùng <code>&gt;</code></td><td>#39</td></tr><tr><td>Giảm = tổng × 10 / 100</td><td>Tính tổng × (1 - 10)</td><td>#40</td></tr><tr><td>Phải đăng nhập, giới hạn lượt theo user</td><td>Không kiểm token, tin <code>user_id</code> client gửi</td><td>#41</td></tr><tr><td>Mỗi mã có giới hạn số lượt</td><td>Client tự gọi API để ghi lượt đã dùng</td><td>#42</td></tr></table><p class="big">Semgrep và ZAP baseline không báo lỗi nào trong bốn lỗi này.</p><p class="take">Lần này AI không thấy lỗi đơn 1 đồng, vì ta chưa đưa phần code thanh toán. Đưa thêm FR-08 thì AI tìm ra.</p>
@@ -778,7 +778,7 @@ done</pre></div></div><div class="step"><div class="n">2</div><div><div class="t
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Output của AI</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Output của AI</div>
   <h2>AI chỉ ra đúng lỗi đơn hàng 1 đồng</h2>
   <div class="content">
 <p class="lead">Trích câu trả lời của Claude Opus 5.5 khi nhận yêu cầu FR-08 và code thanh toán:</p><table style=font-size:20px><tr><th style=width:70px></th><th style=width:330px>Rule</th><th style=width:170px>Verdict</th><th>Supporting lines</th></tr><tr><td><b>R2</b></td><td>Total is computed from the cart and the user cannot edit it</td><td><b>Not enforced</b> on the backend</td><td><code>299: const { total_amount, shipping_address } = req.body;</code></td></tr><tr><td><b>R4</b></td><td>Backend recomputes the total and rejects a client <code>total_amount</code></td><td><b>Not enforced</b></td><td><code>299</code> reads <code>total_amount</code> from <code>req.body</code>. <code>303</code> stores it unchanged</td></tr></table><pre style="font-size:19px">POST /api/checkout
@@ -790,7 +790,7 @@ An order is created with `total_amount = 1` whatever the cart holds.</pre><p cla
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Bằng chứng</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Bằng chứng</div>
   <h2>Kiểm lại lời AI bằng request thật</h2>
   <div class="content">
 <div class="shot"><div class="cap">Áp mã SAVE10 cho đơn 500.000, không đăng nhập</div><img src="deck/img/a06_coupon_request.png" style="width:100%" alt="Áp mã SAVE10 cho đơn 500.000, không đăng nhập"></div><div class="cols c2"><div class="shot"><div class="cap">Được "giảm" âm 4,5 triệu, phải trả 5 triệu</div><img src="deck/img/a06_coupon_response.png" style="width:100%" alt="Được "giảm" âm 4,5 triệu, phải trả 5 triệu"></div><div style="align-self:center"><p class="big">Xác nhận lỗi <b>#40</b> (công thức sai) và <b>#41</b> (không cần đăng nhập).</p></div></div><div class="shot"><div class="cap">Đơn đúng 300.000 bị từ chối: Xác nhận lỗi #39</div><img src="deck/img/a06_coupon_threshold.png" style="width:100%" alt="Đơn đúng 300.000 bị từ chối: Xác nhận lỗi #39"></div>
@@ -800,7 +800,7 @@ An order is created with `total_amount = 1` whatever the cart holds.</pre><p cla
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
   <h2>Prompt cũng được kiểm như một bộ test</h2>
   <div class="content">
 <table><tr><th style=width:270px>Kỹ thuật</th><th>Nhóm làm thế nào</th></tr><tr><td><b>Record & Playback</b></td><td>Lưu nguyên văn prompt, gửi lại y hệt cho ChatGPT và Gemini</td></tr><tr><td><b>Data-driven</b></td><td>Cùng Prompt A: Cảnh báo của Semgrep, rồi cảnh báo của ZAP</td></tr><tr><td><b>Checkpoints</b></td><td>Chấm từng câu trả lời theo nhãn tham chiếu của người</td></tr></table><div class="stats"><div><div class="v">6</div><div class="l">Cách chạy trên cùng 13 cảnh báo</div></div><div><div class="v">10 đến 11</div><div class="l">Nhãn khớp trên 11 nhãn được chấm</div></div><div><div class="v">0</div><div class="l">Lần kết luận ngược thật và giả</div></div></div><p class="take">Mỗi cách chỉ chạy một lần, nên đây không phải bảng xếp hạng model.</p>
@@ -810,7 +810,7 @@ An order is created with `total_amount = 1` whatever the cart holds.</pre><p cla
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Hướng sửa</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Hướng sửa</div>
   <h2>Đừng tin con số do client gửi lên</h2>
   <div class="content">
 <div class="cols c3"><div class="box "><h3>Client chỉ gửi</h3><p>Mã sản phẩm, số lượng, mã giảm giá.</p></div><div class="box "><h3>Server tự làm</h3><p>Lấy giá từ database, tính tổng, kiểm đủ điều kiện mã giảm giá.</p></div><div class="box "><h3>Ghi lượt dùng</h3><p>Server ghi trong cùng một bước với đơn hàng.</p></div></div><p class="take">Nguyên tắc chung: Giá trị nào ảnh hưởng tới tiền hoặc quyền thì server phải tự tính.</p>
@@ -820,7 +820,7 @@ An order is created with `total_amount = 1` whatever the cart holds.</pre><p cla
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Giới hạn</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Giới hạn</div>
   <h2>Khi nào AI khiến ta hiểu sai</h2>
   <div class="content">
 <table><tr><th>Dễ hiểu sai</th><th>Chuyện thật trên EShop</th></tr><tr><td>AI nói chắc là đúng</td><td>4 trên 6 cách chạy gọi một lệnh HTTP cục bộ là "an toàn" tuyệt đối</td></tr><tr><td>Mã OWASP, CWE AI ghi là chuẩn</td><td>Cả 5 cách chạy có ghi mã đều có cặp sai</td></tr><tr><td>AI không nhắc nghĩa là không có</td><td>Lỗi race ở bộ đếm đăng nhập bị bỏ sót vì input thiếu dòng đó</td></tr><tr><td>AI tự tìm ra</td><td>Ở #44, một comment trong code đã nói sẵn quy tắc</td></tr></table>
@@ -830,7 +830,7 @@ An order is created with `total_amount = 1` whatever the cart holds.</pre><p cla
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 3: Đơn 1 đồng | Best practice</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Best practice</div>
   <h2>Nhóm rút ra gì khi dùng AI</h2>
   <div class="content">
 <div class="bp"><div><b>1. Đưa yêu cầu và nguyên hàm code</b><span>Thiếu handler thanh toán, AI bỏ sót ngay lỗi đơn 1 đồng.</span></div><div><b>2. Cho phép AI trả lời "chưa đủ thông tin"</b><span>Và bắt buộc trích đúng dòng code làm bằng chứng.</span></div><div><b>3. Người gán nhãn trước khi chấm AI</b><span>Không có đáp án thì không biết AI đúng hay sai.</span></div><div><b>4. Kiểm lại bằng request, tự tra mã OWASP và CWE</b><span>Kết luận của AI là giả thuyết cho tới khi chạy thật.</span></div><div><b>5. Không gửi secret, token, MSSV; lưu lại nguyên văn</b><span>Mỗi prompt tối đa khoảng 20 cảnh báo.</span></div></div>
