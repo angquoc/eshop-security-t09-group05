@@ -189,6 +189,26 @@ aside.notes{display:none}
   <aside class="notes">Nhóm còn phụ trách A09, A10 và SSRF, trình bày sau ba vụ. A02, A03, A04, A07, A08 do nhóm T09 kia trình bày (chia việc 06/10/2026).</aside>
 </section>
 
+<section class="slide">
+  <div class="kicker">Mở đầu</div>
+  <h2>EShop gồm những phần nào</h2>
+  <div class="content">
+<div class="diag"><div class="node">Web shop<small>người mua, cổng 5173</small></div><div class="arrow"></div><div class="node fill">Backend API<small>Node + Express, cổng 3000</small></div><div class="arrow"></div><div class="node">Database<small>SQLite</small></div></div><div class="diag"><div class="node">Trang admin<small>quản trị, cổng 5174</small></div><span style="width:20px"></span><span class="muted small">cũng gọi vào Backend API</span></div><div class="cols c2"><div class="box "><h3>Hai tài khoản mẫu</h3><p>Một <b>admin</b> và một <b>user</b> thường (test@eshop.com). Có hai danh tính thì mới kiểm được phân quyền.</p></div><div class="box "><h3>Nguyên tắc an toàn</h3><p>Chỉ tấn công bản chạy trên máy mình (localhost). Chạy lại <code>node database.js</code> để đưa dữ liệu về ban đầu.</p></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Backend server.js; web shop và admin là React + Vite. node database.js xóa và tạo lại mọi bảng. Chuẩn bị môi trường: User_Guide §2.1 (frontend cần Node ≥ 20.19).</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Mở đầu</div>
+  <h2>Sau buổi này, bạn có thể</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t"><b>Chọn đúng công cụ</b> cho từng loại lỗi bảo mật</div></div></div><div class="step"><div class="n">2</div><div><div class="t"><b>Tự chạy</b> Semgrep, ZAP và prompt AI theo từng bước trên máy mình</div></div></div><div class="step"><div class="n">3</div><div><div class="t"><b>Đọc kết quả</b> và biết khi nào không nên tin nó</div></div></div><div class="step"><div class="n">4</div><div><div class="t"><b>Áp dụng</b> các best practice nhóm rút ra vào project của bạn</div></div></div></div><p class="take">Lộ trình: Hành trang → Vụ 1 → Vụ 2 → Vụ 3 → Ba mục dễ bị bỏ qua → Tổng kết và activity</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Không cần biết trước về bảo mật. Các lệnh dài nằm trong ghi chú từng slide và User_Guide.</aside>
+</section>
+
 <section class="slide divider">
   <div class="inner"><div class="num">Vụ 1</div><h2>Ô tìm kiếm làm lộ mật khẩu</h2><p>A05 Injection, điều tra bằng Semgrep</p><div class="rule"></div></div>
   <footer></footer>
@@ -575,6 +595,16 @@ shown, say so.</span></pre></div><p class="take">Câu cuối rất quan trọng:
   </div>
   <footer></footer>
   <aside class="notes">ZAP ✗ ở A05/A10 vì baseline là passive, không gửi tấn công. AI ✓ ở A06 chỉ khi được đưa yêu cầu và đúng handler. Nguồn: User_Guide §4.5, §5.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Tổng kết | Áp dụng</div>
+  <h2>Thử với project của bạn trong một buổi</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Chạy Semgrep với vài ruleset, gộp theo gốc lỗi</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy ZAP baseline trên bản local</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Chọn 3 route quan trọng, gọi lại bằng user khác</div><div class="d">Ghi mã mong đợi trước khi gọi.</div></div></div><div class="step"><div class="n">4</div><div><div class="t">Chọn 1 yêu cầu liên quan tới tiền, đưa AI cùng nguyên hàm code</div></div></div><div class="step"><div class="n">5</div><div><div class="t">Gán nhãn, viết PoC cho lỗi thật, sửa rồi chạy lại</div></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Gợi ý của nhóm dựa trên cách đã làm với EShop. Chỉ kiểm hệ thống mình được phép kiểm.</aside>
 </section>
 
 <section class="slide">
