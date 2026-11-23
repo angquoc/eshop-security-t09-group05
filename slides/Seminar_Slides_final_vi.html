@@ -711,6 +711,16 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide main">
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Tiêu chí chọn công cụ</div>
+  <h2>Công cụ tìm lỗi nghiệp vụ cần có đặc điểm gì?</h2>
+  <div class="content">
+<p class="lead">Lấy từ hướng dẫn kiểm thử của OWASP và các bài báo về loại lỗi này:</p><table><tr><th style=width:50px></th><th style=width:395px>Công cụ phải</th><th>Vì sao</th><th style=width:205px>Nguồn</th></tr><tr><td><b>1</b></td><td>Đọc được quy tắc nghiệp vụ</td><td>Phải biết quy tắc mới biết thế nào là sai</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/00-Introduction_to_Business_Logic/">WSTG 4.10</a></td></tr><tr><td><b>2</b></td><td>Hiểu ngữ cảnh, không chỉ so mẫu</td><td>Công cụ tự động khó hiểu ngữ cảnh</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/00-Introduction_to_Business_Logic/">WSTG 4.10</a></td></tr><tr><td><b>3</b></td><td>Đối chiếu cách tính với quy tắc</td><td>Định nghĩa thế nào là đúng rồi so với code</td><td><a href="https://doi.org/10.14722/ndss.2014.23351">[P11]</a></td></tr><tr><td><b>4</b></td><td>Gửi thẳng giá trị lạ tới server</td><td>Giao diện chặn chưa chắc server đã chặn</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/01-Test_Business_Logic_Data_Validation/">WSTG-BUSL-01</a><br><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/02-Test_Ability_to_Forge_Requests/">WSTG-BUSL-02</a></td></tr><tr><td><b>5</b></td><td>Đi qua nhiều bước liên tiếp</td><td>Lỗi nằm sâu trong luồng mua hàng</td><td><a href="https://doi.org/10.14722/ndss.2025.240388">[P5]</a>, <a href="https://doi.org/10.14722/ndss.2014.23021">[P12]</a></td></tr></table><p class="small muted">Bài báo ở slide <a data-go="papers1" data-num="papers1">69</a> và <a data-go="papers3" data-num="papers3">71</a>, phần Tài liệu tham khảo.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">WSTG 4.10: Loại lỗi này scanner không phát hiện được, dựa vào kỹ năng người kiểm thử và hiểu biết về toàn bộ quy trình cùng các quy tắc; công cụ tự động khó hiểu ngữ cảnh. BUSL-01: Dữ liệu phải được kiểm ở phía server. BUSL-02: Gửi request với giá trị ứng dụng không ngờ tới. [P11]: Định nghĩa thế nào là thanh toán đúng rồi kiểm code bằng symbolic execution và taint analysis. [P12]: Rút mẫu hành vi từ các phiên sử dụng rồi sinh test. [P5] YuraScanner: LLM đi qua tác vụ nhiều bước. Tiêu chí rút từ phần tóm tắt của ba bài báo và ba trang WSTG v4.2 (đọc 24/11/2026). Thời gian thật: Nhóm chọn AI trong proposal S1 (02/10/2026), rà code EShop cùng AI trước.</aside>
+</section>
+
+<section class="slide main">
   <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Công cụ</div>
   <h2>AI dùng để làm gì, vì sao chọn Claude?</h2>
   <div class="content">
