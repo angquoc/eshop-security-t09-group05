@@ -425,6 +425,17 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <aside class="notes">BFLA, BOLA, BOPLA theo OWASP API Security Top 10 2023 (API5, API1, API3). Nguyên lý vi phạm: Authorization. Nguồn: User_Guide §4.5.2.</aside>
 </section>
 
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Dấu hiệu</div>
+  <h2>Dấu hiệu của lỗi nằm ở đâu?</h2>
+  <div class="content">
+<pre style="font-size:19px">344:app.get("/api/orders/:id", (req, res) =&gt; {
+494:app.get("/api/admin/users", authenticateToken, (req, res) =&gt; {</pre><div class="cols c2"><div class="box"><h3>Trong code</h3><p>Không có dòng nào trông nguy hiểm. Lỗi là <b>thiếu</b> một bước kiểm tra.</p></div><div class="box"><h3>Khi chạy</h3><p>Server vẫn trả lời 200 OK như bình thường, chỉ <b>sai người nhận</b>.</p></div></div><p class="big">Muốn thấy lỗi, ta cần <b>ít nhất hai danh tính</b> và <b>câu trả lời đúng</b> cho từng người.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Hai dòng lấy từ eshop-sut/backend/server.js. Dòng 344 không có authenticateToken; dòng 494 chỉ kiểm token, không kiểm role. Nguồn: User_Guide §4.5.2.</aside>
+</section>
+
 <section class="slide main">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Công cụ</div>
   <h2>OWASP ZAP dùng để làm gì, vì sao chọn?</h2>
