@@ -776,6 +776,9 @@ role = user</pre></div>
       <div><div class="v">0</div><div class="l">Log cho đăng nhập, từ chối, thao tác admin</div></div>
       <div><div class="v">0</div><div class="l">Cảnh báo từ Semgrep và ZAP</div></div>
     </div>
+    <div class="refs"><b>Nguồn:</b> <a href="https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/">OWASP Top 10:2025, A09</a>; <a href="https://cwe.mitre.org/data/definitions/778.html">CWE-778</a>;
+      <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-30305">CVE-2022-30305</a> (Fortinet);
+      Y. Li et al., "Go Static: Contextualized Logging Statement Generation", FSE 2024, <a href="https://doi.org/10.1145/3643754">doi:10.1145/3643754</a></div>
   </div>
   <footer></footer>
   <aside class="notes">Lệnh: grep -n "console\.\|logger" eshop-sut/backend/server.js (chạy lại 13/11/2026). Vi phạm non-repudiation. Semgrep báo code đang có, ZAP chỉ thấy HTTP, nên không tool nào nói được "chỗ này thiếu log". AI review: promptE_a09_logging_claude_output.md. CVE-2022-30305: CWE-778 theo Fortinet, CWE-307 theo NVD. Giới hạn: log ngoài app (proxy, hosting) chưa kiểm. Nguồn: docs/audit/A06_A09_SSRF_vi.md §2.</aside>
