@@ -638,6 +638,16 @@ shown, say so.</span></pre></div><p class="take">Câu cuối rất quan trọng:
   <aside class="notes">Lỗi race: server.js:35, :54, :60 (CWE-362), người tìm ra nhờ đọc cả hàm. Với alert ZAP, 2/4 cặp mã sai. Nguồn: User_Guide §4.4, §5 dòng 8, 9. Video: ai_06_failure_modes.</aside>
 </section>
 
+<section class="slide main">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Best practice</div>
+  <h2>Nhóm rút ra gì khi dùng AI</h2>
+  <div class="content">
+<div class="bp"><div><b>1. Đưa yêu cầu và nguyên hàm code</b><span>Thiếu handler thanh toán, AI bỏ sót ngay lỗi đơn 1 đồng.</span></div><div><b>2. Cho phép AI trả lời "chưa đủ thông tin"</b><span>Và bắt buộc trích đúng dòng code làm bằng chứng.</span></div><div><b>3. Người gán nhãn trước khi chấm AI</b><span>Không có đáp án thì không biết AI đúng hay sai.</span></div><div><b>4. Kiểm lại bằng request, tự tra mã OWASP và CWE</b><span>Kết luận của AI là giả thuyết cho tới khi chạy thật.</span></div><div><b>5. Không gửi secret, token, MSSV; lưu lại nguyên văn</b><span>Mỗi prompt tối đa khoảng 20 cảnh báo.</span></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Rút từ User_Guide §2.4, §4.4, §5 dòng 8, 9 và scripts/ai_prompt_template.md.</aside>
+</section>
+
 <section class="slide divider">
   <div class="inner"><div class="num">+3</div><h2>Ba mục dễ bị bỏ qua</h2><p>A10, A09 và SSRF</p><div class="rule"></div></div>
   <footer></footer>
