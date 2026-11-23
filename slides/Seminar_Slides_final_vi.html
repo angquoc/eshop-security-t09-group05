@@ -246,26 +246,6 @@ aside.notes{display:none}
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 1: Injection | Chuyện gì xảy ra</div>
-  <h2>Một dấu nháy biến ô tìm kiếm thành cửa vào database</h2>
-  <div class="content">
-<p class="lead">EShop ghép thẳng chữ người dùng gõ vào câu SQL:</p><pre>`SELECT * FROM products WHERE name LIKE '%<span class=h>${searchQuery}</span>%'`   <span class=c>// server.js:144</span></pre><table><tr><th>Người dùng gõ</th><th>Database hiểu thành</th><th>Kết quả</th></tr><tr><td><code>iPhone</code></td><td>Tìm sản phẩm tên có "iPhone"</td><td>1 sản phẩm</td></tr><tr><td><code>' OR '1'='1</code></td><td>Tìm sản phẩm, hoặc điều luôn đúng</td><td>Cả 5 sản phẩm</td></tr><tr><td><code>zzz' UNION SELECT ... FROM users</code></td><td>Ghép thêm bảng người dùng</td><td>Email, mật khẩu, vai trò</td></tr></table><p class="take">Đây là SQL injection: Dữ liệu người dùng nhập bị chạy như một phần của câu lệnh.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">Output thật: admin/weekly/W05/23120017/poc_output.txt (SQLi-0, SQLi-1, SQLi-3; 23/10/2026). Vi phạm confidentiality và integrity. Payload UNION đầy đủ trong scripts/poc_fix_comparison.md §2. Nguồn: User_Guide §4.5.1.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 1: Injection | Chuyện gì xảy ra</div>
-  <h2>Cùng một gốc lỗi, trên trình duyệt thì gọi là XSS</h2>
-  <div class="content">
-<p class="lead">Nếu chữ người dùng nhập bị in ra trang như HTML, trình duyệt sẽ chạy nó. Nhóm đăng ký một tài khoản có tên chứa mã script:</p><div class="shot"><div class="cap">Script chạy và đọc được token đăng nhập (đã che MSSV và token)</div><img src="img_html/xss_stored_banner_masked.png" style="width:100%" alt="Script chạy và đọc được token đăng nhập (đã che MSSV và token)"></div><p class="take">PoC này là self-XSS: Script chạy trong phiên của chính người đặt tên đó.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">XSS #25. Trường hợp chéo tài khoản là #26: địa chỉ giao hàng hiện ở trang admin. 4 chỗ in HTML thô: App.jsx:27, Home.jsx:64, Home.jsx:71, admin App.jsx:801. Ảnh gốc: admin/weekly/W05/23120017/03_xss_stored_alert.png. CVE cùng loại: CVE-2023-34362 (SQLi), CVE-2024-4439 (stored XSS).</aside>
-</section>
-
-<section class="slide main">
   <div class="kicker">Lỗ hổng 1: Injection | Công cụ</div>
   <h2>Semgrep dùng để làm gì, vì sao chọn?</h2>
   <div class="content">
@@ -377,6 +357,26 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes">Mỗi ca lấy từ bảng CASES trong script (data-driven), mỗi ca một checkpoint. Output rút gọn từ admin/weekly/W05/23120017/poc_output.txt (23/10/2026). Nguồn: User_Guide §4.5.1.</aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Lỗ hổng 1: Injection | Kết quả</div>
+  <h2>Một dấu nháy biến ô tìm kiếm thành cửa vào database</h2>
+  <div class="content">
+<p class="lead">EShop ghép thẳng chữ người dùng gõ vào câu SQL:</p><pre>`SELECT * FROM products WHERE name LIKE '%<span class=h>${searchQuery}</span>%'`   <span class=c>// server.js:144</span></pre><table><tr><th>Người dùng gõ</th><th>Database hiểu thành</th><th>Kết quả</th></tr><tr><td><code>iPhone</code></td><td>Tìm sản phẩm tên có "iPhone"</td><td>1 sản phẩm</td></tr><tr><td><code>' OR '1'='1</code></td><td>Tìm sản phẩm, hoặc điều luôn đúng</td><td>Cả 5 sản phẩm</td></tr><tr><td><code>zzz' UNION SELECT ... FROM users</code></td><td>Ghép thêm bảng người dùng</td><td>Email, mật khẩu, vai trò</td></tr></table>
+  </div>
+  <footer></footer>
+  <aside class="notes">Output thật: admin/weekly/W05/23120017/poc_output.txt (SQLi-0, SQLi-1, SQLi-3; 23/10/2026). Vi phạm confidentiality và integrity. Payload UNION đầy đủ trong scripts/poc_fix_comparison.md §2. Nguồn: User_Guide §4.5.1.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Kết quả</div>
+  <h2>Cùng một gốc lỗi, trên trình duyệt thì gọi là XSS</h2>
+  <div class="content">
+<p class="lead">Nhóm đăng ký một tài khoản có tên chứa mã script:</p><div class="shot"><div class="cap">Script chạy và đọc được token đăng nhập (đã che MSSV và token)</div><img src="img_html/xss_stored_banner_masked.png" style="width:100%" alt="Script chạy và đọc được token đăng nhập (đã che MSSV và token)"></div><p class="take">PoC này là self-XSS: Script chạy trong phiên của chính người đặt tên đó.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">XSS #25. Trường hợp chéo tài khoản là #26: địa chỉ giao hàng hiện ở trang admin. 4 chỗ in HTML thô: App.jsx:27, Home.jsx:64, Home.jsx:71, admin App.jsx:801. Ảnh gốc: admin/weekly/W05/23120017/03_xss_stored_alert.png. CVE cùng loại: CVE-2023-34362 (SQLi), CVE-2024-4439 (stored XSS).</aside>
 </section>
 
 <section class="slide">
