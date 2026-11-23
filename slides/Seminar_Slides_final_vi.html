@@ -92,7 +92,8 @@ td a{white-space:nowrap}
 .papers li{margin:0 0 13px}
 .papers a,td a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid #b8c2d8}
 a[data-go]{cursor:pointer}
-.divider .q{margin-top:20px}.slide.cover .inner{position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%)}.slide.cover footer{grid-row:2;justify-content:center}.dl{margin-top:26px;display:flex;flex-direction:column;gap:10px;max-width:1080px}.dl>div{display:grid;grid-template-columns:190px 1fr;font-size:21px;line-height:1.45}.dl b{color:var(--navy)}.dl a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid #b8c2d8}
+.divider .q{margin-top:20px}.step .d a{color:var(--navy-2)}
+.slide.cover .inner{position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%)}.slide.cover footer{grid-row:2;justify-content:center}.dl{margin-top:26px;display:flex;flex-direction:column;gap:10px;max-width:1080px}.dl>div{display:grid;grid-template-columns:190px 1fr;font-size:21px;line-height:1.45}.dl b{color:var(--navy)}.dl a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid #b8c2d8}
 th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--navy);border-bottom:1.5px solid var(--navy)}
 td.y,td.n,td.m{text-align:center;font-family:"DejaVu Sans",sans-serif;font-weight:700}
@@ -426,22 +427,23 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 
 <section class="slide">
   <div class="kicker">Vụ 2: Phân quyền | Demo 1: Cài đặt</div>
-  <h2>Chuẩn bị ZAP trong hai lệnh</h2>
+  <h2>Cài OWASP ZAP</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tải image có sẵn mọi add-on</div><div class="d">Khoảng 1,5 GB, nên tải trước khi demo.</div><pre>docker pull ghcr.io/zaproxy/zaproxy:stable</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Kiểm phiên bản, thấy <code>2.17.0</code></div><pre>docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Muốn thao tác bằng giao diện: Cài <b>ZAP Desktop</b></div><div class="d">Cần Java 17 trở lên.</div></div></div></div>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tải image ZAP về máy</div><pre>docker pull ghcr.io/zaproxy/zaproxy:stable</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Kiểm tra phiên bản</div><pre>docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Cài ZAP Desktop để thao tác bằng giao diện</div><div class="d">Tải tại <a href="https://www.zaproxy.org/download/">zaproxy.org/download</a></div></div></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">Khi quét thêm --network host để container tới được localhost (Windows, macOS: host.docker.internal) và -v "$PWD":/zap/wrk:rw để lưu report. Nhóm mới chạy lệnh ZAP trên Linux. Nguồn: User_Guide §2.3. Video: zap_02_setup.</aside>
+  <aside class="notes">Nhóm dùng ZAP 2.17.0; ZAP Desktop cần Java 17 trở lên. Windows, macOS dùng host.docker.internal thay cho localhost. Nguồn: User_Guide §2.3. Video: zap_02_setup.</aside>
 </section>
 
 <section class="slide">
   <div class="kicker">Vụ 2: Phân quyền | Demo 2: Baseline scan</div>
   <h2>Bắt đầu bằng một lần quét an toàn</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét API: Spider rồi xem response</div><div class="d">Không đăng nhập, không gửi dữ liệu tấn công, khoảng 1 phút.</div><pre>zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Mở report, đọc bảng <b>Alerts</b></div><div class="d">Xem mức rủi ro, tên cảnh báo và evidence.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Kiểm lại bằng <code>curl -I</code></div><div class="d">Xem header có thật sự thiếu hay không.</div></div></div></div><div class="shot"><div class="cap">API: 6 loại cảnh báo, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:140px" alt="API: 6 loại cảnh báo, đều về header HTTP"></div>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét API: ZAP tìm URL rồi chỉ xem response, không gửi dữ liệu tấn công</div><pre>docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
+  zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Mở <code>zap_baseline_api.html</code>, đọc bảng <b>Alerts</b>: Mức rủi ro, tên, evidence</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Kiểm lại header bằng một request thật</div><pre>curl -I http://localhost:3000/api/products</pre></div></div></div><div class="shot"><div class="cap">Kết quả: 6 loại cảnh báo, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:125px" alt="Kết quả: 6 loại cảnh báo, đều về header HTTP"></div>
   </div>
   <footer></footer>
-  <aside class="notes">Chạy trong docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable. Web shop: -t http://localhost:5173 -j; 10 loại alert, không có High. False positive 3/16: ?token= của Vite, comment và timestamp trong node_modules. Nguồn: User_Guide §3.2. Video: zap_03_simple_demo.</aside>
+  <aside class="notes">Web shop: -t http://localhost:5173 -j; 10 loại alert, không có High. False positive 3/16: ?token= của Vite, comment và timestamp trong node_modules. Nguồn: User_Guide §3.2. Video: zap_03_simple_demo.</aside>
 </section>
 
 <section class="slide">
@@ -458,40 +460,40 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <div class="kicker">Vụ 2: Phân quyền | Demo 3: Record & Playback</div>
   <h2>Ghi lại request của admin, phát lại bằng user thường</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Trong ZAP Desktop, mở EShop bằng <b>Manual Explore</b></div><div class="d">Đăng nhập admin để ZAP ghi lại request lấy danh sách user.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Đăng nhập user thường, lấy token</div><div class="d">Token nằm trong response của <code>POST /api/login</code>.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Mở request của admin trong <b>Requester</b>, thay token</div><div class="d">Xóa dòng <code>If-None-Match</code> để server không trả bản cache.</div></div></div><div class="step"><div class="n">4</div><div><div class="t">Gửi lại: Nhận <b>200 OK</b> và cả danh sách user</div><div class="d">Đúng ra phải là 403 Forbidden.</div></div></div></div>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Mở trang admin qua ZAP Desktop: <b>Quick Start → Manual Explore</b></div><pre>http://localhost:5174</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Đăng nhập admin, mở danh sách user để ZAP ghi lại request</div><pre>GET http://localhost:3000/api/admin/users</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Đăng nhập user thường, sao chép token trong response</div><pre>POST http://localhost:3000/api/login</pre></div></div><div class="step"><div class="n">4</div><div><div class="t">Chuột phải request của admin, chọn <b>Open in Requester Tab</b>, xóa dòng <code>If-None-Match</code> và thay token</div><pre>Authorization: Bearer &lt;token của user thường&gt;</pre></div></div><div class="step"><div class="n">5</div><div><div class="t">Bấm <b>Send</b>: Server trả <b>200 OK</b> và danh sách user, đúng ra phải là 403</div></div></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">Làm bằng tay trước để hiểu, rồi mới tự động hóa. Bản tự động: job requestor của Automation Framework phát lại 7 request đã ghi (slide sau).</aside>
+  <aside class="notes">Web shop để đăng nhập user thường: http://localhost:5173. Bản tự động: job requestor của Automation Framework phát lại 7 request đã ghi (slide sau). Nguồn: User_Guide §2.3, §4.3.</aside>
 </section>
 
 <section class="slide main">
   <div class="kicker">Vụ 2: Phân quyền | Demo 4: Checkpoints</div>
   <h2>Ghi sẵn câu trả lời an toàn để ZAP tự so</h2>
   <div class="content">
-<div class="cols c2" style="grid-template-columns:1.25fr 1fr"><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết request vào plan YAML</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Ghi mã server an toàn phải trả</div><div class="d">401 chưa đăng nhập, 403 sai vai trò, 404 không phải của mình.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Chạy <code>run_a01.sh</code></div><div class="d">Script tạo lại dữ liệu, đăng nhập, gọi ZAP.</div></div></div></div><pre style='font-size:20px;align-self:center'>url: .../api/admin/users
-method: GET
-headers:
-  - "Authorization:Bearer
-     ${USER_TOKEN}"
-<span class=h>responseCode: 403</span></pre></div><div class="shot"><div class="cap">Kết quả trên EShop: Mong đợi 403, nhận về 200. Mỗi chỗ lệch là một finding</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Kết quả trên EShop: Mong đợi 403, nhận về 200. Mỗi chỗ lệch là một finding"></div>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết request và mã mà server an toàn phải trả vào plan</div><pre># scripts/zap/a01_access_control.yaml
+- name: STT1 admin users list with user token
+  url: http://localhost:3000/api/admin/users
+  method: GET
+  headers:
+    - "Authorization:Bearer ${USER_TOKEN}"
+  <span class=h>responseCode: 403</span></pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy plan</div><pre>scripts/zap/run_a01.sh eshop-sut /tmp/zap_before</pre></div></div></div><div class="shot"><div class="cap">Mong đợi 403, nhận về 200: Mỗi chỗ lệch là một finding</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Mong đợi 403, nhận về 200: Mỗi chỗ lệch là một finding"></div>
   </div>
   <footer></footer>
-  <aside class="notes">Plan: scripts/zap/a01_access_control.yaml (đoạn YAML rút gọn cho vừa slide). Lệnh: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run. Nguồn: User_Guide §4.3. Video: zap_04_complex_demo.</aside>
+  <aside class="notes">401 chưa đăng nhập, 403 sai vai trò, 404 không phải của mình, 400 trường bị cấm. Script tạo lại dữ liệu, đăng nhập, tạo đơn test, gọi ZAP. Nguồn: User_Guide §4.3. Video: zap_04_complex_demo.</aside>
 </section>
 
 <section class="slide">
   <div class="kicker">Vụ 2: Phân quyền | Demo 5: Data-driven</div>
   <h2>Một request mẫu, mười dòng dữ liệu</h2>
   <div class="content">
-<div class="cols c2"><pre style='font-size:21px;align-self:center'>order_id,placed_by,expected_code
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Ghi mỗi ca kiểm thành một dòng trong file CSV</div><div class="d">Đơn của người khác hoặc không tồn tại phải nhận 404, đơn của chính mình phải nhận 200.</div><pre># scripts/zap/a01_bola_orders.csv
+order_id,placed_by,expected_code
 1,admin,404
 2,test,200
-3,admin,404
-...
-7,none,404</pre><div><p><span class="big">User test lần lượt đọc từng đơn trong file CSV:</span></p><ul class="list"><li>Đơn của <b>người khác</b>: Phải nhận 404</li><li>Đơn của <b>chính mình</b>: Phải nhận 200</li><li>Đơn <b>không tồn tại</b>: Phải nhận 404</li></ul></div></div><div class="stats"><div><div class="v">10</div><div class="l">Dòng trong CSV</div></div><div><div class="v">4</div><div class="l">Chỗ lệch trước khi sửa</div></div><div><div class="v">0</div><div class="l">Chỗ lệch sau khi sửa</div></div></div><p class="take">Thêm một ca kiểm chỉ là thêm một dòng vào CSV, không phải sửa plan.</p>
+7,none,404</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy cùng lệnh, ZAP gửi một request cho mỗi dòng</div><pre>scripts/zap/run_a01.sh eshop-sut /tmp/zap_before</pre></div></div></div><div class="stats"><div><div class="v">10</div><div class="l">Dòng trong CSV</div></div><div><div class="v">4</div><div class="l">Chỗ lệch trước khi sửa</div></div><div><div class="v">0</div><div class="l">Chỗ lệch sau khi sửa</div></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">scripts/zap/a01_bola_orders.csv. Trước khi sửa, đơn 1, 3, 4, 6 của admin đều đọc được. Đơn 2, 5 là đối chứng dương. Fuzzer trong ZAP Desktop cho cùng kiểu kết quả nhưng không có mã mong đợi. Nguồn: User_Guide §4.3. Video: zap_05_data_driven.</aside>
+  <aside class="notes">Trích 3 trong 10 dòng của CSV. Trước khi sửa, đơn 1, 3, 4, 6 của admin đều đọc được. Đơn 2, 5 là đối chứng dương. Fuzzer trong ZAP Desktop cho cùng kiểu kết quả nhưng không có mã mong đợi. Nguồn: User_Guide §4.3. Video: zap_05_data_driven.</aside>
 </section>
 
 <section class="slide">
@@ -508,12 +510,12 @@ headers:
   <div class="kicker">Vụ 2: Phân quyền | Sửa và kiểm lại</div>
   <h2>Sửa xong, chạy lại đúng lệnh cũ</h2>
   <div class="content">
-<div class="cols c2" style="grid-template-columns:1.2fr 1fr"><div class="box ok"><h3>Server bắt đầu hỏi "bạn được làm gì?"</h3><ul><li>Thêm <code>requireAdmin</code> cho route admin và ghi sản phẩm</li><li>Chỉ trả đơn hàng của chính người gọi</li><li>Từ chối request có trường <code>role</code></li><li>Không trả cột <code>password</code></li></ul></div><div class="box "><h3>Kết quả chạy lại</h3><pre style='font-size:19px'>Automation plan succeeded!
-10 rows, <span class=h>0 checkpoint mismatches</span>
-role = user</pre></div></div><p class="take">Bản sửa soạn cùng AI, chỉ được nhận khi lần chạy này qua mọi checkpoint.</p>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Áp bản sửa: Thêm <code>requireAdmin</code>, kiểm chủ đơn hàng, từ chối trường <code>role</code>, không trả <code>password</code></div><pre>git -C eshop-sut apply ../scripts/zap/fix_a01.patch</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Khởi động lại backend</div><pre>cd eshop-sut/backend && node server.js</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Chạy lại đúng plan cũ</div><pre>scripts/zap/run_a01.sh eshop-sut /tmp/zap_after</pre></div></div><div class="step"><div class="n">4</div><div><div class="t">Đọc kết quả</div><pre>Automation plan succeeded!
+--- data-driven BOLA: 10 rows, <span class=h>0 checkpoint mismatches</span>
+role = user</pre></div></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">scripts/zap/fix_a01.patch (51 dòng thay đổi trong server.js). Đơn hàng: WHERE id = ? AND user_id = ?. Output pre rút gọn từ scripts/zap/out/after/zap_a01_run.txt. Còn mở: requireAdmin tin role trong JWT, chỉ an toàn khi bỏ khóa viết cứng; mật khẩu còn lưu dạng rõ (A04, nhóm kia). Nguồn: User_Guide §4.5.2.</aside>
+  <aside class="notes">Bản sửa soạn cùng AI, chỉ được nhận khi lần chạy này qua mọi checkpoint. fix_a01.patch: 51 dòng thay đổi. Còn mở: requireAdmin tin role trong JWT; mật khẩu còn lưu dạng rõ (A04, nhóm kia). Nguồn: User_Guide §4.5.2.</aside>
 </section>
 
 <section class="slide">
