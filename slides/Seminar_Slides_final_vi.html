@@ -730,16 +730,6 @@ role = user</pre></div></div></div>
   <aside class="notes">Lượt đối chiếu yêu cầu dùng model claude-opus-5-5. ChatGPT và Gemini được chạy ở phần phân loại cảnh báo, không phải đối chiếu yêu cầu. YuraScanner: README dùng OPENAI_API_KEY, phần tấn công tìm reflected và stored XSS; có thể đổi sang LLM khác tương thích OpenAI API. Semgrep 13 ruleset không có finding ở phần thanh toán, mã giảm giá; ZAP baseline chưa từng gửi request thanh toán: User_Guide §4.5.4, §5 dòng 6. Các công cụ 2 đến 4 trong bảng: Chỉ đọc README hoặc tóm tắt, chưa chạy.</aside>
 </section>
 
-<section class="slide main">
-  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Công cụ</div>
-  <h2>AI dùng để làm gì, vì sao chọn Claude?</h2>
-  <div class="content">
-<div class="cols c2"><div class="box "><h3>Dùng để làm gì</h3><ul><li>Phân loại cảnh báo mà công cụ quét đưa ra</li><li>Đối chiếu code với yêu cầu để tìm lỗi nghiệp vụ, phần công cụ quét không có rule</li><li>Soạn nháp request thử và bản sửa</li></ul></div><div class="box "><h3>Vì sao nhóm chọn</h3><ul><li>Một prompt mẫu dùng cho kết quả của mọi công cụ</li><li>Không phụ thuộc nền tảng riêng</li></ul></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Theo Group05_Tool_Survey_Proposal.md mục 2 đến 4, demo/video-script.md mục 1.1, scripts/ai_triage/comparison_6_runs.md.</aside>
-</section>
-
 <section class="slide">
   <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Công cụ</div>
   <h2>AI giúp được gì và không làm thay được gì</h2>
