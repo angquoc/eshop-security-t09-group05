@@ -252,8 +252,6 @@ Slide "Loại lỗi nào thì dùng cách nào để tìm" (còn giờ thì dừ
 
 > "Ba điều cần nhớ. Một, mỗi tool chỉ thấy một phần: SAST đọc code, DAST gọi app, không cái nào biết quy tắc nghiệp vụ. Hai, triage mới là phần tốn công: 13 finding Semgrep chỉ có 3 gốc lỗi, còn report ZAP sạch trong khi 5 lỗi phân quyền vẫn khai thác được. Ba, AI nhanh nhưng phải kiểm: Đưa nó yêu cầu và nguyên đoạn code, rồi gửi lại request để xác nhận."
 
-Deck hiện còn để slide Activity đứng trước slide "Ba điều cần nhớ": ⏳ Đảo thứ tự khi sửa slide. Chưa sửa thì bấm qua slide Activity rồi quay lại.
-
 ### 5.6 Activity (9:30–14:30, Ngọc điều phối)
 
 Slide "Activity: False-Positive Triage Sprint" (link + QR).
@@ -293,6 +291,6 @@ Không cắt: Phần giải thích 6 mục OWASP ở mở đầu; phần giải 
 - ⏳ Mỗi phần demo có thêm câu "vì sao demo tool này trên mục này" (Semgrep có thêm đoạn vì sao tự viết rule), dài thêm khoảng 10–15 giây; mốc giờ trong mục 5 chưa tính phần này. Bấm giờ ở buổi demo nội bộ; lố thì cắt theo mục 6.
 - ⏳ Mở đầu: Bấm giờ phần giải thích 6 mục OWASP; nếu quá 45 giây thì rút ví dụ của A09, A10 và SSRF.
 - ⏳ Video dự phòng: Ghi tên video và timestamp cho từng phần khi Hương dựng xong (T2 23/11 – T4 25/11).
-- ⏳ Slide: Đảo slide "Ba điều cần nhớ" lên trước Activity; gắn link + QR activity khi trang được đăng. Slide "OWASP Top 10:2025: Nhóm phụ trách năm mục" đang ở phần Kiến thức chung, cần nhảy tới khi chiếu hoặc chuyển lên sau slide bìa.
+- ⏳ Slide: Gắn link + QR activity khi trang được đăng.
 - ⏳ Máy chiếu: Mỗi người một máy hay dùng chung một máy.
 - ⏳ Mốc giờ: Bấm giờ thật ở buổi demo nội bộ CN 22/11, chấm bằng phiếu của lớp (8 tiêu chí + điểm 1–10).
