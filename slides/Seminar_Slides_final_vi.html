@@ -751,6 +751,16 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide">
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Cách tiếp cận</div>
+  <h2>Server đúng phải làm gì?</h2>
+  <div class="content">
+<p class="lead">Với mỗi yêu cầu, ghi ra kết quả đúng trước khi hỏi AI:</p><table><tr><th style=width:110px>Yêu cầu</th><th>Đặc tả EShop</th><th style=width:500px>Server đúng phải</th></tr><tr><td>FR-08</td><td>Không nhận <code>total_amount</code> từ client</td><td>Tự tính tổng từ giá trong database</td></tr><tr><td>FR-09</td><td>Tổng đơn <b>&gt;=</b> mức tối thiểu</td><td>Cho đơn đúng 300.000 dùng SAVE10</td></tr><tr><td>FR-09</td><td>Giảm = tổng × 10 / 100</td><td>Giảm 50.000 cho đơn 500.000</td></tr><tr><td>FR-10</td><td>User không tự hủy đơn đang giao</td><td>Báo lỗi, giữ nguyên trạng thái đơn</td></tr><tr><td>FR-19</td><td>Admin không xóa chính mình</td><td>Báo lỗi, tài khoản vẫn còn</td></tr></table>
+  </div>
+  <footer></footer>
+  <aside class="notes">Đặc tả: eshop-sut/README.md FR-08, FR-09 (C3, công thức percent; SAVE10: 10%, tối thiểu 300.000), FR-10, FR-19. Bảng được lập cho slide từ đặc tả, không phải tài liệu có trước lượt chạy AI. #44 (FR-10) và #43 (FR-19) xác nhận bằng đọc code, chưa chạy request.</aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Công cụ</div>
   <h2>AI giúp được gì và không làm thay được gì</h2>
   <div class="content">
