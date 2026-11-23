@@ -389,11 +389,21 @@ aside.notes{display:none}
   <aside class="notes">#1 BFLA: 10 route admin và danh mục chỉ kiểm token; #2 BFLA: thêm, sửa, xóa sản phẩm không cần đăng nhập; #3 BOLA: server.js:344–349; #4 BOPLA: server.js:118–129; #5 BOPLA: server.js:52, 112–115. CVE cùng loại: CVE-2025-29927, CVE-2024-51479 (Next.js). Nguồn: User_Guide §4.5.2.</aside>
 </section>
 
+<section class="slide main">
+  <div class="kicker">Vụ 2: Phân quyền | Công cụ</div>
+  <h2>OWASP ZAP dùng để làm gì, vì sao chọn?</h2>
+  <div class="content">
+<div class="cols c2"><div class="box "><h3>Dùng để làm gì</h3><ul><li>Kiểm app đang chạy qua HTTP, đúng như người ngoài nhìn thấy</li><li>Ghi lại, sửa và gửi lại từng request</li><li>Hợp với lỗi chỉ lộ ra khi gọi thật: Phân quyền, cấu hình header</li></ul></div><div class="box "><h3>Vì sao nhóm chọn</h3><ul><li>Miễn phí, mã nguồn mở</li><li>Gửi lại cùng một request với token của người khác</li><li>Biến bài kiểm tay thành plan YAML có checkpoint, chạy lặp lại được</li><li>Image Docker có sẵn add-on cần dùng</li></ul></div></div><p class="take">ZAP bù cho phần Semgrep không thấy: Ai đang gọi request này. Burp do nhóm T09 còn lại trình bày.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Theo Group05_Tool_Survey_Proposal.md mục 2 đến 4 và demo/video-script.md mục 3.0.</aside>
+</section>
+
 <section class="slide">
   <div class="kicker">Vụ 2: Phân quyền | Công cụ</div>
   <h2>ZAP đứng giữa, nhìn và gửi lại mọi request</h2>
   <div class="content">
-<div class="diag"><div class="node">Trình duyệt<small>hoặc script</small></div><div class="arrow"></div><div class="node fill">ZAP<small>ghi, xem, sửa, gửi lại</small></div><div class="arrow"></div><div class="node">EShop<small>đang chạy</small></div></div><div class="cols c2"><div class="box "><h3>Vì sao hợp với vụ này</h3><p>Lỗi phân quyền chỉ lộ ra khi <b>gọi thật</b> bằng nhiều người dùng khác nhau. ZAP gửi lại được cùng một request với token khác.</p></div><div class="box "><h3>Các khái niệm cần nhớ</h3><p><b>Spider</b> đi tìm URL. <b>Passive scan</b> chỉ xem response. <b>Active scan</b> gửi dữ liệu tấn công. <b>Alert</b> là cảnh báo.</p></div></div>
+<div class="diag"><div class="node">Trình duyệt<small>hoặc script</small></div><div class="arrow"></div><div class="node fill">ZAP<small>ghi, xem, sửa, gửi lại</small></div><div class="arrow"></div><div class="node">EShop<small>đang chạy</small></div></div><div class="cols c2"><div class="box "><h3>Spider</h3><p>Đi tìm các URL của app.</p></div><div class="box "><h3>Passive scan</h3><p>Chỉ xem response, không tấn công.</p></div><div class="box "><h3>Active scan</h3><p>Gửi dữ liệu tấn công vào app.</p></div><div class="box "><h3>Alert</h3><p>Cảnh báo, kèm mức rủi ro và evidence.</p></div></div>
   </div>
   <footer></footer>
   <aside class="notes">ZAP không đọc mã nguồn. App React một trang cần AJAX spider. Nhóm không chạy active scan cho A01 vì nó vẫn thiếu danh tính thứ hai. Nguồn: User_Guide §1.3, §2.3, §4.3. Video: zap_01_concepts.</aside>
