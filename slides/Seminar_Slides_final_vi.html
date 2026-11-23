@@ -409,6 +409,155 @@ aside.notes{display:none}
   <aside class="notes">Dấu hiệu lấy từ phần mô tả của từng mục OWASP Top 10:2025; lỗi logic cần thêm đặc tả của EShop (README FR-01 đến FR-24, SEC-01 đến SEC-07). Danh sách lỗi: docs/khao-sat/EShop_Vulnerability_List.md.</aside>
 </section>
 
+<section class="slide">
+  <header><div class="kicker">Lỗ hổng | A05 Injection</div><h2>A05: Input người dùng bị chạy như code</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Tìm câu SQL ghép chuỗi: Chỉ một chỗ
+        <pre style="font-size:17px">backend/server.js:144: `SELECT * FROM products WHERE name LIKE '%<span class="h">${searchQuery}</span>%'`</pre></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Tìm <code>dangerouslySetInnerHTML</code>: 4 chỗ in HTML thô</div></div>
+      <div class="step"><div class="n">3</div><div class="t">Gửi payload thật để xác nhận <span class="muted">(slide sau)</span></div></div>
+    </div>
+    <p class="small muted">Vi phạm: Confidentiality, integrity</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Lệnh: grep -nE '`(SELECT|INSERT|UPDATE|DELETE)[^`]*\$\{' backend/*.js (trong eshop-sut/); grep -rn "dangerouslySetInnerHTML" frontend-web/src frontend-admin/src. 4 sink: App.jsx:27 (tên user), Home.jsx:64 (chữ tìm kiếm), Home.jsx:71 (lỗi SQL), admin App.jsx:801 (địa chỉ giao hàng). grep không phân biệt hằng với dữ liệu người dùng; rule Semgrep eshop-xss-dangerously-set-innerhtml làm được. Mọi truy vấn khác dùng ?. Nguồn: User_Guide §4.5.1.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Lỗ hổng | A05 PoC và cách sửa</div><h2>PoC: Lấy được email, mật khẩu, vai trò</h2></header>
+  <div class="content">
+<pre style="font-size:18px">$ python scripts/poc_injection.py
+[SQLi-3] #23  UNION injection -&gt; exfiltrate email|password|role from users table
+    response: [{"id":1,"name":"<span class="h">admin@eshop.com|Admin123!|admin</span>", ...
+    CHECKPOINT: PASS</pre>
+    <div class="shot"><div class="cap">XSS: Tên user chứa script chạy trong trình duyệt và đọc được token (self-XSS)</div><img src="deck/img/xss_stored_banner.png" style="width:100%" alt="Banner XSS"></div>
+    <div class="box ok"><h3>Cách sửa</h3><p>Bind tham số: <code>LIKE '%' || ? || '%'</code>, trả thông báo lỗi chung. Sau khi sửa, cùng payload trả về 0 dòng.</p></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Output: admin/weekly/W05/23120017/poc_output.txt (23/10/2026), kết thúc "Total: 5/5 checkpoints passed". Script data-driven: mọi ca SQLi/XSS trong bảng CASES, mỗi ca một checkpoint. Ảnh XSS: admin/weekly/W05/23120017/03_xss_stored_alert.png. Fix của AI hay quên lỗi lộ thông báo hoặc viết LIKE '%?%' (không bao giờ bind). Nguồn: User_Guide §4.5.1 bước 6; scripts/poc_fix_comparison.md.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Lỗ hổng | A10 Mishandling of Exceptional Conditions</div><h2>A10: Lỗi bị lộ ra, bị bỏ qua, hoặc làm dở</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Gửi một dấu nháy vào ô tìm kiếm: Lỗi SQL hiện ra client
+        <pre style="font-size:18px">response: &lt;h1&gt;Database Error&lt;/h1&gt;&lt;p&gt;<span class="h">SQLITE_ERROR: unrecognized token</span> ...</pre></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Tìm callback nhận <code>err</code> mà không dùng: <b>14 chỗ</b></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Tìm <code>BEGIN|ROLLBACK|COMMIT</code>: Không có, import CSV không có transaction</div></div>
+    </div>
+    <p class="small muted">Cách sửa: Log lỗi ở server, trả thông báo chung, bọc import trong transaction</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">#59: lỗi SQL gửi cho client (server.js:149) rồi hiện như HTML (Home.jsx:71); #60: import CSV không transaction; #61: 14 chỗ bỏ qua err. Lệnh bước 2: grep -nE -A1 "\(err, ?[A-Za-z_]+\) => \{" eshop-sut/backend/server.js | awk ... | wc -l → 14 (khớp đúng từ err; bản đầu dùng /err/ chỉ ra 10). Vi phạm confidentiality và integrity. #62 (200 {} khi sản phẩm không tồn tại) là lỗi API, không phải lỗ hổng. Nguồn: User_Guide §4.5.3.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Lỗ hổng | A01 Broken Access Control</div><h2>A01: Hỏi từng route "ai được gọi route này?"</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Liệt kê mọi route và middleware của nó
+        <pre style="font-size:17px">344:app.get("/api/orders/:id", <span class="h">(req, res)</span> =&gt; {                   <span class="c"># không kiểm đăng nhập</span>
+494:app.get("/api/admin/users", authenticateToken, <span class="h">(req, res)</span> =&gt; {  <span class="c"># không kiểm vai trò</span></pre></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Gọi lại bằng token của user thường: Nhận <b>200</b></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Tự động hóa bằng ZAP: <code>run_a01.sh</code></div></div>
+    </div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Ba dạng: BFLA (dùng chức năng của vai trò khác), BOLA (đụng đối tượng của người khác), BOPLA (đặt trường không được phép). Vi phạm authorization, kèm confidentiality và integrity. EShop: #1 route admin kiểm token, không kiểm role; #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Lệnh: grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js (31 route); curl -H "Authorization: Bearer $USER_TOKEN" localhost:3000/api/admin/users. Chú thích bên phải output được thêm cho slide. Nguồn: User_Guide §4.5.2.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Lỗ hổng | A01 PoC</div><h2>Trước khi sửa: ZAP chỉ ra cả 5 lỗi</h2></header>
+  <div class="content" style="gap:16px">
+    <div class="shot"><div class="cap">Checkpoint lệch: Server cho phép điều lẽ ra phải từ chối (lỗi #1 đến #4)</div><img src="deck/img/zap_a01_checkpoints.png" style="width:100%" alt="Checkpoint mismatches"></div>
+    <div class="shot"><div class="cap">Rule tự viết của ZAP: Response có trường password (lỗi #5)</div><img src="deck/img/zap_a01_password_alert.png" style="width:100%" alt="Alert password"></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 chỗ lệch ứng với #1 đến #4 (role = admin cho thấy tự đổi vai trò thành công). Rule passive scripts/zap/password_in_response.js báo #5 thành alert High. Job data-driven: user test đọc được cả 4 đơn của admin. Nguồn: User_Guide §4.3, §4.5.2 bước 6.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Lỗ hổng | A01 Cách sửa</div><h2>Sau khi sửa: Cùng lệnh, không còn chỗ lệch</h2></header>
+  <div class="content">
+    <div class="cols c2" style="grid-template-columns:1.2fr 1fr">
+      <div class="box ok"><h3>Bản sửa</h3><ul>
+        <li><code>requireAdmin</code> cho route admin</li>
+        <li>Đơn hàng: <code>WHERE id = ? AND user_id = ?</code></li>
+        <li>Từ chối body có trường <code>role</code></li>
+        <li>Liệt kê cột thay cho <code>SELECT *</code></li></ul></div>
+      <div><h3>Chạy lại <code>run_a01.sh</code></h3>
+<pre style="font-size:19px">Automation plan succeeded!
+data-driven BOLA: 10 rows,
+  <span class="h">0 checkpoint mismatches</span>
+role = user</pre></div>
+    </div>
+    <p class="take">Bản sửa soạn cùng AI, chỉ được nhận khi lần chạy này qua mọi checkpoint.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">scripts/zap/fix_a01.patch: 51 dòng thay đổi trong server.js; requireAdmin cho 10 route admin, danh mục và 3 route ghi sản phẩm. Output: scripts/zap/out/after/zap_a01_run.txt. Còn mở: requireAdmin tin role trong JWT, chỉ an toàn khi bỏ khóa JWT viết cứng; mật khẩu lưu dạng rõ (A04, nhóm kia). Nguồn: User_Guide §4.5.2 bước 6.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Lỗ hổng | A06 Insecure Design</div><h2>A06: Đặt yêu cầu cạnh code mà đọc</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Mỗi quy tắc, tìm dòng server ép buộc nó <span class="muted">(FR-08 → server.js:297)</span></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Tìm giá trị server lấy từ client: <code>grep -n "req.body"</code></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Sửa request: Giá trị tự đặt, giá trị biên, bỏ qua một bước</div></div>
+    </div>
+    <p class="big">Kết quả: <b>7 lỗi</b> (#38 đến #44). Semgrep và ZAP baseline tìm ra <b>0</b>.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Trường cần tìm: total_amount, user_id, status. Sửa request: đổi total_amount, gửi đúng min_order_amount, bỏ user_id, không gọi /api/coupon-usage, hủy đơn đang 'shipping'. Công cụ: curl hoặc ZAP Request Editor. AI với Prompt D tìm ra đủ 7, mỗi yêu cầu một lượt. Vi phạm integrity và authorization. PoC #38, #39–#41 đã xác nhận bằng request; #42 bằng đọc code; #43, #44 chưa chạy. YuraScanner chỉ khớp một phần (tới được luồng nghiệp vụ nhưng chỉ test XSS). Nguồn: docs/audit/A06_A09_SSRF_vi.md §1.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Lỗ hổng | A06 PoC và cách sửa</div><h2>PoC: Đơn hàng giá 1 đồng được lưu</h2></header>
+  <div class="content" style="gap:16px">
+    <div class="shot"><div class="cap">1. Checkout với tổng tiền tự đặt là 1</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request checkout"></div>
+    <div class="cols c2" style="align-items:start">
+      <div class="shot"><div class="cap">2. Server chấp nhận</div><img src="deck/img/a06_checkout_response.png" style="width:100%" alt="Checkout successful"></div>
+      <div class="shot"><div class="cap">3. Đơn được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:100%" alt="Đơn hàng tổng tiền 1"></div>
+    </div>
+    <div class="box ok"><h3>Cách sửa</h3><p>Client chỉ gửi sản phẩm và số lượng; server tự tính tổng tiền từ database.</p></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">POST /api/checkout {"total_amount": 1, "shipping_address": "test"} → "Checkout successful"; GET /api/orders/my-orders → total_amount 1. Trả lời câu hỏi ở slide mở đầu: lỗi được tìm bằng đặt yêu cầu FR-08 cạnh code (người đọc hoặc AI với Prompt D), rồi xác nhận bằng request. Nguồn: docs/audit/A06_A09_SSRF_vi.md §1.4, §1.6.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Lỗ hổng | A09 Security Logging and Alerting Failures</div><h2>A09: Server không ghi lại sự kiện bảo mật nào</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Tìm mọi lệnh ghi log trong server: Chỉ một dòng
+        <pre style="font-size:18px">571:  console.log(`Server is running on http://localhost:${PORT}`);</pre></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Nhờ AI liệt kê sự kiện cần log: 10 sự kiện, cả 10 không được log</div></div>
+    </div>
+    <div class="stats">
+      <div><div class="v">0</div><div class="l">Log cho đăng nhập, từ chối, thao tác admin</div></div>
+      <div><div class="v">0</div><div class="l">Cảnh báo từ Semgrep và ZAP</div></div>
+    </div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Lệnh: grep -n "console\.\|logger" eshop-sut/backend/server.js (chạy lại 13/11/2026). Vi phạm non-repudiation. Semgrep báo code đang có, ZAP chỉ thấy HTTP, nên không tool nào nói được "chỗ này thiếu log". AI review: promptE_a09_logging_claude_output.md. CVE-2022-30305: CWE-778 theo Fortinet, CWE-307 theo NVD. Giới hạn: log ngoài app (proxy, hosting) chưa kiểm. Nguồn: docs/audit/A06_A09_SSRF_vi.md §2.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Lỗ hổng | SSRF</div><h2>SSRF: EShop không có chỗ nào gọi URL từ request</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Tìm mọi lệnh gọi HTTP ra ngoài trong backend
+        <pre style="font-size:17px">grep -rnE "http\.request|https\.request|axios|fetch\(|\bgot\b|request\(" eshop-sut/backend</pre></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Chỉ ra <code>test_profile.js</code>: Script test chạy tay, URL cố định</div></div>
+    </div>
+    <p class="take">Ở đây "không có finding" là "không có sink", và grep chứng minh điều đó.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Định nghĩa: server tải một URL do người dùng điều khiển, nên kẻ tấn công với tới dịch vụ nội bộ. Vi phạm confidentiality. Lệnh đầy đủ thêm --include=*.js --exclude-dir=node_modules (chạy lại 13/11/2026). Failure mode: "không có finding" có thể là "không có sink" hoặc "tool không thấy sink". Nguồn: docs/audit/A06_A09_SSRF_vi.md §3.</aside>
+</section>
+
 <section class="slide divider">
   <div class="inner"><div class="num">6</div><h2>Tổng kết</h2><p>Chọn cách tìm, video demo, activity</p><div class="rule"></div></div>
   <footer></footer>
