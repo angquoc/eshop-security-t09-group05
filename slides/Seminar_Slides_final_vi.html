@@ -92,7 +92,7 @@ td a{white-space:nowrap}
 .papers li{margin:0 0 13px}
 .papers a,td a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid #b8c2d8}
 a[data-go]{cursor:pointer}
-.divider .q{margin-top:20px}.slide.cover .inner{position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%)}.slide.cover footer{grid-row:2;justify-content:center}
+.divider .q{margin-top:20px}.slide.cover .inner{position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%)}.slide.cover footer{grid-row:2;justify-content:center}.dl{margin-top:26px;display:flex;flex-direction:column;gap:10px;max-width:1080px}.dl>div{display:grid;grid-template-columns:190px 1fr;font-size:21px;line-height:1.45}.dl b{color:var(--navy)}.dl a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid #b8c2d8}
 th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--navy);border-bottom:1.5px solid var(--navy)}
 td.y,td.n,td.m{text-align:center;font-family:"DejaVu Sans",sans-serif;font-weight:700}
@@ -239,9 +239,9 @@ aside.notes{display:none}
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">Vụ 1</div><h2>Ô tìm kiếm làm lộ mật khẩu</h2><p>A05 Injection, điều tra bằng Semgrep</p><div class="rule"></div></div>
+  <div class="inner"><div class="num">Vụ 1</div><h2>Ô tìm kiếm làm lộ mật khẩu</h2><p>A05 Injection, tìm bằng Semgrep</p><div class="rule"></div><div class="dl"><div><b>Trang thông tin</b><span><a href="https://top10.owasp.org/2025/A05_2025-Injection/">OWASP A05:2025 Injection</a>, <a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89</a>, <a href="https://cwe.mitre.org/data/definitions/79.html">CWE-79</a></span></div><div><b>Lỗ hổng thực tế</b><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34362">CVE-2023-34362</a> (MOVEit, SQL injection), <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-4439">CVE-2024-4439</a> (WordPress, XSS)</span></div><div><b>Bài báo</b><span>[P1] Splendor: Static Detection of Stored XSS in Modern Web Applications, ISSTA 2023, <a href="https://doi.org/10.1145/3597926.3598116">doi:10.1145/3597926.3598116</a></span></div></div></div>
   <footer></footer>
-  <aside class="notes">Người trình bày: An.</aside>
+  <aside class="notes">Người trình bày: An. Danh sách đầy đủ ở cuối slide.</aside>
 </section>
 
 <section class="slide main">
@@ -258,7 +258,7 @@ aside.notes{display:none}
   <div class="kicker">Vụ 1: Ô tìm kiếm | Chuyện gì xảy ra</div>
   <h2>Cùng một gốc lỗi, trên trình duyệt thì gọi là XSS</h2>
   <div class="content">
-<p class="lead">Nếu chữ người dùng nhập bị in ra trang như HTML, trình duyệt sẽ chạy nó. Nhóm đăng ký một tài khoản có tên chứa mã script:</p><div class="shot"><div class="cap">Script chạy và đọc được token đăng nhập (đã che MSSV và token)</div><img src="img_html/xss_stored_banner_masked.png" style="width:100%" alt="Script chạy và đọc được token đăng nhập (đã che MSSV và token)"></div><p class="take">PoC này là self-XSS: Script chạy trong phiên của chính người đặt tên đó.</p><div class="refs"><b>Tài liệu:</b> <a data-go="vulnref">trang thông tin lỗ hổng ở cuối slide</a>; <a data-go="papers1">[P1]</a></div>
+<p class="lead">Nếu chữ người dùng nhập bị in ra trang như HTML, trình duyệt sẽ chạy nó. Nhóm đăng ký một tài khoản có tên chứa mã script:</p><div class="shot"><div class="cap">Script chạy và đọc được token đăng nhập (đã che MSSV và token)</div><img src="img_html/xss_stored_banner_masked.png" style="width:100%" alt="Script chạy và đọc được token đăng nhập (đã che MSSV và token)"></div><p class="take">PoC này là self-XSS: Script chạy trong phiên của chính người đặt tên đó.</p>
   </div>
   <footer></footer>
   <aside class="notes">XSS #25. Trường hợp chéo tài khoản là #26: địa chỉ giao hàng hiện ở trang admin. 4 chỗ in HTML thô: App.jsx:27, Home.jsx:64, Home.jsx:71, admin App.jsx:801. Ảnh gốc: admin/weekly/W05/23120017/03_xss_stored_alert.png. CVE cùng loại: CVE-2023-34362 (SQLi), CVE-2024-4439 (stored XSS).</aside>
