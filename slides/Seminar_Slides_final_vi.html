@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kiểm thử bảo mật EShop</title>
-<!-- Bản HTML để duyệt. Nội dung lấy từ deck của Ngọc (Seminar_Slides_final_vi.md), report/User_Guide.md và demo/video-script.md,
-     dựng lại theo mạch trình bày mới. Font: Latin Modern (font mặc định của LaTeX), đóng gói trong slides/fonts/.
+<title>Một cửa hàng, ba vụ tấn công</title>
+<!-- Bản HTML để duyệt. Số liệu lấy từ report/User_Guide.md, scripts/ và admin/weekly/; trình bày theo ba vụ tấn công. Font: Latin Modern (font mặc định của LaTeX), đóng gói trong slides/fonts/.
      Phím: ← → / Space chuyển slide, N ghi chú người nói, F toàn màn hình, M chỉ chiếu slide chính, Home/End. In PDF: Ctrl+P, bật Background graphics. -->
 <style>
 @font-face{font-family:"LM Sans";src:url("fonts/lmsans10-regular.otf") format("opentype");font-weight:400}
@@ -25,23 +24,23 @@ html,body{margin:0;height:100%;background:#d9dde5;color:var(--ink);
 #deck{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
 
 /* ---- khung slide: header | nội dung | footer, mỗi phần cách nhau 0.5cm ---- */
-.slide{position:absolute;inset:0;background:#fff;display:none;grid-template-rows:auto minmax(0,1fr) auto;
-  row-gap:0.5cm;padding:34px 64px 20px;box-shadow:0 8px 30px rgba(20,30,50,.18)}
+.slide{position:absolute;inset:0;background:#fff;display:none;grid-template-rows:auto auto minmax(0,1fr) auto;
+  row-gap:0.5cm;padding:24px 64px 18px;box-shadow:0 8px 30px rgba(20,30,50,.18)}
 .slide.active{display:grid}
 .slide.main:not(.cover):not(.divider) footer span:first-child::after{content:" | Slide chính";color:var(--navy-2)}
-header{border-bottom:1.5px solid var(--navy);padding-bottom:12px}
-.kicker{font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-2);margin-bottom:0.5cm}
+.kicker{font-size:17px;letter-spacing:.04em;color:var(--navy-2);border-bottom:1.5px solid var(--navy);padding-bottom:9px;margin-bottom:0.2cm}
 h1,h2,h3{font-weight:700;color:var(--navy);margin:0}
-h2{font-size:38px;line-height:1.15}
+h2{font-size:37px;line-height:1.15}
 h3{font-size:26px;line-height:1.2;margin-bottom:8px}
 footer{border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;font-size:15px;color:var(--faint)}
-.content{min-height:0;display:flex;flex-direction:column;gap:22px}
+.content{min-height:0;display:flex;flex-direction:column;gap:18px}
 .content{justify-content:center}
 .content:has(.take,.refs)>:first-child{margin-top:auto}
 .take+.refs{margin-top:0}
 p{margin:0}
-.lead{font-size:30px;line-height:1.4}
-.big{font-size:28px;line-height:1.45}
+.lead{font-size:26px;line-height:1.4}
+.d{font-size:22px;line-height:1.35;color:var(--muted);margin-top:1px}
+.big{font-size:26px;line-height:1.45}
 .muted{color:var(--muted)} .small{font-size:24px} .center{text-align:center}
 b{font-weight:700}
 .navy{color:var(--navy)}
@@ -58,8 +57,9 @@ pre .h{background:#ffe9a8} pre .c{color:var(--faint)}
 .cols{display:grid;gap:28px}
 .c2{grid-template-columns:1fr 1fr} .c3{grid-template-columns:repeat(3,1fr)}
 .box{border-left:4px solid var(--navy);padding:6px 0 6px 20px}
-.box h3{font-size:29px}
-.box p,.box li{font-size:27px;line-height:1.45}
+.box h3{font-size:27px}
+.box p+p{margin-top:8px}
+.box p,.box li{font-size:25px;line-height:1.45}
 .box ul{margin:0;padding-left:1.1em}
 .box.ok{border-color:var(--ok)} .box.ok h3{color:var(--ok)}
 .box.bad{border-color:var(--bad)} .box.bad h3{color:var(--bad)}
@@ -71,17 +71,28 @@ pre .h{background:#ffe9a8} pre .c{color:var(--faint)}
 .step{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
 .step .n{width:44px;height:44px;border-radius:50%;border:2px solid var(--navy);color:var(--navy);font-weight:700;
   font-size:22px;display:flex;align-items:center;justify-content:center;margin-top:1px}
-.step .t{font-size:31px;line-height:1.35}
+.step .t{font-size:27px;line-height:1.35}
 .step .t .muted{font-size:25px}
-.step pre{margin-top:6px;font-size:21px;padding:6px 12px}
+.step pre{margin-top:6px;font-size:20px;padding:6px 12px}
 
 /* số liệu */
 .stats{display:flex;gap:40px}
 .stats>div{flex:1}
-.stats .v{font-family:"LM Sans Display","LM Sans",sans-serif;font-size:64px;color:var(--navy);line-height:1}
-.stats .l{font-size:25px;color:var(--muted);margin-top:6px}
+.stats .v{font-family:"LM Sans Display","LM Sans",sans-serif;font-size:54px;color:var(--navy);line-height:1}
+.stats .l{font-size:22px;color:var(--muted);margin-top:6px}
 
-table{border-collapse:collapse;width:100%;font-size:26px}
+table{border-collapse:collapse;width:100%;font-size:24px}
+td a{white-space:nowrap}
+.cc{display:block;text-align:center}
+.bp{display:flex;flex-direction:column;gap:13px}
+.bp>div{border-left:4px solid var(--navy);padding:2px 0 2px 18px}
+.bp b{display:block;font-size:26px;color:var(--navy)}
+.bp span{font-size:24px;line-height:1.35}
+.papers{list-style:none;margin:0;padding:0;font-size:22px;line-height:1.4}
+.papers li{margin:0 0 13px}
+.papers a,td a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid #b8c2d8}
+a[data-go]{cursor:pointer}
+.divider .q{margin-top:20px}
 th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--navy);border-bottom:1.5px solid var(--navy)}
 td.y,td.n,td.m{text-align:center;font-family:"DejaVu Sans",sans-serif;font-weight:700}
@@ -95,7 +106,7 @@ th.c{text-align:center}
 .refs{margin-top:auto;font-size:18px;line-height:1.5;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
 .refs b{color:var(--navy)}
 .refs a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid #b8c2d8}
-.take{margin-top:auto;font-size:28px;color:var(--navy);font-style:italic}
+.take{margin-top:auto;font-size:25px;color:var(--navy);font-style:italic}
 .todo{border:1.5px dashed var(--navy-2);color:var(--navy-2);padding:14px;font-size:22px;text-align:center}
 .tag{display:inline-block;font-size:17px;border:1px solid var(--navy-2);color:var(--navy-2);border-radius:3px;padding:0 6px;margin-right:6px;vertical-align:2px}
 
@@ -120,7 +131,7 @@ th.c{text-align:center}
 .cover .sub{font-size:32px;color:var(--muted)}
 .cover .rule{width:120px;height:3px;background:var(--navy);margin:34px 0 24px}
 .cover .team{font-size:24px;line-height:1.6}
-.divider .num{font-family:"LM Sans Display","LM Sans",sans-serif;font-size:110px;color:var(--navy);line-height:1}
+.divider .num{font-family:"LM Sans Display","LM Sans",sans-serif;font-size:64px;color:var(--navy);line-height:1}
 .divider h2{font-size:56px;margin:8px 0 10px}
 .divider p{font-size:28px;color:var(--muted)}
 .divider .rule{width:120px;height:3px;background:var(--navy);margin-top:26px}
@@ -146,799 +157,477 @@ aside.notes{display:none}
 <body>
 <div id="stage"><div id="deck">
 
-<!-- =========================== MỞ ĐẦU =========================== -->
-<section class="slide main cover">
+<section class="slide cover main">
   <div class="inner">
     <div class="k">T09 Security Testing (SAST / DAST)</div>
-    <h1>Kiểm thử bảo mật EShop</h1>
-    <div class="sub">Semgrep, OWASP ZAP và AI</div>
+    <h1>Một cửa hàng, ba vụ tấn công</h1>
+    <div class="sub">Kiểm thử bảo mật EShop với Semgrep, OWASP ZAP và AI</div>
     <div class="rule"></div>
-    <div class="team"><b>Group05:</b> Trần Thanh An, Hồ Thùy Hương, Nguyễn Thị Ánh Ngọc<br>
-      <span class="muted">CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)</span></div>
+    <div class="team"><b>Group05:</b> Trần Thanh An, Hồ Thùy Hương, Nguyễn Thị Ánh Ngọc<br><span class="muted">CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)</span></div>
   </div>
-  <footer><span>FIT@HCMUS</span><span></span></footer>
-  <aside class="notes">EShop: commit 85af3ba (backend Node + Express + SQLite, hai frontend React). Repo: https://github.com/angquoc/eshop-security-t09-group05. Hướng dẫn đầy đủ: report/User_Guide.md.</aside>
+  <footer></footer>
+  <aside class="notes">EShop: commit 85af3ba. Repo: https://github.com/angquoc/eshop-security-t09-group05. Hướng dẫn đầy đủ: report/User_Guide.md.</aside>
 </section>
 
 <section class="slide main">
-  <header><div class="kicker">Mở đầu</div><h2>EShop nhận một đơn hàng giá 1 đồng</h2></header>
+  <div class="kicker">Mở đầu</div>
+  <h2>Ba chuyện nhóm đã làm được trên EShop</h2>
   <div class="content">
-    <div class="shot"><div class="cap">Gửi checkout với tổng tiền tự đặt là 1</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request checkout total_amount 1"></div>
-    <div class="shot"><div class="cap">Đơn hàng được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:520px" alt="Đơn hàng tổng tiền 1"></div>
-    <div class="cols c2" style="margin-top:6px">
-      <p class="big">Semgrep ở code checkout: <b>0 finding</b><br>ZAP baseline: <b>0 alert liên quan</b></p>
-      <p class="big navy"><b>Tool quét im lặng. Vậy ai tìm ra lỗi này, và bằng cách nào?</b></p>
-    </div>
+<p class="lead">EShop là một cửa hàng online để thực hành. Chỉ bằng vài request, nhóm đã:</p><div class="cols c3"><div class="box "><h3>Vụ 1</h3><p>Gõ một đoạn chữ vào <b>ô tìm kiếm</b> và nhận về email, mật khẩu của admin.</p></div><div class="box "><h3>Vụ 2</h3><p>Dùng tài khoản <b>người mua bình thường</b> xem được danh sách user của admin.</p></div><div class="box "><h3>Vụ 3</h3><p>Đặt một đơn hàng và tự quyết định giá: <b>1 đồng</b>. Server chấp nhận.</p></div></div><p class="take">Cả ba đều là lỗi thật trong code. Nhưng chạy với cấu hình có sẵn, không công cụ quét nào tìm ra cả ba.</p>
   </div>
   <footer></footer>
-  <aside class="notes">Mở bài bằng một lỗi thật (A06, lỗi #38). Ảnh: admin/weekly/W05/23120061/03_ và 04_ (23/10/2026, tài khoản demo test@eshop.com). Semgrep (13 ruleset): 0 finding ở code checkout; ZAP baseline: 0 alert liên quan vì chưa từng gửi request checkout. Câu trả lời ở phần AI (Prompt D) và phần A06. Nguồn: docs/audit/A06_A09_SSRF_vi.md §1.4, §1.6.</aside>
+  <aside class="notes">Vụ 1: SQL injection #23 (A05), An. Vụ 2: A01 #1, Hương. Vụ 3: A06 #38, Ngọc. Đều chạy trên EShop local, tài khoản mẫu. Nguồn: User_Guide §4.5.1, §4.5.2, §4.5.4.</aside>
 </section>
 
 <section class="slide main">
-  <header><div class="kicker">Mở đầu</div><h2>Phạm vi: Năm mục OWASP Top 10:2025 và SSRF</h2></header>
+  <div class="kicker">Mở đầu</div>
+  <h2>Mỗi vụ để lại dấu vết ở một nơi khác nhau</h2>
   <div class="content">
-    <table style="font-size:25px">
-      <tr><th style="width:120px">Mục</th><th>Tên</th><th>Người phụ trách</th></tr>
-      <tr><td><b>A01</b></td><td>Broken Access Control</td><td>Hương</td></tr>
-      <tr><td><b>A05</b></td><td>Injection</td><td>An</td></tr>
-      <tr><td><b>A06</b></td><td>Insecure Design</td><td>Ngọc</td></tr>
-      <tr><td><b>A09</b></td><td>Security Logging and Alerting Failures</td><td>Ngọc</td></tr>
-      <tr><td><b>A10</b></td><td>Mishandling of Exceptional Conditions</td><td>An</td></tr>
-      <tr><td><b>SSRF</b></td><td>Server-Side Request Forgery (nằm trong A01 từ bản 2025)</td><td>Ngọc</td></tr>
-    </table>
-    <p class="small muted">A02, A03, A04, A07, A08 do nhóm T09 còn lại trình bày.</p>
-    <div class="refs"><b>Nguồn:</b> OWASP Foundation, OWASP Top 10:2025, <a href="https://top10.owasp.org/2025/">top10.owasp.org/2025</a></div>
+<table><tr><th style=width:260px>Vụ</th><th>Dấu vết nằm ở đâu</th><th style=width:330px>Nên nhìn bằng</th></tr><tr><td><b>1. Ô tìm kiếm</b></td><td>Ngay trên một dòng code: Chữ người dùng bị ghép vào câu SQL</td><td><b>Semgrep</b>: Đọc mã nguồn</td></tr><tr><td><b>2. Danh sách user</b></td><td>Trong cách server trả lời từng người dùng</td><td><b>OWASP ZAP</b>: Gọi app đang chạy</td></tr><tr><td><b>3. Đơn 1 đồng</b></td><td>Ở khoảng cách giữa yêu cầu và code</td><td><b>AI</b>: Đọc yêu cầu cùng code</td></tr></table><p class="take">Đây là câu hỏi của cả buổi: Gặp loại lỗi nào thì nên dùng cách nào, và tin kết quả tới đâu?</p>
   </div>
   <footer></footer>
-  <aside class="notes">Tên các mục kiểm trên top10.owasp.org/2025 (06/11/2026). Hai nhóm T09 chia các mục OWASP ngày 06/10/2026.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Mở đầu</div><h2>Lộ trình bài trình bày</h2></header>
-  <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t"><b>Kiến thức nền</b> <span class="muted">Mục tiêu, nguyên lý, SAST và DAST, ba nhãn triage</span></div></div>
-      <div class="step"><div class="n">2</div><div class="t"><b>Semgrep</b> <span class="muted">Đọc mã nguồn</span></div></div>
-      <div class="step"><div class="n">3</div><div class="t"><b>OWASP ZAP</b> <span class="muted">Gửi request tới app đang chạy</span></div></div>
-      <div class="step"><div class="n">4</div><div class="t"><b>AI</b> <span class="muted">Đọc kết quả của tool và quy tắc nghiệp vụ</span></div></div>
-      <div class="step"><div class="n">5</div><div class="t"><b>Lỗ hổng trên EShop</b> <span class="muted">Cách tìm, PoC, cách sửa</span></div></div>
-      <div class="step"><div class="n">6</div><div class="t"><b>Tổng kết</b> <span class="muted">Chọn cách tìm, video demo, activity</span></div></div>
-    </div>
-    <p class="take">Mỗi tool đi cùng một đường: Là gì, cài đặt, lần chạy đầu, nâng cao, khi nào dẫn sai.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">Khung chương tool theo slides/Khung_deck.md. Phần 1 là bản dự phòng cho phần lý thuyết chung (nhóm T09 kia trình bày).</aside>
+  <aside class="notes">Nhóm còn phụ trách A09, A10 và SSRF, trình bày sau ba vụ. A02, A03, A04, A07, A08 do nhóm T09 kia trình bày (chia việc 06/10/2026).</aside>
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">1</div><h2>Kiến thức nền</h2><p>Tìm ra điểm yếu trước kẻ tấn công</p><div class="rule"></div></div>
+  <div class="inner"><div class="num">Vụ 1</div><h2>Ô tìm kiếm làm lộ mật khẩu</h2><p>A05 Injection, điều tra bằng Semgrep</p><div class="rule"></div></div>
   <footer></footer>
-  <aside class="notes">Nguồn: User_Guide §1; bài giảng S11.1.</aside>
+  <aside class="notes">Người trình bày: An.</aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Chuyện gì xảy ra</div>
+  <h2>Một dấu nháy biến ô tìm kiếm thành cửa vào database</h2>
+  <div class="content">
+<p class="lead">EShop ghép thẳng chữ người dùng gõ vào câu SQL:</p><pre>`SELECT * FROM products WHERE name LIKE '%<span class=h>${searchQuery}</span>%'`   <span class=c>// server.js:144</span></pre><table><tr><th>Người dùng gõ</th><th>Database hiểu thành</th><th>Kết quả</th></tr><tr><td><code>iPhone</code></td><td>Tìm sản phẩm tên có "iPhone"</td><td>1 sản phẩm</td></tr><tr><td><code>' OR '1'='1</code></td><td>Tìm sản phẩm, hoặc điều luôn đúng</td><td>Cả 5 sản phẩm</td></tr><tr><td><code>zzz' UNION SELECT ... FROM users</code></td><td>Ghép thêm bảng người dùng</td><td>Email, mật khẩu, vai trò</td></tr></table><p class="take">Đây là SQL injection: Dữ liệu người dùng nhập bị chạy như một phần của câu lệnh.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Output thật: admin/weekly/W05/23120017/poc_output.txt (SQLi-0, SQLi-1, SQLi-3; 23/10/2026). Vi phạm confidentiality và integrity. Payload UNION đầy đủ trong scripts/poc_fix_comparison.md §2. Nguồn: User_Guide §4.5.1.</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">Kiến thức nền</div><h2>Kiểm thử bảo mật đi qua năm bước</h2></header>
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Chuyện gì xảy ra</div>
+  <h2>Cùng một gốc lỗi, trên trình duyệt thì gọi là XSS</h2>
   <div class="content">
-    <div class="flow">
-      <div><b>Tài sản</b><span>Dữ liệu, chức năng cần bảo vệ</span></div>
-      <div><b>Mối đe dọa</b><span>Ai tấn công, bằng cách nào</span></div>
-      <div><b>Điểm yếu</b><span>Chỗ tấn công thành công</span></div>
-      <div><b>Rủi ro</b><span>Hậu quả nếu bị khai thác</span></div>
-      <div><b>Sửa</b><span>Sửa gốc lỗi, kiểm lại</span></div>
-    </div>
-    <p class="take">Tìm ra chỉ là nửa dễ. Phân loại và chứng minh từng kết quả mới tốn công.</p>
+<p class="lead">Nếu chữ người dùng nhập bị in ra trang như HTML, trình duyệt sẽ chạy nó. Nhóm đăng ký một tài khoản có tên chứa mã script:</p><div class="shot"><div class="cap">Script chạy và đọc được token đăng nhập (đã che MSSV và token)</div><img src="img_html/xss_stored_banner_masked.png" style="width:100%" alt="Script chạy và đọc được token đăng nhập (đã che MSSV và token)"></div><p class="take">PoC này là self-XSS: Script chạy trong phiên của chính người đặt tên đó.</p>
   </div>
   <footer></footer>
-  <aside class="notes">Kiểm thử bảo mật là kiểm thử phi chức năng nhằm phát hiện lỗ hổng, mối đe dọa và rủi ro. Nguồn: User_Guide §1.1; bài giảng S11.1.</aside>
+  <aside class="notes">XSS #25. Trường hợp chéo tài khoản là #26: địa chỉ giao hàng hiện ở trang admin. 4 chỗ in HTML thô: App.jsx:27, Home.jsx:64, Home.jsx:71, admin App.jsx:801. Ảnh gốc: admin/weekly/W05/23120017/03_xss_stored_alert.png. CVE cùng loại: CVE-2023-34362 (SQLi), CVE-2024-4439 (stored XSS).</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">Kiến thức nền</div><h2>Sáu nguyên lý cần bảo vệ</h2></header>
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Công cụ</div>
+  <h2>Semgrep so từng đoạn code với các mẫu nguy hiểm</h2>
   <div class="content">
-    <div class="cols c3" style="row-gap:26px">
-      <div class="box"><h3>Confidentiality</h3><p>Chỉ người được phép mới xem</p></div>
-      <div class="box"><h3>Integrity</h3><p>Không có quyền thì không sửa được</p></div>
-      <div class="box"><h3>Availability</h3><p>Có sẵn khi cần dùng</p></div>
-      <div class="box"><h3>Authentication</h3><p>Biết đúng ai đang truy cập</p></div>
-      <div class="box"><h3>Authorization</h3><p>Mỗi vai trò chỉ làm việc của mình</p></div>
-      <div class="box"><h3>Non-repudiation</h3><p>Không chối được việc đã làm</p></div>
-    </div>
-    <p class="take">Mỗi lỗ hổng ở phần 5 phá ít nhất một nguyên lý.</p>
+<div class="diag"><div class="node">Rule<small>mẫu code + lời khuyên</small></div><div class="arrow"></div><div class="node fill">Semgrep<small>đọc mã nguồn</small></div><div class="arrow"></div><div class="node">Finding<small>file, dòng, đoạn code</small></div></div><div class="cols c2"><div class="box "><h3>Vì sao hợp với vụ này</h3><p>Lỗi lộ ra trên đúng một dòng code, không cần chạy app cũng thấy.</p></div><div class="box "><h3>Hai khái niệm cần nhớ</h3><p><b>Rule</b> mô tả một mẫu nguy hiểm. <b>Ruleset</b> là một nhóm rule có sẵn, ví dụ <code>p/owasp-top-ten</code>.</p></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">Ví dụ trên EShop (User_Guide §1.2): Đọc được mọi đơn hàng không cần đăng nhập (confidentiality), checkout lưu tổng tiền client gửi (integrity), khóa JWT viết cứng (authentication), không route nào kiểm role (authorization), không log sự kiện bảo mật (non-repudiation).</aside>
+  <aside class="notes">Semgrep CE miễn phí, chạy local, rule viết bằng YAML, kết quả lặp lại được. Nguồn: User_Guide §1.3, §2.2.</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">Kiến thức nền</div><h2>Hai cách nhìn cùng một ứng dụng</h2></header>
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 1: Cài đặt</div>
+  <h2>Cài Semgrep bằng một lệnh Docker</h2>
   <div class="content">
-    <div class="diag" style="gap:0;margin-top:10px">
-      <div class="node">Mã nguồn<small>server.js, *.jsx</small></div><div class="arrow"></div>
-      <div class="node fill">SAST<small>Semgrep đọc code</small></div>
-      <div style="width:70px"></div>
-      <div class="node fill">DAST<small>ZAP gửi request</small></div><div class="arrow"></div>
-      <div class="node">App đang chạy<small>localhost:3000</small></div>
-    </div>
-    <div class="cols c2">
-      <div class="box"><h3>SAST</h3><p>Thấy đúng file và dòng<br><span class="muted">Mù với quy tắc nghiệp vụ</span></p></div>
-      <div class="box"><h3>DAST</h3><p>Thấy response thật<br><span class="muted">Mù với trang không đi tới được</span></p></div>
-    </div>
-    <p class="take">AI không thay hai cách này: AI đọc kết quả của chúng, và cũng phải được kiểm lại.</p>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Mở <b>Docker Desktop</b></div><div class="d">Nếu thấy "failed to connect to the docker API" thì Docker chưa chạy.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Gọi Semgrep với phiên bản cố định</div><div class="d">Lần đầu Docker tự tải image về.</div><pre>docker run --rm semgrep/semgrep:1.180.0 semgrep --version</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Thấy <code>1.180.0</code> là dùng được</div><div class="d">Ghim phiên bản để cả nhóm ra cùng một kết quả.</div></div></div></div><p class="small muted">Không có Docker: <code>python -m pip install semgrep</code></p>
   </div>
   <footer></footer>
-  <aside class="notes">Hai hướng còn lại chỉ giới thiệu: IAST theo dõi từ bên trong app đang chạy (mù với code không chạy tới); SCA kiểm thư viện bên thứ ba và CVE đã biết, ví dụ npm audit (mù với lỗi trong code tự viết). Các lỗi trong phạm vi nhóm đều nằm trong code của EShop. Nguồn: User_Guide §1.3, §1.4.</aside>
+  <aside class="notes">Windows dùng Git Bash, thêm MSYS_NO_PATHCONV=1 và mount "$(pwd -W)". Nguồn: User_Guide §2.2, §6. Video: semgrep_02_setup.</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">Kiến thức nền</div><h2>Mỗi kết quả của tool cần một nhãn</h2></header>
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 2: Lần quét đầu</div>
+  <h2>Quét EShop bằng bộ rule OWASP có sẵn</h2>
   <div class="content">
-    <div class="cols c3">
-      <div class="box bad"><h3>REAL</h3><p>Lỗi có thật</p><p class="muted">Chứng minh bằng PoC, rồi sửa</p></div>
-      <div class="box ok"><h3>FALSE POSITIVE</h3><p>Tool báo nhầm</p><p class="muted">Ghi lý do, không sửa</p></div>
-      <div class="box"><h3>NEED MORE INFO</h3><p>Chưa đủ bằng chứng</p><p class="muted">Ghi thiếu gì, đi xem tiếp</p></div>
-    </div>
-    <p class="take">Ba nhãn này dùng cho cả prompt AI và activity trên lớp.</p>
-    <div class="refs"><b>Nguồn:</b> V. Okun, A. Delaitre, P. E. Black, "Report on the Static Analysis Tool Exposition (SATE) IV", NIST SP 500-297, 2013, <a href="https://doi.org/10.6028/NIST.SP.500-297">doi:10.6028/NIST.SP.500-297</a></div>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Chạy Semgrep trên backend và hai frontend</div><div class="d">Trên Docker Desktop mất khoảng 2,5 phút.</div><pre>semgrep scan --config p/owasp-top-ten eshop-sut/backend ...</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc khung <b>Scan Summary</b></div><div class="d">75 rule, 50 file, gần 100% dòng code được đọc, 3 finding.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Mở từng finding trong code</div><div class="d">Cả ba cùng là một khóa JWT viết cứng.</div></div></div></div><div class="shot"><div class="cap">Kết quả thật ngày 16/10/2026</div><img src="deck/img/semgrep_owasp_summary.png" style="height:130px" alt="Kết quả thật ngày 16/10/2026"></div>
   </div>
   <footer></footer>
-  <aside class="notes">Triage = quyết định mỗi finding mang nhãn nào, kèm lý do trích code. NIST SP 500-297 §2.9 có 5 nhóm; "thật nhưng không đáng kể" không được chấm. Nguồn: User_Guide §1.1, §4.4.</aside>
+  <aside class="notes">Lệnh đầy đủ: MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --config p/owasp-top-ten eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin. Finding: server.js:51, :105, test_profile.js:4. Nguồn: User_Guide §3.1. Video: semgrep_03_simple_demo.</aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 3: Tự viết rule</div>
+  <h2>Dạy Semgrep nhận ra mẫu lỗi của EShop</h2>
+  <div class="content">
+<div class="cols c2" style="grid-template-columns:1.05fr 1fr"><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Mô tả mẫu nguy hiểm</div><div class="d">Câu SQL viết trong dấu backtick và có <code>${...}</code>.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Viết lời khuyên cho người sửa</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Chạy lại với file rule</div><div class="d">Thêm <code>--config scripts/semgrep_eshop_rules.yaml</code></div></div></div></div><pre style='font-size:19px;align-self:center'>- id: eshop-sqli-template-string
+  languages: [javascript]
+  severity: ERROR
+  message: SQL query built with a
+    template string ... Use ? ...
+  patterns:
+    - pattern-regex: '`[^`]*\b(SELECT|
+       INSERT|UPDATE|DELETE)\b
+       [^`]*<span class=h>\$\{</span>[^`]*`'</pre></div><div class="stats"><div><div class="v">1</div><div class="l">SQL injection, dòng 144</div></div><div><div class="v">4</div><div class="l">Chỗ in HTML thô (XSS)</div></div><div><div class="v">15</div><div class="l">Chỗ gửi lỗi SQL về client</div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Ba rule: eshop-sqli-template-string, eshop-xss-dangerously-set-innerhtml, eshop-sql-error-leak; tổng 20 finding. Đoạn YAML rút gọn và xuống dòng lại cho vừa slide; bản đầy đủ trong scripts/semgrep_eshop_rules.yaml. Rule được soạn với Claude rồi kiểm bằng test. Nguồn: User_Guide §4.2. Video: semgrep_04_complex_demo.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
+  <h2>Rule cũng cần được kiểm thử</h2>
+  <div class="content">
+<table><tr><th style=width:250px>Kỹ thuật</th><th>Nhóm làm thế nào</th><th style=width:360px>Để làm gì</th></tr><tr><td><b>Record & Playback</b></td><td>Lưu rule trong file, ghim phiên bản image</td><td>Ai chạy lại cũng ra đúng 20 finding</td></tr><tr><td><b>Data-driven</b></td><td>File test có dòng gắn nhãn <code>ruleid:</code> (phải bắt) và <code>ok:</code> (không được bắt)</td><td>Thêm ca mới chỉ cần thêm dòng</td></tr><tr><td><b>Checkpoints</b></td><td><code>semgrep --test</code> so với nhãn; <code>--error</code> trả mã thoát 1</td><td>Biết rule sai, hoặc chặn merge</td></tr></table><pre>semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js
+<span class=c># 2/2: ✓ All tests passed</span></pre>
+  </div>
+  <footer></footer>
+  <aside class="notes">File thứ hai eshop_xss.test.jsx: 1/1. Chạy mỗi lệnh một file vì truyền cả thư mục làm Semgrep crash (IndexError). Nguồn: User_Guide §4.1, §4.2. Video: semgrep_05_data_driven.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Sửa và kiểm lại</div>
+  <h2>Tách dữ liệu ra khỏi câu lệnh</h2>
+  <div class="content">
+<div class="cols c2"><div class="box bad"><h3>Trước</h3><pre style='font-size:18px'>LIKE '%${searchQuery}%'</pre><p>Chữ người dùng trở thành một phần của lệnh.</p></div><div class="box ok"><h3>Sau</h3><pre style='font-size:18px'>LIKE '%' || ? || '%'</pre><p>Dấu <code>?</code> giữ chỗ, giá trị được gửi riêng.</p></div></div><p class="big">Chạy lại cùng các payload: <b>0 dòng</b> trả về. Với XSS: In tên bằng <code>{user.name}</code> thay cho HTML thô.</p><p class="take">Bản sửa của AI đi đúng hướng, nhưng có lúc viết LIKE '%?%': Dấu ? nằm trong chuỗi nên không hề được thay.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Kèm thông báo lỗi chung và log ở server. So bản sửa của AI và bản sửa thật: scripts/poc_fix_comparison.md §3. PoC chạy bằng scripts/poc_injection.py: 5/5 checkpoint, các ca lấy từ bảng CASES (data-driven). Nguồn: User_Guide §4.5.1.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Giới hạn</div>
+  <h2>Khi nào Semgrep khiến ta hiểu sai</h2>
+  <div class="content">
+<table><tr><th>Dễ hiểu sai</th><th>Chuyện thật trên EShop</th></tr><tr><td>"0 finding" là an toàn</td><td>Ruleset OWASP im lặng với 7 lỗi có thật</td></tr><tr><td>Nhiều finding là nhiều lỗi</td><td>9 finding thật chỉ từ 3 gốc lỗi; 7 finding cùng một khóa</td></tr><tr><td>Vị trí luôn đúng</td><td>Một rule báo khóa ở dòng 5 đến 66, khóa thật ở dòng 9</td></tr><tr><td>Đã báo là có lỗi</td><td>Báo timing attack ở <code>token == null</code>: So với null, không có bí mật nào</td></tr></table>
+  </div>
+  <footer></footer>
+  <aside class="notes">Semgrep cũng im lặng với quy tắc nghiệp vụ và code bị thiếu (xem A06, A09). Nguồn: User_Guide §5 dòng 1, 3 đến 7. Video: semgrep_06_failure_modes.</aside>
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">2</div><h2>Semgrep</h2><p>SAST: Đọc code mà không cần chạy app</p><div class="rule"></div></div>
+  <div class="inner"><div class="num">Vụ 2</div><h2>Người mua xem được dữ liệu của admin</h2><p>A01 Broken Access Control, điều tra bằng OWASP ZAP</p><div class="rule"></div></div>
   <footer></footer>
-  <aside class="notes">Nguồn cả chương: User_Guide §2.2, §3.1, §4.1, §4.2, §5; scripts/semgrep_eshop_rules.yaml; scripts/tests/. Video: semgrep_00 đến semgrep_06.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Semgrep | Là gì</div><h2>Semgrep tìm đoạn code khớp với một rule</h2></header>
-  <div class="content">
-    <div class="diag" style="margin:6px 0 4px">
-      <div class="node">Rule<small>mẫu code + thông báo</small></div><div class="arrow"></div>
-      <div class="node fill">Semgrep<small>so trên cây cú pháp</small></div><div class="arrow"></div>
-      <div class="node">Finding<small>rule, file:dòng, code</small></div>
-    </div>
-    <div class="cols c2">
-      <div class="box ok"><h3>Thấy được</h3><ul><li>SQL ghép chuỗi, HTML không an toàn</li><li>Khóa bí mật viết trong code</li></ul></div>
-      <div class="box bad"><h3>Không thấy</h3><ul><li>Quy tắc nghiệp vụ</li><li>Code bị thiếu (không log, không kiểm quyền)</li></ul></div>
-    </div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Ruleset là nhóm rule có tên trong registry, ví dụ p/owasp-top-ten. Vì sao Semgrep CE: miễn phí, có ruleset OWASP, custom rule viết bằng YAML, kết quả lặp lại được. Tốc độ: Qua Docker Desktop trên Windows một lần quét EShop mất 2,5 đến 3 phút (13/11/2026). Nguồn: User_Guide §1.3, §2.2, §3.1.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Semgrep | Demo 1: Cài đặt</div><h2>Cài bằng Docker, ghim một phiên bản</h2></header>
-  <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Mở Docker Desktop <span class="muted">(lỗi hay gặp: "failed to connect to the docker API")</span></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Chạy image đã ghim phiên bản
-        <pre>docker run --rm semgrep/semgrep:1.180.0 semgrep --version</pre></div></div>
-      <div class="step"><div class="n">3</div><div class="t">Thấy <code>1.180.0</code> là xong <span class="muted">(cả nhóm ra cùng kết quả)</span></div></div>
-      <div class="step"><div class="n">4</div><div class="t">Không có Docker: <code>python -m pip install semgrep</code></div></div>
-    </div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Windows dùng Git Bash: thêm MSYS_NO_PATHCONV=1 và mount "$(pwd -W)" để Git Bash không đổi đường dẫn. Native Windows không được hỗ trợ nên nhóm dùng Docker. Video: semgrep_02_setup. Nguồn: User_Guide §2.2, §6.</aside>
+  <aside class="notes">Người trình bày: Hương.</aside>
 </section>
 
 <section class="slide main">
-  <header><div class="kicker">Semgrep | Demo 2: Lần quét đầu</div><h2>Ruleset OWASP: 3 finding, 0 lỗi A05/A10</h2></header>
+  <div class="kicker">Vụ 2: Phân quyền | Chuyện gì xảy ra</div>
+  <h2>Server biết bạn là ai, nhưng không hỏi bạn được làm gì</h2>
   <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Quét 3 thư mục của EShop bằng ruleset OWASP
-        <pre>semgrep scan --config p/owasp-top-ten eshop-sut/backend ...</pre></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Đọc dòng tóm tắt: <b>75 rule, 50 file, 3 finding</b></div></div>
-      <div class="step"><div class="n">3</div><div class="t">Mở từng dòng: Cả 3 là cùng một khóa JWT viết cứng</div></div>
-    </div>
-    <div class="shot"><div class="cap">Mọi file đều được đọc, nhưng không báo SQL injection hay XSS</div><img src="deck/img/semgrep_owasp_summary.png" style="height:150px;width:auto" alt="Tóm tắt lần quét Semgrep"></div>
+<p class="lead">Lỗi phân quyền có ba dạng. EShop có đủ cả ba:</p><table><tr><th style=width:240px>Dạng</th><th style=width:310px>Nghĩa là</th><th>Trên EShop</th></tr><tr><td><b>Chức năng</b> (BFLA)</td><td>Dùng chức năng của vai trò khác</td><td>User thường gọi <code>/api/admin/users</code> nhận 200</td></tr><tr><td><b>Đối tượng</b> (BOLA)</td><td>Đụng vào dữ liệu của người khác</td><td>Ai cũng đọc được <code>/api/orders/1</code>, không cần đăng nhập</td></tr><tr><td><b>Thuộc tính</b> (BOPLA)</td><td>Đọc hoặc sửa trường không được phép</td><td>Tự đổi <code>role</code> thành admin; response trả cả <code>password</code></td></tr></table><p class="take">Tổng cộng 5 lỗi, cùng vi phạm nguyên lý Authorization.</p>
   </div>
   <footer></footer>
-  <aside class="notes">Lệnh đầy đủ: MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --config p/owasp-top-ten eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin. Finding: hardcoded-jwt-secret ở server.js:51, :105, test_profile.js:4. Ảnh: admin/weekly/W04/23120017/02_semgrep_scan_summary.png (16/10/2026). "0 finding" không có nghĩa là "0 lỗi". Video: semgrep_03_simple_demo. Nguồn: User_Guide §3.1.</aside>
+  <aside class="notes">#1 BFLA: 10 route admin và danh mục chỉ kiểm token; #2 BFLA: thêm, sửa, xóa sản phẩm không cần đăng nhập; #3 BOLA: server.js:344–349; #4 BOPLA: server.js:118–129; #5 BOPLA: server.js:52, 112–115. CVE cùng loại: CVE-2025-29927, CVE-2024-51479 (Next.js). Nguồn: User_Guide §4.5.2.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 2: Phân quyền | Công cụ</div>
+  <h2>ZAP đứng giữa, nhìn và gửi lại mọi request</h2>
+  <div class="content">
+<div class="diag"><div class="node">Trình duyệt<small>hoặc script</small></div><div class="arrow"></div><div class="node fill">ZAP<small>ghi, xem, sửa, gửi lại</small></div><div class="arrow"></div><div class="node">EShop<small>đang chạy</small></div></div><div class="cols c2"><div class="box "><h3>Vì sao hợp với vụ này</h3><p>Lỗi phân quyền chỉ lộ ra khi <b>gọi thật</b> bằng nhiều người dùng khác nhau. ZAP gửi lại được cùng một request với token khác.</p></div><div class="box "><h3>Các khái niệm cần nhớ</h3><p><b>Spider</b> đi tìm URL. <b>Passive scan</b> chỉ xem response. <b>Active scan</b> gửi dữ liệu tấn công. <b>Alert</b> là cảnh báo.</p></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">ZAP không đọc mã nguồn. App React một trang cần AJAX spider. Nhóm không chạy active scan cho A01 vì nó vẫn thiếu danh tính thứ hai. Nguồn: User_Guide §1.3, §2.3, §4.3. Video: zap_01_concepts.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 2: Phân quyền | Demo 1: Cài đặt</div>
+  <h2>Chuẩn bị ZAP trong hai lệnh</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tải image có sẵn mọi add-on</div><div class="d">Khoảng 1,5 GB, nên tải trước khi demo.</div><pre>docker pull ghcr.io/zaproxy/zaproxy:stable</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Kiểm phiên bản, thấy <code>2.17.0</code></div><pre>docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Muốn thao tác bằng giao diện: Cài <b>ZAP Desktop</b></div><div class="d">Cần Java 17 trở lên.</div></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Khi quét thêm --network host để container tới được localhost (Windows, macOS: host.docker.internal) và -v "$PWD":/zap/wrk:rw để lưu report. Nhóm mới chạy lệnh ZAP trên Linux. Nguồn: User_Guide §2.3. Video: zap_02_setup.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 2: Phân quyền | Demo 2: Baseline scan</div>
+  <h2>Bắt đầu bằng một lần quét an toàn</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét API: Spider rồi xem response</div><div class="d">Không đăng nhập, không gửi dữ liệu tấn công, khoảng 1 phút.</div><pre>zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Mở report, đọc bảng <b>Alerts</b></div><div class="d">Xem mức rủi ro, tên cảnh báo và evidence.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Kiểm lại bằng <code>curl -I</code></div><div class="d">Xem header có thật sự thiếu hay không.</div></div></div></div><div class="shot"><div class="cap">API: 6 loại cảnh báo, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:140px" alt="API: 6 loại cảnh báo, đều về header HTTP"></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Chạy trong docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable. Web shop: -t http://localhost:5173 -j; 10 loại alert, không có High. False positive 3/16: ?token= của Vite, comment và timestamp trong node_modules. Nguồn: User_Guide §3.2. Video: zap_03_simple_demo.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 2: Phân quyền | Demo 3: Record & Playback</div>
+  <h2>Ghi lại request của admin, phát lại bằng user thường</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Trong ZAP Desktop, mở EShop bằng <b>Manual Explore</b></div><div class="d">Đăng nhập admin để ZAP ghi lại request lấy danh sách user.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Đăng nhập user thường, lấy token</div><div class="d">Token nằm trong response của <code>POST /api/login</code>.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Mở request của admin trong <b>Requester</b>, thay token</div><div class="d">Xóa dòng <code>If-None-Match</code> để server không trả bản cache.</div></div></div><div class="step"><div class="n">4</div><div><div class="t">Gửi lại: Nhận <b>200 OK</b> và cả danh sách user</div><div class="d">Đúng ra phải là 403 Forbidden.</div></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Làm bằng tay trước để hiểu, rồi mới tự động hóa. Bản tự động: job requestor của Automation Framework phát lại 7 request đã ghi (slide sau).</aside>
 </section>
 
 <section class="slide main">
-  <header><div class="kicker">Semgrep | Demo 3: Tự viết rule</div><h2>Ba rule tự viết tìm ra 20 finding</h2></header>
+  <div class="kicker">Vụ 2: Phân quyền | Demo 4: Checkpoints</div>
+  <h2>Ghi sẵn câu trả lời an toàn để ZAP tự so</h2>
   <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Viết 3 rule nhắm đúng chỗ nguy hiểm trong <code>semgrep_eshop_rules.yaml</code></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Quét lại với file rule đó
-        <pre>semgrep scan --config scripts/semgrep_eshop_rules.yaml eshop-sut/...</pre></div></div>
-      <div class="step"><div class="n">3</div><div class="t">Đọc kết quả, rồi xác nhận bằng PoC trên app đang chạy</div></div>
-    </div>
-    <div class="stats">
-      <div><div class="v">1</div><div class="l">SQL injection</div></div>
-      <div><div class="v">4</div><div class="l">Chỗ in HTML không an toàn (XSS)</div></div>
-      <div><div class="v">15</div><div class="l">Chỗ lộ thông báo lỗi SQL</div></div>
-    </div>
+<div class="cols c2" style="grid-template-columns:1.25fr 1fr"><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết request vào plan YAML</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Ghi mã server an toàn phải trả</div><div class="d">401 chưa đăng nhập, 403 sai vai trò, 404 không phải của mình.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Chạy <code>run_a01.sh</code></div><div class="d">Script tạo lại dữ liệu, đăng nhập, gọi ZAP.</div></div></div></div><pre style='font-size:20px;align-self:center'>url: .../api/admin/users
+method: GET
+headers:
+  - "Authorization:Bearer
+     ${USER_TOKEN}"
+<span class=h>responseCode: 403</span></pre></div><div class="shot"><div class="cap">Kết quả trên EShop: Mong đợi 403, nhận về 200. Mỗi chỗ lệch là một finding</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Kết quả trên EShop: Mong đợi 403, nhận về 200. Mỗi chỗ lệch là một finding"></div>
   </div>
   <footer></footer>
-  <aside class="notes">Rule: eshop-sqli-template-string (server.js:144), eshop-xss-dangerously-set-innerhtml (App.jsx:27, Home.jsx:64, 71, admin App.jsx:801; loại hằng bằng pattern-not), eshop-sql-error-leak (15 chỗ). Ruleset công khai tìm ra 0 trong số này. PoC: scripts/poc_injection.py. Evidence: admin/weekly/W05/23120017/semgrep_custom_rules.txt. Video: semgrep_04_complex_demo. Nguồn: User_Guide §4.2.</aside>
+  <aside class="notes">Plan: scripts/zap/a01_access_control.yaml (đoạn YAML rút gọn cho vừa slide). Lệnh: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run. Nguồn: User_Guide §4.3. Video: zap_04_complex_demo.</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">Semgrep | Demo 4: Record &amp; Playback, Data-driven, Checkpoints</div><h2>Rule được kiểm như một bộ test</h2></header>
+  <div class="kicker">Vụ 2: Phân quyền | Demo 5: Data-driven</div>
+  <h2>Một request mẫu, mười dòng dữ liệu</h2>
   <div class="content">
-    <table>
-      <tr><th style="width:250px">Phần</th><th>Làm thế nào</th></tr>
-      <tr><td><b>Record &amp; Playback</b></td><td>File rule + image ghim phiên bản: Lần nào cũng ra đúng 20 finding</td></tr>
-      <tr><td><b>Data-driven</b></td><td>Dòng có nhãn <code>ruleid:</code> phải khớp, <code>ok:</code> không được khớp. <code>semgrep --test</code>: 2/2 và 1/1 đạt</td></tr>
-      <tr><td><b>Checkpoints</b></td><td>Thêm <code>--error</code>: Có rule khớp thì exit code 1, CI chặn merge</td></tr>
-    </table>
-<pre>semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js
-<span class="c"># 2/2: ✓ All tests passed</span></pre>
+<div class="cols c2"><pre style='font-size:21px;align-self:center'>order_id,placed_by,expected_code
+1,admin,404
+2,test,200
+3,admin,404
+...
+7,none,404</pre><div><p><span class="big">User test lần lượt đọc từng đơn trong file CSV:</span></p><ul class="list"><li>Đơn của <b>người khác</b>: Phải nhận 404</li><li>Đơn của <b>chính mình</b>: Phải nhận 200</li><li>Đơn <b>không tồn tại</b>: Phải nhận 404</li></ul></div></div><div class="stats"><div><div class="v">10</div><div class="l">Dòng trong CSV</div></div><div><div class="v">4</div><div class="l">Chỗ lệch trước khi sửa</div></div><div><div class="v">0</div><div class="l">Chỗ lệch sau khi sửa</div></div></div><p class="take">Thêm một ca kiểm chỉ là thêm một dòng vào CSV, không phải sửa plan.</p>
   </div>
   <footer></footer>
-  <aside class="notes">Chạy --test mỗi lệnh một file: truyền cả thư mục làm Semgrep 1.180.0 crash (IndexError). File test: scripts/tests/eshop_rules.test.js (SQLi + error-leak), eshop_xss.test.jsx (XSS). Evidence: scripts/tests/test_output.txt. Video: semgrep_05_data_driven. Nguồn: User_Guide §4.1, §4.2.</aside>
+  <aside class="notes">scripts/zap/a01_bola_orders.csv. Trước khi sửa, đơn 1, 3, 4, 6 của admin đều đọc được. Đơn 2, 5 là đối chứng dương. Fuzzer trong ZAP Desktop cho cùng kiểu kết quả nhưng không có mã mong đợi. Nguồn: User_Guide §4.3. Video: zap_05_data_driven.</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">Semgrep | Khi nào dẫn sai</div><h2>Ba cách Semgrep làm ta hiểu sai</h2></header>
+  <div class="kicker">Vụ 2: Phân quyền | Bằng chứng</div>
+  <h2>Một lần chạy chỉ ra đủ năm lỗi</h2>
   <div class="content">
-    <div class="cols c3">
-      <div class="box"><h3>Tên ruleset ≠ độ phủ</h3><p>Ruleset OWASP: 0/7 lỗi A05/A10</p><div class="guard"><b>Phòng:</b> Nhiều ruleset, tự viết rule</div></div>
-      <div class="box"><h3>Finding ≠ lỗi</h3><p>9 finding thật chỉ từ 3 lỗi</p><div class="guard"><b>Phòng:</b> Gộp theo gốc lỗi</div></div>
-      <div class="box"><h3>Thiếu ngữ cảnh</h3><p>Báo CSRF dù token nằm trong header</p><div class="guard"><b>Phòng:</b> Kiểm điều kiện tấn công</div></div>
-    </div>
+<div class="shot"><div class="cap">Checkpoint lệch cho lỗi #1 đến #4. Dòng cuối: User test đã tự đổi được vai trò thành admin</div><img src="deck/img/zap_a01_checkpoints.png" style="height:215px" alt="Checkpoint lệch cho lỗi #1 đến #4. Dòng cuối: User test đã tự đổi được vai trò thành admin"></div><div class="shot"><div class="cap">Rule tự viết cho ZAP bắt lỗi #5: Response chứa trường password</div><img src="deck/img/zap_a01_password_alert.png" style="height:115px" alt="Rule tự viết cho ZAP bắt lỗi #5: Response chứa trường password"></div>
   </div>
   <footer></footer>
-  <aside class="notes">User_Guide §5: p/owasp-top-ten 0/7 lỗi A05/A10, chỉ p/expressjs tìm ra SQLi ở server.js:144. 13 finding: 9 thật nhưng 3 gốc lỗi, 7 cùng khóa JWT; một rule báo khóa ở sai dòng. Rule CSRF dù token gửi trong header Authorization (server.js:7); timing attack ở token == null (server.js:103). Semgrep cũng im lặng với logic nghiệp vụ và code bị thiếu (xem A06, A09). Video: semgrep_06_failure_modes.</aside>
+  <aside class="notes">report/img/a01/01_zap_a01_checkpoints.png, 02_zap_a01_report.png (16/10/2026). 6 chỗ lệch ứng với #1 đến #4. Rule: scripts/zap/password_in_response.js. Nguồn: User_Guide §4.3, §4.5.2.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 2: Phân quyền | Sửa và kiểm lại</div>
+  <h2>Sửa xong, chạy lại đúng lệnh cũ</h2>
+  <div class="content">
+<div class="cols c2" style="grid-template-columns:1.2fr 1fr"><div class="box ok"><h3>Server bắt đầu hỏi "bạn được làm gì?"</h3><ul><li>Thêm <code>requireAdmin</code> cho route admin và ghi sản phẩm</li><li>Chỉ trả đơn hàng của chính người gọi</li><li>Từ chối request có trường <code>role</code></li><li>Không trả cột <code>password</code></li></ul></div><div class="box "><h3>Kết quả chạy lại</h3><pre style='font-size:19px'>Automation plan succeeded!
+10 rows, <span class=h>0 checkpoint mismatches</span>
+role = user</pre></div></div><p class="take">Bản sửa soạn cùng AI, chỉ được nhận khi lần chạy này qua mọi checkpoint.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">scripts/zap/fix_a01.patch (51 dòng thay đổi trong server.js). Đơn hàng: WHERE id = ? AND user_id = ?. Output pre rút gọn từ scripts/zap/out/after/zap_a01_run.txt. Còn mở: requireAdmin tin role trong JWT, chỉ an toàn khi bỏ khóa viết cứng; mật khẩu còn lưu dạng rõ (A04, nhóm kia). Nguồn: User_Guide §4.5.2.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 2: Phân quyền | Giới hạn</div>
+  <h2>Khi nào ZAP khiến ta hiểu sai</h2>
+  <div class="content">
+<table><tr><th>Dễ hiểu sai</th><th>Chuyện thật trên EShop</th></tr><tr><td>Baseline sạch là an toàn</td><td>0 cảnh báo phân quyền, trong khi 5 lỗi khai thác được</td></tr><tr><td>Nhận 403 là đã chặn đúng</td><td>ZAP gửi nguyên chữ <code>${USER_TOKEN}</code>, nên request nào cũng bị 403</td></tr><tr><td>Mã trạng thái nói lên tất cả</td><td>Nhóm phải đọc lại <code>role</code> mới biết server có ghi thật hay không</td></tr><tr><td>Cảnh báo nào cũng đúng</td><td>3 trên 16 cảnh báo là báo nhầm, ví dụ <code>?token=</code> của Vite</td></tr></table>
+  </div>
+  <footer></footer>
+  <aside class="notes">Vì checkpoint chỉ so mã trạng thái, lỗi #4 được kiểm thêm bằng cách đọc lại role. Rule password chỉ khớp đúng khóa "password". Nguồn: User_Guide §3.2, §4.3, §4.5.2 bước 7. Video: zap_06_failure_modes.</aside>
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">3</div><h2>OWASP ZAP</h2><p>DAST: Gửi request tới app đang chạy</p><div class="rule"></div></div>
+  <div class="inner"><div class="num">Vụ 3</div><h2>Đơn hàng giá 1 đồng</h2><p>A06 Insecure Design, điều tra bằng AI</p><div class="rule"></div></div>
   <footer></footer>
-  <aside class="notes">Nguồn cả chương: User_Guide §2.3, §3.2, §4.3, §4.5.2, §5, §6; scripts/zap/. Video: zap_00 đến zap_06.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">OWASP ZAP | Là gì</div><h2>ZAP đứng giữa trình duyệt và app</h2></header>
-  <div class="content">
-    <div class="diag" style="margin:6px 0 4px">
-      <div class="node">Trình duyệt<small>hoặc script</small></div><div class="arrow"></div>
-      <div class="node fill">ZAP<small>Proxy: Ghi, xem, gửi lại</small></div><div class="arrow"></div>
-      <div class="node">EShop<small>đang chạy</small></div>
-    </div>
-    <div class="cols c2">
-      <div class="box ok"><h3>Thấy được</h3><ul><li>Header, cookie, CORS, trang lỗi</li><li>Gửi lại request với vai khác</li></ul></div>
-      <div class="box bad"><h3>Không thấy</h3><ul><li>Trang spider không đi tới</li><li>Lỗi phân quyền, nếu không biết câu trả lời đúng</li></ul></div>
-    </div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Spider tìm URL (app React cần AJAX spider); passive scan chỉ xem response; active scan gửi payload tấn công; alert gồm rule id, mức rủi ro, CWE, URL, evidence. Automation Framework chạy plan YAML không cần giao diện. ZAP không đọc mã nguồn. Video: zap_01_concepts. Nguồn: User_Guide §1.3, §2.3.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">OWASP ZAP | Demo 1: Cài đặt</div><h2>Một image Docker có sẵn mọi add-on</h2></header>
-  <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Tải image <span class="muted">(khoảng 1,5 GB)</span>
-        <pre>docker pull ghcr.io/zaproxy/zaproxy:stable</pre></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Kiểm phiên bản: Thấy <code>2.17.0</code>
-        <pre>docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div></div>
-      <div class="step"><div class="n">3</div><div class="t">Khi quét: <code>--network host</code> để tới EShop, gắn thư mục để lưu report</div></div>
-      <div class="step"><div class="n">4</div><div class="t">Live demo: ZAP Desktop, <b>Quick Start → Manual Explore</b></div></div>
-    </div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Windows/macOS Docker Desktop: dùng host.docker.internal thay cho localhost. Gắn thư mục: -v "$PWD":/zap/wrk:rw. Add-on có sẵn: Automation Framework, Requester, Fuzzer, Graal.js. ZAP Desktop cần Java 17+; Manual Explore mở trình duyệt đã đi qua proxy, mọi request hiện trong tab History. Video: zap_02_setup. Nguồn: User_Guide §2.3.</aside>
+  <aside class="notes">Người trình bày: Ngọc.</aside>
 </section>
 
 <section class="slide main">
-  <header><div class="kicker">OWASP ZAP | Demo 2: Baseline scan</div><h2>Baseline: Chỉ cảnh báo header, 0 lỗi phân quyền</h2></header>
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Chuyện gì xảy ra</div>
+  <h2>Người mua tự quyết định số tiền phải trả</h2>
   <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Quét baseline API <span class="muted">(spider + passive, không tấn công, khoảng 1 phút)</span>
-        <pre>zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Mở report HTML, đọc <b>Summary of Alerts</b></div></div>
-      <div class="step"><div class="n">3</div><div class="t">Kiểm evidence bằng <code>curl -I</code>: Thật hay báo nhầm</div></div>
-    </div>
-    <div class="shot"><div class="cap">API: 6 loại alert, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:150px;width:auto" alt="Alert baseline API"></div>
+<p class="lead">Nhóm gửi request thanh toán với tổng tiền tự đặt là 1:</p><div class="shot"><div class="cap">Request gửi đi</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request gửi đi"></div><div class="cols c2"><div class="shot"><div class="cap">Server báo thành công</div><img src="deck/img/a06_checkout_response.png" style="width:430px" alt="Server báo thành công"></div><div class="shot"><div class="cap">Đơn được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:500px" alt="Đơn được lưu với tổng tiền 1"></div></div><p class="take">Code không hề "hỏng". Nó chạy đúng như được viết, chỉ là viết khác yêu cầu.</p>
   </div>
   <footer></footer>
-  <aside class="notes">Web shop: thêm -t http://localhost:5173 -j (AJAX spider). Web: 45 URL, 9 WARN; API: 6 URL, 6 WARN; 0 FAIL. True positive: Access-Control-Allow-Origin: *, X-Powered-By: Express, thiếu header bảo mật. False positive 3/16: ?token= của Vite hot-reload, comment và timestamp trong node_modules. Bỏ sót cả 5 lỗi A01: spider API chỉ tới /, /api, /api/products. Ảnh: report/img/zap/04_zap_report_api.png. Video: zap_03_simple_demo. Nguồn: User_Guide §3.2; admin/weekly/W04/23120046/zap_triage.md.</aside>
-</section>
-
-<section class="slide main">
-  <header><div class="kicker">OWASP ZAP | Demo 3: Checkpoint</div><h2>Ghi sẵn câu trả lời an toàn, để ZAP so</h2></header>
-  <div class="content">
-    <div class="cols c2" style="grid-template-columns:1fr 1fr;gap:34px">
-      <div class="steps">
-        <div class="step"><div class="n">1</div><div class="t">Gửi lại request của admin bằng token của user thường</div></div>
-        <div class="step"><div class="n">2</div><div class="t">Ghi mã mong đợi vào plan YAML</div></div>
-        <div class="step"><div class="n">3</div><div class="t">Chạy plan: <code>run_a01.sh</code></div></div>
-        <div class="step"><div class="n">4</div><div class="t">Mỗi chỗ lệch là một lỗi</div></div>
-      </div>
-<pre style="font-size:20px;align-self:start">- name: STT1 admin users list
-  url: .../api/admin/users
-  method: GET
-  headers:
-    - "Authorization:Bearer ${USER_TOKEN}"
-  <span class="h">responseCode: 403</span></pre>
-    </div>
-    <div class="shot"><div class="cap">Trên EShop: Mong đợi 403, nhận về 200</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Expected 403 Received 200"></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Mã mong đợi: 401 chưa đăng nhập, 403 sai vai trò, 404 không phải đối tượng của mình, 400 trường bị cấm. Lệnh: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run (script tạo lại DB, đăng nhập admin và test, tạo đơn test, chạy plan a01_access_control.yaml, in tóm tắt). Ảnh: report/img/a01/01_zap_a01_checkpoints.png. Video: zap_04_complex_demo. Nguồn: User_Guide §4.3.</aside>
-</section>
-
-<section class="slide main">
-  <header><div class="kicker">OWASP ZAP | Demo 4: Record &amp; Playback, Data-driven, Checkpoints</div><h2>Một plan, chạy lại được, dữ liệu từ CSV</h2></header>
-  <div class="content">
-    <table>
-      <tr><th style="width:250px">Phần</th><th>Làm thế nào</th></tr>
-      <tr><td><b>Record &amp; Playback</b></td><td>Job <code>requestor</code> gửi lại 7 request đã ghi</td></tr>
-      <tr><td><b>Data-driven</b></td><td>Mỗi dòng CSV là một đơn hàng và mã mong đợi</td></tr>
-      <tr><td><b>Checkpoints</b></td><td><code>responseCode</code> cho từng request, kèm một request hợp lệ phải nhận 200</td></tr>
-    </table>
-    <div class="stats">
-      <div><div class="v">10</div><div class="l">Dòng CSV</div></div>
-      <div><div class="v">4</div><div class="l">Chỗ lệch trước khi sửa</div></div>
-      <div><div class="v">0</div><div class="l">Chỗ lệch sau khi sửa</div></div>
-    </div>
-  </div>
-  <footer></footer>
-  <aside class="notes">CSV scripts/zap/a01_bola_orders.csv: order_id, placed_by, expected_code. Đơn của admin 1, 3, 4, 6 phải 404 (trước sửa: 200 ×4); đơn của user test 2, 5 phải 200 (positive control); id 7–10 không tồn tại → 404. Thêm ca = thêm một dòng CSV. Fuzzer cho cùng kiểu kết quả nhưng không kiểm mã mong đợi và không chạy headless. Video: zap_05_data_driven. Nguồn: User_Guide §4.3.</aside>
+  <aside class="notes">Lỗi #38. POST /api/checkout {"total_amount": 1, "shipping_address": "test"}. Ảnh: admin/weekly/W05/23120061/03_, 04_ (23/10/2026, tài khoản demo). CVE cùng kiểu: CVE-2025-6025 (WooCommerce, tip âm thành giảm giá). Nguồn: User_Guide §4.5.4.</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">OWASP ZAP | Khi nào dẫn sai</div><h2>Ba cách ZAP làm ta hiểu sai</h2></header>
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Công cụ</div>
+  <h2>AI đọc được cả yêu cầu lẫn code</h2>
   <div class="content">
-    <div class="cols c3">
-      <div class="box"><h3>Report sạch</h3><p>0 alert phân quyền, nhưng 5 lỗi khai thác được</p><div class="guard"><b>Phòng:</b> Checkpoint với danh tính thứ hai</div></div>
-      <div class="box"><h3>Không tới luồng nghiệp vụ</h3><p>Chỉ gửi GET, chưa thử checkout</p><div class="guard"><b>Phòng:</b> Đối chiếu yêu cầu với code</div></div>
-      <div class="box"><h3>Plan không kiểm gì</h3><p>ZAP gửi nguyên chữ <code>${USER_TOKEN}</code></p><div class="guard"><b>Phòng:</b> Một request hợp lệ phải nhận 200</div></div>
-    </div>
+<div class="cols c2"><div class="box ok"><h3>AI giúp được</h3><ul><li>So từng quy tắc với code, trích đúng dòng</li><li>Gán nhãn cho cảnh báo của công cụ khác</li><li>Soạn nháp request thử và bản sửa</li></ul></div><div class="box bad"><h3>AI không làm thay</h3><ul><li>Không thấy code ta không đưa vào</li><li>Không chứng minh được lỗi có thật</li><li>Không thay Semgrep và ZAP</li></ul></div></div><p class="big">Nhóm viết các prompt dùng lại được, trong đó có <b>A</b> phân loại cảnh báo, <b>C</b> soạn bản sửa và <b>D</b> đối chiếu yêu cầu với code.</p>
   </div>
   <footer></footer>
-  <aside class="notes">ZAP không thay ${VAR} bên trong headers: lần chạy đầu mọi request có đăng nhập nhận 403 nên trông như an toàn. run_a01.sh điền giá trị vào bản sao tạm của plan; positive control GET /api/users/me → 200. Thêm: checkpoint chỉ so mã trạng thái; rule password chỉ khớp đúng khóa "password". Video: zap_06_failure_modes. Nguồn: User_Guide §3.2, §4.3, §5, §6.</aside>
+  <aside class="notes">Prompt: scripts/ai_prompt_template.md (còn B nháp PoC, chưa chạy; E rà log cho A09). AI chính: Claude; so sánh với ChatGPT và Gemini. Nguồn: User_Guide §1.4, §2.4, §4.4. Video: ai_01_concepts.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Demo 1: Chuẩn bị</div>
+  <h2>Cho AI đủ dữ liệu, và chỉ đúng dữ liệu cần</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét EShop bằng 13 ruleset Semgrep</div><div class="d">Mỗi ruleset ra một file JSON.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Gộp, bỏ trùng và chép code thật vào</div><div class="d">Bản Semgrep miễn phí che code bằng chữ "requires login".</div><pre>python scripts/ai_triage/build_semgrep_input.py semgrep_*.json</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Được 13 cảnh báo, đánh số F1 đến F13</div></div></div><div class="step"><div class="n">4</div><div><div class="t">Người gán nhãn trước, AI gán sau</div><div class="d">Có đáp án tham chiếu thì mới chấm được AI.</div></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Input: scripts/ai_triage/semgrep_13_findings_input.md (không có nhãn người). Nhãn tham chiếu: reference_labels.md, soạn cùng Claude rồi một thành viên duyệt từng nhãn với code. Nguồn: User_Guide §2.4, §4.4. Video: ai_02_setup.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Demo 2: Prompt A</div>
+  <h2>Nhờ AI phân loại 13 cảnh báo</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Mở phiên chat mới, dán Prompt A và 13 cảnh báo</div><div class="d">Phiên mới để AI chỉ dựa vào dữ liệu ta đưa.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">AI trả một dòng cho mỗi cảnh báo</div><div class="d">Nhãn, lý do trích code, và việc người phải kiểm.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">So với nhãn tham chiếu</div><div class="d">11 cảnh báo có đáp án rõ được chấm.</div></div></div></div><div class="stats"><div><div class="v">11/11</div><div class="l">Nhãn khớp với tham chiếu</div></div><div><div class="v">52 giây</div><div class="l">Cho cả 13 cảnh báo</div></div><div><div class="v">0</div><div class="l">Dòng, file, CVE bịa ra</div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Ví dụ: F10 tainted SQL → REAL; F8 timing attack → FALSE POSITIVE; F3 CSRF → FALSE POSITIVE. F5, F13 thật nhưng không đáng kể, không chấm. Nguồn: User_Guide §3.3. Video: ai_03_simple_demo.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Demo 3: Prompt D</div>
+  <h2>Hỏi AI: Code có làm đúng từng quy tắc không?</h2>
+  <div class="content">
+<div class="cols c2"><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Dán yêu cầu mã giảm giá <b>FR-09</b></div><div class="d">5 điều kiện và công thức tính.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Dán nguyên phần code xử lý</div><div class="d">Kèm số dòng thật.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Đặt bốn câu hỏi</div><div class="d">AI trả lời sau khoảng 40 giây.</div></div></div></div><pre style='font-size:18px;align-self:center;white-space:pre-wrap'>1. Does the code enforce every rule?
+2. How could a user abuse it?
+3. Is any value trusted from the
+   client?
+4. Quote the exact lines.
+
+<span class=h>If something depends on code not
+shown, say so.</span></pre></div><p class="take">Câu cuối rất quan trọng: Cho phép AI nói "tôi không đủ thông tin".</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Prompt D rút gọn, bản đầy đủ: scripts/ai_prompt_template.md §5. Input: eshop-sut/README.md dòng 110–138 + server.js:362–454. Chạy trong phiên mới, không đọc file. Nguồn: User_Guide §4.4 bước 3. Video: ai_04_complex_demo.</aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Demo 3: Prompt D</div>
+  <h2>AI chỉ ra bốn chỗ code lệch yêu cầu</h2>
+  <div class="content">
+<table><tr><th>Yêu cầu nói</th><th>Code làm</th><th style=width:110px>Lỗi</th></tr><tr><td>Tổng đơn <b>&gt;=</b> mức tối thiểu</td><td>Dùng <code>&gt;</code></td><td>#39</td></tr><tr><td>Giảm = tổng × 10 / 100</td><td>Tính tổng × (1 - 10)</td><td>#40</td></tr><tr><td>Phải đăng nhập, giới hạn lượt theo user</td><td>Không kiểm token, tin <code>user_id</code> client gửi</td><td>#41</td></tr><tr><td>Mỗi mã có giới hạn số lượt</td><td>Client tự gọi API để ghi lượt đã dùng</td><td>#42</td></tr></table><p class="big">Semgrep và ZAP baseline không báo lỗi nào trong bốn lỗi này.</p><p class="take">Lần này AI không thấy lỗi đơn 1 đồng, vì ta chưa đưa phần code thanh toán. Đưa thêm FR-08 thì AI tìm ra.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Ví dụ mã SAVE10 loại percent, giá trị lưu là 10. #38 được tìm ra ở lượt 06/11 với FR-08 và handler checkout. Các lượt khác: FR-19 → #43; FR-10 → #44 (có comment trong code gợi sẵn). Nguồn: promptD_fr09_claude_output.md; User_Guide §4.4.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Bằng chứng</div>
+  <h2>Kiểm lại lời AI bằng request thật</h2>
+  <div class="content">
+<div class="shot"><div class="cap">Áp mã SAVE10 cho đơn 500.000, không đăng nhập</div><img src="deck/img/a06_coupon_request.png" style="width:100%" alt="Áp mã SAVE10 cho đơn 500.000, không đăng nhập"></div><div class="cols c2"><div class="shot"><div class="cap">Được "giảm" âm 4,5 triệu, phải trả 5 triệu</div><img src="deck/img/a06_coupon_response.png" style="width:100%" alt="Được "giảm" âm 4,5 triệu, phải trả 5 triệu"></div><div style="align-self:center"><p class="big">Xác nhận lỗi <b>#40</b> (công thức sai) và <b>#41</b> (không cần đăng nhập).</p></div></div><div class="shot"><div class="cap">Đơn đúng 300.000 bị từ chối: Xác nhận lỗi #39</div><img src="deck/img/a06_coupon_threshold.png" style="width:100%" alt="Đơn đúng 300.000 bị từ chối: Xác nhận lỗi #39"></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Lỗi #42 xác nhận bằng đọc code; #43, #44 chưa chạy request. Ảnh: admin/weekly/W05/23120061/01_, 02_ (23/10/2026). Nguồn: User_Guide §4.5.4.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
+  <h2>Prompt cũng được kiểm như một bộ test</h2>
+  <div class="content">
+<table><tr><th style=width:270px>Kỹ thuật</th><th>Nhóm làm thế nào</th></tr><tr><td><b>Record & Playback</b></td><td>Lưu nguyên văn prompt, gửi lại y hệt cho ChatGPT và Gemini</td></tr><tr><td><b>Data-driven</b></td><td>Cùng Prompt A: Cảnh báo của Semgrep, rồi cảnh báo của ZAP</td></tr><tr><td><b>Checkpoints</b></td><td>Chấm từng câu trả lời theo nhãn tham chiếu của người</td></tr></table><div class="stats"><div><div class="v">6</div><div class="l">Cách chạy trên cùng 13 cảnh báo</div></div><div><div class="v">10 đến 11</div><div class="l">Nhãn khớp trên 11 nhãn được chấm</div></div><div><div class="v">0</div><div class="l">Lần kết luận ngược thật và giả</div></div></div><p class="take">Mỗi cách chỉ chạy một lần, nên đây không phải bảng xếp hạng model.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Claude 11/11; Claude + skill, ChatGPT 6 Plus, ChatGPT Free, Gemini 3.1 Pro, Gemini 4 Argon đều 10/11. Chỗ lệch là NEED MORE INFO do input thiếu code. File: comparison_6_runs.md, promptA_sent_verbatim.txt, promptA_zap_filled.txt. Nguồn: User_Guide §4.1, §4.4. Video: ai_05_data_driven.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Hướng sửa</div>
+  <h2>Đừng tin con số do client gửi lên</h2>
+  <div class="content">
+<div class="cols c3"><div class="box "><h3>Client chỉ gửi</h3><p>Mã sản phẩm, số lượng, mã giảm giá.</p></div><div class="box "><h3>Server tự làm</h3><p>Lấy giá từ database, tính tổng, kiểm đủ điều kiện mã giảm giá.</p></div><div class="box "><h3>Ghi lượt dùng</h3><p>Server ghi trong cùng một bước với đơn hàng.</p></div></div><p class="take">Nguyên tắc chung: Giá trị nào ảnh hưởng tới tiền hoặc quyền thì server phải tự tính.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Hướng sửa do nhóm đề xuất (docs/audit/A06_A09_SSRF.md §1.6), chưa áp vào EShop. Nguồn: User_Guide §4.5.4 bước 6.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Giới hạn</div>
+  <h2>Khi nào AI khiến ta hiểu sai</h2>
+  <div class="content">
+<table><tr><th>Dễ hiểu sai</th><th>Chuyện thật trên EShop</th></tr><tr><td>AI nói chắc là đúng</td><td>4 trên 6 cách chạy gọi một lệnh HTTP cục bộ là "an toàn" tuyệt đối</td></tr><tr><td>Mã OWASP, CWE AI ghi là chuẩn</td><td>Cả 5 cách chạy có ghi mã đều có cặp sai</td></tr><tr><td>AI không nhắc nghĩa là không có</td><td>Lỗi race ở bộ đếm đăng nhập bị bỏ sót vì input thiếu dòng đó</td></tr><tr><td>AI tự tìm ra</td><td>Ở #44, một comment trong code đã nói sẵn quy tắc</td></tr></table>
+  </div>
+  <footer></footer>
+  <aside class="notes">Lỗi race: server.js:35, :54, :60 (CWE-362), người tìm ra nhờ đọc cả hàm. Với alert ZAP, 2/4 cặp mã sai. Nguồn: User_Guide §4.4, §5 dòng 8, 9. Video: ai_06_failure_modes.</aside>
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">4</div><h2>AI (Claude)</h2><p>Đọc kết quả của tool kèm code, rồi phải được kiểm lại</p><div class="rule"></div></div>
+  <div class="inner"><div class="num">+3</div><h2>Ba mục dễ bị bỏ qua</h2><p>A10, A09 và SSRF</p><div class="rule"></div></div>
   <footer></footer>
-  <aside class="notes">AI chính: Claude (Claude Code), so với ChatGPT và Gemini trên cùng prompt. Nguồn: User_Guide §2.4, §3.3, §4.4, §5; scripts/ai_prompt_template.md; scripts/ai_triage/. Video: ai_00 đến ai_06.</aside>
+  <aside class="notes">A10: An. A09, SSRF: Ngọc.</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">AI | Là gì</div><h2>AI nhanh khi phân loại, nhưng chưa chứng minh gì</h2></header>
+  <div class="kicker">Ba mục dễ bị bỏ qua | A10 Mishandling of Exceptional Conditions</div>
+  <h2>A10: Khi app xử lý lỗi sai cách</h2>
   <div class="content">
-    <div class="cols c2">
-      <div class="box ok"><h3>Làm được</h3><ul><li>Gán nhãn finding, trích đúng dòng</li><li>Đối chiếu code với yêu cầu</li><li>Soạn nháp PoC, bản sửa</li></ul></div>
-      <div class="box bad"><h3>Không làm được</h3><ul><li>Thấy code không được đưa vào</li><li>Chứng minh một nhãn là đúng</li><li>Thay tool quét</li></ul></div>
-    </div>
-    <p class="take">Bốn prompt dùng lại: A triage, B nháp PoC, C nháp bản sửa, D đọc quy tắc nghiệp vụ.</p>
+<p class="lead">Kẻ tấn công thường cố tình làm app lỗi để xem nó lộ ra điều gì. Cách nhóm tìm:</p><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Gửi một dấu nháy vào ô tìm kiếm</div><div class="d">App trả nguyên thông báo của database: <code>SQLITE_ERROR: unrecognized token</code></div></div></div><div class="step"><div class="n">2</div><div><div class="t">Tìm chỗ nhận lỗi nhưng không xử lý</div><div class="d">Có 14 callback nhận <code>err</code> mà dòng kế tiếp không dùng tới.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Tìm việc làm dở giữa chừng</div><div class="d">Import CSV không có transaction: Lỗi giữa chừng thì dữ liệu còn một nửa.</div></div></div></div><p class="small"><b class="navy">Nên làm:</b> Ghi chi tiết lỗi ở server, trả người dùng thông báo chung, bọc import trong transaction.</p>
   </div>
   <footer></footer>
-  <aside class="notes">Prompt trong scripts/ai_prompt_template.md. Input = finding + code thật kèm file:line. Trước khi chấm AI, người gán nhãn tham chiếu cho cùng các finding. Video: ai_01_concepts. Nguồn: User_Guide §1.4, §2.4.</aside>
+  <aside class="notes">#59 (server.js:149, Home.jsx:71), #60, #61. Bước 2, 3 là kết quả đọc code; #60, #61 chưa tái hiện. Lệnh grep/awk: User_Guide §4.5.3. Rule Semgrep tự viết bắt #59. Vi phạm confidentiality, integrity. Nhóm chưa chọn CVE riêng cho A10. #62 (200 {} khi sản phẩm không tồn tại) là lỗi API, không tính là lỗ hổng.</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">AI | Demo 1: Chuẩn bị input</div><h2>Đưa cho AI finding kèm code thật</h2></header>
+  <div class="kicker">Ba mục dễ bị bỏ qua | A09 Security Logging and Alerting Failures</div>
+  <h2>A09: Bị tấn công mà không ai biết</h2>
   <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Quét EShop bằng 13 ruleset Semgrep, mỗi ruleset một file JSON</div></div>
-      <div class="step"><div class="n">2</div><div class="t">Gộp, bỏ trùng, chép code thật vào
-        <pre>python scripts/ai_triage/build_semgrep_input.py semgrep_*.json</pre></div></div>
-      <div class="step"><div class="n">3</div><div class="t">Kết quả: <b>13 finding</b> không trùng, F1 đến F13</div></div>
-      <div class="step"><div class="n">4</div><div class="t">Luật an toàn: Không dán secret, token, MSSV; tối đa khoảng 20 finding mỗi prompt</div></div>
-    </div>
+<p class="lead">Thử mật khẩu sai liên tục, bị từ chối quyền, admin xóa user: EShop không ghi lại sự kiện nào.</p><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tìm mọi lệnh ghi log trong <code>server.js</code></div><div class="d">Chỉ có một dòng, báo server đã khởi động.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Nhờ AI liệt kê sự kiện cần ghi</div><div class="d">10 sự kiện bảo mật, cả 10 không được ghi trong code đã đưa.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Chạy thử và nhìn console</div><div class="d">Trong lúc chạy PoC ở Vụ 3, console chỉ có 3 dòng khởi động.</div></div></div></div><p class="small"><b class="navy">Nên làm:</b> Lập danh sách sự kiện phải ghi và kiểm từng handler. Công cụ quét chỉ báo code đang có, không báo code bị thiếu.</p>
   </div>
   <footer></footer>
-  <aside class="notes">JSON của Semgrep khi không đăng nhập thay code bằng "requires login", nên script chép code thật kèm số dòng. Vòng quét 13 ruleset: default, eslint-plugin-security, expressjs, insecure-transport, javascript, jwt, nodejsscan, owasp-top-ten, react, secrets, security-audit, sql-injection, xss. Input đã gửi: scripts/ai_triage/semgrep_13_findings_input.md. Video: ai_02_setup. Nguồn: User_Guide §2.4.</aside>
+  <aside class="notes">grep -n "console\.\|logger" eshop-sut/backend/server.js → dòng 571. Vi phạm non-repudiation. Giới hạn: log ngoài app (proxy, hosting) chưa kiểm. CVE: CVE-2022-30305 (Fortinet). Nguồn: User_Guide §4.5.5.</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">AI | Demo 2: Prompt A</div><h2>Prompt A gán nhãn 13 finding trong 52 giây</h2></header>
+  <div class="kicker">Ba mục dễ bị bỏ qua | SSRF</div>
+  <h2>SSRF: Mượn server gọi vào mạng nội bộ</h2>
   <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Mở một phiên chat mới, dán Prompt A và 13 finding</div></div>
-      <div class="step"><div class="n">2</div><div class="t">AI trả một dòng mỗi finding: Nhãn, lý do trích code, việc người cần kiểm</div></div>
-      <div class="step"><div class="n">3</div><div class="t">So với nhãn tham chiếu do người duyệt</div></div>
-    </div>
-    <div class="stats">
-      <div><div class="v">11/11</div><div class="l">Nhãn khớp tham chiếu</div></div>
-      <div><div class="v">52 s</div><div class="l">Cho cả 13 finding</div></div>
-      <div><div class="v">0</div><div class="l">Dòng, file, CVE bịa ra</div></div>
-    </div>
+<p class="lead">SSRF xảy ra khi server tải một địa chỉ do người dùng đưa. Nhóm kiểm và <b>không tìm thấy</b> luồng SSRF nào trên EShop:</p><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tìm mọi lệnh gọi HTTP ra ngoài trong backend</div><div class="d"><code>axios</code>, <code>fetch</code>, <code>http.request</code>...</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Chỉ thấy <code>test_profile.js</code></div><div class="d">Đây là script test chạy tay, gọi một địa chỉ localhost cố định.</div></div></div></div><p class="take">"Không có cảnh báo" có thể là không có lỗi, hoặc là công cụ không nhìn thấy. Chỉ kiểm bằng tay mới phân biệt được.</p>
   </div>
   <footer></footer>
-  <aside class="notes">Ví dụ: F10 tainted SQL ở server.js:144 → REAL; F8 timing attack ở token == null → FALSE POSITIVE; F3 thiếu CSRF middleware → FALSE POSITIVE vì token đi trong header. F5, F13 "thật nhưng không đáng kể", không chấm. Câu trả lời: scripts/ai_triage/promptA_claude_output.md. Video: ai_03_simple_demo. Nguồn: User_Guide §3.3.</aside>
-</section>
-
-<section class="slide main">
-  <header><div class="kicker">AI | Demo 3: Prompt D</div><h2>Prompt D tìm 4 lỗi coupon mà tool quét bỏ sót</h2></header>
-  <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Đưa AI đoạn yêu cầu coupon (FR-09) và đúng các handler coupon</div></div>
-      <div class="step"><div class="n">2</div><div class="t">AI so code với yêu cầu, khoảng 40 giây</div></div>
-    </div>
-    <table style="font-size:24px">
-      <tr><th>Lỗi coupon</th><th class="c">Semgrep</th><th class="c">ZAP</th><th class="c">AI</th></tr>
-      <tr><td>#39 Mức tối thiểu dùng &gt; thay vì &gt;=</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
-      <tr><td>#40 Công thức giảm giá % sai</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
-      <tr><td>#41 Không cần đăng nhập</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
-      <tr><td>#42 Client tự ghi lượt dùng</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
-    </table>
-  </div>
-  <footer></footer>
-  <aside class="notes">Input: FR-09 (eshop-sut/README.md dòng 110–138) + server.js:362–454. Câu trả lời: scripts/ai_triage/promptD_fr09_claude_output.md, không có nhận định sai. #41 đầy đủ: không cần đăng nhập, đếm lượt theo user_id client gửi. Các lượt sau (06/11): FR-08 + checkout → #38 (lỗi đơn 1 đồng ở slide mở đầu), FR-19 → #43, FR-10 → #44. Video: ai_04_complex_demo. Nguồn: User_Guide §4.4 bước 3.</aside>
-</section>
-
-<section class="slide main">
-  <header><div class="kicker">AI | Demo 3: Kiểm bằng request thật</div><h2>Kiểm ba lỗi AI nêu bằng request thật</h2></header>
-  <div class="content" style="gap:16px">
-    <div class="shot"><div class="cap">1. Áp mã SAVE10, không đăng nhập, tổng tiền 500.000</div><img src="deck/img/a06_coupon_request.png" style="width:100%" alt="Request apply-coupon"></div>
-    <div class="cols c2" style="align-items:start">
-      <div class="shot"><div class="cap">2. Giảm giá âm: Tổng tiền tăng gấp 10</div><img src="deck/img/a06_coupon_response.png" style="width:100%" alt="Giảm giá âm"></div>
-      <p class="big" style="align-self:center">Xác nhận <b>#40</b> và <b>#41</b></p>
-    </div>
-    <div class="shot"><div class="cap">3. Tổng tiền đúng bằng mức tối thiểu 300.000 bị từ chối: Xác nhận #39</div><img src="deck/img/a06_coupon_threshold.png" style="width:100%" alt="Mức tối thiểu bị từ chối"></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">POST /api/apply-coupon {"code":"SAVE10","total_amount":500000} không token → discount_amount -4500000, final_amount 5000000. Cùng request với 300000 → HTTP 400. #42 xác nhận bằng đọc code. Ảnh: admin/weekly/W05/23120061/01_, 02_ (23/10/2026). Nguồn: docs/audit/A06_A09_SSRF.md §1.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">AI | Demo 4: Record &amp; Playback, Data-driven, Checkpoints</div><h2>Một prompt, nhiều input, chấm theo nhãn người</h2></header>
-  <div class="content">
-    <table>
-      <tr><th style="width:250px">Phần</th><th>Làm thế nào</th></tr>
-      <tr><td><b>Record &amp; Playback</b></td><td>Lưu nguyên văn prompt, gửi lại y hệt cho agent khác</td></tr>
-      <tr><td><b>Data-driven</b></td><td>Cùng Prompt A cho finding Semgrep, rồi cho alert ZAP</td></tr>
-      <tr><td><b>Checkpoints</b></td><td>Chấm từng câu trả lời theo nhãn tham chiếu</td></tr>
-    </table>
-    <div class="stats">
-      <div><div class="v">6</div><div class="l">Lần chạy: Claude, ChatGPT, Gemini</div></div>
-      <div><div class="v">0</div><div class="l">Kết luận ngược</div></div>
-      <div><div class="v">0</div><div class="l">Dòng, file, CVE bịa ra</div></div>
-    </div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Sáu lần chạy: Claude 11/11; Claude + skill, ChatGPT 6 Plus, ChatGPT Free, Gemini 3.1 Pro, Gemini 4 Argon đều 10/11. Mọi chỗ lệch là NEED MORE INFO do thiếu code. Mỗi cách chạy một lần, không phải xếp hạng model. File: promptA_sent_verbatim.txt, promptA_zap_filled.txt, comparison_6_runs.md, reference_labels.md. Video: ai_05_data_driven. Nguồn: User_Guide §4.1, §4.4.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">AI | Khi nào dẫn sai</div><h2>Ba cách AI làm ta hiểu sai</h2></header>
-  <div class="content">
-    <div class="cols c3">
-      <div class="box"><h3>Chắc hơn bằng chứng</h3><p>4/6 lần gọi một lệnh HTTP cục bộ là "an toàn"</p><div class="guard"><b>Phòng:</b> Chấm theo nhãn người</div></div>
-      <div class="box"><h3>Sai mã OWASP, CWE</h3><p>Alert ZAP: 2/4 cặp mã sai</p><div class="guard"><b>Phòng:</b> Tự tra lại từng mã</div></div>
-      <div class="box"><h3>Chỉ tốt bằng input</h3><p>Thiếu handler checkout thì bỏ sót #38</p><div class="guard"><b>Phòng:</b> Đưa nguyên hàm</div></div>
-    </div>
-    <p class="take">NEED MORE INFO nghĩa là "phải đi xem", không bao giờ là "an toàn".</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">Mọi lần chạy có ghi mã OWASP đều có ít nhất một cặp CWE ghép sai mục OWASP 2025. Không lần nào thấy race ở bộ đếm khóa đăng nhập (server.js:35, :54, :60, CWE-362) vì input bỏ qua các dòng đó. Video: ai_06_failure_modes. Nguồn: User_Guide §5 dòng 8, 9.</aside>
+  <aside class="notes">grep -rnE "http\.request|https\.request|axios|fetch\(|\bgot\b|request\(" eshop-sut/backend --include=*.js --exclude-dir=node_modules. SSRF thuộc A01 từ bản OWASP 2025 (CWE-918). CVE: CVE-2025-57822 (Next.js). Nguồn: User_Guide §4.5.6.</aside>
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">5</div><h2>Lỗ hổng trên EShop</h2><p>Dấu hiệu, cách tìm, PoC, cách sửa</p><div class="rule"></div></div>
-  <footer></footer>
-  <aside class="notes">Mỗi lỗ hổng theo khung 7 bước: định nghĩa, ví dụ EShop, phát hiện thủ công, tool, paper, PoC, cách sửa. Nguồn: User_Guide §4.5; docs/audit/.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | Cách tiếp cận</div><h2>Mỗi loại lỗi để lại một dấu hiệu trong code</h2></header>
-  <div class="content">
-    <table style="font-size:24px">
-      <tr><th style="width:150px">Mục</th><th>Dấu hiệu</th><th>Tìm bằng</th></tr>
-      <tr><td><b>A05</b></td><td>Input ghép thẳng vào SQL, HTML</td><td>grep, rule Semgrep, payload</td></tr>
-      <tr><td><b>A10</b></td><td>Lỗi bị lộ, bị bỏ qua, làm dở</td><td>Input sai, grep <code>err</code></td></tr>
-      <tr><td><b>A01</b></td><td>Route không kiểm đăng nhập, vai trò, chủ sở hữu</td><td>Liệt kê route, token sai, ZAP</td></tr>
-      <tr><td><b>A06</b></td><td>Server tin giá trị lẽ ra phải tự tính</td><td>Yêu cầu cạnh code, AI, sửa request</td></tr>
-      <tr><td><b>A09</b></td><td>Sự kiện bảo mật không được ghi log</td><td>grep lệnh log, AI</td></tr>
-      <tr><td><b>SSRF</b></td><td>Server gọi URL lấy từ request</td><td>grep lệnh gọi HTTP</td></tr>
-    </table>
-  </div>
-  <footer></footer>
-  <aside class="notes">Dấu hiệu lấy từ phần mô tả của từng mục OWASP Top 10:2025; lỗi logic cần thêm đặc tả của EShop (README FR-01 đến FR-24, SEC-01 đến SEC-07). Danh sách lỗi: docs/khao-sat/EShop_Vulnerability_List.md.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | A05 Injection</div><h2>A05: Input người dùng bị chạy như code</h2></header>
-  <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Tìm câu SQL ghép chuỗi: Chỉ một chỗ
-        <pre style="font-size:17px">backend/server.js:144: `SELECT * FROM products WHERE name LIKE '%<span class="h">${searchQuery}</span>%'`</pre></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Tìm <code>dangerouslySetInnerHTML</code>: 4 chỗ in HTML thô</div></div>
-      <div class="step"><div class="n">3</div><div class="t">Gửi payload thật để xác nhận <span class="muted">(slide sau)</span></div></div>
-    </div>
-    <p class="small muted">Vi phạm: Confidentiality, integrity</p>
-    <div class="refs"><b>Nguồn:</b> <a href="https://top10.owasp.org/2025/A05_2025-Injection/">OWASP Top 10:2025, A05</a>;
-      <a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89</a>, <a href="https://cwe.mitre.org/data/definitions/79.html">CWE-79</a>;
-      <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34362">CVE-2023-34362</a> (MOVEit, SQLi), <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-4439">CVE-2024-4439</a> (WordPress, stored XSS);
-      H. Su et al., "Splendor", ISSTA 2023, <a href="https://doi.org/10.1145/3597926.3598116">doi:10.1145/3597926.3598116</a></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Lệnh: grep -nE '`(SELECT|INSERT|UPDATE|DELETE)[^`]*\$\{' backend/*.js (trong eshop-sut/); grep -rn "dangerouslySetInnerHTML" frontend-web/src frontend-admin/src. 4 sink: App.jsx:27 (tên user), Home.jsx:64 (chữ tìm kiếm), Home.jsx:71 (lỗi SQL), admin App.jsx:801 (địa chỉ giao hàng). grep không phân biệt hằng với dữ liệu người dùng; rule Semgrep eshop-xss-dangerously-set-innerhtml làm được. Mọi truy vấn khác dùng ?. Nguồn: User_Guide §4.5.1.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | A05 PoC và cách sửa</div><h2>PoC: Lấy được email, mật khẩu, vai trò</h2></header>
-  <div class="content">
-<pre style="font-size:18px">$ python scripts/poc_injection.py
-[SQLi-3] #23  UNION injection -&gt; exfiltrate email|password|role from users table
-    response: [{"id":1,"name":"<span class="h">admin@eshop.com|Admin123!|admin</span>", ...
-    CHECKPOINT: PASS</pre>
-    <div class="shot"><div class="cap">XSS: Tên user chứa script chạy trong trình duyệt và đọc được token (self-XSS). Đã che MSSV và token</div><img src="img_html/xss_stored_banner_masked.png" style="width:100%" alt="Banner XSS"></div>
-    <div class="box ok"><h3>Cách sửa</h3><p>Bind tham số: <code>LIKE '%' || ? || '%'</code>, trả thông báo lỗi chung. Sau khi sửa, cùng payload trả về 0 dòng.</p></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Output: admin/weekly/W05/23120017/poc_output.txt (23/10/2026), kết thúc "Total: 5/5 checkpoints passed". Script data-driven: mọi ca SQLi/XSS trong bảng CASES, mỗi ca một checkpoint. Ảnh XSS: admin/weekly/W05/23120017/03_xss_stored_alert.png. Fix của AI hay quên lỗi lộ thông báo hoặc viết LIKE '%?%' (không bao giờ bind). Nguồn: User_Guide §4.5.1 bước 6; scripts/poc_fix_comparison.md.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | A10 Mishandling of Exceptional Conditions</div><h2>A10: Lỗi bị lộ ra, bị bỏ qua, hoặc làm dở</h2></header>
-  <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Gửi một dấu nháy vào ô tìm kiếm: Lỗi SQL hiện ra client
-        <pre style="font-size:18px">response: &lt;h1&gt;Database Error&lt;/h1&gt;&lt;p&gt;<span class="h">SQLITE_ERROR: unrecognized token</span> ...</pre></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Tìm callback nhận <code>err</code> mà không dùng: <b>14 chỗ</b></div></div>
-      <div class="step"><div class="n">3</div><div class="t">Tìm <code>BEGIN|ROLLBACK|COMMIT</code>: Không có, import CSV không có transaction</div></div>
-    </div>
-    <p class="small muted">Cách sửa: Log lỗi ở server, trả thông báo chung, bọc import trong transaction</p>
-    <div class="refs"><b>Nguồn:</b> <a href="https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/">OWASP Top 10:2025, A10</a>;
-      <a href="https://cwe.mitre.org/data/definitions/209.html">CWE-209</a>, <a href="https://cwe.mitre.org/data/definitions/460.html">CWE-460</a>, <a href="https://cwe.mitre.org/data/definitions/754.html">CWE-754</a>;
-      H. Zhang et al., "Detecting exception handling bugs in C++ programs", ICSE 2023, <a href="https://doi.org/10.1109/ICSE48619.2023.00098">doi:10.1109/ICSE48619.2023.00098</a></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">#59: lỗi SQL gửi cho client (server.js:149) rồi hiện như HTML (Home.jsx:71); #60: import CSV không transaction; #61: 14 chỗ bỏ qua err. Lệnh bước 2: grep -nE -A1 "\(err, ?[A-Za-z_]+\) => \{" eshop-sut/backend/server.js | awk ... | wc -l → 14 (khớp đúng từ err; bản đầu dùng /err/ chỉ ra 10). Vi phạm confidentiality và integrity. #62 (200 {} khi sản phẩm không tồn tại) là lỗi API, không phải lỗ hổng. Nguồn: User_Guide §4.5.3.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | A01 Broken Access Control</div><h2>A01: Hỏi từng route "ai được gọi route này?"</h2></header>
-  <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Liệt kê mọi route và middleware của nó
-        <pre style="font-size:17px">344:app.get("/api/orders/:id", <span class="h">(req, res)</span> =&gt; {                   <span class="c"># không kiểm đăng nhập</span>
-494:app.get("/api/admin/users", authenticateToken, <span class="h">(req, res)</span> =&gt; {  <span class="c"># không kiểm vai trò</span></pre></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Gọi lại bằng token của user thường: Nhận <b>200</b></div></div>
-      <div class="step"><div class="n">3</div><div class="t">Tự động hóa bằng ZAP: <code>run_a01.sh</code></div></div>
-    </div>
-    <div class="refs"><b>Nguồn:</b> <a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP Top 10:2025, A01</a>; <a href="https://cwe.mitre.org/data/definitions/285.html">CWE-285</a>;
-      <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-29927">CVE-2025-29927</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-51479">CVE-2024-51479</a> (Next.js);
-      BACScan, CCS 2025, <a href="https://doi.org/10.1145/3719027.3744825">doi:10.1145/3719027.3744825</a>; BolaRay, CCS 2024, <a href="https://doi.org/10.1145/3658644.3690227">doi:10.1145/3658644.3690227</a>;
-      Corradini et al., ICSE 2023, <a href="https://arxiv.org/abs/2301.01261">arXiv:2301.01261</a></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Ba dạng: BFLA (dùng chức năng của vai trò khác), BOLA (đụng đối tượng của người khác), BOPLA (đặt trường không được phép). Vi phạm authorization, kèm confidentiality và integrity. EShop: #1 route admin kiểm token, không kiểm role; #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Lệnh: grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js (31 route); curl -H "Authorization: Bearer $USER_TOKEN" localhost:3000/api/admin/users. Chú thích bên phải output được thêm cho slide. Nguồn: User_Guide §4.5.2.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | A01 PoC</div><h2>Trước khi sửa: ZAP chỉ ra cả 5 lỗi</h2></header>
-  <div class="content" style="gap:16px">
-    <div class="shot"><div class="cap">Checkpoint lệch: Server cho phép điều lẽ ra phải từ chối (lỗi #1 đến #4)</div><img src="deck/img/zap_a01_checkpoints.png" style="width:100%" alt="Checkpoint mismatches"></div>
-    <div class="shot"><div class="cap">Rule tự viết của ZAP: Response có trường password (lỗi #5)</div><img src="deck/img/zap_a01_password_alert.png" style="width:100%" alt="Alert password"></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 chỗ lệch ứng với #1 đến #4 (role = admin cho thấy tự đổi vai trò thành công). Rule passive scripts/zap/password_in_response.js báo #5 thành alert High. Job data-driven: user test đọc được cả 4 đơn của admin. Nguồn: User_Guide §4.3, §4.5.2 bước 6.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | A01 Cách sửa</div><h2>Sau khi sửa: Cùng lệnh, không còn chỗ lệch</h2></header>
-  <div class="content">
-    <div class="cols c2" style="grid-template-columns:1.2fr 1fr">
-      <div class="box ok"><h3>Bản sửa</h3><ul>
-        <li><code>requireAdmin</code> cho route admin</li>
-        <li>Đơn hàng: <code>WHERE id = ? AND user_id = ?</code></li>
-        <li>Từ chối body có trường <code>role</code></li>
-        <li>Liệt kê cột thay cho <code>SELECT *</code></li></ul></div>
-      <div><h3>Chạy lại <code>run_a01.sh</code></h3>
-<pre style="font-size:19px">Automation plan succeeded!
-data-driven BOLA: 10 rows,
-  <span class="h">0 checkpoint mismatches</span>
-role = user</pre></div>
-    </div>
-    <p class="take">Bản sửa soạn cùng AI, chỉ được nhận khi lần chạy này qua mọi checkpoint.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">scripts/zap/fix_a01.patch: 51 dòng thay đổi trong server.js; requireAdmin cho 10 route admin, danh mục và 3 route ghi sản phẩm. Output: scripts/zap/out/after/zap_a01_run.txt. Còn mở: requireAdmin tin role trong JWT, chỉ an toàn khi bỏ khóa JWT viết cứng; mật khẩu lưu dạng rõ (A04, nhóm kia). Nguồn: User_Guide §4.5.2 bước 6.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | A06 Insecure Design</div><h2>A06: Đặt yêu cầu cạnh code mà đọc</h2></header>
-  <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Mỗi quy tắc, tìm dòng server ép buộc nó <span class="muted">(FR-08 → server.js:297)</span></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Tìm giá trị server lấy từ client: <code>grep -n "req.body"</code></div></div>
-      <div class="step"><div class="n">3</div><div class="t">Sửa request: Giá trị tự đặt, giá trị biên, bỏ qua một bước</div></div>
-    </div>
-    <p class="big">Kết quả: <b>7 lỗi</b> (#38 đến #44). Semgrep và ZAP baseline tìm ra <b>0</b>.</p>
-    <div class="refs"><b>Nguồn:</b> <a href="https://top10.owasp.org/2025/A06_2025-Insecure_Design/">OWASP Top 10:2025, A06</a>; <a href="https://cwe.mitre.org/data/definitions/602.html">CWE-602</a>;
-      <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-6025">CVE-2025-6025</a> (Order Tip for WooCommerce);
-      A. Stafeev et al., "YuraScanner", NDSS 2025, <a href="https://doi.org/10.14722/ndss.2025.240388">doi:10.14722/ndss.2025.240388</a></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Trường cần tìm: total_amount, user_id, status. Sửa request: đổi total_amount, gửi đúng min_order_amount, bỏ user_id, không gọi /api/coupon-usage, hủy đơn đang 'shipping'. Công cụ: curl hoặc ZAP Request Editor. AI với Prompt D tìm ra đủ 7, mỗi yêu cầu một lượt. Vi phạm integrity và authorization. PoC #38, #39–#41 đã xác nhận bằng request; #42 bằng đọc code; #43, #44 chưa chạy. YuraScanner chỉ khớp một phần (tới được luồng nghiệp vụ nhưng chỉ test XSS). Nguồn: docs/audit/A06_A09_SSRF_vi.md §1.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | A06 PoC và cách sửa</div><h2>PoC: Đơn hàng giá 1 đồng được lưu</h2></header>
-  <div class="content" style="gap:16px">
-    <div class="shot"><div class="cap">1. Checkout với tổng tiền tự đặt là 1</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request checkout"></div>
-    <div class="cols c2" style="align-items:start">
-      <div class="shot"><div class="cap">2. Server chấp nhận</div><img src="deck/img/a06_checkout_response.png" style="width:100%" alt="Checkout successful"></div>
-      <div class="shot"><div class="cap">3. Đơn được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:100%" alt="Đơn hàng tổng tiền 1"></div>
-    </div>
-    <div class="box ok"><h3>Cách sửa</h3><p>Client chỉ gửi sản phẩm và số lượng; server tự tính tổng tiền từ database.</p></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">POST /api/checkout {"total_amount": 1, "shipping_address": "test"} → "Checkout successful"; GET /api/orders/my-orders → total_amount 1. Trả lời câu hỏi ở slide mở đầu: lỗi được tìm bằng đặt yêu cầu FR-08 cạnh code (người đọc hoặc AI với Prompt D), rồi xác nhận bằng request. Nguồn: docs/audit/A06_A09_SSRF_vi.md §1.4, §1.6.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | A09 Security Logging and Alerting Failures</div><h2>A09: Server không ghi lại sự kiện bảo mật nào</h2></header>
-  <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Tìm mọi lệnh ghi log trong server: Chỉ một dòng
-        <pre style="font-size:18px">571:  console.log(`Server is running on http://localhost:${PORT}`);</pre></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Nhờ AI liệt kê sự kiện cần log: 10 sự kiện, cả 10 không được log</div></div>
-    </div>
-    <div class="stats">
-      <div><div class="v">0</div><div class="l">Log cho đăng nhập, từ chối, thao tác admin</div></div>
-      <div><div class="v">0</div><div class="l">Cảnh báo từ Semgrep và ZAP</div></div>
-    </div>
-    <div class="refs"><b>Nguồn:</b> <a href="https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/">OWASP Top 10:2025, A09</a>; <a href="https://cwe.mitre.org/data/definitions/778.html">CWE-778</a>;
-      <a href="https://nvd.nist.gov/vuln/detail/CVE-2022-30305">CVE-2022-30305</a> (Fortinet);
-      Y. Li et al., "Go Static: Contextualized Logging Statement Generation", FSE 2024, <a href="https://doi.org/10.1145/3643754">doi:10.1145/3643754</a></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Lệnh: grep -n "console\.\|logger" eshop-sut/backend/server.js (chạy lại 13/11/2026). Vi phạm non-repudiation. Semgrep báo code đang có, ZAP chỉ thấy HTTP, nên không tool nào nói được "chỗ này thiếu log". AI review: promptE_a09_logging_claude_output.md. CVE-2022-30305: CWE-778 theo Fortinet, CWE-307 theo NVD. Giới hạn: log ngoài app (proxy, hosting) chưa kiểm. Nguồn: docs/audit/A06_A09_SSRF_vi.md §2.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Lỗ hổng | SSRF</div><h2>SSRF: EShop không có chỗ nào gọi URL từ request</h2></header>
-  <div class="content">
-    <div class="steps">
-      <div class="step"><div class="n">1</div><div class="t">Tìm mọi lệnh gọi HTTP ra ngoài trong backend
-        <pre style="font-size:17px">grep -rnE "http\.request|https\.request|axios|fetch\(|\bgot\b|request\(" eshop-sut/backend</pre></div></div>
-      <div class="step"><div class="n">2</div><div class="t">Chỉ ra <code>test_profile.js</code>: Script test chạy tay, URL cố định</div></div>
-    </div>
-    <p class="take">Ở đây "không có finding" là "không có sink", và grep chứng minh điều đó.</p>
-    <div class="refs"><b>Nguồn:</b> <a href="https://cwe.mitre.org/data/definitions/918.html">CWE-918</a> (thuộc <a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP Top 10:2025, A01</a>);
-      <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-57822">CVE-2025-57822</a> (Next.js);
-      Y. Ji et al., "Artemis", OOPSLA 2025, <a href="https://doi.org/10.1145/3720488">doi:10.1145/3720488</a>; M. Wessels et al., <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/wessels">"SSRF vs. Developers"</a>, USENIX Security 2024</div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Định nghĩa: server tải một URL do người dùng điều khiển, nên kẻ tấn công với tới dịch vụ nội bộ. Vi phạm confidentiality. Lệnh đầy đủ thêm --include=*.js --exclude-dir=node_modules (chạy lại 13/11/2026). Failure mode: "không có finding" có thể là "không có sink" hoặc "tool không thấy sink". Nguồn: docs/audit/A06_A09_SSRF_vi.md §3.</aside>
-</section>
-
-<section class="slide divider">
-  <div class="inner"><div class="num">6</div><h2>Tổng kết</h2><p>Chọn cách tìm, video demo, activity</p><div class="rule"></div></div>
+  <div class="inner"><div class="num">Tổng kết</div><h2>Ghép ba góc nhìn lại</h2><p>Cách chọn công cụ, best practice, video và activity</p><div class="rule"></div></div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide main">
-  <header><div class="kicker">Tổng kết</div><h2>Loại lỗi nào, cách tìm nào</h2></header>
+  <div class="kicker">Tổng kết | Chọn công cụ</div>
+  <h2>Không công cụ nào thấy hết</h2>
   <div class="content">
-    <table>
-      <tr><th>Lỗi</th><th class="c">Đọc code, grep</th><th class="c">Semgrep</th><th class="c">ZAP</th><th class="c">AI</th></tr>
-      <tr><td>A05 SQL injection, XSS</td><td class="y">✓</td><td class="m">✗ → ✓</td><td class="n">✗</td><td class="y">✓</td></tr>
-      <tr><td>A10 Lộ lỗi SQL</td><td class="y">✓</td><td class="m">✗ → ✓</td><td class="n">✗</td><td class="y">✓</td></tr>
-      <tr><td>A01 Phân quyền</td><td class="y">✓</td><td class="n">✗</td><td class="m">✗ → ✓</td><td class="y">✓</td></tr>
-      <tr><td>A06 Thiết kế</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
-      <tr><td>A09 Không ghi log</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
-    </table>
-    <p class="small muted"><b class="navy">✗ → ✓</b>: Ruleset công khai hoặc baseline bỏ sót; rule tự viết hoặc checkpoint tìm ra. Mọi ✓ của AI đều được người kiểm lại.</p>
+<table><tr><th>Loại lỗi</th><th><span class=cc>Đọc code</span></th><th><span class=cc>Semgrep</span></th><th><span class=cc>ZAP</span></th><th><span class=cc>AI</span></th></tr><tr><td>A05 Injection (SQL, XSS)</td><td class="y">✓</td><td class="m">✗ → ✓</td><td class="n">✗</td><td class="y">✓</td></tr><tr><td>A10 Lộ lỗi SQL</td><td class="y">✓</td><td class="m">✗ → ✓</td><td class="n">✗</td><td class="y">✓</td></tr><tr><td>A01 Phân quyền</td><td class="y">✓</td><td class="n">✗</td><td class="m">✗ → ✓</td><td class="y">✓</td></tr><tr><td>A06 Sai yêu cầu nghiệp vụ</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr><tr><td>A09 Không ghi log</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr></table><p class="small muted"><b class="navy">✗ → ✓</b>: Cấu hình có sẵn bỏ sót; rule tự viết hoặc checkpoint tìm ra. Mọi dấu ✓ của AI đều đã được người kiểm lại.</p>
   </div>
   <footer></footer>
-  <aside class="notes">ZAP ✗ ở A05/A10: baseline là passive, không gửi tấn công. AI ✓ ở A06 chỉ khi được đưa yêu cầu và đúng handler. SSRF: không có sink, chỉ grep chứng minh được. Nguồn: User_Guide §4.5, §5.</aside>
+  <aside class="notes">ZAP ✗ ở A05/A10 vì baseline là passive, không gửi tấn công. AI ✓ ở A06 chỉ khi được đưa yêu cầu và đúng handler. Nguồn: User_Guide §4.5, §5.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Tổng kết | Video demo</div>
+  <h2>Video demo: Semgrep</h2>
+  <div class="content">
+<table style=font-size:24px><tr><th style=width:270px>Phần</th><th>Trong video có gì</th></tr><tr><td>Vì sao Semgrep</td><td>Tìm mẫu code nguy hiểm mà không cần chạy app</td></tr><tr><td>Khái niệm</td><td>Rule, ruleset, finding và điều Semgrep không thấy</td></tr><tr><td>Cài đặt</td><td>Chạy image ghim phiên bản, sửa lỗi Docker chưa bật</td></tr><tr><td>Demo đơn giản</td><td>Quét bằng ruleset OWASP: 3 finding, cùng một khóa</td></tr><tr><td>Demo phức tạp</td><td>Ba rule tự viết: 20 finding, xác nhận bằng PoC</td></tr><tr><td>Data-driven</td><td>Kiểm rule bằng <code>semgrep --test</code> và <code>--error</code></td></tr><tr><td>Không xử lý được</td><td>Tên ruleset, finding trùng gốc, thiếu ngữ cảnh</td></tr></table><div class="todo">Link, mã QR và timestamp: Bổ sung sau khi đăng video</div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Theo demo/video-script.md mục 2.0 đến 2.6.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Tổng kết | Video demo</div>
+  <h2>Video demo: OWASP ZAP</h2>
+  <div class="content">
+<table style=font-size:24px><tr><th style=width:270px>Phần</th><th>Trong video có gì</th></tr><tr><td>Vì sao ZAP</td><td>Kiểm app đang chạy, phần mà SAST không thấy</td></tr><tr><td>Khái niệm</td><td>Proxy, spider, passive và active scan, alert</td></tr><tr><td>Cài đặt</td><td>Image 2.17.0, kết nối tới EShop, ZAP Desktop</td></tr><tr><td>Demo đơn giản</td><td>Baseline: Cảnh báo header, 0 lỗi phân quyền</td></tr><tr><td>Demo phức tạp</td><td>Checkpoint: 5 lỗi trước khi sửa, 0 sau khi sửa</td></tr><tr><td>Data-driven</td><td>CSV 10 dòng: 4 chỗ lệch xuống 0; Fuzzer</td></tr><tr><td>Không xử lý được</td><td>Report sạch, không tới luồng nghiệp vụ, plan gửi sai token</td></tr></table><div class="todo">Link, mã QR và timestamp: Bổ sung sau khi đăng video</div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Theo demo/video-script.md mục 3.0 đến 3.6.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Tổng kết | Video demo</div>
+  <h2>Video demo: AI và kiến thức nền</h2>
+  <div class="content">
+<table style=font-size:24px><tr><th style=width:270px>Phần</th><th>Trong video có gì</th></tr><tr><td>Kiến thức nền</td><td>Sáu nguyên lý bảo mật; SAST, DAST, IAST, SCA</td></tr><tr><td>Vì sao AI</td><td>Phân loại cảnh báo và rà quy tắc nghiệp vụ</td></tr><tr><td>Chuẩn bị</td><td>13 ruleset gộp thành 13 cảnh báo có code thật</td></tr><tr><td>Demo đơn giản</td><td>Prompt A: 52 giây, 11/11 nhãn khớp</td></tr><tr><td>Demo phức tạp</td><td>Prompt D: 4 lỗi coupon, kiểm bằng request thật</td></tr><tr><td>Data-driven</td><td>Một prompt, nhiều input; sáu cách chạy</td></tr><tr><td>Không xử lý được</td><td>Nói quá chắc, sai mã CWE, thiếu input</td></tr></table><div class="todo">Link, mã QR và timestamp: Bổ sung sau khi đăng video</div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Theo demo/video-script.md mục 1.0 đến 1.7.</aside>
 </section>
 
 <section class="slide main">
-  <header><div class="kicker">Tổng kết</div><h2>Ba điều cần nhớ</h2></header>
+  <div class="kicker">Tổng kết | Activity</div>
+  <h2>Đến lượt bạn: False-Positive Triage Sprint</h2>
   <div class="content">
-    <div class="steps" style="gap:26px">
-      <div class="step"><div class="n">1</div><div class="t"><b>Mỗi tool thấy một phần.</b> SAST đọc code, DAST gọi app; không cái nào biết quy tắc nghiệp vụ.</div></div>
-      <div class="step"><div class="n">2</div><div class="t"><b>Triage mới là việc chính.</b> 9 finding thật chỉ từ 3 gốc lỗi; baseline không báo, vẫn có 5 lỗi phân quyền.</div></div>
-      <div class="step"><div class="n">3</div><div class="t"><b>AI nhanh, nhưng phải kiểm.</b> Đưa yêu cầu và nguyên hàm, rồi gửi lại request của nó.</div></div>
-    </div>
+<div class="cols c2" style="grid-template-columns:1.5fr 1fr;align-items:center"><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét mã QR, nhập tên nhóm</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc 12 cảnh báo Semgrep thật trên EShop</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Chọn nhãn cho từng thẻ</div><div class="d">Lỗi thật, báo nhầm, hay chưa đủ thông tin.</div></div></div><div class="step"><div class="n">4</div><div><div class="t">Tìm những thẻ cùng một gốc lỗi</div></div></div></div><div class="todo" style="height:250px;display:flex;align-items:center;justify-content:center">Mã QR<br>(bổ sung sau)</div></div><p class="take">Nhớ lại: Một cảnh báo chỉ là manh mối. Hãy tìm điều kiện để kiểu tấn công đó xảy ra.</p>
   </div>
   <footer></footer>
-  <aside class="notes">13 finding Semgrep: 9 thật, từ 3 gốc lỗi; ZAP baseline không báo lỗi phân quyền trong khi 5 lỗi phân quyền khai thác được. Nguồn: User_Guide §1.1, §4.4, §5.</aside>
+  <aside class="notes">Trên lớp 5 phút, trang tự nộp khi hết giờ. Bản in dự phòng: activity/Activity_Worksheet.md. Kịch bản: slides/Kich_ban_thuyet_trinh.md §5.6.</aside>
 </section>
 
 <section class="slide">
-  <header><div class="kicker">Tổng kết | Video demo</div><h2>Video demo Semgrep</h2></header>
+  <div class="kicker">Tài liệu tham khảo | Nhóm</div>
+  <h2>Nhóm thực hiện và khai báo AI</h2>
   <div class="content">
-    <table style="font-size:24px">
-      <tr><th style="width:280px">Phần</th><th>Tóm tắt</th></tr>
-      <tr><td>Vì sao Semgrep</td><td>Tìm mẫu code nguy hiểm mà không cần chạy app</td></tr>
-      <tr><td>Khái niệm</td><td>Rule, ruleset, finding; điều Semgrep không thấy</td></tr>
-      <tr><td>Cài đặt</td><td>Image <code>semgrep:1.180.0</code>, kiểm phiên bản, lỗi Docker</td></tr>
-      <tr><td>Demo đơn giản</td><td>Ruleset OWASP: 3 finding, 0 lỗi A05/A10</td></tr>
-      <tr><td>Demo phức tạp</td><td>3 rule tự viết: 20 finding, xác nhận bằng PoC</td></tr>
-      <tr><td>Data-driven</td><td><code>semgrep --test</code> và <code>--error</code></td></tr>
-      <tr><td>Không xử lý được</td><td>Tên ruleset, finding trùng gốc, thiếu ngữ cảnh</td></tr>
-    </table>
-    <div class="todo">Link playlist, mã QR và timestamp: Bổ sung sau khi đăng video</div>
+<div class="cols c3"><div class="box "><h3>Trần Thanh An</h3><p>Semgrep</p><p>A05, A10</p></div><div class="box "><h3>Hồ Thùy Hương</h3><p>OWASP ZAP</p><p>A01</p></div><div class="box "><h3>Nguyễn Thị Ánh Ngọc</h3><p>AI</p><p>A06, A09, SSRF</p></div></div><p class="big">Nhóm có dùng Claude, ChatGPT và Gemini. Mọi output của AI đều được thành viên kiểm lại trước khi dùng.</p><p class="small muted">Toàn bộ script, output và User Guide: github.com/angquoc/eshop-security-t09-group05</p>
   </div>
   <footer></footer>
-  <aside class="notes">Tóm tắt rút từ demo/video-script.md mục 2.0 đến 2.6 (semgrep_00 đến semgrep_06). GV yêu cầu slide nhắc tới các video và có tóm tắt từng video; nếu gộp thành một video thì ghi timestamp cho từng phần.</aside>
+  <aside class="notes">Khai báo AI: User_Guide Phụ lục A. Đóng góp: Phụ lục B.</aside>
 </section>
 
-<section class="slide">
-  <header><div class="kicker">Tổng kết | Video demo</div><h2>Video demo OWASP ZAP</h2></header>
-  <div class="content">
-    <table style="font-size:24px">
-      <tr><th style="width:280px">Phần</th><th>Tóm tắt</th></tr>
-      <tr><td>Vì sao ZAP</td><td>Test app đang chạy qua HTTP, phần SAST không thấy</td></tr>
-      <tr><td>Khái niệm</td><td>Proxy, spider, passive và active scan, alert, plan</td></tr>
-      <tr><td>Cài đặt</td><td>Image ZAP 2.17.0, <code>--network host</code>, ZAP Desktop</td></tr>
-      <tr><td>Demo đơn giản</td><td>Baseline: Cảnh báo header, 0 lỗi phân quyền</td></tr>
-      <tr><td>Demo phức tạp</td><td>Checkpoint: 5 lỗi trước khi sửa, 0 sau khi sửa</td></tr>
-      <tr><td>Data-driven</td><td>CSV 10 dòng: 4 chỗ lệch, sau sửa 0; Fuzzer</td></tr>
-      <tr><td>Không xử lý được</td><td>Report sạch, không tới luồng nghiệp vụ, plan không kiểm gì</td></tr>
-    </table>
-    <div class="todo">Link playlist, mã QR và timestamp: Bổ sung sau khi đăng video</div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Tóm tắt rút từ demo/video-script.md mục 3.0 đến 3.6 (zap_00 đến zap_06).</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Tổng kết | Video demo</div><h2>Video demo AI</h2></header>
-  <div class="content">
-    <table style="font-size:24px">
-      <tr><th style="width:280px">Phần</th><th>Tóm tắt</th></tr>
-      <tr><td>Kiến thức nền</td><td>Sáu nguyên lý, SAST, DAST, IAST, SCA, vị trí của AI</td></tr>
-      <tr><td>Vì sao AI</td><td>Triage output của tool và rà quy tắc nghiệp vụ</td></tr>
-      <tr><td>Chuẩn bị input</td><td>13 ruleset, gộp thành 13 finding có code thật</td></tr>
-      <tr><td>Demo đơn giản</td><td>Prompt A: 52 giây, 11/11 nhãn khớp</td></tr>
-      <tr><td>Demo phức tạp</td><td>Prompt D: 4 lỗi coupon, kiểm bằng request thật</td></tr>
-      <tr><td>Data-driven</td><td>Một prompt, nhiều input; sáu lần chạy, 0 kết luận ngược</td></tr>
-      <tr><td>Không xử lý được</td><td>Chắc hơn bằng chứng, sai mã CWE, thiếu input</td></tr>
-    </table>
-    <div class="todo">Link playlist, mã QR và timestamp: Bổ sung sau khi đăng video</div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Tóm tắt rút từ demo/video-script.md mục 1.0 đến 1.7 (theory_01, ai_00 đến ai_06).</aside>
-</section>
-
-<section class="slide main">
-  <header><div class="kicker">Tổng kết | Activity</div><h2>Activity: False-Positive Triage Sprint</h2></header>
-  <div class="content">
-    <div class="cols c2" style="grid-template-columns:1.4fr 1fr;align-items:center">
-      <div class="steps" style="gap:22px">
-        <div class="step"><div class="n">1</div><div class="t">Quét mã QR hoặc mở link</div></div>
-        <div class="step"><div class="n">2</div><div class="t">Gán nhãn từng thẻ: REAL, FALSE POSITIVE, NEED MORE INFO</div></div>
-        <div class="step"><div class="n">3</div><div class="t">Ghi lý do một dòng</div></div>
-      </div>
-      <div class="todo" style="height:260px;display:flex;align-items:center;justify-content:center">Mã QR<br>(bổ sung sau)</div>
-    </div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Luật chơi và đáp án có sẵn trên trang activity. Bản in dự phòng: activity/Activity_Worksheet.md. Activity phải làm xong trong 25 phút.</aside>
-</section>
-
-<section class="slide">
-  <header><div class="kicker">Tổng kết</div><h2>Tài liệu tham khảo và nhóm thực hiện</h2></header>
-  <div class="content">
-    <div class="cols c2" style="grid-template-columns:1.35fr 1fr">
-      <div class="refs" style="margin-top:0;border:0;padding:0;font-size:21px;line-height:1.7">
-        [1] OWASP Foundation, OWASP Top 10:2025, <a href="https://top10.owasp.org/2025/">top10.owasp.org/2025</a><br>
-        [2] NIST SP 500-297, SATE IV, <a href="https://doi.org/10.6028/NIST.SP.500-297">doi:10.6028/NIST.SP.500-297</a><br>
-        [3] NIST, National Vulnerability Database, <a href="https://nvd.nist.gov/">nvd.nist.gov</a><br>
-        [4] MITRE, Common Weakness Enumeration, <a href="https://cwe.mitre.org/">cwe.mitre.org</a><br>
-        [5] Semgrep documentation, <a href="https://semgrep.dev/docs/">semgrep.dev/docs</a><br>
-        [6] ZAP, Baseline scan, <a href="https://www.zaproxy.org/docs/docker/baseline-scan/">zaproxy.org/docs/docker/baseline-scan</a><br>
-        [7] ZAP, Automation Framework, <a href="https://www.zaproxy.org/docs/desktop/addons/automation-framework/">zaproxy.org/docs/.../automation-framework</a><br>
-        [8] Bài giảng S11.1 Security Testing, CSC13003, FIT@HCMUS
-      </div>
-      <div class="box"><h3>Group05</h3><ul>
-        <li><b>Trần Thanh An</b><br><span class="muted">Semgrep, A05, A10</span></li>
-        <li><b>Hồ Thùy Hương</b><br><span class="muted">OWASP ZAP, A01</span></li>
-        <li><b>Nguyễn Thị Ánh Ngọc</b><br><span class="muted">AI, A06, A09, SSRF</span></li></ul></div>
-    </div>
-    <p class="small muted">Nhóm có dùng Claude, ChatGPT và Gemini; mọi output của AI đều được thành viên kiểm lại. Repo: github.com/angquoc/eshop-security-t09-group05</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">Paper của từng lỗ hổng ghi ở slide lỗ hổng tương ứng và User_Guide §7.1; CVE ở §7.2. Khai báo AI: User_Guide Phụ lục A. Đóng góp: Phụ lục B.</aside>
-</section>
-
-<section class="slide main divider">
+<section class="slide divider main">
   <div class="inner"><h2>Hỏi đáp</h2><p>Cảm ơn thầy và các bạn đã lắng nghe</p><div class="rule"></div></div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -981,7 +670,7 @@ role = user</pre></div>
     else if(e.key==='m'||e.key==='M'){only=!only;if(only&&!slides[i].classList.contains('main'))next(1);show(i)}
     else if(e.key==='f'||e.key==='F'){ if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){}); else document.exitFullscreen(); }
   });
-  stage.addEventListener('click',function(e){ if(e.target.closest('a'))return; next(e.clientX>window.innerWidth/2?1:-1); });
+  stage.addEventListener('click',function(e){ var g=e.target.closest('a[data-go]'); if(g){var k=slides.indexOf(document.getElementById(g.getAttribute('data-go'))); if(k>=0)show(k); return;} if(e.target.closest('a'))return; next(e.clientX>window.innerWidth/2?1:-1); });
   window.addEventListener('resize',fit);
   var hud=document.getElementById('hud'),ht;function poke(){hud.style.opacity=1;clearTimeout(ht);ht=setTimeout(function(){hud.style.opacity=0},2500)}
   document.addEventListener('mousemove',poke);document.addEventListener('keydown',poke);poke();
