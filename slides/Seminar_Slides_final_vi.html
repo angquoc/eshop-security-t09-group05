@@ -305,6 +305,16 @@ aside.notes{display:none}
   <aside class="notes">Lệnh đầy đủ: MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --config p/owasp-top-ten eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin. Finding: server.js:51, :105, test_profile.js:4. Nguồn: User_Guide §3.1. Video: semgrep_03_simple_demo.</aside>
 </section>
 
+<section class="slide">
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Phân tích</div>
+  <h2>Vì sao bộ rule OWASP không thấy lỗi ở dòng 144?</h2>
+  <div class="content">
+<p class="lead">Semgrep chỉ báo những mẫu nó có rule. Đọc hết file không có nghĩa là hiểu hết lỗi.</p><div class="stats"><div><div class="v">0 / 7</div><div class="l">Lỗi A05 và A10 mà ruleset OWASP tìm ra</div></div><div><div class="v">1 / 13</div><div class="l">Ruleset công khai bắt được dòng 144</div></div><div><div class="v">0 / 13</div><div class="l">Ruleset báo 4 chỗ in HTML thô</div></div></div><p class="take">Tên bộ rule có chữ "OWASP" không có nghĩa nó bắt được mọi lỗi OWASP.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Ruleset duy nhất bắt được SQL injection là p/expressjs; p/owasp-top-ten và p/sql-injection đều không. Nguồn: User_Guide §5 dòng 1 và 3.</aside>
+</section>
+
 <section class="slide main">
   <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 3: Tự viết rule</div>
   <h2>Dạy Semgrep nhận ra mẫu lỗi của EShop</h2>
@@ -401,6 +411,16 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
+  <div class="kicker">Vụ 2: Phân quyền | Phân tích</div>
+  <h2>Vì sao baseline không thấy lỗi nào trong năm lỗi?</h2>
+  <div class="content">
+<div class="cols c2"><div class="box "><h3>Không tìm thấy đường</h3><p>Spider API chỉ tới <code>/</code>, <code>/api</code>, <code>/api/products</code>. Nó không biết có route admin, đơn hàng, hồ sơ.</p></div><div class="box "><h3>Không biết câu trả lời đúng</h3><p>Passive scan không biết ai được xem gì. Với ZAP, "200 OK" trông hoàn toàn bình thường.</p></div></div><p class="big">Muốn ZAP tìm ra, ta phải cho nó <b>hai thứ</b>: Thêm một danh tính, và câu trả lời mà server an toàn phải đưa ra.</p><p class="take">Report sạch không có nghĩa là app an toàn.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">EShop không có file OpenAPI nên ZAP không có danh sách route. Nguồn: User_Guide §3.2, §4.5.2 bước 7.</aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Vụ 2: Phân quyền | Demo 3: Record & Playback</div>
   <h2>Ghi lại request của admin, phát lại bằng user thường</h2>
   <div class="content">
@@ -486,6 +506,19 @@ role = user</pre></div></div><p class="take">Bản sửa soạn cùng AI, chỉ 
   </div>
   <footer></footer>
   <aside class="notes">Lỗi #38. POST /api/checkout {"total_amount": 1, "shipping_address": "test"}. Ảnh: admin/weekly/W05/23120061/03_, 04_ (23/10/2026, tài khoản demo). CVE cùng kiểu: CVE-2025-6025 (WooCommerce, tip âm thành giảm giá). Nguồn: User_Guide §4.5.4.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Phân tích</div>
+  <h2>Đặt yêu cầu cạnh code, lỗi hiện ra ngay</h2>
+  <div class="content">
+<div class="cols c2"><div class="box "><h3>Yêu cầu FR-08</h3><p>"Backend phải <b>tự tính lại</b> tổng tiền; không chấp nhận giá trị <code>total_amount</code> do client gửi lên."</p></div><div class="box bad"><h3>Code server.js:297</h3><pre style='font-size:17px'>const { <span class=h>total_amount</span>,
+  shipping_address } = req.body;
+...
+[userId, <span class=h>total_amount</span>, "pending", ...]</pre></div></div><p class="big"><b>Vì sao Semgrep và ZAP im lặng?</b> Dòng code không có mẫu nguy hiểm nào. Baseline của ZAP thì chưa từng gửi request thanh toán. Và cả hai đều <b>không đọc yêu cầu</b>.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Trích eshop-sut/README.md FR-08 và server.js:297–303 (rút gọn). Nguyên lý vi phạm: Integrity. Nguồn: User_Guide §4.5.4, §5 dòng 6.</aside>
 </section>
 
 <section class="slide">
