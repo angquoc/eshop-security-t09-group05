@@ -287,6 +287,17 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Cách tiếp cận</div>
+  <h2>Điểm bắt đầu tìm Injection</h2>
+  <div class="content">
+<p class="lead">Bắt đầu từ những chỗ dữ liệu đi vào câu lệnh, vì ba lý do:</p><div class="bp"><div><b>1. Lỗi chỉ xảy ra tại đây</b><span>Dữ liệu đi đường nào cũng chỉ gây hại khi tới câu SQL hoặc HTML.</span></div><div><b>2. Dấu hiệu nằm ngay tại đây</b><span>Nhìn cách viết câu lệnh là biết dữ liệu bị ghép thẳng hay được gửi riêng.</span></div><div><b>3. Đúng hướng dẫn của OWASP</b><span>Trước khi thử, phải biết lúc nào ứng dụng làm việc với database (<a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection/">WSTG-INPV-05</a>).</span></div></div><p class="big">Lệnh liệt kê, kết quả <b>36</b> lệnh gọi database và <b>4</b> chỗ in HTML thô:</p><pre style="font-size:19px">grep -nE 'db\.(all|get|run|prepare)\(' eshop-sut/backend/server.js
+grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
+  </div>
+  <footer></footer>
+  <aside class="notes">36 = 19 run, 9 get, 7 all, 1 prepare. 4 chỗ in HTML thô: App.jsx:27, Home.jsx:64, Home.jsx:71 (web), App.jsx:801 (admin). Đếm ngày 24/11/2026.</aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Lỗ hổng 1: Injection | Công cụ</div>
   <h2>Semgrep so từng đoạn code với các mẫu nguy hiểm</h2>
   <div class="content">
