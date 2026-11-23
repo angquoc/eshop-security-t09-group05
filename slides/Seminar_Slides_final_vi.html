@@ -354,6 +354,22 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
+  <header><div class="kicker">Semgrep | Demo 4: Record &amp; Playback, Data-driven, Checkpoints</div><h2>Rule được kiểm như một bộ test</h2></header>
+  <div class="content">
+    <table>
+      <tr><th style="width:250px">Phần</th><th>Làm thế nào</th></tr>
+      <tr><td><b>Record &amp; Playback</b></td><td>File rule + image ghim phiên bản: Lần nào cũng ra đúng 20 finding</td></tr>
+      <tr><td><b>Data-driven</b></td><td>Dòng có nhãn <code>ruleid:</code> phải khớp, <code>ok:</code> không được khớp. <code>semgrep --test</code>: 2/2 và 1/1 đạt</td></tr>
+      <tr><td><b>Checkpoints</b></td><td>Thêm <code>--error</code>: Có rule khớp thì exit code 1, CI chặn merge</td></tr>
+    </table>
+<pre>semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js
+<span class="c"># 2/2: ✓ All tests passed</span></pre>
+  </div>
+  <footer></footer>
+  <aside class="notes">Chạy --test mỗi lệnh một file: truyền cả thư mục làm Semgrep 1.180.0 crash (IndexError). File test: scripts/tests/eshop_rules.test.js (SQLi + error-leak), eshop_xss.test.jsx (XSS). Evidence: scripts/tests/test_output.txt. Video: semgrep_05_data_driven. Nguồn: User_Guide §4.1, §4.2.</aside>
+</section>
+
+<section class="slide">
   <header><div class="kicker">Semgrep | Khi nào dẫn sai</div><h2>Ba cách Semgrep làm ta hiểu sai</h2></header>
   <div class="content">
     <div class="cols c3">
@@ -441,6 +457,25 @@ aside.notes{display:none}
   </div>
   <footer></footer>
   <aside class="notes">Mã mong đợi: 401 chưa đăng nhập, 403 sai vai trò, 404 không phải đối tượng của mình, 400 trường bị cấm. Lệnh: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run (script tạo lại DB, đăng nhập admin và test, tạo đơn test, chạy plan a01_access_control.yaml, in tóm tắt). Ảnh: report/img/a01/01_zap_a01_checkpoints.png. Video: zap_04_complex_demo. Nguồn: User_Guide §4.3.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">OWASP ZAP | Demo 4: Record &amp; Playback, Data-driven, Checkpoints</div><h2>Một plan, chạy lại được, dữ liệu từ CSV</h2></header>
+  <div class="content">
+    <table>
+      <tr><th style="width:250px">Phần</th><th>Làm thế nào</th></tr>
+      <tr><td><b>Record &amp; Playback</b></td><td>Job <code>requestor</code> gửi lại 7 request đã ghi</td></tr>
+      <tr><td><b>Data-driven</b></td><td>Mỗi dòng CSV là một đơn hàng và mã mong đợi</td></tr>
+      <tr><td><b>Checkpoints</b></td><td><code>responseCode</code> cho từng request, kèm một request hợp lệ phải nhận 200</td></tr>
+    </table>
+    <div class="stats">
+      <div><div class="v">10</div><div class="l">Dòng CSV</div></div>
+      <div><div class="v">4</div><div class="l">Chỗ lệch trước khi sửa</div></div>
+      <div><div class="v">0</div><div class="l">Chỗ lệch sau khi sửa</div></div>
+    </div>
+  </div>
+  <footer></footer>
+  <aside class="notes">CSV scripts/zap/a01_bola_orders.csv: order_id, placed_by, expected_code. Đơn của admin 1, 3, 4, 6 phải 404 (trước sửa: 200 ×4); đơn của user test 2, 5 phải 200 (positive control); id 7–10 không tồn tại → 404. Thêm ca = thêm một dòng CSV. Fuzzer cho cùng kiểu kết quả nhưng không kiểm mã mong đợi và không chạy headless. Video: zap_05_data_driven. Nguồn: User_Guide §4.3.</aside>
 </section>
 
 <section class="slide">
@@ -539,6 +574,25 @@ aside.notes{display:none}
   </div>
   <footer></footer>
   <aside class="notes">POST /api/apply-coupon {"code":"SAVE10","total_amount":500000} không token → discount_amount -4500000, final_amount 5000000. Cùng request với 300000 → HTTP 400. #42 xác nhận bằng đọc code. Ảnh: admin/weekly/W05/23120061/01_, 02_ (23/10/2026). Nguồn: docs/audit/A06_A09_SSRF.md §1.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">AI | Demo 4: Record &amp; Playback, Data-driven, Checkpoints</div><h2>Một prompt, nhiều input, chấm theo nhãn người</h2></header>
+  <div class="content">
+    <table>
+      <tr><th style="width:250px">Phần</th><th>Làm thế nào</th></tr>
+      <tr><td><b>Record &amp; Playback</b></td><td>Lưu nguyên văn prompt, gửi lại y hệt cho agent khác</td></tr>
+      <tr><td><b>Data-driven</b></td><td>Cùng Prompt A cho finding Semgrep, rồi cho alert ZAP</td></tr>
+      <tr><td><b>Checkpoints</b></td><td>Chấm từng câu trả lời theo nhãn tham chiếu</td></tr>
+    </table>
+    <div class="stats">
+      <div><div class="v">6</div><div class="l">Lần chạy: Claude, ChatGPT, Gemini</div></div>
+      <div><div class="v">0</div><div class="l">Kết luận ngược</div></div>
+      <div><div class="v">0</div><div class="l">Dòng, file, CVE bịa ra</div></div>
+    </div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Sáu lần chạy: Claude 11/11; Claude + skill, ChatGPT 6 Plus, ChatGPT Free, Gemini 3.1 Pro, Gemini 4 Argon đều 10/11. Mọi chỗ lệch là NEED MORE INFO do thiếu code. Mỗi cách chạy một lần, không phải xếp hạng model. File: promptA_sent_verbatim.txt, promptA_zap_filled.txt, comparison_6_runs.md, reference_labels.md. Video: ai_05_data_driven. Nguồn: User_Guide §4.1, §4.4.</aside>
 </section>
 
 <section class="slide">
