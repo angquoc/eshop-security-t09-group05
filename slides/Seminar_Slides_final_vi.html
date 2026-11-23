@@ -364,6 +364,16 @@ aside.notes{display:none}
   <aside class="notes">Semgrep cũng im lặng với quy tắc nghiệp vụ và code bị thiếu (xem A06, A09). Nguồn: User_Guide §5 dòng 1, 3 đến 7. Video: semgrep_06_failure_modes.</aside>
 </section>
 
+<section class="slide main">
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Best practice</div>
+  <h2>Nhóm rút ra gì khi dùng Semgrep</h2>
+  <div class="content">
+<div class="bp"><div><b>1. Ghim phiên bản công cụ</b><span>Cả nhóm dùng <code>1.180.0</code> nên so được kết quả giữa các tuần.</span></div><div><b>2. Chạy nhiều ruleset, đừng tin cái tên</b><span>13 ruleset, chỉ một cái bắt được lỗi dòng 144.</span></div><div><b>3. Tự viết rule cho mẫu lỗi của mình, và test rule</b><span>Từ 0 lên 20 finding trong phạm vi A05/A10; mỗi rule có ca phải bắt và ca không được bắt.</span></div><div><b>4. Gộp theo gốc lỗi trước khi báo cáo</b><span>Sửa 3 chỗ gốc có ích hơn báo 9 cảnh báo.</span></div><div><b>5. Mở code và chứng minh bằng PoC</b><span>Finding là manh mối, chưa phải kết luận.</span></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Rút từ User_Guide §2.2, §4.2, §5 dòng 1, 3, 4, 5. Best practice là kinh nghiệm của nhóm trên EShop.</aside>
+</section>
+
 <section class="slide divider">
   <div class="inner"><div class="num">Vụ 2</div><h2>Người mua xem được dữ liệu của admin</h2><p>A01 Broken Access Control, điều tra bằng OWASP ZAP</p><div class="rule"></div></div>
   <footer></footer>
