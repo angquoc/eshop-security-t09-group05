@@ -170,19 +170,9 @@ aside.notes{display:none}
 
 <section class="slide main">
   <div class="kicker">Mở đầu</div>
-  <h2>Ba chuyện nhóm đã làm được trên EShop</h2>
+  <h2>Ba lỗi thật trên EShop, ba cách tìm khác nhau</h2>
   <div class="content">
-<p class="lead">EShop là một cửa hàng online để thực hành. Chỉ bằng vài request, nhóm đã:</p><div class="cols c3"><div class="box "><h3>Vụ 1</h3><p>Gõ một đoạn chữ vào <b>ô tìm kiếm</b> và nhận về email, mật khẩu của admin.</p></div><div class="box "><h3>Vụ 2</h3><p>Dùng tài khoản <b>người mua bình thường</b> xem được danh sách user của admin.</p></div><div class="box "><h3>Vụ 3</h3><p>Đặt một đơn hàng và tự quyết định giá: <b>1 đồng</b>. Server chấp nhận.</p></div></div><p class="take">Cả ba đều là lỗi thật trong code. Nhưng chạy với cấu hình có sẵn, không công cụ quét nào tìm ra cả ba.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">Vụ 1: SQL injection #23 (A05), An. Vụ 2: A01 #1, Hương. Vụ 3: A06 #38, Ngọc. Đều chạy trên EShop local, tài khoản mẫu. Nguồn: User_Guide §4.5.1, §4.5.2, §4.5.4.</aside>
-</section>
-
-<section class="slide main">
-  <div class="kicker">Mở đầu</div>
-  <h2>Mỗi vụ để lại dấu vết ở một nơi khác nhau</h2>
-  <div class="content">
-<table><tr><th style=width:260px>Vụ</th><th>Dấu vết nằm ở đâu</th><th style=width:330px>Nên nhìn bằng</th></tr><tr><td><b>1. Ô tìm kiếm</b></td><td>Ngay trên một dòng code: Chữ người dùng bị ghép vào câu SQL</td><td><b>Semgrep</b>: Đọc mã nguồn</td></tr><tr><td><b>2. Danh sách user</b></td><td>Trong cách server trả lời từng người dùng</td><td><b>OWASP ZAP</b>: Gọi app đang chạy</td></tr><tr><td><b>3. Đơn 1 đồng</b></td><td>Ở khoảng cách giữa yêu cầu và code</td><td><b>AI</b>: Đọc yêu cầu cùng code</td></tr></table><p class="take">Đây là câu hỏi của cả buổi: Gặp loại lỗi nào thì nên dùng cách nào, và tin kết quả tới đâu?</p>
+<table><tr><th style=width:330px>Vụ</th><th>Dấu vết nằm ở đâu</th><th style=width:310px>Nên nhìn bằng</th></tr><tr><td><b>1.</b> Ô tìm kiếm làm lộ mật khẩu</td><td>Ngay trên một dòng code: Chữ người dùng bị ghép vào câu SQL</td><td><b>Semgrep</b>: Đọc mã nguồn</td></tr><tr><td><b>2.</b> Người mua xem được dữ liệu của admin</td><td>Trong cách server trả lời từng người dùng</td><td><b>OWASP ZAP</b>: Gọi app đang chạy</td></tr><tr><td><b>3.</b> Đặt được đơn hàng giá 1 đồng</td><td>Ở khoảng cách giữa yêu cầu và code</td><td><b>AI</b>: Đọc yêu cầu cùng code</td></tr></table><p class="take">Câu hỏi của cả buổi: Gặp loại lỗi nào thì nên dùng cách nào, và tin kết quả tới đâu?</p>
   </div>
   <footer></footer>
   <aside class="notes">Nhóm còn phụ trách A09, A10 và SSRF, trình bày sau ba vụ. A02, A03, A04, A07, A08 do nhóm T09 kia trình bày (chia việc 06/10/2026).</aside>
