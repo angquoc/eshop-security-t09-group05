@@ -305,6 +305,55 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
+  <header><div class="kicker">Semgrep | Demo 1: Cài đặt</div><h2>Cài bằng Docker, ghim một phiên bản</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Mở Docker Desktop <span class="muted">(lỗi hay gặp: "failed to connect to the docker API")</span></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Chạy image đã ghim phiên bản
+        <pre>docker run --rm semgrep/semgrep:1.180.0 semgrep --version</pre></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Thấy <code>1.180.0</code> là xong <span class="muted">(cả nhóm ra cùng kết quả)</span></div></div>
+      <div class="step"><div class="n">4</div><div class="t">Không có Docker: <code>python -m pip install semgrep</code></div></div>
+    </div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Windows dùng Git Bash: thêm MSYS_NO_PATHCONV=1 và mount "$(pwd -W)" để Git Bash không đổi đường dẫn. Native Windows không được hỗ trợ nên nhóm dùng Docker. Video: semgrep_02_setup. Nguồn: User_Guide §2.2, §6.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Semgrep | Demo 2: Lần quét đầu</div><h2>Ruleset OWASP: 3 finding, 0 lỗi A05/A10</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Quét 3 thư mục của EShop bằng ruleset OWASP
+        <pre>semgrep scan --config p/owasp-top-ten eshop-sut/backend ...</pre></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Đọc dòng tóm tắt: <b>75 rule, 50 file, 3 finding</b></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Mở từng dòng: Cả 3 là cùng một khóa JWT viết cứng</div></div>
+    </div>
+    <div class="shot"><div class="cap">Mọi file đều được đọc, nhưng không báo SQL injection hay XSS</div><img src="deck/img/semgrep_owasp_summary.png" style="height:150px;width:auto" alt="Tóm tắt lần quét Semgrep"></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Lệnh đầy đủ: MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --config p/owasp-top-ten eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin. Finding: hardcoded-jwt-secret ở server.js:51, :105, test_profile.js:4. Ảnh: admin/weekly/W04/23120017/02_semgrep_scan_summary.png (16/10/2026). "0 finding" không có nghĩa là "0 lỗi". Video: semgrep_03_simple_demo. Nguồn: User_Guide §3.1.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Semgrep | Demo 3: Tự viết rule</div><h2>Ba rule tự viết tìm ra 20 finding</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Viết 3 rule nhắm đúng chỗ nguy hiểm trong <code>semgrep_eshop_rules.yaml</code></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Quét lại với file rule đó
+        <pre>semgrep scan --config scripts/semgrep_eshop_rules.yaml eshop-sut/...</pre></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Đọc kết quả, rồi xác nhận bằng PoC trên app đang chạy</div></div>
+    </div>
+    <div class="stats">
+      <div><div class="v">1</div><div class="l">SQL injection</div></div>
+      <div><div class="v">4</div><div class="l">Chỗ in HTML không an toàn (XSS)</div></div>
+      <div><div class="v">15</div><div class="l">Chỗ lộ thông báo lỗi SQL</div></div>
+    </div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Rule: eshop-sqli-template-string (server.js:144), eshop-xss-dangerously-set-innerhtml (App.jsx:27, Home.jsx:64, 71, admin App.jsx:801; loại hằng bằng pattern-not), eshop-sql-error-leak (15 chỗ). Ruleset công khai tìm ra 0 trong số này. PoC: scripts/poc_injection.py. Evidence: admin/weekly/W05/23120017/semgrep_custom_rules.txt. Video: semgrep_04_complex_demo. Nguồn: User_Guide §4.2.</aside>
+</section>
+
+<section class="slide">
   <header><div class="kicker">Semgrep | Khi nào dẫn sai</div><h2>Ba cách Semgrep làm ta hiểu sai</h2></header>
   <div class="content">
     <div class="cols c3">
