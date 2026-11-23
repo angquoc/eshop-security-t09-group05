@@ -334,6 +334,26 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
+  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Output của Semgrep</div>
+  <h2>Semgrep báo đúng dòng 144 của server.js</h2>
+  <div class="content">
+<p class="lead">Trích output khi quét EShop bằng file rule của nhóm:</p><pre style="font-size:19px">│ 20 Code Findings │
+
+    eshop-sut\backend\server.js
+   ...
+   <span class=h>❯❯❱ scripts.eshop-sqli-template-string</span>
+          ❰❰ Blocking ❱❱
+          SQL query built with a template string that interpolates a variable (`${...}`).
+          User input reaches the query unparameterised -&gt; SQL injection.
+          Use a parameterised query with `?` placeholders and a bound-values array.
+
+          <span class=h>144┆</span> const query = `SELECT * FROM products WHERE name LIKE '%<span class=h>${searchQuery}</span>%'`;</pre><p class="take">Output cho biết: Rule nào bắt được, vì sao nguy hiểm, nên sửa thế nào, và dòng code cần xem.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Trích admin/weekly/W05/23120017/semgrep_custom_rules.txt, dòng 4, 7, 22 đến 28 (bỏ qua các finding khác ở chỗ "...", ngắt dòng lại thông báo cho vừa slide). Nguồn: User_Guide §4.2.</aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
   <h2>Rule cũng cần được kiểm thử</h2>
   <div class="content">
