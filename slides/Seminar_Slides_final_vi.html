@@ -550,14 +550,24 @@ role = user</pre></div></div><p class="take">Bản sửa soạn cùng AI, chỉ 
   <aside class="notes">Trích eshop-sut/README.md FR-08 và server.js:297–303 (rút gọn). Nguyên lý vi phạm: Integrity. Nguồn: User_Guide §4.5.4, §5 dòng 6.</aside>
 </section>
 
+<section class="slide main">
+  <div class="kicker">Vụ 3: Đơn 1 đồng | Công cụ</div>
+  <h2>AI dùng để làm gì, vì sao chọn Claude?</h2>
+  <div class="content">
+<div class="cols c2"><div class="box "><h3>Dùng để làm gì</h3><ul><li>Phân loại cảnh báo mà công cụ quét đưa ra</li><li>Đối chiếu code với yêu cầu để tìm lỗi nghiệp vụ, phần công cụ quét không có rule</li><li>Soạn nháp request thử và bản sửa</li></ul></div><div class="box "><h3>Vì sao nhóm chọn</h3><ul><li>Một prompt mẫu dùng cho kết quả của mọi công cụ</li><li>Không phụ thuộc nền tảng riêng</li><li>Cùng một prompt, Claude khớp 11/11 nhãn; các cách chạy còn lại khớp 10/11</li></ul></div></div><p class="take">Mỗi cách chỉ chạy một lần, nên con số này không phải xếp hạng model.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Theo Group05_Tool_Survey_Proposal.md mục 2 đến 4, demo/video-script.md mục 1.1, scripts/ai_triage/comparison_6_runs.md.</aside>
+</section>
+
 <section class="slide">
   <div class="kicker">Vụ 3: Đơn 1 đồng | Công cụ</div>
-  <h2>AI đọc được cả yêu cầu lẫn code</h2>
+  <h2>AI giúp được gì và không làm thay được gì</h2>
   <div class="content">
 <div class="cols c2"><div class="box ok"><h3>AI giúp được</h3><ul><li>So từng quy tắc với code, trích đúng dòng</li><li>Gán nhãn cho cảnh báo của công cụ khác</li><li>Soạn nháp request thử và bản sửa</li></ul></div><div class="box bad"><h3>AI không làm thay</h3><ul><li>Không thấy code ta không đưa vào</li><li>Không chứng minh được lỗi có thật</li><li>Không thay Semgrep và ZAP</li></ul></div></div><p class="big">Nhóm viết các prompt dùng lại được, trong đó có <b>A</b> phân loại cảnh báo, <b>C</b> soạn bản sửa và <b>D</b> đối chiếu yêu cầu với code.</p>
   </div>
   <footer></footer>
-  <aside class="notes">Prompt: scripts/ai_prompt_template.md (còn B nháp PoC, chưa chạy; E rà log cho A09). AI chính: Claude; so sánh với ChatGPT và Gemini. Nguồn: User_Guide §1.4, §2.4, §4.4. Video: ai_01_concepts.</aside>
+  <aside class="notes">Prompt: scripts/ai_prompt_template.md (còn B nháp PoC, chưa chạy; E rà log cho A09). Nguồn: User_Guide §1.4, §2.4, §4.4. Video: ai_01_concepts.</aside>
 </section>
 
 <section class="slide">
