@@ -688,6 +688,16 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide">
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Loại lỗ hổng</div>
+  <h2>Lỗi nghiệp vụ là gì?</h2>
+  <div class="content">
+<p class="lead">Lỗi nghiệp vụ là một dạng của A06: Ứng dụng không giữ quy tắc của chính nó. Có ba dạng:</p><table><tr><th style=width:200px>Dạng</th><th style=width:430px>Nghĩa là</th><th>Câu hỏi cần trả lời</th></tr><tr><td><b>Giá trị</b></td><td>Tin hoặc tính sai con số quan trọng</td><td>Tự đặt được số tiền phải trả không?</td></tr><tr><td><b>Giới hạn</b></td><td>Bỏ qua điều kiện, số lượt được dùng</td><td>Dùng một mã giảm giá mãi được không?</td></tr><tr><td><b>Trình tự</b></td><td>Bỏ qua trạng thái hoặc bước bắt buộc</td><td>Hủy được đơn đang giao không?</td></tr></table>
+  </div>
+  <footer></footer>
+  <aside class="notes">A06:2025 gồm cả lỗi trong business logic. Ba dạng gom từ WSTG v4.2: BUSL-01, BUSL-02 (giá trị), BUSL-05 (giới hạn số lần), BUSL-06 (bỏ qua quy trình). Nếu được hỏi vì sao xếp A06: OWASP phân biệt lỗi thiết kế và lỗi cài đặt; nhóm xếp #38 theo CWE-602 (kiểm soát phía server bị đặt ở client), CWE này thuộc nhóm A06:2025. Nguồn: User_Guide §4.5.4.</aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Phân tích</div>
   <h2>Đặt yêu cầu cạnh code, lỗi hiện ra ngay</h2>
   <div class="content">
