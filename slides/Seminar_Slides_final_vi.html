@@ -502,16 +502,16 @@ role = user</pre></div></div><p class="take">Bản sửa soạn cùng AI, chỉ 
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">Vụ 3</div><h2>Đơn hàng giá 1 đồng</h2><p>A06 Insecure Design, điều tra bằng AI</p><div class="rule"></div></div>
+  <div class="inner"><div class="num">Vụ 3</div><h2>Đơn hàng giá 1 đồng</h2><p>A06 Insecure Design, tìm bằng AI</p><div class="rule"></div><div class="dl"><div><b>Trang thông tin</b><span><a href="https://top10.owasp.org/2025/A06_2025-Insecure_Design/">OWASP A06:2025 Insecure Design</a>, <a href="https://cwe.mitre.org/data/definitions/602.html">CWE-602</a></span></div><div><b>Lỗ hổng thực tế</b><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-6025">CVE-2025-6025</a> (Order Tip for WooCommerce)</span></div><div><b>Bài báo</b><span>[P5] YuraScanner: Leveraging LLMs for Task-driven Web App Scanning, NDSS 2025, <a href="https://doi.org/10.14722/ndss.2025.240388">doi:10.14722/ndss.2025.240388</a></span></div></div></div>
   <footer></footer>
-  <aside class="notes">Người trình bày: Ngọc.</aside>
+  <aside class="notes">Người trình bày: Ngọc. [P5] chỉ khớp một phần: tới được luồng nghiệp vụ nhưng test XSS. Danh sách đầy đủ ở cuối slide.</aside>
 </section>
 
 <section class="slide main">
   <div class="kicker">Vụ 3: Đơn 1 đồng | Chuyện gì xảy ra</div>
   <h2>Người mua tự quyết định số tiền phải trả</h2>
   <div class="content">
-<p class="lead">Nhóm gửi request thanh toán với tổng tiền tự đặt là 1:</p><div class="shot"><div class="cap">Request gửi đi</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request gửi đi"></div><div class="cols c2"><div class="shot"><div class="cap">Server báo thành công</div><img src="deck/img/a06_checkout_response.png" style="width:430px" alt="Server báo thành công"></div><div class="shot"><div class="cap">Đơn được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:500px" alt="Đơn được lưu với tổng tiền 1"></div></div><p class="take">Code không hề "hỏng". Nó chạy đúng như được viết, chỉ là viết khác yêu cầu.</p><div class="refs"><b>Tài liệu:</b> <a data-go="vulnref">trang thông tin lỗ hổng ở cuối slide</a>; <a data-go="papers1">[P5]</a></div>
+<p class="lead">Nhóm gửi request thanh toán với tổng tiền tự đặt là 1:</p><div class="shot"><div class="cap">Request gửi đi</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request gửi đi"></div><div class="cols c2"><div class="shot"><div class="cap">Server báo thành công</div><img src="deck/img/a06_checkout_response.png" style="width:430px" alt="Server báo thành công"></div><div class="shot"><div class="cap">Đơn được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:500px" alt="Đơn được lưu với tổng tiền 1"></div></div><p class="take">Code không hề "hỏng". Nó chạy đúng như được viết, chỉ là viết khác yêu cầu.</p>
   </div>
   <footer></footer>
   <aside class="notes">Lỗi #38. POST /api/checkout {"total_amount": 1, "shipping_address": "test"}. Ảnh: admin/weekly/W05/23120061/03_, 04_ (23/10/2026, tài khoản demo). CVE cùng kiểu: CVE-2025-6025 (WooCommerce, tip âm thành giảm giá). Nguồn: User_Guide §4.5.4.</aside>
