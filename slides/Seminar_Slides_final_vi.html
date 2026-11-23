@@ -298,10 +298,12 @@ aside.notes{display:none}
   <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 2: Lần quét đầu</div>
   <h2>Quét EShop bằng bộ rule OWASP có sẵn</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Chạy Semgrep trên backend và hai frontend</div><div class="d">Trên Docker Desktop mất khoảng 2,5 phút.</div><pre>semgrep scan --config p/owasp-top-ten eshop-sut/backend ...</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc khung <b>Scan Summary</b></div><div class="d">75 rule, 50 file, gần 100% dòng code được đọc, 3 finding.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Mở từng finding trong code</div><div class="d">Cả ba cùng là một khóa JWT viết cứng.</div></div></div></div><div class="shot"><div class="cap">Kết quả thật ngày 16/10/2026</div><img src="deck/img/semgrep_owasp_summary.png" style="height:130px" alt="Kết quả thật ngày 16/10/2026"></div>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Vào thư mục gốc của repo, chạy Semgrep trên backend và hai frontend</div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep scan --config p/owasp-top-ten \
+  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc khung <b>Scan Summary</b>: Số rule đã chạy, số file đã đọc, số finding</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Mở đúng file và dòng của từng finding để xem code</div></div></div></div><div class="shot"><div class="cap">Kết quả: 75 rule, 50 file, 3 finding. Cả ba là cùng một khóa JWT viết cứng</div><img src="deck/img/semgrep_owasp_summary.png" style="height:140px" alt="Kết quả: 75 rule, 50 file, 3 finding. Cả ba là cùng một khóa JWT viết cứng"></div>
   </div>
   <footer></footer>
-  <aside class="notes">Lệnh đầy đủ: MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --config p/owasp-top-ten eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin. Finding: server.js:51, :105, test_profile.js:4. Nguồn: User_Guide §3.1. Video: semgrep_03_simple_demo.</aside>
+  <aside class="notes">Finding: server.js:51, :105, test_profile.js:4. Ảnh: admin/weekly/W04/23120017/02_semgrep_scan_summary.png (16/10/2026). Trên Docker Desktop Windows mất khoảng 2,5 phút. Nguồn: User_Guide §3.1. Video: semgrep_03_simple_demo.</aside>
 </section>
 
 <section class="slide">
@@ -318,29 +320,42 @@ aside.notes{display:none}
   <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 3: Tự viết rule</div>
   <h2>Đặt ra rule để Semgrep nhận ra mẫu lỗi của EShop</h2>
   <div class="content">
-<div class="cols c2" style="grid-template-columns:1.05fr 1fr"><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Mô tả mẫu nguy hiểm</div><div class="d">Câu SQL viết trong dấu backtick và có <code>${...}</code>.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Viết lời khuyên cho người sửa</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Chạy lại với file rule</div><div class="d">Thêm <code>--config scripts/semgrep_eshop_rules.yaml</code></div></div></div></div><pre style='font-size:19px;align-self:center'>- id: eshop-sqli-template-string
-  languages: [javascript]
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết mẫu nguy hiểm vào file rule: Câu SQL trong dấu backtick có <code>${...}</code></div><pre># scripts/semgrep_eshop_rules.yaml
+- id: eshop-sqli-template-string
   severity: ERROR
-  message: SQL query built with a
-    template string ... Use ? ...
   patterns:
-    - pattern-regex: '`[^`]*\b(SELECT|
-       INSERT|UPDATE|DELETE)\b
-       [^`]*<span class=h>\$\{</span>[^`]*`'</pre></div><div class="stats"><div><div class="v">1</div><div class="l">SQL injection, dòng 144</div></div><div><div class="v">4</div><div class="l">Chỗ in HTML thô (XSS)</div></div><div><div class="v">15</div><div class="l">Chỗ gửi lỗi SQL về client</div></div></div>
+    - pattern-regex: '`[^`]*\b(SELECT|INSERT|UPDATE|DELETE)\b[^`]*<span class=h>\$\{</span>[^`]*`'</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Quét lại với file rule đó</div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep scan --config scripts/semgrep_eshop_rules.yaml \
+  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin</pre></div></div></div><div class="stats"><div><div class="v">1</div><div class="l">SQL injection, dòng 144</div></div><div><div class="v">4</div><div class="l">Chỗ in HTML thô (XSS)</div></div><div><div class="v">15</div><div class="l">Chỗ gửi lỗi SQL về client</div></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">Ba rule: eshop-sqli-template-string, eshop-xss-dangerously-set-innerhtml, eshop-sql-error-leak; tổng 20 finding. Đoạn YAML rút gọn và xuống dòng lại cho vừa slide; bản đầy đủ trong scripts/semgrep_eshop_rules.yaml. Rule được soạn với Claude rồi kiểm bằng test. Nguồn: User_Guide §4.2. Video: semgrep_04_complex_demo.</aside>
+  <aside class="notes">Ba rule: eshop-sqli-template-string, eshop-xss-dangerously-set-innerhtml, eshop-sql-error-leak; tổng 20 finding. Đoạn YAML rút gọn (bỏ languages, message, metadata). Rule được soạn với Claude rồi kiểm bằng test. Nguồn: User_Guide §4.2. Video: semgrep_04_complex_demo.</aside>
 </section>
 
 <section class="slide">
   <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
   <h2>Rule cũng cần được kiểm thử</h2>
   <div class="content">
-<table><tr><th style=width:250px>Kỹ thuật</th><th>Nhóm làm thế nào</th><th style=width:360px>Để làm gì</th></tr><tr><td><b>Record & Playback</b></td><td>Lưu rule trong file, ghim phiên bản image</td><td>Ai chạy lại cũng ra đúng 20 finding</td></tr><tr><td><b>Data-driven</b></td><td>File test có dòng gắn nhãn <code>ruleid:</code> (phải bắt) và <code>ok:</code> (không được bắt)</td><td>Thêm ca mới chỉ cần thêm dòng</td></tr><tr><td><b>Checkpoints</b></td><td><code>semgrep --test</code> so với nhãn; <code>--error</code> trả mã thoát 1</td><td>Biết rule sai, hoặc chặn merge</td></tr></table><pre>semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js
-<span class=c># 2/2: ✓ All tests passed</span></pre>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t"><b>Record & Playback:</b> Lưu rule trong một file, lần nào cũng quét lại y hệt bằng file đó</div></div></div><div class="step"><div class="n">2</div><div><div class="t"><b>Data-driven:</b> Gắn nhãn cho từng dòng code mẫu, thêm ca mới chỉ cần thêm dòng</div><pre><span class=c>// ruleid: eshop-sqli-template-string   (phải bắt)</span>
+const bad = `SELECT * FROM products WHERE name LIKE '%${req.query.search}%'`;
+<span class=c>// ok: eshop-sqli-template-string       (không được bắt)</span>
+const safe = `SELECT * FROM products WHERE name LIKE '%' || ? || '%'`;</pre></div></div><div class="step"><div class="n">3</div><div><div class="t"><b>Checkpoints:</b> So kết quả của rule với nhãn, kết quả <code>2/2: All tests passed</code></div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js</pre></div></div></div><p class="take">Thêm --error khi quét: Có rule khớp thì mã thoát là 1, dùng để chặn merge.</p>
   </div>
   <footer></footer>
-  <aside class="notes">File thứ hai eshop_xss.test.jsx: 1/1. Chạy mỗi lệnh một file vì truyền cả thư mục làm Semgrep crash (IndexError). Nguồn: User_Guide §4.1, §4.2. Video: semgrep_05_data_driven.</aside>
+  <aside class="notes">File thứ hai scripts/tests/eshop_xss.test.jsx: 1/1. Chạy mỗi lệnh một file vì truyền cả thư mục làm Semgrep crash (IndexError). Nhãn trong ngoặc được thêm cho slide. Nguồn: User_Guide §4.1, §4.2. Video: semgrep_05_data_driven.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 5: Xác nhận bằng PoC</div>
+  <h2>Gửi payload thật để chắc chắn lỗi khai thác được</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tạo lại dữ liệu và chạy backend</div><pre>cd eshop-sut/backend && node database.js && node server.js</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Mở terminal khác ở thư mục gốc repo, chạy PoC</div><pre>python scripts/poc_injection.py</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Đọc kết quả từng ca</div><pre>[SQLi-3] #23  UNION injection ...
+  response: [{"id":1,"name":"<span class=h>admin@eshop.com|Admin123!|admin</span>", ...
+Total: 5/5 checkpoints passed</pre></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Mỗi ca lấy từ bảng CASES trong script (data-driven), mỗi ca một checkpoint. Output rút gọn từ admin/weekly/W05/23120017/poc_output.txt (23/10/2026). Nguồn: User_Guide §4.5.1.</aside>
 </section>
 
 <section class="slide">
@@ -743,7 +758,7 @@ shown, say so.</span></pre></div><p class="take">Câu cuối rất quan trọng:
   <div class="kicker">Tổng kết | Video demo</div>
   <h2>Video demo: Semgrep</h2>
   <div class="content">
-<table style=font-size:24px><tr><th style=width:270px>Phần</th><th>Trong video có gì</th></tr><tr><td>Vì sao Semgrep</td><td>Tìm mẫu code nguy hiểm mà không cần chạy app</td></tr><tr><td>Khái niệm</td><td>Rule, ruleset, finding và điều Semgrep không thấy</td></tr><tr><td>Cài đặt</td><td>Chạy image ghim phiên bản, sửa lỗi Docker chưa bật</td></tr><tr><td>Demo đơn giản</td><td>Quét bằng ruleset OWASP: 3 finding, cùng một khóa</td></tr><tr><td>Demo phức tạp</td><td>Ba rule tự viết: 20 finding, xác nhận bằng PoC</td></tr><tr><td>Data-driven</td><td>Kiểm rule bằng <code>semgrep --test</code> và <code>--error</code></td></tr><tr><td>Không xử lý được</td><td>Tên ruleset, finding trùng gốc, thiếu ngữ cảnh</td></tr></table><div class="todo">Link, mã QR và timestamp: Bổ sung sau khi đăng video</div>
+<table style=font-size:24px><tr><th style=width:270px>Phần</th><th>Trong video có gì</th></tr><tr><td>Vì sao Semgrep</td><td>Tìm mẫu code nguy hiểm mà không cần chạy app</td></tr><tr><td>Khái niệm</td><td>Rule, ruleset, finding và điều Semgrep không thấy</td></tr><tr><td>Cài đặt</td><td>Tải image và kiểm tra phiên bản</td></tr><tr><td>Demo đơn giản</td><td>Quét bằng ruleset OWASP: 3 finding, cùng một khóa</td></tr><tr><td>Demo phức tạp</td><td>Ba rule tự viết: 20 finding, xác nhận bằng PoC</td></tr><tr><td>Data-driven</td><td>Kiểm rule bằng <code>semgrep --test</code> và <code>--error</code></td></tr><tr><td>Không xử lý được</td><td>Tên ruleset, finding trùng gốc, thiếu ngữ cảnh</td></tr></table><div class="todo">Link, mã QR và timestamp: Bổ sung sau khi đăng video</div>
   </div>
   <footer></footer>
   <aside class="notes">Theo demo/video-script.md mục 2.0 đến 2.6.</aside>
