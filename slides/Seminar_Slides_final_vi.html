@@ -264,14 +264,24 @@ aside.notes{display:none}
   <aside class="notes">XSS #25. Trường hợp chéo tài khoản là #26: địa chỉ giao hàng hiện ở trang admin. 4 chỗ in HTML thô: App.jsx:27, Home.jsx:64, Home.jsx:71, admin App.jsx:801. Ảnh gốc: admin/weekly/W05/23120017/03_xss_stored_alert.png. CVE cùng loại: CVE-2023-34362 (SQLi), CVE-2024-4439 (stored XSS).</aside>
 </section>
 
+<section class="slide main">
+  <div class="kicker">Vụ 1: Ô tìm kiếm | Công cụ</div>
+  <h2>Semgrep dùng để làm gì, vì sao chọn?</h2>
+  <div class="content">
+<div class="cols c2"><div class="box "><h3>Dùng để làm gì</h3><ul><li>Đọc mã nguồn để tìm mẫu code nguy hiểm, trước cả khi app chạy</li><li>Chỉ ra đúng file và dòng cần xem</li><li>Hợp với lỗi lộ ra trên dòng code: SQL ghép chuỗi, khóa viết cứng, HTML thô</li></ul></div><div class="box "><h3>Vì sao nhóm chọn</h3><ul><li>Miễn phí, mã nguồn mở, chạy ngay trên máy mình</li><li>Không cần dựng app lên</li><li>Có sẵn ruleset OWASP và tự viết thêm rule được</li><li>Kết quả lặp lại được giữa các thành viên</li></ul></div></div><p class="take">Nhóm cũng xem Snyk Code (dự phòng) và Semgrep Multimodal (có AI, nhưng cần nền tảng cloud).</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Theo Group05_Tool_Survey_Proposal.md mục 2 đến 4 và demo/video-script.md mục 2.0.</aside>
+</section>
+
 <section class="slide">
   <div class="kicker">Vụ 1: Ô tìm kiếm | Công cụ</div>
   <h2>Semgrep so từng đoạn code với các mẫu nguy hiểm</h2>
   <div class="content">
-<div class="diag"><div class="node">Rule<small>mẫu code + lời khuyên</small></div><div class="arrow"></div><div class="node fill">Semgrep<small>đọc mã nguồn</small></div><div class="arrow"></div><div class="node">Finding<small>file, dòng, đoạn code</small></div></div><div class="cols c2"><div class="box "><h3>Vì sao hợp với vụ này</h3><p>Lỗi lộ ra trên đúng một dòng code, không cần chạy app cũng thấy.</p></div><div class="box "><h3>Hai khái niệm cần nhớ</h3><p><b>Rule</b> mô tả một mẫu nguy hiểm. <b>Ruleset</b> là một nhóm rule có sẵn, ví dụ <code>p/owasp-top-ten</code>.</p></div></div>
+<div class="diag"><div class="node">Rule<small>mẫu code + lời khuyên</small></div><div class="arrow"></div><div class="node fill">Semgrep<small>đọc mã nguồn</small></div><div class="arrow"></div><div class="node">Finding<small>file, dòng, đoạn code</small></div></div><div class="cols c3"><div class="box "><h3>Rule</h3><p>Mô tả một mẫu code nguy hiểm và lời khuyên cách sửa.</p></div><div class="box "><h3>Ruleset</h3><p>Một nhóm rule có sẵn, ví dụ <code>p/owasp-top-ten</code>.</p></div><div class="box "><h3>Finding</h3><p>Một chỗ trong code khớp với rule.</p></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">Semgrep CE miễn phí, chạy local, rule viết bằng YAML, kết quả lặp lại được. Nguồn: User_Guide §1.3, §2.2.</aside>
+  <aside class="notes">Nguồn: User_Guide §1.3, §2.2. Video: semgrep_01_concepts.</aside>
 </section>
 
 <section class="slide">
