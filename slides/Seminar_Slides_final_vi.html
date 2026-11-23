@@ -181,16 +181,6 @@ aside.notes{display:none}
 
 <section class="slide">
   <div class="kicker">Mở đầu</div>
-  <h2>EShop gồm những phần nào</h2>
-  <div class="content">
-<div class="diag"><div class="node">Web shop<small>người mua, cổng 5173</small></div><div class="arrow"></div><div class="node fill">Backend API<small>Node + Express, cổng 3000</small></div><div class="arrow"></div><div class="node">Database<small>SQLite</small></div></div><div class="diag"><div class="node">Trang admin<small>quản trị, cổng 5174</small></div><span style="width:20px"></span><span class="muted small">cũng gọi vào Backend API</span></div><div class="cols c2"><div class="box "><h3>Hai tài khoản mẫu</h3><p>Một <b>admin</b> và một <b>user</b> thường (test@eshop.com). Có hai danh tính thì mới kiểm được phân quyền.</p></div><div class="box "><h3>Nguyên tắc an toàn</h3><p>Chỉ tấn công bản chạy trên máy mình (localhost). Chạy lại <code>node database.js</code> để đưa dữ liệu về ban đầu.</p></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Backend server.js; web shop và admin là React + Vite. node database.js xóa và tạo lại mọi bảng. Chuẩn bị môi trường: User_Guide §2.1 (frontend cần Node ≥ 20.19).</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Mở đầu</div>
   <h2>Sau buổi này, bạn có thể</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t"><b>Chọn đúng công cụ</b> cho từng loại lỗi bảo mật</div></div></div><div class="step"><div class="n">2</div><div><div class="t"><b>Tự chạy</b> Semgrep, ZAP và prompt AI theo từng bước trên máy mình</div></div></div><div class="step"><div class="n">3</div><div><div class="t"><b>Đọc kết quả</b> và biết khi nào không nên tin nó</div></div></div><div class="step"><div class="n">4</div><div><div class="t"><b>Áp dụng</b> các best practice nhóm rút ra vào project của bạn</div></div></div></div><p class="take">Lộ trình: Hành trang → Lỗ hổng 1 → Lỗ hổng 2 → Lỗ hổng 3 → Lỗ hổng khác (A10, A09, SSRF) → Tổng kết và activity</p>
