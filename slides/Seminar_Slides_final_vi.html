@@ -691,7 +691,7 @@ done</pre></div></div><div class="step"><div class="n">2</div><div><div class="t
 </section>
 
 <section class="slide">
-  <div class="kicker">Ba mục dễ bị bỏ qua | A10 Mishandling of Exceptional Conditions</div>
+  <div class="kicker">Lỗ hổng khác | A10 Mishandling of Exceptional Conditions</div>
   <h2>A10: Khi app xử lý lỗi sai cách</h2>
   <div class="content">
 <p class="lead">Kẻ tấn công thường cố tình làm app lỗi để xem nó lộ ra điều gì. Cách nhóm tìm:</p><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Gửi một dấu nháy vào ô tìm kiếm: App trả nguyên thông báo <code>SQLITE_ERROR</code></div><pre>curl -s "http://localhost:3000/api/products?search=%27"</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Tìm callback nhận <code>err</code> mà dòng kế tiếp không dùng tới: 14 chỗ</div><pre>grep -nE -A1 "\(err, ?[A-Za-z_]+\) => \{" eshop-sut/backend/server.js \
@@ -703,7 +703,7 @@ done</pre></div></div><div class="step"><div class="n">2</div><div><div class="t
 </section>
 
 <section class="slide">
-  <div class="kicker">Ba mục dễ bị bỏ qua | A09 Security Logging and Alerting Failures</div>
+  <div class="kicker">Lỗ hổng khác | A09 Security Logging and Alerting Failures</div>
   <h2>A09: Bị tấn công mà không ai biết</h2>
   <div class="content">
 <p class="lead">Thử mật khẩu sai liên tục, bị từ chối quyền, admin xóa user: EShop không ghi lại sự kiện nào.</p><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tìm mọi lệnh ghi log trong server: Chỉ có một dòng, báo đã khởi động</div><pre>grep -n "console\.\|logger" eshop-sut/backend/server.js</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Nhờ AI liệt kê sự kiện cần ghi: 10 sự kiện, cả 10 không được ghi trong code đã đưa</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Chạy PoC ở Lỗ hổng 3 và nhìn console: Chỉ có 3 dòng khởi động</div></div></div></div><p class="small"><b class="navy">Nên làm:</b> Lập danh sách sự kiện phải ghi và kiểm từng handler. Công cụ quét chỉ báo code đang có, không báo code bị thiếu.</p>
@@ -713,7 +713,7 @@ done</pre></div></div><div class="step"><div class="n">2</div><div><div class="t
 </section>
 
 <section class="slide">
-  <div class="kicker">Ba mục dễ bị bỏ qua | SSRF</div>
+  <div class="kicker">Lỗ hổng khác | SSRF</div>
   <h2>SSRF: Mượn server gọi vào mạng nội bộ</h2>
   <div class="content">
 <p class="lead">SSRF xảy ra khi server tải một địa chỉ do người dùng đưa. Nhóm kiểm và <b>không tìm thấy</b> luồng SSRF nào trên EShop:</p><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tìm mọi lệnh gọi HTTP ra ngoài trong backend</div><pre>grep -rnE "http\.request|https\.request|axios|fetch\(|\bgot\b|request\(" eshop-sut/backend \
