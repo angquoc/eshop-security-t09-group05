@@ -39,7 +39,8 @@ Field names above were checked on real output: Semgrep 1.180.0 (`admin/weekly/W0
 **Semgrep helper script:** `scripts/ai_triage/build_semgrep_input.py` merges several Semgrep JSON files, drops duplicates, adds the real code around each line, and writes one Markdown input with no human labels:
 
 ```bash
-python scripts/ai_triage/build_semgrep_input.py admin/weekly/W05/23120061/semgrep_*.json \n    --out scripts/ai_triage/semgrep_13_findings_input.md
+python scripts/ai_triage/build_semgrep_input.py admin/weekly/W05/23120061/semgrep_*.json \
+    --out scripts/ai_triage/semgrep_13_findings_input.md
 ```
 
 ZAP: No helper script yet; copy the fields above by hand.
