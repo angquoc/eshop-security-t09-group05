@@ -390,6 +390,60 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
+  <header><div class="kicker">OWASP ZAP | Demo 1: Cài đặt</div><h2>Một image Docker có sẵn mọi add-on</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Tải image <span class="muted">(khoảng 1,5 GB)</span>
+        <pre>docker pull ghcr.io/zaproxy/zaproxy:stable</pre></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Kiểm phiên bản: Thấy <code>2.17.0</code>
+        <pre>docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Khi quét: <code>--network host</code> để tới EShop, gắn thư mục để lưu report</div></div>
+      <div class="step"><div class="n">4</div><div class="t">Live demo: ZAP Desktop, <b>Quick Start → Manual Explore</b></div></div>
+    </div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Windows/macOS Docker Desktop: dùng host.docker.internal thay cho localhost. Gắn thư mục: -v "$PWD":/zap/wrk:rw. Add-on có sẵn: Automation Framework, Requester, Fuzzer, Graal.js. ZAP Desktop cần Java 17+; Manual Explore mở trình duyệt đã đi qua proxy, mọi request hiện trong tab History. Video: zap_02_setup. Nguồn: User_Guide §2.3.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">OWASP ZAP | Demo 2: Baseline scan</div><h2>Baseline: Chỉ cảnh báo header, 0 lỗi phân quyền</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Quét baseline API <span class="muted">(spider + passive, không tấn công, khoảng 1 phút)</span>
+        <pre>zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre></div></div>
+      <div class="step"><div class="n">2</div><div class="t">Mở report HTML, đọc <b>Summary of Alerts</b></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Kiểm evidence bằng <code>curl -I</code>: Thật hay báo nhầm</div></div>
+    </div>
+    <div class="shot"><div class="cap">API: 6 loại alert, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:150px;width:auto" alt="Alert baseline API"></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Web shop: thêm -t http://localhost:5173 -j (AJAX spider). Web: 45 URL, 9 WARN; API: 6 URL, 6 WARN; 0 FAIL. True positive: Access-Control-Allow-Origin: *, X-Powered-By: Express, thiếu header bảo mật. False positive 3/16: ?token= của Vite hot-reload, comment và timestamp trong node_modules. Bỏ sót cả 5 lỗi A01: spider API chỉ tới /, /api, /api/products. Ảnh: report/img/zap/04_zap_report_api.png. Video: zap_03_simple_demo. Nguồn: User_Guide §3.2; admin/weekly/W04/23120046/zap_triage.md.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">OWASP ZAP | Demo 3: Checkpoint</div><h2>Ghi sẵn câu trả lời an toàn, để ZAP so</h2></header>
+  <div class="content">
+    <div class="cols c2" style="grid-template-columns:1fr 1fr;gap:34px">
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div class="t">Gửi lại request của admin bằng token của user thường</div></div>
+        <div class="step"><div class="n">2</div><div class="t">Ghi mã mong đợi vào plan YAML</div></div>
+        <div class="step"><div class="n">3</div><div class="t">Chạy plan: <code>run_a01.sh</code></div></div>
+        <div class="step"><div class="n">4</div><div class="t">Mỗi chỗ lệch là một lỗi</div></div>
+      </div>
+<pre style="font-size:20px;align-self:start">- name: STT1 admin users list
+  url: .../api/admin/users
+  method: GET
+  headers:
+    - "Authorization:Bearer ${USER_TOKEN}"
+  <span class="h">responseCode: 403</span></pre>
+    </div>
+    <div class="shot"><div class="cap">Trên EShop: Mong đợi 403, nhận về 200</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Expected 403 Received 200"></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Mã mong đợi: 401 chưa đăng nhập, 403 sai vai trò, 404 không phải đối tượng của mình, 400 trường bị cấm. Lệnh: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run (script tạo lại DB, đăng nhập admin và test, tạo đơn test, chạy plan a01_access_control.yaml, in tóm tắt). Ảnh: report/img/a01/01_zap_a01_checkpoints.png. Video: zap_04_complex_demo. Nguồn: User_Guide §4.3.</aside>
+</section>
+
+<section class="slide">
   <header><div class="kicker">OWASP ZAP | Khi nào dẫn sai</div><h2>Ba cách ZAP làm ta hiểu sai</h2></header>
   <div class="content">
     <div class="cols c3">
