@@ -502,6 +502,16 @@ role = user</pre></div></div><p class="take">Bản sửa soạn cùng AI, chỉ 
   <aside class="notes">Vì checkpoint chỉ so mã trạng thái, lỗi #4 được kiểm thêm bằng cách đọc lại role. Rule password chỉ khớp đúng khóa "password". Nguồn: User_Guide §3.2, §4.3, §4.5.2 bước 7. Video: zap_06_failure_modes.</aside>
 </section>
 
+<section class="slide main">
+  <div class="kicker">Vụ 2: Phân quyền | Best practice</div>
+  <h2>Nhóm rút ra gì khi dùng ZAP</h2>
+  <div class="content">
+<div class="bp"><div><b>1. Chạy baseline trước, nhưng đừng dừng ở đó</b><span>Nhanh và an toàn, nhưng mù với phân quyền.</span></div><div><b>2. Luôn kiểm bằng nhiều danh tính</b><span>Không đăng nhập, user thường và admin, trên cùng một request.</span></div><div><b>3. Có ít nhất một request hợp lệ phải nhận 200</b><span>Plan đầu tiên gửi sai token: Request nào cũng 403, trông như an toàn.</span></div><div><b>4. Kiểm cả dữ liệu sau khi gọi</b><span>Đọc lại <code>role</code> mới biết server có ghi hay không.</span></div><div><b>5. Tạo lại dữ liệu trước và sau mỗi lần chạy</b><span>Kết quả lần sau không bị lần trước làm sai.</span></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Rút từ User_Guide §3.2, §4.3, §4.5.2 bước 7, §6.</aside>
+</section>
+
 <section class="slide divider">
   <div class="inner"><div class="num">Vụ 3</div><h2>Đơn hàng giá 1 đồng</h2><p>A06 Insecure Design, điều tra bằng AI</p><div class="rule"></div></div>
   <footer></footer>
