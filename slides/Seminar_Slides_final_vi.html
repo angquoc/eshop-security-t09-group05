@@ -437,13 +437,13 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Chọn công cụ</div>
-  <h2>Công cụ nào thấy được dấu hiệu đó?</h2>
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Tiêu chí chọn công cụ</div>
+  <h2>Công cụ cần có đặc điểm gì?</h2>
   <div class="content">
-<table><tr><th style=width:150px>Công cụ</th><th style=width:330px>Cách nhìn</th><th>Với lỗi phân quyền</th></tr><tr><td>Semgrep</td><td>So code với các mẫu có sẵn</td><td>Bước kiểm tra bị thiếu khó mô tả thành mẫu. 13 ruleset công khai không báo lỗi nào trong năm lỗi</td></tr><tr><td><b>OWASP ZAP</b></td><td>Gọi app đang chạy</td><td><b>Phù hợp:</b> Gửi lại cùng request bằng danh tính khác, rồi so mã trả về</td></tr><tr><td>AI</td><td>Đọc code và yêu cầu</td><td>Chỉ ra route đáng nghi, soạn plan; không gọi app nên chưa chứng minh được</td></tr></table>
+<p class="lead">Lấy từ hướng dẫn kiểm thử của OWASP và các bài báo về loại lỗi này:</p><table><tr><th style=width:50px></th><th style=width:430px>Công cụ phải</th><th>Vì sao</th><th style=width:210px>Nguồn</th></tr><tr><td><b>1</b></td><td>Gửi lại cùng request bằng danh tính khác</td><td>Lỗi chỉ lộ khi so câu trả lời giữa các người dùng</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/02-Testing_for_Bypassing_Authorization_Schema/">WSTG-ATHZ-02</a></td></tr><tr><td><b>2</b></td><td>Đổi mã đối tượng trong request</td><td>Thử đọc dữ liệu của người khác</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/04-Testing_for_Insecure_Direct_Object_References/">WSTG-ATHZ-04</a></td></tr><tr><td><b>3</b></td><td>Thêm, sửa trường trong request</td><td>Thử ghi trường chỉ được đọc</td><td><a href="https://arxiv.org/abs/2301.01261">[P4]</a></td></tr><tr><td><b>4</b></td><td>Kiểm cả thao tác sửa dữ liệu</td><td>Chỉ so nội dung trả về thì bỏ sót thao tác ghi</td><td><a href="https://doi.org/10.1145/3719027.3744825">[P2]</a></td></tr><tr><td><b>5</b></td><td>Biết ai được làm gì với đối tượng nào</td><td>Phải có quy tắc đúng mới kết luận được</td><td><a href="https://doi.org/10.1145/3658644.3690227">[P3]</a></td></tr></table>
   </div>
   <footer></footer>
-  <aside class="notes">Trình bày theo phương pháp: Từ dấu hiệu suy ra công cụ. Theo thời gian thật: Nhóm chọn ba công cụ trong proposal S1 (02/10/2026), rà code EShop trước khi chạy tool (docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md), chạy ZAP từ 15/10/2026. 13 finding của 13 ruleset không có finding A01: admin/weekly/W05/23120061/semgrep_extended_triage.md §3. Vai trò của AI: User_Guide §4.5.2 bước 4.</aside>
+  <aside class="notes">WSTG-ATHZ-02: Hai người dùng, hai phiên, với mỗi request thì đổi token và so câu trả lời; kiểm cả chiều ngang và chiều dọc. WSTG-ATHZ-04: Tìm chỗ dùng input để trỏ tới đối tượng, đổi giá trị, cần ít nhất hai người dùng. [P2] BACScan: Các cách so độ giống của response chỉ kiểm được đọc trái phép, nên dùng phản hồi của thao tác để kiểm cả sửa. [P3] BolaRay: Suy ra mô hình phân quyền theo đối tượng rồi kiểm code có đủ bước kiểm. [P4]: Tìm trường chỉ đọc, sinh request ghi vào trường đó. Tiêu chí rút từ phần tóm tắt của ba bài báo và hai mục WSTG v4.2 (đọc 24/11/2026). Thời gian thật: Nhóm chọn ZAP trong proposal S1 (02/10/2026), rà code EShop trước khi chạy tool.</aside>
 </section>
 
 <section class="slide">
