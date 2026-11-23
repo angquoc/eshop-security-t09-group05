@@ -698,13 +698,13 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Phân tích</div>
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Dấu hiệu</div>
   <h2>Đặt yêu cầu cạnh code, lỗi hiện ra ngay</h2>
   <div class="content">
 <div class="cols c2"><div class="box "><h3>Yêu cầu FR-08</h3><p>"Backend phải <b>tự tính lại</b> tổng tiền; không chấp nhận giá trị <code>total_amount</code> do client gửi lên."</p></div><div class="box bad"><h3>Code server.js:297</h3><pre style='font-size:17px'>const { <span class=h>total_amount</span>,
   shipping_address } = req.body;
 ...
-[userId, <span class=h>total_amount</span>, "pending", ...]</pre></div></div><p class="big"><b>Vì sao Semgrep và ZAP im lặng?</b> Dòng code không có mẫu nguy hiểm nào. Baseline của ZAP thì chưa từng gửi request thanh toán. Và cả hai đều <b>không đọc yêu cầu</b>.</p>
+[userId, <span class=h>total_amount</span>, "pending", ...]</pre></div></div><p class="big">Không dòng nào trông nguy hiểm, server cũng báo thành công. Muốn thấy lỗi, ta cần <b>cả yêu cầu lẫn code</b>.</p>
   </div>
   <footer></footer>
   <aside class="notes">Trích eshop-sut/README.md FR-08 và server.js:297–303 (rút gọn). Nguyên lý vi phạm: Integrity. Nguồn: User_Guide §4.5.4, §5 dòng 6.</aside>
