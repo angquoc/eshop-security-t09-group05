@@ -460,10 +460,20 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <div class="kicker">Lỗ hổng 2: Phân quyền | Tìm ở đâu</div>
   <h2>Điểm bắt đầu trên EShop</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Liệt kê mọi API của backend: 31 route</div><pre>grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Với mỗi route, tra đặc tả: Ai được gọi, người khác gọi thì phải nhận mã gì?</div></div></div></div><table><tr><th style=width:300px>Route</th><th>Đặc tả EShop</th><th style=width:330px>Server an toàn phải trả</th></tr><tr><td><code>GET /api/admin/users</code></td><td>SEC-03: Phải kiểm vai trò admin</td><td>User thường: <b>403</b></td></tr><tr><td><code>POST /api/products</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Không đăng nhập: <b>401</b></td></tr><tr><td><code>GET /api/orders/:id</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Đơn của người khác: <b>404</b></td></tr><tr><td><code>PUT /api/users/me</code></td><td>SEC-06: Không được đổi <code>role</code></td><td>Gửi kèm <code>role</code>: <b>400</b></td></tr></table>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Liệt kê mọi API của backend: 31 route</div><pre>grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js</pre></div></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">Đặc tả: eshop-sut/README.md SEC-02, SEC-03, SEC-06. Mã mong đợi: scripts/zap/a01_access_control.yaml. Mã 404 cho đơn của người khác và 400 khi gửi kèm role là lựa chọn của nhóm, đặc tả không ghi mã cụ thể. Nguồn: User_Guide §4.3, §4.5.2.</aside>
+  <aside class="notes">31 route: grep trên eshop-sut/backend/server.js, commit 85af3ba.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
+  <h2>Câu trả lời đúng cho từng route</h2>
+  <div class="content">
+<p class="lead">Với mỗi route cần kiểm, tra đặc tả: Ai được gọi, và người khác gọi thì server phải trả gì?</p><table><tr><th style=width:300px>Route</th><th>Đặc tả EShop</th><th style=width:330px>Server an toàn phải trả</th></tr><tr><td><code>GET /api/admin/users</code></td><td>SEC-03: Phải kiểm vai trò admin</td><td>User thường: <b>403</b></td></tr><tr><td><code>POST /api/products</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Không đăng nhập: <b>401</b></td></tr><tr><td><code>GET /api/orders/:id</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Đơn của người khác: <b>404</b></td></tr><tr><td><code>PUT /api/users/me</code></td><td>SEC-06: Không được đổi <code>role</code></td><td>Gửi kèm <code>role</code>: <b>400</b></td></tr></table><p class="take">Bảng này chính là đầu vào của ZAP: Mã ở cột cuối là mã mong đợi trong plan.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Đặc tả: eshop-sut/README.md SEC-02, SEC-03, SEC-06. Mã mong đợi: scripts/zap/a01_access_control.yaml. Mã 404 cho đơn của người khác và 400 khi gửi kèm role là lựa chọn của nhóm, đặc tả không ghi mã cụ thể. Nguồn: User_Guide §4.3, §4.5.2. Bốn route đại diện cho ba dạng lỗi; plan có 7 request.</aside>
 </section>
 
 <section class="slide">
