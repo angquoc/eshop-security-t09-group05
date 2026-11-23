@@ -286,16 +286,6 @@ aside.notes{display:none}
   <aside class="notes">Semgrep CE 1.180.0, chạy bằng Docker. CodeQL: miễn phí cho mã nguồn mở và nghiên cứu học thuật (giấy phép CodeQL CLI). Graph.js: prototype pollution, OS command injection, arbitrary code execution, path traversal (README), chuyên cho gói npm. Splendor: prototype cho PHP (tóm tắt bài báo). sqlmap: automates the process of detecting and exploiting SQL injection flaws. ZAP alert 40018 SQL Injection là active scan rule. Trừ Semgrep, và ZAP ở chế độ baseline (không gửi tấn công), nhóm chưa chạy thử các công cụ còn lại cho lỗi này.</aside>
 </section>
 
-<section class="slide main">
-  <div class="kicker">Lỗ hổng 1: Injection | Công cụ</div>
-  <h2>Semgrep dùng để làm gì, vì sao chọn?</h2>
-  <div class="content">
-<div class="cols c2"><div class="box "><h3>Dùng để làm gì</h3><ul><li>Đọc mã nguồn để tìm mẫu code nguy hiểm, trước cả khi app chạy</li><li>Chỉ ra đúng file và dòng cần xem</li><li>Hợp với lỗi lộ ra trên dòng code: SQL ghép chuỗi, khóa viết cứng, HTML thô</li></ul></div><div class="box "><h3>Vì sao nhóm chọn</h3><ul><li>Miễn phí, mã nguồn mở, chạy ngay trên máy mình</li><li>Không cần dựng app lên</li><li>Có sẵn ruleset OWASP và tự viết thêm rule được</li><li>Kết quả lặp lại được giữa các thành viên</li></ul></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Theo Group05_Tool_Survey_Proposal.md mục 2 đến 4 và demo/video-script.md mục 2.0.</aside>
-</section>
-
 <section class="slide">
   <div class="kicker">Lỗ hổng 1: Injection | Công cụ</div>
   <h2>Semgrep so từng đoạn code với các mẫu nguy hiểm</h2>
