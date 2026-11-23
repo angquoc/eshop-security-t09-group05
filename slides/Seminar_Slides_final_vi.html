@@ -416,16 +416,6 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Chuyện gì xảy ra</div>
-  <h2>Server biết bạn là ai, nhưng không hỏi bạn được làm gì</h2>
-  <div class="content">
-<p class="lead">Lỗi phân quyền có ba dạng. EShop có đủ cả ba:</p><table><tr><th style=width:240px>Dạng</th><th style=width:310px>Nghĩa là</th><th>Trên EShop</th></tr><tr><td><b>Chức năng</b> (BFLA)</td><td>Dùng chức năng của vai trò khác</td><td>User thường gọi <code>/api/admin/users</code> nhận 200</td></tr><tr><td><b>Đối tượng</b> (BOLA)</td><td>Đụng vào dữ liệu của người khác</td><td>Ai cũng đọc được <code>/api/orders/1</code>, không cần đăng nhập</td></tr><tr><td><b>Thuộc tính</b> (BOPLA)</td><td>Đọc hoặc sửa trường không được phép</td><td>Tự đổi <code>role</code> thành admin; response trả cả <code>password</code></td></tr></table><p class="take">Tổng cộng 5 lỗi, cùng vi phạm nguyên lý Authorization.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">#1 BFLA: 10 route admin và danh mục chỉ kiểm token; #2 BFLA: thêm, sửa, xóa sản phẩm không cần đăng nhập; #3 BOLA: server.js:344–349; #4 BOPLA: server.js:118–129; #5 BOPLA: server.js:52, 112–115. CVE cùng loại: CVE-2025-29927, CVE-2024-51479 (Next.js). Nguồn: User_Guide §4.5.2.</aside>
-</section>
-
-<section class="slide main">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Công cụ</div>
   <h2>OWASP ZAP dùng để làm gì, vì sao chọn?</h2>
   <div class="content">
@@ -524,6 +514,16 @@ order_id,placed_by,expected_code
   </div>
   <footer></footer>
   <aside class="notes">report/img/a01/01_zap_a01_checkpoints.png, 02_zap_a01_report.png (16/10/2026). 6 chỗ lệch ứng với #1 đến #4. Rule: scripts/zap/password_in_response.js. Nguồn: User_Guide §4.3, §4.5.2.</aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Kết quả</div>
+  <h2>EShop có đủ ba dạng lỗi phân quyền</h2>
+  <div class="content">
+<table><tr><th style=width:240px>Dạng</th><th style=width:310px>Nghĩa là</th><th>Trên EShop</th></tr><tr><td><b>Chức năng</b> (BFLA)</td><td>Dùng chức năng của vai trò khác</td><td>User thường gọi <code>/api/admin/users</code> nhận 200</td></tr><tr><td><b>Đối tượng</b> (BOLA)</td><td>Đụng vào dữ liệu của người khác</td><td>Ai cũng đọc được <code>/api/orders/1</code>, không cần đăng nhập</td></tr><tr><td><b>Thuộc tính</b> (BOPLA)</td><td>Đọc hoặc sửa trường không được phép</td><td>Tự đổi <code>role</code> thành admin; response trả cả <code>password</code></td></tr></table><p class="take">Tổng cộng 5 lỗi, cùng vi phạm nguyên lý Authorization.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">#1 BFLA: 10 route admin và danh mục chỉ kiểm token; #2 BFLA: thêm, sửa, xóa sản phẩm không cần đăng nhập; #3 BOLA: server.js:344–349; #4 BOPLA: server.js:118–129; #5 BOPLA: server.js:52, 112–115. CVE cùng loại: CVE-2025-29927, CVE-2024-51479 (Next.js). Nguồn: User_Guide §4.5.2.</aside>
 </section>
 
 <section class="slide">
