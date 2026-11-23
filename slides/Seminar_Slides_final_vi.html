@@ -741,6 +741,16 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide">
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Cách tiếp cận</div>
+  <h2>Từ 24 yêu cầu tới những yêu cầu cần đối chiếu</h2>
+  <div class="content">
+<p class="lead">Dùng ba dạng lỗi nghiệp vụ để lọc 24 yêu cầu:</p><table><tr><th style=width:400px>Yêu cầu có quy tắc về</th><th style=width:170px>Dạng lỗi</th><th>Ví dụ</th><th style=width:190px>Yêu cầu</th></tr><tr><td>Số tiền khách phải trả</td><td><b>Giá trị</b></td><td>Backend tự tính lại tổng tiền</td><td>FR-08, FR-09</td></tr><tr><td>Số lượt, trường hợp bị cấm</td><td><b>Giới hạn</b></td><td>Mỗi người dùng SAVE10 một lần</td><td>FR-09, FR-19</td></tr><tr><td>Trạng thái đơn hàng</td><td><b>Trình tự</b></td><td>Đơn đang giao không được tự hủy</td><td>FR-10, FR-18</td></tr></table><p class="big">Từ 24 yêu cầu còn <b>5</b> yêu cầu cần đối chiếu với code trước. Cách lọc này áp dụng được cho hệ thống khác, vì chỉ dựa vào dạng lỗi.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">5 yêu cầu: FR-08, FR-09, FR-10, FR-18, FR-19 (FR-09 nằm ở hai dạng). Nhóm đã chạy Prompt D trên FR-08, FR-09, FR-10, FR-19; FR-18 chưa chạy. FR-02 (khóa đăng nhập), FR-03 (OTP) thuộc A07 của nhóm T09 kia; FR-11, FR-12 thuộc A01. Cách lọc được lập cho slide ngày 24/11/2026.</aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Công cụ</div>
   <h2>AI giúp được gì và không làm thay được gì</h2>
   <div class="content">
