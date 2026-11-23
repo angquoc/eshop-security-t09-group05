@@ -591,37 +591,37 @@ role = user</pre></div></div></div>
   <div class="kicker">Vụ 3: Đơn 1 đồng | Demo 1: Chuẩn bị</div>
   <h2>Cho AI đủ dữ liệu, và chỉ đúng dữ liệu cần</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét EShop bằng 13 ruleset Semgrep</div><div class="d">Mỗi ruleset ra một file JSON.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Gộp, bỏ trùng và chép code thật vào</div><div class="d">Bản Semgrep miễn phí che code bằng chữ "requires login".</div><pre>python scripts/ai_triage/build_semgrep_input.py semgrep_*.json</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Được 13 cảnh báo, đánh số F1 đến F13</div></div></div><div class="step"><div class="n">4</div><div><div class="t">Người gán nhãn trước, AI gán sau</div><div class="d">Có đáp án tham chiếu thì mới chấm được AI.</div></div></div></div>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét EShop bằng 13 ruleset Semgrep, mỗi ruleset một file JSON</div><pre>for rs in owasp-top-ten expressjs react ...; do
+  semgrep scan --config p/$rs --metrics=off --json -o $OUT/semgrep_$rs.json eshop-sut/...
+done</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Gộp, bỏ trùng và chép code thật vào, được 13 cảnh báo F1 đến F13</div><pre>python scripts/ai_triage/build_semgrep_input.py "$OUT"/semgrep_*.json \
+  --out "$OUT"/semgrep_findings_input.md</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Người gán nhãn tham chiếu trước để có đáp án chấm AI</div><pre>scripts/ai_triage/reference_labels.md</pre></div></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">Input: scripts/ai_triage/semgrep_13_findings_input.md (không có nhãn người). Nhãn tham chiếu: reference_labels.md, soạn cùng Claude rồi một thành viên duyệt từng nhãn với code. Nguồn: User_Guide §2.4, §4.4. Video: ai_02_setup.</aside>
+  <aside class="notes">13 ruleset: default, eslint-plugin-security, expressjs, insecure-transport, javascript, jwt, nodejsscan, owasp-top-ten, react, secrets, security-audit, sql-injection, xss; lệnh chạy trong Docker như Demo của Vụ 1. Input đã gửi: semgrep_13_findings_input.md. Nhãn soạn cùng Claude rồi một thành viên duyệt từng nhãn. Nguồn: User_Guide §2.4, §4.4. Video: ai_02_setup.</aside>
 </section>
 
 <section class="slide">
   <div class="kicker">Vụ 3: Đơn 1 đồng | Demo 2: Prompt A</div>
   <h2>Nhờ AI phân loại 13 cảnh báo</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Mở phiên chat mới, dán Prompt A và 13 cảnh báo</div><div class="d">Phiên mới để AI chỉ dựa vào dữ liệu ta đưa.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">AI trả một dòng cho mỗi cảnh báo</div><div class="d">Nhãn, lý do trích code, và việc người phải kiểm.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">So với nhãn tham chiếu</div><div class="d">11 cảnh báo có đáp án rõ được chấm.</div></div></div></div><div class="stats"><div><div class="v">11/11</div><div class="l">Nhãn khớp với tham chiếu</div></div><div><div class="v">52 giây</div><div class="l">Cho cả 13 cảnh báo</div></div><div><div class="v">0</div><div class="l">Dòng, file, CVE bịa ra</div></div></div>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Mở phiên chat mới, dán nguyên văn Prompt A kèm 13 cảnh báo</div><pre>scripts/ai_triage/promptA_sent_verbatim.txt</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">AI trả một dòng cho mỗi cảnh báo: Nhãn, lý do trích code, việc người phải kiểm</div><pre>| F10 | REAL | `req.query.search` is put directly into SQL ...</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">So với nhãn tham chiếu, chấm 11 cảnh báo có đáp án rõ</div></div></div></div><div class="stats"><div><div class="v">11/11</div><div class="l">Nhãn khớp với tham chiếu</div></div><div><div class="v">52 giây</div><div class="l">Cho cả 13 cảnh báo</div></div><div><div class="v">0</div><div class="l">Dòng, file, CVE bịa ra</div></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">Ví dụ: F10 tainted SQL → REAL; F8 timing attack → FALSE POSITIVE; F3 CSRF → FALSE POSITIVE. F5, F13 thật nhưng không đáng kể, không chấm. Nguồn: User_Guide §3.3. Video: ai_03_simple_demo.</aside>
+  <aside class="notes">Ví dụ: F10 → REAL; F8 timing attack → FALSE POSITIVE; F3 CSRF → FALSE POSITIVE. F5, F13 thật nhưng không đáng kể, không chấm. Nguồn: User_Guide §3.3. Video: ai_03_simple_demo.</aside>
 </section>
 
 <section class="slide">
   <div class="kicker">Vụ 3: Đơn 1 đồng | Demo 3: Prompt D</div>
   <h2>Hỏi AI: Code có làm đúng từng quy tắc không?</h2>
   <div class="content">
-<div class="cols c2"><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Dán yêu cầu mã giảm giá <b>FR-09</b></div><div class="d">5 điều kiện và công thức tính.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Dán nguyên phần code xử lý</div><div class="d">Kèm số dòng thật.</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Đặt bốn câu hỏi</div><div class="d">AI trả lời sau khoảng 40 giây.</div></div></div></div><pre style='font-size:18px;align-self:center;white-space:pre-wrap'>1. Does the code enforce every rule?
-2. How could a user abuse it?
-3. Is any value trusted from the
-   client?
-4. Quote the exact lines.
-
-<span class=h>If something depends on code not
-shown, say so.</span></pre></div><p class="take">Câu cuối rất quan trọng: Cho phép AI nói "tôi không đủ thông tin".</p>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Dán yêu cầu mã giảm giá FR-09 và nguyên phần code xử lý, kèm số dòng</div><pre>FR-09: eshop-sut/README.md      Code: eshop-sut/backend/server.js, dòng 362 đến 454</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Đặt bốn câu hỏi</div><pre>1. Does the code enforce every rule in the requirement?
+2. For each rule not enforced: How could a user abuse it?
+3. Is any value trusted from the client?
+4. Quote the exact lines that support each answer.
+<span class=h>If something depends on code not shown, say so.</span></pre></div></div></div><p class="take">Câu cuối rất quan trọng: Cho phép AI nói "tôi không đủ thông tin".</p>
   </div>
   <footer></footer>
-  <aside class="notes">Prompt D rút gọn, bản đầy đủ: scripts/ai_prompt_template.md §5. Input: eshop-sut/README.md dòng 110–138 + server.js:362–454. Chạy trong phiên mới, không đọc file. Nguồn: User_Guide §4.4 bước 3. Video: ai_04_complex_demo.</aside>
+  <aside class="notes">Prompt D rút gọn, bản đầy đủ: scripts/ai_prompt_template.md §5; bản đã điền: scripts/ai_triage/promptD_fr09_coupon_filled.txt. AI trả lời sau khoảng 40 giây. Nguồn: User_Guide §4.4 bước 3. Video: ai_04_complex_demo.</aside>
 </section>
 
 <section class="slide main">
