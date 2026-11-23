@@ -642,6 +642,10 @@ aside.notes{display:none}
       <div class="step"><div class="n">3</div><div class="t">Gửi payload thật để xác nhận <span class="muted">(slide sau)</span></div></div>
     </div>
     <p class="small muted">Vi phạm: Confidentiality, integrity</p>
+    <div class="refs"><b>Nguồn:</b> <a href="https://top10.owasp.org/2025/A05_2025-Injection/">OWASP Top 10:2025, A05</a>;
+      <a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89</a>, <a href="https://cwe.mitre.org/data/definitions/79.html">CWE-79</a>;
+      <a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34362">CVE-2023-34362</a> (MOVEit, SQLi), <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-4439">CVE-2024-4439</a> (WordPress, stored XSS);
+      H. Su et al., "Splendor", ISSTA 2023, <a href="https://doi.org/10.1145/3597926.3598116">doi:10.1145/3597926.3598116</a></div>
   </div>
   <footer></footer>
   <aside class="notes">Lệnh: grep -nE '`(SELECT|INSERT|UPDATE|DELETE)[^`]*\$\{' backend/*.js (trong eshop-sut/); grep -rn "dangerouslySetInnerHTML" frontend-web/src frontend-admin/src. 4 sink: App.jsx:27 (tên user), Home.jsx:64 (chữ tìm kiếm), Home.jsx:71 (lỗi SQL), admin App.jsx:801 (địa chỉ giao hàng). grep không phân biệt hằng với dữ liệu người dùng; rule Semgrep eshop-xss-dangerously-set-innerhtml làm được. Mọi truy vấn khác dùng ?. Nguồn: User_Guide §4.5.1.</aside>
