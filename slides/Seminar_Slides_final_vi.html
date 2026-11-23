@@ -6,7 +6,7 @@
 <title>Kiểm thử bảo mật EShop</title>
 <!-- Bản HTML để duyệt. Nội dung lấy từ deck của Ngọc (Seminar_Slides_final_vi.md), report/User_Guide.md và demo/video-script.md,
      dựng lại theo mạch trình bày mới. Font: Latin Modern (font mặc định của LaTeX), đóng gói trong slides/fonts/.
-     Phím: ← → / Space chuyển slide, N ghi chú người nói, F toàn màn hình, Home/End. In PDF: Ctrl+P, bật Background graphics. -->
+     Phím: ← → / Space chuyển slide, N ghi chú người nói, F toàn màn hình, M chỉ chiếu slide chính, Home/End. In PDF: Ctrl+P, bật Background graphics. -->
 <style>
 @font-face{font-family:"LM Sans";src:url("fonts/lmsans10-regular.otf") format("opentype");font-weight:400}
 @font-face{font-family:"LM Sans";src:url("fonts/lmsans10-bold.otf") format("opentype");font-weight:700}
@@ -28,6 +28,7 @@ html,body{margin:0;height:100%;background:#d9dde5;color:var(--ink);
 .slide{position:absolute;inset:0;background:#fff;display:none;grid-template-rows:auto minmax(0,1fr) auto;
   row-gap:0.5cm;padding:34px 64px 20px;box-shadow:0 8px 30px rgba(20,30,50,.18)}
 .slide.active{display:grid}
+.slide.main:not(.cover):not(.divider) footer span:first-child::after{content:" | Slide chính";color:var(--navy-2)}
 header{border-bottom:1.5px solid var(--navy);padding-bottom:12px}
 .kicker{font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-2);margin-bottom:4px}
 h1,h2,h3{font-weight:700;color:var(--navy);margin:0}
@@ -146,7 +147,7 @@ aside.notes{display:none}
 <div id="stage"><div id="deck">
 
 <!-- =========================== MỞ ĐẦU =========================== -->
-<section class="slide cover">
+<section class="slide main cover">
   <div class="inner">
     <div class="k">T09 Security Testing (SAST / DAST)</div>
     <h1>Kiểm thử bảo mật EShop</h1>
@@ -159,7 +160,7 @@ aside.notes{display:none}
   <aside class="notes">EShop: commit 85af3ba (backend Node + Express + SQLite, hai frontend React). Repo: https://github.com/angquoc/eshop-security-t09-group05. Hướng dẫn đầy đủ: report/User_Guide.md.</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">Mở đầu</div><h2>EShop nhận một đơn hàng giá 1 đồng</h2></header>
   <div class="content">
     <div class="shot"><div class="cap">Gửi checkout với tổng tiền tự đặt là 1</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request checkout total_amount 1"></div>
@@ -173,7 +174,7 @@ aside.notes{display:none}
   <aside class="notes">Mở bài bằng một lỗi thật (A06, lỗi #38). Ảnh: admin/weekly/W05/23120061/03_ và 04_ (23/10/2026, tài khoản demo test@eshop.com). Semgrep (13 ruleset): 0 finding ở code checkout; ZAP baseline: 0 alert liên quan vì chưa từng gửi request checkout. Câu trả lời ở phần AI (Prompt D) và phần A06. Nguồn: docs/audit/A06_A09_SSRF_vi.md §1.4, §1.6.</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">Mở đầu</div><h2>Phạm vi: Năm mục OWASP Top 10:2025 và SSRF</h2></header>
   <div class="content">
     <table style="font-size:25px">
@@ -321,7 +322,7 @@ aside.notes{display:none}
   <aside class="notes">Windows dùng Git Bash: thêm MSYS_NO_PATHCONV=1 và mount "$(pwd -W)" để Git Bash không đổi đường dẫn. Native Windows không được hỗ trợ nên nhóm dùng Docker. Video: semgrep_02_setup. Nguồn: User_Guide §2.2, §6.</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">Semgrep | Demo 2: Lần quét đầu</div><h2>Ruleset OWASP: 3 finding, 0 lỗi A05/A10</h2></header>
   <div class="content">
     <div class="steps">
@@ -336,7 +337,7 @@ aside.notes{display:none}
   <aside class="notes">Lệnh đầy đủ: MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --config p/owasp-top-ten eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin. Finding: hardcoded-jwt-secret ở server.js:51, :105, test_profile.js:4. Ảnh: admin/weekly/W04/23120017/02_semgrep_scan_summary.png (16/10/2026). "0 finding" không có nghĩa là "0 lỗi". Video: semgrep_03_simple_demo. Nguồn: User_Guide §3.1.</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">Semgrep | Demo 3: Tự viết rule</div><h2>Ba rule tự viết tìm ra 20 finding</h2></header>
   <div class="content">
     <div class="steps">
@@ -423,7 +424,7 @@ aside.notes{display:none}
   <aside class="notes">Windows/macOS Docker Desktop: dùng host.docker.internal thay cho localhost. Gắn thư mục: -v "$PWD":/zap/wrk:rw. Add-on có sẵn: Automation Framework, Requester, Fuzzer, Graal.js. ZAP Desktop cần Java 17+; Manual Explore mở trình duyệt đã đi qua proxy, mọi request hiện trong tab History. Video: zap_02_setup. Nguồn: User_Guide §2.3.</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">OWASP ZAP | Demo 2: Baseline scan</div><h2>Baseline: Chỉ cảnh báo header, 0 lỗi phân quyền</h2></header>
   <div class="content">
     <div class="steps">
@@ -438,7 +439,7 @@ aside.notes{display:none}
   <aside class="notes">Web shop: thêm -t http://localhost:5173 -j (AJAX spider). Web: 45 URL, 9 WARN; API: 6 URL, 6 WARN; 0 FAIL. True positive: Access-Control-Allow-Origin: *, X-Powered-By: Express, thiếu header bảo mật. False positive 3/16: ?token= của Vite hot-reload, comment và timestamp trong node_modules. Bỏ sót cả 5 lỗi A01: spider API chỉ tới /, /api, /api/products. Ảnh: report/img/zap/04_zap_report_api.png. Video: zap_03_simple_demo. Nguồn: User_Guide §3.2; admin/weekly/W04/23120046/zap_triage.md.</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">OWASP ZAP | Demo 3: Checkpoint</div><h2>Ghi sẵn câu trả lời an toàn, để ZAP so</h2></header>
   <div class="content">
     <div class="cols c2" style="grid-template-columns:1fr 1fr;gap:34px">
@@ -461,7 +462,7 @@ aside.notes{display:none}
   <aside class="notes">Mã mong đợi: 401 chưa đăng nhập, 403 sai vai trò, 404 không phải đối tượng của mình, 400 trường bị cấm. Lệnh: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run (script tạo lại DB, đăng nhập admin và test, tạo đơn test, chạy plan a01_access_control.yaml, in tóm tắt). Ảnh: report/img/a01/01_zap_a01_checkpoints.png. Video: zap_04_complex_demo. Nguồn: User_Guide §4.3.</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">OWASP ZAP | Demo 4: Record &amp; Playback, Data-driven, Checkpoints</div><h2>Một plan, chạy lại được, dữ liệu từ CSV</h2></header>
   <div class="content">
     <table>
@@ -545,7 +546,7 @@ aside.notes{display:none}
   <aside class="notes">Ví dụ: F10 tainted SQL ở server.js:144 → REAL; F8 timing attack ở token == null → FALSE POSITIVE; F3 thiếu CSRF middleware → FALSE POSITIVE vì token đi trong header. F5, F13 "thật nhưng không đáng kể", không chấm. Câu trả lời: scripts/ai_triage/promptA_claude_output.md. Video: ai_03_simple_demo. Nguồn: User_Guide §3.3.</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">AI | Demo 3: Prompt D</div><h2>Prompt D tìm 4 lỗi coupon mà tool quét bỏ sót</h2></header>
   <div class="content">
     <div class="steps">
@@ -564,7 +565,7 @@ aside.notes{display:none}
   <aside class="notes">Input: FR-09 (eshop-sut/README.md dòng 110–138) + server.js:362–454. Câu trả lời: scripts/ai_triage/promptD_fr09_claude_output.md, không có nhận định sai. #41 đầy đủ: không cần đăng nhập, đếm lượt theo user_id client gửi. Các lượt sau (06/11): FR-08 + checkout → #38 (lỗi đơn 1 đồng ở slide mở đầu), FR-19 → #43, FR-10 → #44. Video: ai_04_complex_demo. Nguồn: User_Guide §4.4 bước 3.</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">AI | Demo 3: Kiểm bằng request thật</div><h2>Kiểm ba lỗi AI nêu bằng request thật</h2></header>
   <div class="content" style="gap:16px">
     <div class="shot"><div class="cap">1. Áp mã SAVE10, không đăng nhập, tổng tiền 500.000</div><img src="deck/img/a06_coupon_request.png" style="width:100%" alt="Request apply-coupon"></div>
@@ -809,7 +810,7 @@ role = user</pre></div>
   <aside class="notes"></aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">Tổng kết</div><h2>Loại lỗi nào, cách tìm nào</h2></header>
   <div class="content">
     <table>
@@ -826,7 +827,7 @@ role = user</pre></div>
   <aside class="notes">ZAP ✗ ở A05/A10: baseline là passive, không gửi tấn công. AI ✓ ở A06 chỉ khi được đưa yêu cầu và đúng handler. SSRF: không có sink, chỉ grep chứng minh được. Nguồn: User_Guide §4.5, §5.</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">Tổng kết</div><h2>Ba điều cần nhớ</h2></header>
   <div class="content">
     <div class="steps" style="gap:26px">
@@ -896,7 +897,7 @@ role = user</pre></div>
   <aside class="notes">Tóm tắt rút từ demo/video-script.md mục 1.0 đến 1.7 (theory_01, ai_00 đến ai_06).</aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <header><div class="kicker">Tổng kết | Activity</div><h2>Activity: False-Positive Triage Sprint</h2></header>
   <div class="content">
     <div class="cols c2" style="grid-template-columns:1.4fr 1fr;align-items:center">
@@ -937,7 +938,7 @@ role = user</pre></div>
   <aside class="notes">Paper của từng lỗ hổng ghi ở slide lỗ hổng tương ứng và User_Guide §7.1; CVE ở §7.2. Khai báo AI: User_Guide Phụ lục A. Đóng góp: Phụ lục B.</aside>
 </section>
 
-<section class="slide divider">
+<section class="slide main divider">
   <div class="inner"><h2>Hỏi đáp</h2><p>Cảm ơn thầy và các bạn đã lắng nghe</p><div class="rule"></div></div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -945,7 +946,7 @@ role = user</pre></div>
 
 </div></div>
 
-<div id="hud"><span id="count"></span> &nbsp; ← → chuyển &nbsp; N ghi chú &nbsp; F toàn màn hình</div>
+<div id="hud"><span id="count"></span> &nbsp; ← → chuyển &nbsp; N ghi chú &nbsp; F toàn màn hình &nbsp; M slide chính</div>
 <div id="notes"><h4>Ghi chú người nói</h4><div id="notesText"></div></div>
 
 <script>
@@ -953,7 +954,8 @@ role = user</pre></div>
   var slides=[].slice.call(document.querySelectorAll('.slide'));
   var deck=document.getElementById('deck'), count=document.getElementById('count');
   var notes=document.getElementById('notes'), notesText=document.getElementById('notesText'), stage=document.getElementById('stage');
-  var i=0;
+  var i=0, only=false;
+  function next(d){var n=i+d;while(only&&slides[n]&&!slides[n].classList.contains('main'))n+=d;if(slides[n])show(n)}
   slides.forEach(function(s,k){
     var f=s.querySelector('footer'); if(!f) return;
     if(!s.classList.contains('cover')) f.innerHTML='<span>Group05 | T09 Security Testing</span><span>'+(k+1)+' / '+slides.length+'</span>';
@@ -966,19 +968,20 @@ role = user</pre></div>
   function show(n){
     i=Math.max(0,Math.min(slides.length-1,n));
     slides.forEach(function(s,k){s.classList.toggle('active',k===i)});
-    count.textContent=(i+1)+' / '+slides.length;
+    count.textContent=(only?'Slide chính | ':'')+(i+1)+' / '+slides.length;
     var a=slides[i].querySelector('aside.notes'); notesText.innerHTML=(a&&a.innerHTML.trim())?a.innerHTML:'(Không có ghi chú)';
     try{history.replaceState(null,'','#'+(i+1))}catch(e){}
     fit();
   }
   document.addEventListener('keydown',function(e){
-    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();show(i+1)}
-    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();show(i-1)}
+    if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>=0){e.preventDefault();next(1)}
+    else if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();next(-1)}
     else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
     else if(e.key==='n'||e.key==='N'){notes.classList.toggle('show');fit()}
+    else if(e.key==='m'||e.key==='M'){only=!only;if(only&&!slides[i].classList.contains('main'))next(1);show(i)}
     else if(e.key==='f'||e.key==='F'){ if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){}); else document.exitFullscreen(); }
   });
-  stage.addEventListener('click',function(e){ if(e.target.closest('a'))return; show(e.clientX>window.innerWidth/2?i+1:i-1); });
+  stage.addEventListener('click',function(e){ if(e.target.closest('a'))return; next(e.clientX>window.innerWidth/2?1:-1); });
   window.addEventListener('resize',fit);
   var hud=document.getElementById('hud'),ht;function poke(){hud.style.opacity=1;clearTimeout(ht);ht=setTimeout(function(){hud.style.opacity=0},2500)}
   document.addEventListener('mousemove',poke);document.addEventListener('keydown',poke);poke();
