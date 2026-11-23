@@ -298,6 +298,16 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
 </section>
 
 <section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Cách tiếp cận</div>
+  <h2>Từ 40 chỗ tới những chỗ cần xem</h2>
+  <div class="content">
+<p class="lead">Chuỗi cố định thì người dùng không sửa được. Chỉ giữ lại những chỗ có phần thay đổi:</p><table><tr><th style=width:290px>Chỗ nhận dữ liệu</th><th style=width:130px>Tổng số</th><th>Dấu hiệu cần xem kỹ</th><th style=width:150px>Còn lại</th></tr><tr><td>Lệnh gọi database</td><td>36</td><td>Câu SQL không phải một chuỗi cố định</td><td><b>2</b></td></tr><tr><td>In HTML thô</td><td>4</td><td>Nội dung không phải một chuỗi cố định</td><td><b>4</b></td></tr></table><p class="big">Từ 40 chỗ còn <b>6</b> chỗ cần xem kỹ. Cách lọc này áp dụng được cho hệ thống khác, vì chỉ dựa vào cách viết câu lệnh.</p><p>Semgrep làm bước lọc này bằng rule, nên chạy lại được mỗi khi code thay đổi.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">2 lệnh database dùng biến query: server.js:131 (cập nhật hồ sơ, ghép từ các đoạn cố định, giá trị vẫn qua dấu ?, nên không phải SQL injection) và server.js:145 (dùng câu SQL tạo ở dòng 144, có ${searchQuery}). 34 lệnh còn lại là chuỗi cố định; dòng 511 dùng backtick nhưng không có ${}. Cách lọc này được lập cho slide ngày 24/11/2026. Thời gian thật: Nhóm biết dòng 144 nhờ đọc code, rồi mới viết rule.</aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Lỗ hổng 1: Injection | Công cụ</div>
   <h2>Semgrep so từng đoạn code với các mẫu nguy hiểm</h2>
   <div class="content">
