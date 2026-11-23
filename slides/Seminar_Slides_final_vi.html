@@ -92,7 +92,8 @@ td a{white-space:nowrap}
 .papers li{margin:0 0 13px}
 .papers a,td a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid #b8c2d8}
 a[data-go]{cursor:pointer}
-.content{min-width:0}.step{grid-template-columns:44px minmax(0,1fr)!important}.dl{margin-top:26px;display:flex;flex-direction:column;gap:10px;max-width:1080px}.dl>div{display:grid;grid-template-columns:190px 1fr;font-size:21px;line-height:1.45}.dl b{color:var(--navy)}.dl a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid #b8c2d8}.step .d a{color:var(--navy-2)}
+.content{min-width:0}.step{grid-template-columns:44px minmax(0,1fr)!important}.owasp{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}.owasp .node{min-width:0;height:150px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:4px;line-height:1.2}.owasp .node b{font-size:30px}.owasp .node:not(.fill){border-color:var(--line);color:var(--faint)}.owasp .node:not(.fill) small{color:var(--faint)}
+.dl{margin-top:26px;display:flex;flex-direction:column;gap:10px;max-width:1080px}.dl>div{display:grid;grid-template-columns:190px 1fr;font-size:21px;line-height:1.45}.dl b{color:var(--navy)}.dl a{color:var(--navy-2);text-decoration:none;border-bottom:1px solid #b8c2d8}.step .d a{color:var(--navy-2)}
 .slide.cover .inner{position:absolute;left:96px;right:96px;top:50%;transform:translateY(-50%)}.slide.cover footer{grid-row:2;justify-content:center}
 th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--navy);border-bottom:1.5px solid var(--navy)}
@@ -167,6 +168,16 @@ aside.notes{display:none}
   </div>
   <footer><span>CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)</span></footer>
   <aside class="notes">Chủ đề T09 (DAST / SAST). EShop: commit 85af3ba. Repo: https://github.com/angquoc/eshop-security-t09-group05. Hướng dẫn đầy đủ: report/User_Guide.md.</aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Mở đầu</div>
+  <h2>OWASP Top 10:2025: Nhóm phụ trách năm mục</h2>
+  <div class="content">
+<div class="owasp"><div class="node fill"><b>A01</b><small>Broken Access Control</small></div><div class="node"><b>A02</b><small>Security Misconfiguration</small></div><div class="node"><b>A03</b><small>Software Supply Chain Failures</small></div><div class="node"><b>A04</b><small>Cryptographic Failures</small></div><div class="node fill"><b>A05</b><small>Injection</small></div><div class="node fill"><b>A06</b><small>Insecure Design</small></div><div class="node"><b>A07</b><small>Authentication Failures</small></div><div class="node"><b>A08</b><small>Software or Data Integrity Failures</small></div><div class="node fill"><b>A09</b><small>Security Logging and Alerting Failures</small></div><div class="node fill"><b>A10</b><small>Mishandling of Exceptional Conditions</small></div></div><p class="take">Ô màu đậm là mục nhóm phụ trách. Từ bản 2025, SSRF nằm trong A01, nhóm kiểm riêng cả mục này.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Tên các mục kiểm trên https://top10.owasp.org/2025 (24/11/2026). Nhóm T09 kia phụ trách A02, A03, A04, A07, A08 (chia việc chốt ngày 06/10/2026).</aside>
 </section>
 
 <section class="slide main">
