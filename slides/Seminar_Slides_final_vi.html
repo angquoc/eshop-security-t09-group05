@@ -675,6 +675,9 @@ aside.notes{display:none}
       <div class="step"><div class="n">3</div><div class="t">Tìm <code>BEGIN|ROLLBACK|COMMIT</code>: Không có, import CSV không có transaction</div></div>
     </div>
     <p class="small muted">Cách sửa: Log lỗi ở server, trả thông báo chung, bọc import trong transaction</p>
+    <div class="refs"><b>Nguồn:</b> <a href="https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/">OWASP Top 10:2025, A10</a>;
+      <a href="https://cwe.mitre.org/data/definitions/209.html">CWE-209</a>, <a href="https://cwe.mitre.org/data/definitions/460.html">CWE-460</a>, <a href="https://cwe.mitre.org/data/definitions/754.html">CWE-754</a>;
+      H. Zhang et al., "Detecting exception handling bugs in C++ programs", ICSE 2023, <a href="https://doi.org/10.1109/ICSE48619.2023.00098">doi:10.1109/ICSE48619.2023.00098</a></div>
   </div>
   <footer></footer>
   <aside class="notes">#59: lỗi SQL gửi cho client (server.js:149) rồi hiện như HTML (Home.jsx:71); #60: import CSV không transaction; #61: 14 chỗ bỏ qua err. Lệnh bước 2: grep -nE -A1 "\(err, ?[A-Za-z_]+\) => \{" eshop-sut/backend/server.js | awk ... | wc -l → 14 (khớp đúng từ err; bản đầu dùng /err/ chỉ ra 10). Vi phạm confidentiality và integrity. #62 (200 {} khi sản phẩm không tồn tại) là lỗi API, không phải lỗ hổng. Nguồn: User_Guide §4.5.3.</aside>
