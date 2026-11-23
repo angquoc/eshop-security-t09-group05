@@ -476,6 +476,72 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
+  <header><div class="kicker">AI | Demo 1: Chuẩn bị input</div><h2>Đưa cho AI finding kèm code thật</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Quét EShop bằng 13 ruleset Semgrep, mỗi ruleset một file JSON</div></div>
+      <div class="step"><div class="n">2</div><div class="t">Gộp, bỏ trùng, chép code thật vào
+        <pre>python scripts/ai_triage/build_semgrep_input.py semgrep_*.json</pre></div></div>
+      <div class="step"><div class="n">3</div><div class="t">Kết quả: <b>13 finding</b> không trùng, F1 đến F13</div></div>
+      <div class="step"><div class="n">4</div><div class="t">Luật an toàn: Không dán secret, token, MSSV; tối đa khoảng 20 finding mỗi prompt</div></div>
+    </div>
+  </div>
+  <footer></footer>
+  <aside class="notes">JSON của Semgrep khi không đăng nhập thay code bằng "requires login", nên script chép code thật kèm số dòng. Vòng quét 13 ruleset: default, eslint-plugin-security, expressjs, insecure-transport, javascript, jwt, nodejsscan, owasp-top-ten, react, secrets, security-audit, sql-injection, xss. Input đã gửi: scripts/ai_triage/semgrep_13_findings_input.md. Video: ai_02_setup. Nguồn: User_Guide §2.4.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">AI | Demo 2: Prompt A</div><h2>Prompt A gán nhãn 13 finding trong 52 giây</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Mở một phiên chat mới, dán Prompt A và 13 finding</div></div>
+      <div class="step"><div class="n">2</div><div class="t">AI trả một dòng mỗi finding: Nhãn, lý do trích code, việc người cần kiểm</div></div>
+      <div class="step"><div class="n">3</div><div class="t">So với nhãn tham chiếu do người duyệt</div></div>
+    </div>
+    <div class="stats">
+      <div><div class="v">11/11</div><div class="l">Nhãn khớp tham chiếu</div></div>
+      <div><div class="v">52 s</div><div class="l">Cho cả 13 finding</div></div>
+      <div><div class="v">0</div><div class="l">Dòng, file, CVE bịa ra</div></div>
+    </div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Ví dụ: F10 tainted SQL ở server.js:144 → REAL; F8 timing attack ở token == null → FALSE POSITIVE; F3 thiếu CSRF middleware → FALSE POSITIVE vì token đi trong header. F5, F13 "thật nhưng không đáng kể", không chấm. Câu trả lời: scripts/ai_triage/promptA_claude_output.md. Video: ai_03_simple_demo. Nguồn: User_Guide §3.3.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">AI | Demo 3: Prompt D</div><h2>Prompt D tìm 4 lỗi coupon mà tool quét bỏ sót</h2></header>
+  <div class="content">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="t">Đưa AI đoạn yêu cầu coupon (FR-09) và đúng các handler coupon</div></div>
+      <div class="step"><div class="n">2</div><div class="t">AI so code với yêu cầu, khoảng 40 giây</div></div>
+    </div>
+    <table style="font-size:24px">
+      <tr><th>Lỗi coupon</th><th class="c">Semgrep</th><th class="c">ZAP</th><th class="c">AI</th></tr>
+      <tr><td>#39 Mức tối thiểu dùng &gt; thay vì &gt;=</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
+      <tr><td>#40 Công thức giảm giá % sai</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
+      <tr><td>#41 Không cần đăng nhập</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
+      <tr><td>#42 Client tự ghi lượt dùng</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
+    </table>
+  </div>
+  <footer></footer>
+  <aside class="notes">Input: FR-09 (eshop-sut/README.md dòng 110–138) + server.js:362–454. Câu trả lời: scripts/ai_triage/promptD_fr09_claude_output.md, không có nhận định sai. #41 đầy đủ: không cần đăng nhập, đếm lượt theo user_id client gửi. Các lượt sau (06/11): FR-08 + checkout → #38 (lỗi đơn 1 đồng ở slide mở đầu), FR-19 → #43, FR-10 → #44. Video: ai_04_complex_demo. Nguồn: User_Guide §4.4 bước 3.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">AI | Demo 3: Kiểm bằng request thật</div><h2>Kiểm ba lỗi AI nêu bằng request thật</h2></header>
+  <div class="content" style="gap:16px">
+    <div class="shot"><div class="cap">1. Áp mã SAVE10, không đăng nhập, tổng tiền 500.000</div><img src="deck/img/a06_coupon_request.png" style="width:100%" alt="Request apply-coupon"></div>
+    <div class="cols c2" style="align-items:start">
+      <div class="shot"><div class="cap">2. Giảm giá âm: Tổng tiền tăng gấp 10</div><img src="deck/img/a06_coupon_response.png" style="width:100%" alt="Giảm giá âm"></div>
+      <p class="big" style="align-self:center">Xác nhận <b>#40</b> và <b>#41</b></p>
+    </div>
+    <div class="shot"><div class="cap">3. Tổng tiền đúng bằng mức tối thiểu 300.000 bị từ chối: Xác nhận #39</div><img src="deck/img/a06_coupon_threshold.png" style="width:100%" alt="Mức tối thiểu bị từ chối"></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">POST /api/apply-coupon {"code":"SAVE10","total_amount":500000} không token → discount_amount -4500000, final_amount 5000000. Cùng request với 300000 → HTTP 400. #42 xác nhận bằng đọc code. Ảnh: admin/weekly/W05/23120061/01_, 02_ (23/10/2026). Nguồn: docs/audit/A06_A09_SSRF.md §1.</aside>
+</section>
+
+<section class="slide">
   <header><div class="kicker">AI | Khi nào dẫn sai</div><h2>Ba cách AI làm ta hiểu sai</h2></header>
   <div class="content">
     <div class="cols c3">
