@@ -687,16 +687,6 @@ role = user</pre></div></div></div>
   <aside class="notes">Người trình bày: Ngọc. [P5] chỉ khớp một phần: tới được luồng nghiệp vụ nhưng test XSS. Danh sách đầy đủ ở cuối slide.</aside>
 </section>
 
-<section class="slide main">
-  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Chuyện gì xảy ra</div>
-  <h2>Người mua tự quyết định số tiền phải trả</h2>
-  <div class="content">
-<p class="lead">Nhóm gửi request thanh toán với tổng tiền tự đặt là 1:</p><div class="shot"><div class="cap">Request gửi đi</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request gửi đi"></div><div class="cols c2"><div class="shot"><div class="cap">Server báo thành công</div><img src="deck/img/a06_checkout_response.png" style="width:430px" alt="Server báo thành công"></div><div class="shot"><div class="cap">Đơn được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:500px" alt="Đơn được lưu với tổng tiền 1"></div></div><p class="take">Code không hề "hỏng". Nó chạy đúng như được viết, chỉ là viết khác yêu cầu.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">Lỗi #38. POST /api/checkout {"total_amount": 1, "shipping_address": "test"}. Ảnh: admin/weekly/W05/23120061/03_, 04_ (23/10/2026, tài khoản demo). CVE cùng kiểu: CVE-2025-6025 (WooCommerce, tip âm thành giảm giá). Nguồn: User_Guide §4.5.4.</aside>
-</section>
-
 <section class="slide">
   <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Phân tích</div>
   <h2>Đặt yêu cầu cạnh code, lỗi hiện ra ngay</h2>
@@ -783,10 +773,20 @@ done</pre></div></div><div class="step"><div class="n">2</div><div><div class="t
   <div class="content">
 <p class="lead">Trích câu trả lời của Claude Opus 5.5 khi nhận yêu cầu FR-08 và code thanh toán:</p><table style=font-size:20px><tr><th style=width:70px></th><th style=width:330px>Rule</th><th style=width:170px>Verdict</th><th>Supporting lines</th></tr><tr><td><b>R2</b></td><td>Total is computed from the cart and the user cannot edit it</td><td><b>Not enforced</b> on the backend</td><td><code>299: const { total_amount, shipping_address } = req.body;</code></td></tr><tr><td><b>R4</b></td><td>Backend recomputes the total and rejects a client <code>total_amount</code></td><td><b>Not enforced</b></td><td><code>299</code> reads <code>total_amount</code> from <code>req.body</code>. <code>303</code> stores it unchanged</td></tr></table><pre style="font-size:19px">POST /api/checkout
 {<span class=h>"total_amount": 1</span>, "shipping_address": "123 Test St"}
-An order is created with `total_amount = 1` whatever the cart holds.</pre><p class="take">Đây mới là giả thuyết của AI. Request thật ở đầu phần này xác nhận lỗi.</p>
+An order is created with `total_amount = 1` whatever the cart holds.</pre><p class="take">Đây mới là giả thuyết của AI. Request thật ở slide sau xác nhận lỗi.</p>
   </div>
   <footer></footer>
   <aside class="notes">Trích nguyên văn scripts/ai_triage/promptD_fr08_checkout_claude_output.md §2 (Ngọc chạy 06/11/2026, model claude-opus-5-5, khoảng 27 giây, phiên mới, không đọc file). Lược các dòng R1, R3, R5, dòng 303 của R2, và các header của request. Request thật của nhóm: 23/10/2026, chạy trước lượt AI này.</aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Kết quả</div>
+  <h2>Người mua tự quyết định số tiền phải trả</h2>
+  <div class="content">
+<p class="lead">Nhóm gửi request thanh toán với tổng tiền tự đặt là 1:</p><div class="shot"><div class="cap">Request gửi đi</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request gửi đi"></div><div class="cols c2"><div class="shot"><div class="cap">Server báo thành công</div><img src="deck/img/a06_checkout_response.png" style="width:430px" alt="Server báo thành công"></div><div class="shot"><div class="cap">Đơn được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:500px" alt="Đơn được lưu với tổng tiền 1"></div></div><p class="take">Code không hề "hỏng". Nó chạy đúng như được viết, chỉ là viết khác yêu cầu.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Lỗi #38. POST /api/checkout {"total_amount": 1, "shipping_address": "test"}. Ảnh: admin/weekly/W05/23120061/03_, 04_ (23/10/2026, tài khoản demo). CVE cùng kiểu: CVE-2025-6025 (WooCommerce, tip âm thành giảm giá). Nguồn: User_Guide §4.5.4.</aside>
 </section>
 
 <section class="slide">
