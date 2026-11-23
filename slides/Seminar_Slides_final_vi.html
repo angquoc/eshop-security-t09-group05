@@ -255,6 +255,17 @@ aside.notes{display:none}
   <aside class="notes">CWE-89 (SQL injection), CWE-79 (XSS). OWASP A05:2025: dữ liệu có thể độc hại bị dùng thẳng hoặc ghép vào câu lệnh. Tài liệu OWASP còn kể OS command, LDAP, NoSQL; trên EShop nhóm kiểm SQL và HTML. Nguồn: User_Guide §4.5.1.</aside>
 </section>
 
+<section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Dấu hiệu</div>
+  <h2>Dấu hiệu của Injection nằm ở đâu?</h2>
+  <div class="content">
+<pre style="font-size:19px">160: db.get("SELECT * FROM products WHERE id = <span class=h>?</span>", [req.params.id], ...
+144: `SELECT * FROM products WHERE name LIKE '%<span class=h>${searchQuery}</span>%'`</pre><div class="cols c2"><div class="box"><h3>Trong code</h3><p>Dữ liệu bị <b>ghép thẳng</b> vào câu lệnh. Nhìn cách viết một dòng là phân biệt được.</p></div><div class="box"><h3>Khi chạy</h3><p>Gõ chữ bình thường thì mọi thứ vẫn đúng. Phải gõ <b>đúng ký tự đặc biệt</b> mới lộ.</p></div></div><p class="big">Muốn thấy lỗi, ta cần <b>đọc code</b> ở mọi chỗ đưa dữ liệu vào câu lệnh.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Hai dòng lấy từ eshop-sut/backend/server.js (dòng 160 rút gọn phần callback). Dòng 160 gửi dữ liệu riêng qua dấu ?, dòng 144 ghép thẳng. Nguồn: User_Guide §4.5.1.</aside>
+</section>
+
 <section class="slide main">
   <div class="kicker">Lỗ hổng 1: Injection | Công cụ</div>
   <h2>Semgrep dùng để làm gì, vì sao chọn?</h2>
