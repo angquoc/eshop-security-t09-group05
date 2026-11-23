@@ -244,14 +244,15 @@ The run took about 52 seconds for 13 findings, and its labels matched the refere
 <!-- Demo scenario 3 per tool: complex flows on EShop -->
 
 ### 4.1 Record & Playback, Data-driven, Checkpoints
-How each of the 3 parts required by the course is demonstrated:
-| Part | Tool / feature | Where in this guide |
-| --- | --- | --- |
-| Record & Playback | ZAP Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`) | §4.3 |
-| Data-driven | Second `requestor` job generated from `scripts/zap/a01_bola_orders.csv`: one `GET /api/orders/{id}` per row, expected code taken from the row (BOLA enumeration) | §4.3 |
-| Data-driven | (An) `scripts/poc_injection.py` drives all SQLi/XSS cases from a `CASES` table — add a row, not code | (An) §4.5.1 |
-| Checkpoints | `responseCode` expected per request; mismatch = finding; positive controls `GET /api/users/me` → 200 and the test user's own orders → 200 | §4.3, §4.5.2 |
-| Checkpoints | (An) each PoC case has a `check` asserting PASS/FAIL; non-zero exit on any failure | (An) §4.5.1 |
+How each of the 3 parts required by the course is shown with each tool:
+
+| Part | Semgrep | OWASP ZAP | AI |
+| --- | --- | --- | --- |
+| Record & Playback | The rules are saved in `scripts/semgrep_eshop_rules.yaml` and run with the pinned image `semgrep/semgrep:1.180.0`, so every run gives the same 20 findings (§4.2) | The Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`, §4.3) | The prompt is saved verbatim (`scripts/ai_triage/promptA_sent_verbatim.txt`) and sent unchanged to the other agents (§2.4, §4.4) |
+| Data-driven | `semgrep --test` on the test files in `scripts/tests/`: a line labelled `ruleid:` must match, a line labelled `ok:` must not; 2/2 and 1/1 passed (§4.2) | A second `requestor` job generated from `scripts/zap/a01_bola_orders.csv`: one `GET /api/orders/{id}` per row, expected code taken from the row (§4.3) | One prompt, many inputs: Prompt A on the 13 Semgrep findings (`scripts/ai_triage/semgrep_13_findings_input.md`), then on ZAP alerts (`scripts/ai_triage/promptA_zap_filled.txt`) (§4.4) |
+| Checkpoints | `--error` on the custom-rule scan: exit code 1 when a rule matches, so a CI job can block the merge (§4.2). It only says whether any rule matched; the expected result of each labelled line is checked by `semgrep --test` | `responseCode` expected per request; mismatch = finding; positive controls `GET /api/users/me` → 200 and the test user's own orders → 200 (§4.3, §4.5.2) | Each answer is scored against the human-reviewed reference labels (`scripts/ai_triage/reference_labels.md`, §4.4) |
+
+The PoC script `scripts/poc_injection.py` (§4.5.1) uses the same two ideas outside the tools: its SQLi and XSS cases come from a `CASES` table (add a row, not code), each case has a PASS/FAIL check, and any failure gives a non-zero exit code.
 
 ### 4.2 Custom Semgrep rules
 Because `p/owasp-top-ten` missed every in-scope bug, we wrote three rules aimed
@@ -730,8 +731,8 @@ The AI did not decide labels, scope or tool choices; team members did. Full decl
 
 | Section | Written by |
 | --- | --- |
-| §1, §2.4, §3.3, §4.4, §4.5.4 to §4.5.6, §5 rows 3–9, §6 (first rows), §7, Appendices, merging all sections | Nguyễn Thị Ánh Ngọc |
-| §2.2, §3.1, §4.2, §4.5.1, §4.5.3, §5 rows 1–2, §4.1 (Semgrep/PoC rows) | Trần Thanh An |
-| §2.1, §2.3, §3.2, §4.3, §4.5.2, §6 (ZAP and frontend rows), §4.1 (ZAP rows) | Hồ Thùy Hương |
+| §1, §2.4, §3.3, §4.4, §4.5.4 to §4.5.6, §5 rows 3–9, §6 (first rows), §7, §4.1 (AI column), Appendices, merging all sections | Nguyễn Thị Ánh Ngọc |
+| §2.2, §3.1, §4.2, §4.5.1, §4.5.3, §5 rows 1–2, §4.1 (Semgrep column, PoC note) | Trần Thanh An |
+| §2.1, §2.3, §3.2, §4.3, §4.5.2, §6 (ZAP and frontend rows), §4.1 (ZAP column) | Hồ Thùy Hương |
 
 Commit history: `admin/seminar/Lan2/Git_Commit_Log_Total.md`.
