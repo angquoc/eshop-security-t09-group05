@@ -240,13 +240,13 @@ aside.notes{display:none}
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">Lỗ hổng 1</div><h2>Ô tìm kiếm làm lộ mật khẩu</h2><p>A05 Injection, tìm bằng Semgrep</p><div class="rule"></div><div class="dl"><div><b>Trang thông tin</b><span><a href="https://top10.owasp.org/2025/A05_2025-Injection/">OWASP A05:2025 Injection</a>, <a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89</a>, <a href="https://cwe.mitre.org/data/definitions/79.html">CWE-79</a></span></div><div><b>Lỗ hổng thực tế</b><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34362">CVE-2023-34362</a> (MOVEit, SQL injection), <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-4439">CVE-2024-4439</a> (WordPress, XSS)</span></div><div><b>Bài báo</b><span>[P1] Splendor: Static Detection of Stored XSS in Modern Web Applications, ISSTA 2023, <a href="https://doi.org/10.1145/3597926.3598116">doi:10.1145/3597926.3598116</a></span></div></div></div>
+  <div class="inner"><div class="num">Lỗ hổng 1</div><h2>Injection</h2><p>A05: Dữ liệu người dùng nhập bị chạy như một phần của câu lệnh</p><div class="rule"></div><div class="dl"><div><b>Trang thông tin</b><span><a href="https://top10.owasp.org/2025/A05_2025-Injection/">OWASP A05:2025 Injection</a>, <a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89</a>, <a href="https://cwe.mitre.org/data/definitions/79.html">CWE-79</a></span></div><div><b>Lỗ hổng thực tế</b><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34362">CVE-2023-34362</a> (MOVEit, SQL injection), <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-4439">CVE-2024-4439</a> (WordPress, XSS)</span></div><div><b>Bài báo</b><span>[P1] Splendor: Static Detection of Stored XSS in Modern Web Applications, ISSTA 2023, <a href="https://doi.org/10.1145/3597926.3598116">doi:10.1145/3597926.3598116</a></span></div></div></div>
   <footer></footer>
   <aside class="notes">Người trình bày: An. Danh sách đầy đủ ở cuối slide.</aside>
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Chuyện gì xảy ra</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Chuyện gì xảy ra</div>
   <h2>Một dấu nháy biến ô tìm kiếm thành cửa vào database</h2>
   <div class="content">
 <p class="lead">EShop ghép thẳng chữ người dùng gõ vào câu SQL:</p><pre>`SELECT * FROM products WHERE name LIKE '%<span class=h>${searchQuery}</span>%'`   <span class=c>// server.js:144</span></pre><table><tr><th>Người dùng gõ</th><th>Database hiểu thành</th><th>Kết quả</th></tr><tr><td><code>iPhone</code></td><td>Tìm sản phẩm tên có "iPhone"</td><td>1 sản phẩm</td></tr><tr><td><code>' OR '1'='1</code></td><td>Tìm sản phẩm, hoặc điều luôn đúng</td><td>Cả 5 sản phẩm</td></tr><tr><td><code>zzz' UNION SELECT ... FROM users</code></td><td>Ghép thêm bảng người dùng</td><td>Email, mật khẩu, vai trò</td></tr></table><p class="take">Đây là SQL injection: Dữ liệu người dùng nhập bị chạy như một phần của câu lệnh.</p>
@@ -256,7 +256,7 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Chuyện gì xảy ra</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Chuyện gì xảy ra</div>
   <h2>Cùng một gốc lỗi, trên trình duyệt thì gọi là XSS</h2>
   <div class="content">
 <p class="lead">Nếu chữ người dùng nhập bị in ra trang như HTML, trình duyệt sẽ chạy nó. Nhóm đăng ký một tài khoản có tên chứa mã script:</p><div class="shot"><div class="cap">Script chạy và đọc được token đăng nhập (đã che MSSV và token)</div><img src="img_html/xss_stored_banner_masked.png" style="width:100%" alt="Script chạy và đọc được token đăng nhập (đã che MSSV và token)"></div><p class="take">PoC này là self-XSS: Script chạy trong phiên của chính người đặt tên đó.</p>
@@ -266,7 +266,7 @@ aside.notes{display:none}
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Công cụ</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Công cụ</div>
   <h2>Semgrep dùng để làm gì, vì sao chọn?</h2>
   <div class="content">
 <div class="cols c2"><div class="box "><h3>Dùng để làm gì</h3><ul><li>Đọc mã nguồn để tìm mẫu code nguy hiểm, trước cả khi app chạy</li><li>Chỉ ra đúng file và dòng cần xem</li><li>Hợp với lỗi lộ ra trên dòng code: SQL ghép chuỗi, khóa viết cứng, HTML thô</li></ul></div><div class="box "><h3>Vì sao nhóm chọn</h3><ul><li>Miễn phí, mã nguồn mở, chạy ngay trên máy mình</li><li>Không cần dựng app lên</li><li>Có sẵn ruleset OWASP và tự viết thêm rule được</li><li>Kết quả lặp lại được giữa các thành viên</li></ul></div></div>
@@ -276,7 +276,7 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Công cụ</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Công cụ</div>
   <h2>Semgrep so từng đoạn code với các mẫu nguy hiểm</h2>
   <div class="content">
 <div class="diag"><div class="node">Rule<small>mẫu code + lời khuyên</small></div><div class="arrow"></div><div class="node fill">Semgrep<small>đọc mã nguồn</small></div><div class="arrow"></div><div class="node">Finding<small>file, dòng, đoạn code</small></div></div><div class="cols c3"><div class="box "><h3>Rule</h3><p>Mô tả một mẫu code nguy hiểm và lời khuyên cách sửa.</p></div><div class="box "><h3>Ruleset</h3><p>Một nhóm rule có sẵn, ví dụ <code>p/owasp-top-ten</code>.</p></div><div class="box "><h3>Finding</h3><p>Một chỗ trong code khớp với rule.</p></div></div>
@@ -286,7 +286,7 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Demo 1: Cài đặt</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Demo 1: Cài đặt</div>
   <h2>Cài Semgrep bằng Docker</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tải image Semgrep về máy</div><pre>docker pull semgrep/semgrep:1.180.0</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Kiểm tra phiên bản</div><pre>docker run --rm semgrep/semgrep:1.180.0 semgrep --version</pre></div></div></div>
@@ -296,7 +296,7 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Demo 2: Lần quét đầu</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Demo 2: Lần quét đầu</div>
   <h2>Quét EShop bằng bộ rule OWASP có sẵn</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Vào thư mục gốc của repo, chạy Semgrep trên backend và hai frontend</div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
@@ -308,7 +308,7 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Phân tích</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Phân tích</div>
   <h2>Vì sao bộ rule OWASP không thấy lỗi ở dòng 144?</h2>
   <div class="content">
 <p class="lead">Semgrep chỉ báo những mẫu nó có rule. Đọc hết file không có nghĩa là hiểu hết lỗi.</p><div class="stats"><div><div class="v">0 / 7</div><div class="l">Lỗi A05 và A10 mà ruleset OWASP tìm ra</div></div><div><div class="v">1 / 13</div><div class="l">Ruleset công khai bắt được dòng 144</div></div><div><div class="v">0 / 13</div><div class="l">Ruleset báo 4 chỗ in HTML thô</div></div></div><p class="take">Tên bộ rule có chữ "OWASP" không có nghĩa nó bắt được mọi lỗi OWASP.</p>
@@ -318,7 +318,7 @@ aside.notes{display:none}
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Demo 3: Tự viết rule</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Demo 3: Tự viết rule</div>
   <h2>Đặt ra rule để Semgrep nhận ra mẫu lỗi của EShop</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết mẫu nguy hiểm vào file rule: Câu SQL trong dấu backtick có <code>${...}</code></div><pre># scripts/semgrep_eshop_rules.yaml
@@ -334,7 +334,7 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Output của Semgrep</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Output của Semgrep</div>
   <h2>Semgrep báo đúng dòng 144 của server.js</h2>
   <div class="content">
 <p class="lead">Trích output khi quét EShop bằng file rule của nhóm:</p><pre style="font-size:19px">│ 20 Code Findings │
@@ -354,7 +354,7 @@ aside.notes{display:none}
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
   <h2>Rule cũng cần được kiểm thử</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t"><b>Record & Playback:</b> Lưu rule trong một file, lần nào cũng quét lại y hệt bằng file đó</div></div></div><div class="step"><div class="n">2</div><div><div class="t"><b>Data-driven:</b> Gắn nhãn cho từng dòng code mẫu, thêm ca mới chỉ cần thêm dòng</div><pre><span class=c>// ruleid: eshop-sqli-template-string   (phải bắt)</span>
@@ -368,7 +368,7 @@ const safe = `SELECT * FROM products WHERE name LIKE '%' || ? || '%'`;</pre></di
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Demo 5: Xác nhận bằng PoC</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Demo 5: Xác nhận bằng PoC</div>
   <h2>Gửi payload thật để chắc chắn lỗi khai thác được</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tạo lại dữ liệu và chạy backend</div><pre>cd eshop-sut/backend && node database.js && node server.js</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Mở terminal khác ở thư mục gốc repo, chạy PoC</div><pre>python scripts/poc_injection.py</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Đọc kết quả từng ca</div><pre>[SQLi-3] #23  UNION injection ...
@@ -380,7 +380,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Sửa và kiểm lại</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Sửa và kiểm lại</div>
   <h2>Tách dữ liệu ra khỏi câu lệnh</h2>
   <div class="content">
 <div class="cols c2"><div class="box bad"><h3>Trước</h3><pre style='font-size:18px'>LIKE '%${searchQuery}%'</pre><p>Chữ người dùng trở thành một phần của lệnh.</p></div><div class="box ok"><h3>Sau</h3><pre style='font-size:18px'>LIKE '%' || ? || '%'</pre><p>Dấu <code>?</code> giữ chỗ, giá trị được gửi riêng.</p></div></div><p class="big">Chạy lại cùng các payload: <b>0 dòng</b> trả về. Với XSS: In tên bằng <code>{user.name}</code> thay cho HTML thô.</p><p class="take">Bản sửa của AI đi đúng hướng, nhưng có lúc viết LIKE '%?%': Dấu ? nằm trong chuỗi nên không hề được thay.</p>
@@ -390,7 +390,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Giới hạn</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Giới hạn</div>
   <h2>Khi nào Semgrep khiến ta hiểu sai</h2>
   <div class="content">
 <table><tr><th>Dễ hiểu sai</th><th>Sự thật trên EShop</th></tr><tr><td>"0 finding" là an toàn</td><td>Ruleset OWASP im lặng với 7 lỗi có thật</td></tr><tr><td>Nhiều finding là nhiều lỗi</td><td>9 finding thật chỉ từ 3 gốc lỗi; 7 finding cùng một khóa</td></tr><tr><td>Vị trí luôn đúng</td><td>Một rule báo khóa ở dòng 5 đến 66, khóa thật ở dòng 9</td></tr><tr><td>Đã báo là có lỗi</td><td>Báo timing attack ở <code>token == null</code>: So với null, không có bí mật nào</td></tr></table>
@@ -400,7 +400,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 1: Ô tìm kiếm | Best practice</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Best practice</div>
   <h2>Nhóm rút ra gì khi dùng Semgrep</h2>
   <div class="content">
 <div class="bp"><div><b>1. Ghim phiên bản công cụ</b><span>Cả nhóm dùng <code>1.180.0</code> nên so được kết quả giữa các tuần.</span></div><div><b>2. Chạy nhiều ruleset, đừng tin cái tên</b><span>13 ruleset, chỉ một cái bắt được lỗi dòng 144.</span></div><div><b>3. Tự viết rule cho mẫu lỗi của mình, và test rule</b><span>Từ 0 lên 20 finding trong phạm vi A05/A10; mỗi rule có ca phải bắt và ca không được bắt.</span></div><div><b>4. Gộp theo gốc lỗi trước khi báo cáo</b><span>Sửa 3 chỗ gốc có ích hơn báo 9 cảnh báo.</span></div><div><b>5. Mở code và chứng minh bằng PoC</b><span>Finding là manh mối, chưa phải kết luận.</span></div></div>
