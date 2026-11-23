@@ -415,6 +415,16 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <aside class="notes">Người trình bày: Hương. Danh sách đầy đủ ở cuối slide.</aside>
 </section>
 
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Loại lỗ hổng</div>
+  <h2>Lỗi phân quyền là gì?</h2>
+  <div class="content">
+<p class="lead">Server biết người gọi là ai, nhưng không kiểm họ được làm gì. Có ba dạng:</p><table><tr><th style=width:240px>Dạng</th><th style=width:380px>Nghĩa là</th><th>Câu hỏi cần trả lời</th></tr><tr><td><b>Chức năng</b> (BFLA)</td><td>Dùng chức năng của vai trò khác</td><td>User thường gọi được API của admin không?</td></tr><tr><td><b>Đối tượng</b> (BOLA)</td><td>Đụng vào dữ liệu của người khác</td><td>Đọc được đơn hàng của người khác không?</td></tr><tr><td><b>Thuộc tính</b> (BOPLA)</td><td>Đọc hoặc sửa trường không được phép</td><td>Tự đổi được vai trò của mình không?</td></tr></table><p class="take">Cả ba câu hỏi đều có dạng: Người này có được làm việc này không?</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">BFLA, BOLA, BOPLA theo OWASP API Security Top 10 2023 (API5, API1, API3). Nguyên lý vi phạm: Authorization. Nguồn: User_Guide §4.5.2.</aside>
+</section>
+
 <section class="slide main">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Công cụ</div>
   <h2>OWASP ZAP dùng để làm gì, vì sao chọn?</h2>
