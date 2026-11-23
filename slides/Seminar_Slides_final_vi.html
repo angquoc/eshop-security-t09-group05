@@ -721,6 +721,16 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide main">
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Chọn công cụ</div>
+  <h2>Chọn công cụ tìm lỗi nghiệp vụ cho EShop</h2>
+  <div class="content">
+<table><tr><th style=width:260px>Công cụ</th><th style=width:360px>Cách tìm lỗi</th><th>Với EShop</th></tr><tr><td><b>AI</b> (Claude Opus 5.5)</td><td>Đọc yêu cầu cùng code</td><td><b>Phù hợp:</b> Đủ tiêu chí 1, 2, 3; dùng ngay đặc tả có sẵn</td></tr><tr><td><a href="https://github.com/pixelindigo/yurascanner">YuraScanner</a> <a href="https://doi.org/10.14722/ndss.2025.240388">[P5]</a></td><td>LLM tự đi các bước trên web</td><td>Chỉ kiểm XSS, cần khóa API trả phí</td></tr><tr><td>Kỹ thuật ở <a href="https://doi.org/10.14722/ndss.2014.23351">[P11]</a></td><td>Thực thi ký hiệu trên code</td><td>Nguyên mẫu năm 2014, nhóm chưa chạy thử</td></tr><tr><td>Kỹ thuật ở <a href="https://doi.org/10.14722/ndss.2014.23021">[P12]</a></td><td>Sinh test từ phiên sử dụng</td><td>Nguyên mẫu năm 2014, nhóm chưa chạy thử</td></tr><tr><td>Burp, ZAP gửi tay</td><td>Người tự đổi giá trị rồi gửi</td><td>Được, nhưng phải biết trước cần thử gì</td></tr><tr><td>Semgrep, ZAP baseline</td><td>So mẫu; quan sát trang</td><td>Không báo gì ở phần thanh toán</td></tr></table><p class="take">Tiêu chí 4, 5 AI chưa có: Nhóm tự gửi request thật để kiểm lại.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Lượt đối chiếu yêu cầu dùng model claude-opus-5-5. ChatGPT và Gemini được chạy ở phần phân loại cảnh báo, không phải đối chiếu yêu cầu. YuraScanner: README dùng OPENAI_API_KEY, phần tấn công tìm reflected và stored XSS; có thể đổi sang LLM khác tương thích OpenAI API. Semgrep 13 ruleset không có finding ở phần thanh toán, mã giảm giá; ZAP baseline chưa từng gửi request thanh toán: User_Guide §4.5.4, §5 dòng 6. Các công cụ 2 đến 4 trong bảng: Chỉ đọc README hoặc tóm tắt, chưa chạy.</aside>
+</section>
+
+<section class="slide main">
   <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Công cụ</div>
   <h2>AI dùng để làm gì, vì sao chọn Claude?</h2>
   <div class="content">
