@@ -731,6 +731,16 @@ role = user</pre></div></div></div>
 </section>
 
 <section class="slide">
+  <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Cách tiếp cận</div>
+  <h2>Điểm bắt đầu tìm lỗi nghiệp vụ</h2>
+  <div class="content">
+<p class="lead">Bắt đầu từ danh sách yêu cầu của EShop, vì ba lý do:</p><div class="bp"><div><b>1. Lỗi là chỗ code làm khác yêu cầu</b><span>Không có yêu cầu thì không biết thế nào là đúng.</span></div><div><b>2. Mỗi hệ thống có quy tắc riêng</b><span>Không bộ rule nào có sẵn quy tắc mã giảm giá của EShop.</span></div><div><b>3. Đúng hướng dẫn của OWASP</b><span>Xem quy tắc và giới hạn của chức năng trước, rồi mới kiểm ứng dụng có giữ chúng không (<a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/00-Introduction_to_Business_Logic/">WSTG 4.10</a>).</span></div></div><p class="big">Lệnh liệt kê, kết quả <b>24</b> yêu cầu:</p><pre>grep -nE '^### FR-' eshop-sut/README.md</pre>
+  </div>
+  <footer></footer>
+  <aside class="notes">WSTG 4.10, Business Limits and Restrictions: Consider the rules for the business function, then consider whether the application enforces those rules. 24 yêu cầu FR-01 đến FR-24 trong eshop-sut/README.md.</aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Công cụ</div>
   <h2>AI giúp được gì và không làm thay được gì</h2>
   <div class="content">
