@@ -793,6 +793,9 @@ role = user</pre></div>
       <div class="step"><div class="n">2</div><div class="t">Chỉ ra <code>test_profile.js</code>: Script test chạy tay, URL cố định</div></div>
     </div>
     <p class="take">Ở đây "không có finding" là "không có sink", và grep chứng minh điều đó.</p>
+    <div class="refs"><b>Nguồn:</b> <a href="https://cwe.mitre.org/data/definitions/918.html">CWE-918</a> (thuộc <a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP Top 10:2025, A01</a>);
+      <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-57822">CVE-2025-57822</a> (Next.js);
+      Y. Ji et al., "Artemis", OOPSLA 2025, <a href="https://doi.org/10.1145/3720488">doi:10.1145/3720488</a>; M. Wessels et al., <a href="https://www.usenix.org/conference/usenixsecurity24/presentation/wessels">"SSRF vs. Developers"</a>, USENIX Security 2024</div>
   </div>
   <footer></footer>
   <aside class="notes">Định nghĩa: server tải một URL do người dùng điều khiển, nên kẻ tấn công với tới dịch vụ nội bộ. Vi phạm confidentiality. Lệnh đầy đủ thêm --include=*.js --exclude-dir=node_modules (chạy lại 13/11/2026). Failure mode: "không có finding" có thể là "không có sink" hoặc "tool không thấy sink". Nguồn: docs/audit/A06_A09_SSRF_vi.md §3.</aside>
