@@ -818,6 +818,63 @@ role = user</pre></div>
 </section>
 
 <section class="slide">
+  <header><div class="kicker">Tổng kết | Video demo</div><h2>Video demo Semgrep</h2></header>
+  <div class="content">
+    <table style="font-size:24px">
+      <tr><th style="width:280px">Phần</th><th>Tóm tắt</th></tr>
+      <tr><td>Vì sao Semgrep</td><td>Tìm mẫu code nguy hiểm mà không cần chạy app</td></tr>
+      <tr><td>Khái niệm</td><td>Rule, ruleset, finding; điều Semgrep không thấy</td></tr>
+      <tr><td>Cài đặt</td><td>Image <code>semgrep:1.180.0</code>, kiểm phiên bản, lỗi Docker</td></tr>
+      <tr><td>Demo đơn giản</td><td>Ruleset OWASP: 3 finding, 0 lỗi A05/A10</td></tr>
+      <tr><td>Demo phức tạp</td><td>3 rule tự viết: 20 finding, xác nhận bằng PoC</td></tr>
+      <tr><td>Data-driven</td><td><code>semgrep --test</code> và <code>--error</code></td></tr>
+      <tr><td>Không xử lý được</td><td>Tên ruleset, finding trùng gốc, thiếu ngữ cảnh</td></tr>
+    </table>
+    <div class="todo">Link playlist, mã QR và timestamp: Bổ sung sau khi đăng video</div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Tóm tắt rút từ demo/video-script.md mục 2.0 đến 2.6 (semgrep_00 đến semgrep_06). GV yêu cầu slide nhắc tới các video và có tóm tắt từng video; nếu gộp thành một video thì ghi timestamp cho từng phần.</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Tổng kết | Video demo</div><h2>Video demo OWASP ZAP</h2></header>
+  <div class="content">
+    <table style="font-size:24px">
+      <tr><th style="width:280px">Phần</th><th>Tóm tắt</th></tr>
+      <tr><td>Vì sao ZAP</td><td>Test app đang chạy qua HTTP, phần SAST không thấy</td></tr>
+      <tr><td>Khái niệm</td><td>Proxy, spider, passive và active scan, alert, plan</td></tr>
+      <tr><td>Cài đặt</td><td>Image ZAP 2.17.0, <code>--network host</code>, ZAP Desktop</td></tr>
+      <tr><td>Demo đơn giản</td><td>Baseline: Cảnh báo header, 0 lỗi phân quyền</td></tr>
+      <tr><td>Demo phức tạp</td><td>Checkpoint: 5 lỗi trước khi sửa, 0 sau khi sửa</td></tr>
+      <tr><td>Data-driven</td><td>CSV 10 dòng: 4 chỗ lệch, sau sửa 0; Fuzzer</td></tr>
+      <tr><td>Không xử lý được</td><td>Report sạch, không tới luồng nghiệp vụ, plan không kiểm gì</td></tr>
+    </table>
+    <div class="todo">Link playlist, mã QR và timestamp: Bổ sung sau khi đăng video</div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Tóm tắt rút từ demo/video-script.md mục 3.0 đến 3.6 (zap_00 đến zap_06).</aside>
+</section>
+
+<section class="slide">
+  <header><div class="kicker">Tổng kết | Video demo</div><h2>Video demo AI</h2></header>
+  <div class="content">
+    <table style="font-size:24px">
+      <tr><th style="width:280px">Phần</th><th>Tóm tắt</th></tr>
+      <tr><td>Kiến thức nền</td><td>Sáu nguyên lý, SAST, DAST, IAST, SCA, vị trí của AI</td></tr>
+      <tr><td>Vì sao AI</td><td>Triage output của tool và rà quy tắc nghiệp vụ</td></tr>
+      <tr><td>Chuẩn bị input</td><td>13 ruleset, gộp thành 13 finding có code thật</td></tr>
+      <tr><td>Demo đơn giản</td><td>Prompt A: 52 giây, 11/11 nhãn khớp</td></tr>
+      <tr><td>Demo phức tạp</td><td>Prompt D: 4 lỗi coupon, kiểm bằng request thật</td></tr>
+      <tr><td>Data-driven</td><td>Một prompt, nhiều input; sáu lần chạy, 0 kết luận ngược</td></tr>
+      <tr><td>Không xử lý được</td><td>Chắc hơn bằng chứng, sai mã CWE, thiếu input</td></tr>
+    </table>
+    <div class="todo">Link playlist, mã QR và timestamp: Bổ sung sau khi đăng video</div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Tóm tắt rút từ demo/video-script.md mục 1.0 đến 1.7 (theory_01, ai_00 đến ai_06).</aside>
+</section>
+
+<section class="slide">
   <header><div class="kicker">Tổng kết | Activity</div><h2>Activity: False-Positive Triage Sprint</h2></header>
   <div class="content">
     <div class="cols c2" style="grid-template-columns:1.4fr 1fr;align-items:center">
