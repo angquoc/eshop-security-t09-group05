@@ -693,6 +693,10 @@ aside.notes{display:none}
       <div class="step"><div class="n">2</div><div class="t">Gọi lại bằng token của user thường: Nhận <b>200</b></div></div>
       <div class="step"><div class="n">3</div><div class="t">Tự động hóa bằng ZAP: <code>run_a01.sh</code></div></div>
     </div>
+    <div class="refs"><b>Nguồn:</b> <a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP Top 10:2025, A01</a>; <a href="https://cwe.mitre.org/data/definitions/285.html">CWE-285</a>;
+      <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-29927">CVE-2025-29927</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-51479">CVE-2024-51479</a> (Next.js);
+      BACScan, CCS 2025, <a href="https://doi.org/10.1145/3719027.3744825">doi:10.1145/3719027.3744825</a>; BolaRay, CCS 2024, <a href="https://doi.org/10.1145/3658644.3690227">doi:10.1145/3658644.3690227</a>;
+      Corradini et al., ICSE 2023, <a href="https://arxiv.org/abs/2301.01261">arXiv:2301.01261</a></div>
   </div>
   <footer></footer>
   <aside class="notes">Ba dạng: BFLA (dùng chức năng của vai trò khác), BOLA (đụng đối tượng của người khác), BOPLA (đặt trường không được phép). Vi phạm authorization, kèm confidentiality và integrity. EShop: #1 route admin kiểm token, không kiểm role; #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Lệnh: grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js (31 route); curl -H "Authorization: Bearer $USER_TOKEN" localhost:3000/api/admin/users. Chú thích bên phải output được thêm cho slide. Nguồn: User_Guide §4.5.2.</aside>
