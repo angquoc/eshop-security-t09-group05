@@ -364,16 +364,16 @@ aside.notes{display:none}
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">Vụ 2</div><h2>Người mua xem được dữ liệu của admin</h2><p>A01 Broken Access Control, điều tra bằng OWASP ZAP</p><div class="rule"></div></div>
+  <div class="inner"><div class="num">Vụ 2</div><h2>Người mua xem được dữ liệu của admin</h2><p>A01 Broken Access Control, tìm bằng OWASP ZAP</p><div class="rule"></div><div class="dl"><div><b>Trang thông tin</b><span><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP A01:2025 Broken Access Control</a>, <a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/">API Security Top 10</a>, <a href="https://cwe.mitre.org/data/definitions/285.html">CWE-285</a>, <a href="https://cwe.mitre.org/data/definitions/200.html">CWE-200</a></span></div><div><b>Lỗ hổng thực tế</b><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-29927">CVE-2025-29927</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-51479">CVE-2024-51479</a> (Next.js)</span></div><div><b>Bài báo</b><span>[P2] BACScan, CCS 2025, <a href="https://doi.org/10.1145/3719027.3744825">doi:10.1145/3719027.3744825</a><br>[P3] BolaRay, CCS 2024, <a href="https://doi.org/10.1145/3658644.3690227">doi:10.1145/3658644.3690227</a><br>[P4] Mass Assignment in RESTful APIs, ICSE 2023, <a href="https://arxiv.org/abs/2301.01261">arXiv:2301.01261</a></span></div></div></div>
   <footer></footer>
-  <aside class="notes">Người trình bày: Hương.</aside>
+  <aside class="notes">Người trình bày: Hương. Danh sách đầy đủ ở cuối slide.</aside>
 </section>
 
 <section class="slide main">
   <div class="kicker">Vụ 2: Phân quyền | Chuyện gì xảy ra</div>
   <h2>Server biết bạn là ai, nhưng không hỏi bạn được làm gì</h2>
   <div class="content">
-<p class="lead">Lỗi phân quyền có ba dạng. EShop có đủ cả ba:</p><table><tr><th style=width:240px>Dạng</th><th style=width:310px>Nghĩa là</th><th>Trên EShop</th></tr><tr><td><b>Chức năng</b> (BFLA)</td><td>Dùng chức năng của vai trò khác</td><td>User thường gọi <code>/api/admin/users</code> nhận 200</td></tr><tr><td><b>Đối tượng</b> (BOLA)</td><td>Đụng vào dữ liệu của người khác</td><td>Ai cũng đọc được <code>/api/orders/1</code>, không cần đăng nhập</td></tr><tr><td><b>Thuộc tính</b> (BOPLA)</td><td>Đọc hoặc sửa trường không được phép</td><td>Tự đổi <code>role</code> thành admin; response trả cả <code>password</code></td></tr></table><p class="take">Tổng cộng 5 lỗi, cùng vi phạm nguyên lý Authorization.</p><div class="refs"><b>Tài liệu:</b> <a data-go="vulnref">trang thông tin lỗ hổng ở cuối slide</a>; <a data-go="papers1">[P2]</a>, <a data-go="papers1">[P3]</a>, <a data-go="papers1">[P4]</a></div>
+<p class="lead">Lỗi phân quyền có ba dạng. EShop có đủ cả ba:</p><table><tr><th style=width:240px>Dạng</th><th style=width:310px>Nghĩa là</th><th>Trên EShop</th></tr><tr><td><b>Chức năng</b> (BFLA)</td><td>Dùng chức năng của vai trò khác</td><td>User thường gọi <code>/api/admin/users</code> nhận 200</td></tr><tr><td><b>Đối tượng</b> (BOLA)</td><td>Đụng vào dữ liệu của người khác</td><td>Ai cũng đọc được <code>/api/orders/1</code>, không cần đăng nhập</td></tr><tr><td><b>Thuộc tính</b> (BOPLA)</td><td>Đọc hoặc sửa trường không được phép</td><td>Tự đổi <code>role</code> thành admin; response trả cả <code>password</code></td></tr></table><p class="take">Tổng cộng 5 lỗi, cùng vi phạm nguyên lý Authorization.</p>
   </div>
   <footer></footer>
   <aside class="notes">#1 BFLA: 10 route admin và danh mục chỉ kiểm token; #2 BFLA: thêm, sửa, xóa sản phẩm không cần đăng nhập; #3 BOLA: server.js:344–349; #4 BOPLA: server.js:118–129; #5 BOPLA: server.js:52, 112–115. CVE cùng loại: CVE-2025-29927, CVE-2024-51479 (Next.js). Nguồn: User_Guide §4.5.2.</aside>
