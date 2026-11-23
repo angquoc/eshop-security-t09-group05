@@ -21,6 +21,26 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 <!-- Hệ thống được kiểm thử: EShop, commit 85af3ba (backend Node + Express + SQLite, hai frontend React). Repo: https://github.com/angquoc/eshop-security-t09-group05. Hướng dẫn đầy đủ: report/User_Guide.md. -->
 
 ---
+**MỞ ĐẦU | OWASP TOP 10:2025**
+
+## OWASP Top 10:2025: Nhóm phụ trách năm mục
+
+- **A01 Broken Access Control** (Group05)
+- A02 Security Misconfiguration
+- A03 Software Supply Chain Failures
+- A04 Cryptographic Failures
+- **A05 Injection** (Group05)
+- **A06 Insecure Design** (Group05)
+- A07 Authentication Failures
+- A08 Software or Data Integrity Failures
+- **A09 Security Logging and Alerting Failures** (Group05)
+- **A10 Mishandling of Exceptional Conditions** (Group05)
+
+*Từ bản 2025, SSRF nằm trong A01. Nhóm kiểm riêng cả mục này.*
+
+<!-- Tên các mục kiểm trên https://top10.owasp.org/2025 (06/11/2026). Nhóm T09 kia phụ trách A02, A03, A04, A07, A08 (chia việc chốt ngày 06/10/2026). -->
+
+---
 **MỞ ĐẦU | NỘI DUNG**
 
 ## Bài trình bày gồm sáu phần
@@ -108,26 +128,6 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 <!-- Triage = quyết định mỗi finding mang nhãn nào, kèm lý do trích code. Nhãn tham chiếu của nhóm theo các nhóm của NIST SP 500-297 (thật, không phải lỗi, chưa rõ, thật nhưng không đáng kể). Ba nhãn này dùng cho cả prompt AI và activity trên lớp. Nguồn: User_Guide §1.1, §4.4; scripts/ai_triage/reference_labels.md. -->
 
 ---
-**KIẾN THỨC CHUNG | OWASP TOP 10:2025**
-
-## OWASP Top 10:2025: Nhóm phụ trách năm mục
-
-- **A01 Broken Access Control** (Group05)
-- A02 Security Misconfiguration
-- A03 Software Supply Chain Failures
-- A04 Cryptographic Failures
-- **A05 Injection** (Group05)
-- **A06 Insecure Design** (Group05)
-- A07 Authentication Failures
-- A08 Software or Data Integrity Failures
-- **A09 Security Logging and Alerting Failures** (Group05)
-- **A10 Mishandling of Exceptional Conditions** (Group05)
-
-*Từ bản 2025, SSRF nằm trong A01. Nhóm kiểm riêng cả mục này.*
-
-<!-- Tên các mục kiểm trên https://top10.owasp.org/2025 (06/11/2026). Nhóm T09 kia phụ trách A02, A03, A04, A07, A08 (chia việc chốt ngày 06/10/2026). -->
-
----
 **PHẦN 2**
 
 ## 2. Semgrep
@@ -145,7 +145,7 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 **Thấy được**
 - Mẫu code nguy hiểm: SQL ghép từ chuỗi, HTML không an toàn, mật khẩu viết trong code
 - Đúng file và dòng của từng chỗ lỗi
-- Cả codebase trong vài giây, ở mỗi lần commit
+- Cả codebase mà không cần chạy app, ở mỗi lần commit
 
 **Không thấy**
 - Quy tắc nghiệp vụ, ví dụ "server phải tự tính tổng tiền"
@@ -153,7 +153,7 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 - Lỗi mà chưa rule nào mô tả
 
 
-<!-- Semgrep là phân tích tĩnh (SAST): đọc mã nguồn mà không chạy app, báo những đoạn code khớp một rule. Rule là một mẫu so trên cây cú pháp của code kèm thông báo; ruleset là nhóm rule có tên trong registry của Semgrep (ví dụ p/owasp-top-ten). Mỗi chỗ khớp là một finding: rule id, file:dòng, đoạn code khớp. Nguồn: User_Guide §1.3, §2.2. -->
+<!-- Semgrep là phân tích tĩnh (SAST): đọc mã nguồn mà không chạy app, báo những đoạn code khớp một rule. Rule là một mẫu so trên cây cú pháp của code kèm thông báo; ruleset là nhóm rule có tên trong registry của Semgrep (ví dụ p/owasp-top-ten). Mỗi chỗ khớp là một finding: rule id, file:dòng, đoạn code khớp. Tốc độ: Qua Docker Desktop trên Windows, một lần quét EShop mất 2,5 đến 3 phút (13/11/2026), nên đừng hứa vài giây. Nguồn: User_Guide §1.3, §2.2, §3.1. -->
 
 ---
 **SEMGREP | LÀM THỬ**
@@ -197,7 +197,7 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 - **4** Chỗ in HTML không an toàn (XSS)
 - **15** Chỗ lộ thông báo lỗi SQL
 
-<!-- Trích từ output đã lưu admin/weekly/W05/23120017/semgrep_custom_rules.txt (dòng 4, 22, 28, 59, 67; bỏ qua các finding khác). Rule trong scripts/semgrep_eshop_rules.yaml: eshop-sqli-template-string (server.js:144), eshop-xss-dangerously-set-innerhtml (App.jsx:27, Home.jsx:64, 71, admin App.jsx:801; loại hằng bằng pattern-not, việc grep không làm được), eshop-sql-error-leak (15 chỗ). Ruleset công khai tìm ra 0 lỗi trong số này. Hai lỗi vẫn phải đọc code: import CSV không transaction, bỏ qua lỗi. Kiểm rule kiểu data-driven: semgrep --test trên các dòng có nhãn, 2/2 và 1/1 passed (mỗi lệnh chạy một file). Nguồn: User_Guide §4.1, §4.2; scripts/tests/. -->
+<!-- Trích từ output đã lưu admin/weekly/W05/23120017/semgrep_custom_rules.txt (dòng 4, 22, 28, 59, 67; bỏ qua các finding khác). Rule trong scripts/semgrep_eshop_rules.yaml: eshop-sqli-template-string (server.js:144), eshop-xss-dangerously-set-innerhtml (App.jsx:27, Home.jsx:64, 71, admin App.jsx:801; loại hằng bằng pattern-not, việc grep không làm được), eshop-sql-error-leak (15 chỗ). Ruleset công khai tìm ra 0 lỗi trong số này. Hai lỗi vẫn phải đọc code: import CSV không transaction, bỏ qua lỗi. Semgrep in element JSX từ dòng đầu của nó (799, 68); sink nằm ở dòng 801, 71. Kiểm rule kiểu data-driven: semgrep --test trên các dòng có nhãn, 2/2 và 1/1 passed (mỗi lệnh chạy một file). Checkpoint: Thêm --error thì lệnh quét trả exit code 1 khi có rule khớp, nên CI chặn merge. Nguồn: User_Guide §4.1, §4.2; scripts/tests/. -->
 
 ---
 **SEMGREP | FAILURE MODES**
@@ -255,11 +255,11 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 
 ## Ba bước: Cài, quét baseline, đọc report
 
-1. **Cài**: `docker pull ghcr.io/zaproxy/ zaproxy:stable`. Image có sẵn mọi add-on cần dùng
-2. **Quét**: `zap-baseline.py -t http://localhost:3000 /api/products -I`. Spider + passive scan, không tấn công
+1. **Cài**: `docker pull ghcr.io/zaproxy/zaproxy:stable`. Image có sẵn mọi add-on cần dùng
+2. **Quét**: `zap-baseline.py -t http://localhost:3000/api/products -I`. Spider + passive scan, không tấn công
 3. **Đọc**: `risk level alert name evidence`. Mở evidence ra xem rồi mới tin
 
-<!-- Lệnh đầy đủ (Git Bash, backend đang chạy): docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html -J zap_baseline_api.json -w zap_baseline_api.md. Web shop: -t http://localhost:5173 -j (AJAX spider). -I: Exit code 0 khi chỉ có cảnh báo. Với Docker Desktop, dùng host.docker.internal nếu localhost không gọi được. Kiểm phiên bản: zap.sh -cmd -version → 2.17.0. Target API là /api/products vì backend không có route ở /. Cho live demo: ZAP Desktop (Java 17+), Quick Start → Manual Explore, mọi request hiện trong tab History. Nguồn: User_Guide §2.3, §3.2, §6. -->
+<!-- Lệnh đầy đủ (Git Bash, backend đang chạy): docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html -J zap_baseline_api.json -w zap_baseline_api.md. Web shop: -t http://localhost:5173 -j (AJAX spider). -I: Exit code 0 khi chỉ có cảnh báo. Lệnh ZAP mới chạy trên Linux. Windows (Git Bash, chưa chạy thử): Thêm MSYS_NO_PATHCONV=1 và mount "$(pwd -W)" thay cho "$PWD"; Docker Desktop mặc định không cho --network host gọi tới localhost, nên dùng host.docker.internal. Kiểm phiên bản: zap.sh -cmd -version → 2.17.0. Target API là /api/products vì backend không có route ở /. Cho live demo: ZAP Desktop (Java 17+), Quick Start → Manual Explore, mọi request hiện trong tab History. Nguồn: User_Guide §2.3, §3.2, §6. -->
 
 ---
 **OWASP ZAP | KẾT QUẢ THẬT**
@@ -292,7 +292,7 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 ![Trên EShop: Mong đợi 403, nhận về 200](deck/img/zap_a01_checkpoint_one.png)
 
 
-<!-- Một lệnh khi backend đang chạy: scripts/zap/run_a01.sh. Script tạo lại database, đăng nhập admin và test, tạo các đơn hàng test, chạy plan scripts/zap/a01_access_control.yaml, in tóm tắt rồi tạo lại database. Mỗi request mang responseCode, câu trả lời mà server an toàn phải đưa ra (401 chưa đăng nhập, 403 sai vai trò, 404 không phải đối tượng của mình, 400 trường bị cấm). Ảnh: Các dòng đầu của report/img/a01/01_zap_a01_checkpoints.png (16/10/2026). Nguồn: User_Guide §4.3. -->
+<!-- Một lệnh khi backend đang chạy, ở thư mục gốc repo: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run (tham số thứ hai để output không ghi vào scripts/zap/out/, nơi lưu sẵn lần chạy trước và sau khi sửa). Cần bash, curl, python3, node và Docker; mới chạy trên Linux, và plan ghi cứng localhost (với Docker Desktop xem slide cài đặt). Script tạo lại database, đăng nhập admin và test, tạo các đơn hàng test, chạy plan scripts/zap/a01_access_control.yaml, in tóm tắt rồi tạo lại database. Mỗi request mang responseCode, câu trả lời mà server an toàn phải đưa ra (401 chưa đăng nhập, 403 sai vai trò, 404 không phải đối tượng của mình, 400 trường bị cấm). Ảnh: Các dòng đầu của report/img/a01/01_zap_a01_checkpoints.png (16/10/2026). Nguồn: User_Guide §4.3. -->
 
 ---
 **OWASP ZAP | FAILURE MODES**
@@ -351,7 +351,7 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 ## Ba bước: Quét, tạo input, gửi prompt
 
 1. **Quét**: `semgrep scan --config p/$rs --json # 13 rulesets`. Mỗi ruleset một file JSON
-2. **Tạo input**: `python scripts/ai_triage/ build_semgrep_input.py semgrep_*.json`. Gộp, bỏ trùng, chép code thật
+2. **Tạo input**: `python scripts/ai_triage/build_semgrep_input.py semgrep_*.json`. Gộp, bỏ trùng, chép code thật
 3. **Gửi prompt**: `Prompt A + 13 finding → chat mới`. Lưu nguyên văn prompt và câu trả lời
 
 <!-- Vòng quét (Git Bash): for rs in default eslint-plugin-security expressjs insecure-transport javascript jwt nodejsscan owasp-top-ten react secrets security-audit sql-injection xss; do MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 semgrep scan --config p/$rs --metrics=off --json -o $OUT/semgrep_$rs.json eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin; done. Input: python scripts/ai_triage/build_semgrep_input.py admin/weekly/W05/23120061/semgrep_*.json --out scripts/ai_triage/semgrep_13_findings_input.md → 13 finding không trùng F1 đến F13, không có nhãn của người. Quy tắc trong Prompt A: Chỉ dùng code được đưa; thiếu bằng chứng thì trả NEED MORE INFO và nói thiếu gì; không bịa CVE, file, dòng. Quy tắc cho nhóm: Không dán secret, token, MSSV; mỗi prompt tối đa khoảng 20 finding. Nguyên văn đã gửi: scripts/ai_triage/promptA_sent_verbatim.txt. Nguồn: User_Guide §2.4, §3.3. -->
@@ -514,12 +514,12 @@ $ python scripts/poc_injection.py
     CHECKPOINT: PASS — exfiltrated 6 credential rows; admin password present = True
 ```
 
-![XSS: Tên chứa mã script chạy trong trình duyệt và đọc được token đăng nhập](deck/img/xss_stored_banner.png)
+![XSS: Tên chứa mã script chạy trong trình duyệt và đọc được token đăng nhập (self-XSS)](deck/img/xss_stored_banner.png)
 
 
 *Sau khi sửa (bind tham số), cùng các payload trả về 0 dòng.*
 
-<!-- SQL injection: Trích output đã lưu admin/weekly/W05/23120017/poc_output.txt (23/10/2026; có lược dòng); lần chạy kết thúc bằng 'Total: 5/5 checkpoints passed'. XSS: Cắt từ ảnh chụp thật admin/weekly/W05/23120017/03_xss_stored_alert.png: Một user đăng ký với tên chứa <img src=x onerror=...>; khi shop hiển thị tên, script chạy và vẽ banner này kèm token đăng nhập lấy từ localStorage (03_xss_evidence.txt). Python 3, chỉ thư viện chuẩn, backend ở http://localhost:3000. Script kiểu data-driven: Mọi ca SQLi/XSS lấy từ bảng CASES, mỗi ca một checkpoint. SQLi-1 (' OR '1'='1) returns all 5 products. SQLi-1 (' OR '1'='1) trả về cả 5 sản phẩm. SQLi-2 (') → HTTP 500 kèm SQLITE_ERROR thô (A10 #59). XSS-1: Tên <img src=x onerror=...> được lưu và trả về nguyên văn. Cách sửa: LIKE '%' || ? || '%' với giá trị bind + thông báo lỗi chung. Fix của AI đúng hướng nhưng hay quên lỗi lộ thông báo hoặc viết LIKE '%?%', kiểu này không bao giờ bind. Nguồn: User_Guide §4.5.1 bước 6; scripts/poc_fix_comparison.md §2, §3.1. -->
+<!-- SQL injection: Trích output đã lưu admin/weekly/W05/23120017/poc_output.txt (23/10/2026; có lược dòng); lần chạy kết thúc bằng 'Total: 5/5 checkpoints passed'. Số dòng tăng sau mỗi lần chạy (ca XSS đăng ký thêm user); trên database vừa tạo lại thì là 2. XSS: Cắt từ ảnh chụp thật admin/weekly/W05/23120017/03_xss_stored_alert.png: Một user đăng ký với tên chứa <img src=x onerror=...>; khi shop hiển thị tên, script chạy và vẽ banner này kèm token đăng nhập lấy từ localStorage (03_xss_evidence.txt). Python 3, chỉ thư viện chuẩn, backend ở http://localhost:3000. Script kiểu data-driven: Mọi ca SQLi/XSS lấy từ bảng CASES, mỗi ca một checkpoint. SQLi-1 (' OR '1'='1) trả về cả 5 sản phẩm. SQLi-2 (') → HTTP 500 kèm SQLITE_ERROR thô (A10 #59). XSS-1: Tên <img src=x onerror=...> được lưu và trả về nguyên văn. PoC chỉ chứng minh self-XSS: Script chạy trong phiên của chính người đăng ký tên đó. Cách sửa: LIKE '%' || ? || '%' với giá trị bind + thông báo lỗi chung. Fix của AI đúng hướng nhưng hay quên lỗi lộ thông báo hoặc viết LIKE '%?%', kiểu này không bao giờ bind. Nguồn: User_Guide §4.5.1 bước 6; scripts/poc_fix_comparison.md §2, §3.1. -->
 
 ---
 **LỖ HỔNG | A10 EXCEPTIONAL CONDITIONS**
@@ -531,6 +531,7 @@ $ python scripts/poc_injection.py
 **1. Gửi một dấu nháy vào ô tìm kiếm, đọc response**
 
 ```text
+    GET /api/products?search="'"
     response: <h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: "'"</p>
 ```
 
@@ -551,7 +552,7 @@ $
 ```
 
 
-<!-- Bước 1 là ca SQLi-2 của PoC (admin/weekly/W05/23120017/poc_output.txt). Bước 2 và 3 chạy lại 13/11/2026 ở thư mục gốc repo; bước 3 không in ra gì, nghĩa là import không có transaction. Phần awk khớp đúng từ err: bản đầu dùng /err/ chỉ ra 10/14 vì khớp nhầm chữ 'error:' (User_Guide §5 dòng 2). Cách sửa: Log lỗi ở server, trả thông báo chung, bọc import trong transaction, xử lý err trước khi dùng kết quả. Định nghĩa: App phản ứng với lỗi theo cách làm lộ thông tin hoặc để dữ liệu thay đổi dở dang. Vi phạm confidentiality và integrity; CWE-209, CWE-754. #59: Lỗi SQL gửi cho client (server.js:149) rồi hiển thị như HTML (Home.jsx:71); rule eshop-sql-error-leak. #60: Import CSV không có BEGIN / ROLLBACK. #61: 14 chỗ trong server.js. p/owasp-top-ten không báo lỗi A10 nào. AI gán lỗi lộ thông báo là REAL và các chỗ bỏ qua err là NEED MORE INFO (chưa có reproducer). Không phải bất thường nào cũng là lỗ hổng: #62 (200 {} khi sản phẩm không tồn tại) là lỗi API. Paper: Lỗi xử lý exception trong C++, ICSE 2023 (không có code; ESSS, USENIX Security 2024, được đề xuất thay, chưa chốt). Nguồn: User_Guide §4.5.3. -->
+<!-- Bước 1 là ca SQLi-2 của PoC (admin/weekly/W05/23120017/poc_output.txt): Chữ tìm kiếm là một dấu nháy '. Bước 2 và 3 chạy lại 13/11/2026 ở thư mục gốc repo; bước 3 không in ra gì, nghĩa là import không có transaction. Phần awk khớp đúng từ err: bản đầu dùng /err/ chỉ ra 10/14 vì khớp nhầm chữ 'error:' (User_Guide §5 dòng 2). Cách sửa: Log lỗi ở server, trả thông báo chung, bọc import trong transaction, xử lý err trước khi dùng kết quả. Định nghĩa: App phản ứng với lỗi theo cách làm lộ thông tin hoặc để dữ liệu thay đổi dở dang. Vi phạm confidentiality và integrity; CWE-209, CWE-460, CWE-754. #59: Lỗi SQL gửi cho client (server.js:149) rồi hiển thị như HTML (Home.jsx:71); rule eshop-sql-error-leak. #60: Import CSV không có BEGIN / ROLLBACK. #61: 14 chỗ trong server.js. p/owasp-top-ten không báo lỗi A10 nào. AI gán lỗi lộ thông báo là REAL và các chỗ bỏ qua err là NEED MORE INFO (chưa có reproducer). Không phải bất thường nào cũng là lỗ hổng: #62 (200 {} khi sản phẩm không tồn tại) là lỗi API. Paper: Lỗi xử lý exception trong C++, ICSE 2023 (không có code; ESSS, USENIX Security 2024, được đề xuất thay, chưa chốt). Nguồn: User_Guide §4.5.3. -->
 
 ---
 **LỖ HỔNG | A01 BROKEN ACCESS CONTROL**
@@ -575,11 +576,11 @@ $ grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js
 
 ```text
 $ curl -H "Authorization: Bearer $USER_TOKEN" localhost:3000/api/admin/users
-$ scripts/zap/run_a01.sh
+$ scripts/zap/run_a01.sh eshop-sut /tmp/zap_run
 ```
 
 
-<!-- Định nghĩa: Server để người gọi dùng chức năng của vai trò khác (BFLA), đụng vào đối tượng của người khác (BOLA) hoặc đặt một trường không được phép (BOPLA). Vi phạm authorization, kèm confidentiality và integrity. CVE thật: CVE-2025-29927 Next.js, một header chế sẵn bỏ qua middleware kiểm quyền (CWE-285), cùng gốc lỗi với #1. EShop (server.js): #1 route admin kiểm token, không kiểm role (:100–110); #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Output bước 1 chạy lại 13/11/2026 (31 route, hiện 3). Dòng 167 và 344 không có authenticateToken; route admin 494 có authenticateToken nhưng không kiểm vai trò. Bước 2: Đăng nhập test@eshop.com, chép token, gọi các route admin, đơn hàng, hồ sơ bằng token đó, không token, id của người khác, và thêm trường role. Thủ công: grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js, rồi gửi lại từng request với danh tính sai (curl -H "Authorization: Bearer $USER_TOKEN" localhost:3000/api/admin/users → 200). Cách sửa: scripts/zap/fix_a01.patch (requireAdmin trên 10 route admin, danh mục và 3 route ghi sản phẩm; WHERE id = ? AND user_id = ?; từ chối body có role; liệt kê cột thay cho SELECT *). Còn mở: requireAdmin tin role trong JWT, chỉ an toàn khi bỏ khóa JWT viết cứng; mật khẩu vẫn lưu dạng rõ (A04, nhóm kia). Paper: BACScan CCS 2025; BolaRay CCS 2024; mass assignment trong REST API ICSE 2023. Nguồn: User_Guide §4.5.2. -->
+<!-- Định nghĩa: Server để người gọi dùng chức năng của vai trò khác (BFLA), đụng vào đối tượng của người khác (BOLA) hoặc đặt một trường không được phép (BOPLA). Vi phạm authorization, kèm confidentiality và integrity. CVE thật: CVE-2025-29927 Next.js, một header chế sẵn bỏ qua middleware kiểm quyền (CWE-285), cùng gốc lỗi với #1. EShop (server.js): #1 route admin kiểm token, không kiểm role (các route admin và danh mục :199, :249–269, :457–525; phần kiểm token là middleware ở :100–110); #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Output bước 1 chạy lại 13/11/2026 (31 route, hiện 3). Dòng 167 và 344 không có authenticateToken; route admin 494 có authenticateToken nhưng không kiểm vai trò. Bước 2: Đăng nhập test@eshop.com, chép token, gọi các route admin, đơn hàng, hồ sơ bằng token đó, không token, id của người khác, và thêm trường role. Thủ công: grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js, rồi gửi lại từng request với danh tính sai (curl -H "Authorization: Bearer $USER_TOKEN" localhost:3000/api/admin/users → 200). Cách sửa: scripts/zap/fix_a01.patch (requireAdmin trên 10 route admin, danh mục và 3 route ghi sản phẩm; WHERE id = ? AND user_id = ?; từ chối body có role; liệt kê cột thay cho SELECT *). Còn mở: requireAdmin tin role trong JWT, chỉ an toàn khi bỏ khóa JWT viết cứng; mật khẩu vẫn lưu dạng rõ (A04, nhóm kia). Paper: BACScan CCS 2025; BolaRay CCS 2024; mass assignment trong REST API ICSE 2023. Nguồn: User_Guide §4.5.2. -->
 
 ---
 **LỖ HỔNG | A01 POC**
@@ -591,7 +592,7 @@ $ scripts/zap/run_a01.sh
 ![Rule tự viết: Response có trường password](deck/img/zap_a01_password_alert.png)
 
 
-<!-- report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 chỗ lệch ứng với lỗi #1 đến #4 (role = admin cho thấy đổi vai trò thành công). report/img/a01/02_zap_a01_report.png: Rule passive tự viết scripts/zap/password_in_response.js báo lỗi #5 thành alert High "Password field exposed in API response (EShop custom rule)". Job data-driven còn đọc được 4/10 đơn của người khác (10 rows, 4 checkpoint mismatches). Nguồn: User_Guide §4.3, §4.5.2 bước 6. -->
+<!-- report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 chỗ lệch ứng với lỗi #1 đến #4 (role = admin cho thấy đổi vai trò thành công). report/img/a01/02_zap_a01_report.png: Rule passive tự viết scripts/zap/password_in_response.js báo lỗi #5 thành alert High "Password field exposed in API response (EShop custom rule)". Job data-driven còn cho user test đọc được cả 4 đơn của admin (CSV 10 dòng, 4 checkpoint mismatches; 2 đơn của chính user test, số 2 và 5, trả 200 là đúng). Nguồn: User_Guide §4.3, §4.5.2 bước 6. -->
 
 ---
 **LỖ HỔNG | A01 CÁCH SỬA**
@@ -609,7 +610,7 @@ $ scripts/zap/run_a01.sh
 +  if ("role" in req.body) return res.status(400).json({ error: "role cannot be changed" });
 ```
 
-**Chạy lại: scripts/zap/run_a01.sh**
+**Chạy lại: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run**
 
 ```text
 Automation plan succeeded!
@@ -628,7 +629,7 @@ role = user
 **Dấu hiệu: Server lấy từ client giá trị lẽ ra phải tự tính**
 
 1. **Đối chiếu**: `FR-08 → server.js:297 FR-09 → server.js:362`. Mỗi quy tắc: Tìm dòng code ở server ép buộc nó
-2. **Tìm**: `grep -n "req.body." eshop-sut/backend/ server.js`. Tìm giá trị lẽ ra server phải tự tính
+2. **Tìm**: `grep -n "req.body" eshop-sut/backend/server.js`. Tìm giá trị lẽ ra server phải tự tính
 3. **Sửa request**: `{"total_amount": 1} {"total_amount": 300000}`. Giá trị tự đặt, giá trị biên, bỏ qua một bước
 
 *Tool quét không biết yêu cầu, nên lỗi thiết kế phải tìm bằng cách đọc và sửa request.*
@@ -710,17 +711,15 @@ eshop-sut/backend/test_profile.js:6:axios.get('http://localhost:3000/api/users/m
 <!-- ZAP ✗ ở A05/A10: Baseline là passive, không gửi tấn công. AI ✓ ở A06 chỉ khi được đưa yêu cầu và đúng handler; với A01, Claude giải thích vì sao baseline bỏ sót và soạn plan, đã kiểm bằng cách chạy ZAP. SSRF: Không có sink, chỉ grep chứng minh được. Mọi dấu ✓ của AI đều được người kiểm lại bằng code hoặc request thật. Nguồn: User_Guide §4.5, §5. -->
 
 ---
-**TỔNG KẾT | TỰ ĐỘNG HÓA**
+**TỔNG KẾT | RÚT RA**
 
-## Record & Playback, Data-driven, Checkpoints
+## Ba điều cần nhớ khi kiểm thử bảo mật
 
-|  | Semgrep | OWASP ZAP | AI |
-| --- | --- | --- | --- |
-| Record & Playback | Rule lưu trong file YAML, chạy lại ở mỗi lần quét | Plan phát lại 7 request phân quyền đã ghi | Lưu nguyên văn prompt, gửi lại y hệt cho agent khác |
-| Data-driven | File test: Mỗi dòng code có nhãn phải bắt hoặc không được bắt | File CSV: Mỗi dòng là một đơn hàng và mã mong đợi | Một prompt, nhiều input: Finding Semgrep, rồi alert ZAP |
-| Checkpoints | `semgrep --test` kiểm từng nhãn: 2/2 và 1/1 đạt | Mã trạng thái mong đợi cho từng request | Chấm từng câu trả lời theo nhãn của người |
+1. **Mỗi tool thấy một phần**: SAST đọc code, DAST gọi app; không cái nào biết quy tắc nghiệp vụ
+2. **Triage mới tốn công**: Nhiều finding có thể chỉ là vài lỗi; report sạch vẫn có thể giấu lỗi
+3. **AI nhanh, nhưng phải kiểm**: Đưa AI yêu cầu và nguyên handler, rồi gửi lại request của nó
 
-<!-- SLIDE THỬ (Ngọc quyết định giữ hay bỏ). File: Semgrep scripts/semgrep_eshop_rules.yaml, scripts/tests/eshop_rules.test.js và eshop_xss.test.jsx (nhãn ruleid: / ok:; chạy --test mỗi lệnh một file vì Semgrep bị crash), output scripts/tests/test_output.txt. ZAP scripts/zap/a01_access_control.yaml (job requestor), scripts/zap/a01_bola_orders.csv (10 dòng: trước 4 chỗ lệch, sau 0), responseCode cho từng request kèm đối chứng dương. AI scripts/ai_triage/promptA_sent_verbatim.txt, semgrep_13_findings_input.md, promptA_zap_filled.txt, comparison_6_runs.md. Thêm data-driven + checkpoint: scripts/poc_injection.py (bảng CASES, PASS/FAIL từng ca, exit khác 0 khi có ca fail). Nguồn: User_Guide §4.1, §4.3, §4.4. -->
+<!-- 13 finding Semgrep chỉ có 3 gốc lỗi; ZAP baseline sạch trong khi 5 lỗi phân quyền khai thác được. Nguồn: User_Guide §1.1, §4.4, §5. -->
 
 ---
 **TỔNG KẾT | ACTIVITY**
@@ -736,29 +735,31 @@ eshop-sut/backend/test_profile.js:6:axios.get('http://localhost:3000/api/users/m
 <!-- TODO activity: Link + QR sau khi làm xong activity (quyết định 3/11: Trang web, hoặc quiz). Bản in dự phòng: activity/Activity_Worksheet.md. -->
 
 ---
-**TỔNG KẾT | RÚT RA**
+**TỔNG KẾT | TỰ ĐỘNG HÓA**
 
-## Ba điều cần nhớ khi kiểm thử bảo mật
+## Record & Playback, Data-driven, Checkpoints
 
-1. **Mỗi tool thấy một phần**: SAST đọc code, DAST gọi app; không cái nào biết quy tắc nghiệp vụ
-2. **Triage mới tốn công**: Nhiều finding có thể chỉ là vài lỗi; report sạch vẫn có thể giấu lỗi
-3. **AI nhanh, nhưng phải kiểm**: Đưa AI yêu cầu và nguyên handler, rồi gửi lại request của nó
+|  | Semgrep | OWASP ZAP | AI |
+| --- | --- | --- | --- |
+| Record & Playback | Rule trong file YAML, image ghim phiên bản: Lần chạy nào cũng ra 20 finding | Plan phát lại 7 request phân quyền đã ghi | Lưu nguyên văn prompt, gửi lại y hệt cho agent khác |
+| Data-driven | Các dòng test có nhãn, kiểm bằng `semgrep --test`: 2/2 và 1/1 đạt | File CSV: Mỗi dòng là một đơn hàng và mã mong đợi | Một prompt, nhiều input: Finding Semgrep, rồi alert ZAP |
+| Checkpoints | `--error`: Exit code 1 khi có rule khớp, nên CI chặn merge | Mã trạng thái mong đợi cho từng request | Chấm từng câu trả lời theo nhãn của người |
 
-<!-- 13 finding Semgrep chỉ có 3 gốc lỗi; ZAP baseline sạch trong khi 5 lỗi phân quyền khai thác được. Nguồn: User_Guide §1.1, §4.4, §5. -->
+<!-- File: Semgrep scripts/semgrep_eshop_rules.yaml chạy bằng image semgrep/semgrep:1.180.0 (20 finding), scripts/tests/eshop_rules.test.js và eshop_xss.test.jsx (nhãn ruleid: / ok:; chạy --test mỗi lệnh một file vì Semgrep bị crash), output scripts/tests/test_output.txt; cùng lệnh quét custom rule thêm --error trả exit 1 (chạy lại 13/11/2026). --error chỉ cho biết có rule khớp hay không; kết quả mong đợi của từng ca do semgrep --test kiểm. ZAP scripts/zap/a01_access_control.yaml (job requestor), scripts/zap/a01_bola_orders.csv (10 dòng: trước 4 chỗ lệch, sau 0), responseCode cho từng request kèm đối chứng dương. AI scripts/ai_triage/promptA_sent_verbatim.txt, semgrep_13_findings_input.md, promptA_zap_filled.txt, comparison_6_runs.md. Thêm data-driven + checkpoint: scripts/poc_injection.py (bảng CASES, PASS/FAIL từng ca, exit khác 0 khi có ca fail). Nguồn: User_Guide §4.1, §4.3, §4.4. -->
 
 ---
 **TỔNG KẾT | VIDEO**
 
 ## Video demo: Cài đặt và chạy từng tool
 
-1. **Cài Semgrep và OWASP ZAP**: Link: bổ sung sau
-2. **Semgrep trên EShop**: Quét lần đầu, tự viết rule, kiểm rule
-3. **OWASP ZAP trên EShop**: Baseline, checkpoint trước và sau khi sửa
-4. **AI trên EShop**: Prompt A, Prompt D, kiểm bằng request thật
+1. **Cài Semgrep và OWASP ZAP**: Video semgrep_02, zap_02
+2. **Semgrep trên EShop**: Quét lần đầu, tự viết rule, kiểm rule: semgrep_00 đến _06
+3. **OWASP ZAP trên EShop**: Baseline, checkpoint trước và sau khi sửa: zap_00 đến _06
+4. **AI trên EShop**: Kiến thức chung, Prompt A, Prompt D, request thật: theory_01, ai_00 đến _06
 
 *Mã QR playlist (bổ sung sau)*
 
-<!-- TODO video link: Tên, tóm tắt và link sau khi quay xong video mới (quyết định 3/11: Quay lại, có phần cài đặt và từng demo riêng, làm bản dự phòng cho live demo). Danh sách trong demo/Demo_Videos.md. -->
+<!-- Tên video theo demo/video-script.md (mỗi demo một video, quyết định 3/11; video cài đặt là semgrep_02_setup và zap_02_setup). TODO: Link playlist, QR và timestamp khi video được đăng (danh sách trong demo/Demo_Videos.md). -->
 
 ---
 **TỔNG KẾT | THAM KHẢO**

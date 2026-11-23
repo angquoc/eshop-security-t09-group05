@@ -21,6 +21,27 @@ const intro = [
       "Hệ thống được kiểm thử: EShop, commit 85af3ba (backend Node + Express + SQLite, hai frontend React). Repo: https://github.com/angquoc/eshop-security-t09-group05. Hướng dẫn đầy đủ: report/User_Guide.md."),
   },
   {
+    layout: "pills", section: INTRO,
+    kicker: T("Introduction | OWASP Top 10:2025", "Mở đầu | OWASP Top 10:2025"),
+    title: T("OWASP Top 10:2025: We cover five items", "OWASP Top 10:2025: Nhóm phụ trách năm mục"),
+    tag: T("Group05", "Group05"),
+    items: [
+      { code: "A01", on: true, text: T("Broken Access Control", "Broken Access Control") },
+      { code: "A02", text: T("Security Misconfiguration", "Security Misconfiguration") },
+      { code: "A03", text: T("Software Supply Chain Failures", "Software Supply Chain Failures") },
+      { code: "A04", text: T("Cryptographic Failures", "Cryptographic Failures") },
+      { code: "A05", on: true, text: T("Injection", "Injection") },
+      { code: "A06", on: true, text: T("Insecure Design", "Insecure Design") },
+      { code: "A07", text: T("Authentication Failures", "Authentication Failures") },
+      { code: "A08", text: T("Software or Data Integrity Failures", "Software or Data Integrity Failures") },
+      { code: "A09", on: true, text: T("Security Logging and Alerting Failures", "Security Logging and Alerting Failures") },
+      { code: "A10", on: true, text: T("Mishandling of Exceptional Conditions", "Mishandling of Exceptional Conditions") },
+    ],
+    takeaway: T("Since 2025, SSRF is part of A01. We also check it on its own.", "Từ bản 2025, SSRF nằm trong A01. Nhóm kiểm riêng cả mục này."),
+    notes: T("Names checked on https://top10.owasp.org/2025 (06/11/2026). The other T09 group covers A02, A03, A04, A07, A08 (split agreed on 06/10/2026).",
+      "Tên các mục kiểm trên https://top10.owasp.org/2025 (06/11/2026). Nhóm T09 kia phụ trách A02, A03, A04, A07, A08 (chia việc chốt ngày 06/10/2026)."),
+  },
+  {
     layout: "grid", section: INTRO, cols: 3, iconSize: 0.7, headSize: 20,
     kicker: T("Introduction | Agenda", "Mở đầu | Nội dung"),
     title: T("The talk in six parts", "Bài trình bày gồm sáu phần"),
@@ -103,27 +124,6 @@ const background = [
     notes: T("Triage = deciding which label each finding gets, with a reason that quotes the code. Our reference labels follow the categories of NIST SP 500-297 (real, not a bug, unknown, real but insignificant). The same three labels are used for the AI prompt and for the class activity. Source: User_Guide §1.1, §4.4; scripts/ai_triage/reference_labels.md.",
       "Triage = quyết định mỗi finding mang nhãn nào, kèm lý do trích code. Nhãn tham chiếu của nhóm theo các nhóm của NIST SP 500-297 (thật, không phải lỗi, chưa rõ, thật nhưng không đáng kể). Ba nhãn này dùng cho cả prompt AI và activity trên lớp. Nguồn: User_Guide §1.1, §4.4; scripts/ai_triage/reference_labels.md."),
   },
-  {
-    layout: "pills", section: BG,
-    kicker: T("Background | OWASP Top 10:2025", "Kiến thức chung | OWASP Top 10:2025"),
-    title: T("OWASP Top 10:2025: We cover five items", "OWASP Top 10:2025: Nhóm phụ trách năm mục"),
-    tag: T("Group05", "Group05"),
-    items: [
-      { code: "A01", on: true, text: T("Broken Access Control", "Broken Access Control") },
-      { code: "A02", text: T("Security Misconfiguration", "Security Misconfiguration") },
-      { code: "A03", text: T("Software Supply Chain Failures", "Software Supply Chain Failures") },
-      { code: "A04", text: T("Cryptographic Failures", "Cryptographic Failures") },
-      { code: "A05", on: true, text: T("Injection", "Injection") },
-      { code: "A06", on: true, text: T("Insecure Design", "Insecure Design") },
-      { code: "A07", text: T("Authentication Failures", "Authentication Failures") },
-      { code: "A08", text: T("Software or Data Integrity Failures", "Software or Data Integrity Failures") },
-      { code: "A09", on: true, text: T("Security Logging and Alerting Failures", "Security Logging and Alerting Failures") },
-      { code: "A10", on: true, text: T("Mishandling of Exceptional Conditions", "Mishandling of Exceptional Conditions") },
-    ],
-    takeaway: T("Since 2025, SSRF is part of A01. We also check it on its own.", "Từ bản 2025, SSRF nằm trong A01. Nhóm kiểm riêng cả mục này."),
-    notes: T("Names checked on https://top10.owasp.org/2025 (06/11/2026). The other T09 group covers A02, A03, A04, A07, A08 (split agreed on 06/10/2026).",
-      "Tên các mục kiểm trên https://top10.owasp.org/2025 (06/11/2026). Nhóm T09 kia phụ trách A02, A03, A04, A07, A08 (chia việc chốt ngày 06/10/2026)."),
-  },
 ];
 
 const semgrep = [
@@ -141,14 +141,14 @@ const semgrep = [
     title: T("Fast on code patterns, blind to business rules", "Giỏi tìm mẫu code, mù với quy tắc nghiệp vụ"),
     cards: [
       { tone: "teal", icon: "FaEye", head: T("Sees", "Thấy được"), lines: T(
-        ["Dangerous code patterns: SQL built from strings, unsafe HTML, secrets in the code", "The exact file and line of each problem", "The whole codebase in seconds, on every commit"],
-        ["Mẫu code nguy hiểm: SQL ghép từ chuỗi, HTML không an toàn, mật khẩu viết trong code", "Đúng file và dòng của từng chỗ lỗi", "Cả codebase trong vài giây, ở mỗi lần commit"]) },
+        ["Dangerous code patterns: SQL built from strings, unsafe HTML, secrets in the code", "The exact file and line of each problem", "The whole codebase without running the app, on every commit"],
+        ["Mẫu code nguy hiểm: SQL ghép từ chuỗi, HTML không an toàn, mật khẩu viết trong code", "Đúng file và dòng của từng chỗ lỗi", "Cả codebase mà không cần chạy app, ở mỗi lần commit"]) },
       { tone: "orange", icon: "FaEyeSlash", head: T("Cannot see", "Không thấy"), lines: T(
         ["Business rules, e.g. \"the server must compute the total\"", "Code that is missing, e.g. no log, no permission check", "Bugs that no rule describes"],
         ["Quy tắc nghiệp vụ, ví dụ \"server phải tự tính tổng tiền\"", "Code bị thiếu, ví dụ không ghi log, không kiểm quyền", "Lỗi mà chưa rule nào mô tả"]) },
     ],
-    notes: T("Semgrep is static analysis (SAST): it reads source code without running the app and reports code that matches a rule. A rule is a pattern over the code's syntax tree plus a message; a ruleset is a named group of rules from the Semgrep registry (for example p/owasp-top-ten). Each match is a finding: rule id, file:line, matched code. Source: User_Guide §1.3, §2.2.",
-      "Semgrep là phân tích tĩnh (SAST): đọc mã nguồn mà không chạy app, báo những đoạn code khớp một rule. Rule là một mẫu so trên cây cú pháp của code kèm thông báo; ruleset là nhóm rule có tên trong registry của Semgrep (ví dụ p/owasp-top-ten). Mỗi chỗ khớp là một finding: rule id, file:dòng, đoạn code khớp. Nguồn: User_Guide §1.3, §2.2."),
+    notes: T("Semgrep is static analysis (SAST): it reads source code without running the app and reports code that matches a rule. A rule is a pattern over the code's syntax tree plus a message; a ruleset is a named group of rules from the Semgrep registry (for example p/owasp-top-ten). Each match is a finding: rule id, file:line, matched code. Speed: through Docker Desktop on Windows one scan of EShop took 2.5 to 3 minutes (13/11/2026), so do not promise seconds. Source: User_Guide §1.3, §2.2, §3.1.",
+      "Semgrep là phân tích tĩnh (SAST): đọc mã nguồn mà không chạy app, báo những đoạn code khớp một rule. Rule là một mẫu so trên cây cú pháp của code kèm thông báo; ruleset là nhóm rule có tên trong registry của Semgrep (ví dụ p/owasp-top-ten). Mỗi chỗ khớp là một finding: rule id, file:dòng, đoạn code khớp. Tốc độ: Qua Docker Desktop trên Windows, một lần quét EShop mất 2,5 đến 3 phút (13/11/2026), nên đừng hứa vài giây. Nguồn: User_Guide §1.3, §2.2, §3.1."),
   },
   {
     layout: "steps", section: T("Semgrep", "Semgrep"),
@@ -195,8 +195,8 @@ const semgrep = [
       { value: "4", tone: "orange", label: T("Unsafe HTML outputs (XSS)", "Chỗ in HTML không an toàn (XSS)") },
       { value: "15", tone: "teal", label: T("Places that leak the SQL error", "Chỗ lộ thông báo lỗi SQL") },
     ],
-    notes: T("Excerpt of the saved output admin/weekly/W05/23120017/semgrep_custom_rules.txt (lines 4, 22, 28, 59, 67; other findings skipped). Rules in scripts/semgrep_eshop_rules.yaml: eshop-sqli-template-string (server.js:144), eshop-xss-dangerously-set-innerhtml (App.jsx:27, Home.jsx:64, 71, admin App.jsx:801; constants are excluded with pattern-not, which grep cannot do), eshop-sql-error-leak (15 places). The public ruleset found 0 of these. Two bugs still need code review: CSV import without a transaction, ignored errors. Data-driven check of the rules: semgrep --test on labelled lines, 2/2 and 1/1 passed (run one file per command). Source: User_Guide §4.1, §4.2; scripts/tests/.",
-      "Trích từ output đã lưu admin/weekly/W05/23120017/semgrep_custom_rules.txt (dòng 4, 22, 28, 59, 67; bỏ qua các finding khác). Rule trong scripts/semgrep_eshop_rules.yaml: eshop-sqli-template-string (server.js:144), eshop-xss-dangerously-set-innerhtml (App.jsx:27, Home.jsx:64, 71, admin App.jsx:801; loại hằng bằng pattern-not, việc grep không làm được), eshop-sql-error-leak (15 chỗ). Ruleset công khai tìm ra 0 lỗi trong số này. Hai lỗi vẫn phải đọc code: import CSV không transaction, bỏ qua lỗi. Kiểm rule kiểu data-driven: semgrep --test trên các dòng có nhãn, 2/2 và 1/1 passed (mỗi lệnh chạy một file). Nguồn: User_Guide §4.1, §4.2; scripts/tests/."),
+    notes: T("Excerpt of the saved output admin/weekly/W05/23120017/semgrep_custom_rules.txt (lines 4, 22, 28, 59, 67; other findings skipped). Rules in scripts/semgrep_eshop_rules.yaml: eshop-sqli-template-string (server.js:144), eshop-xss-dangerously-set-innerhtml (App.jsx:27, Home.jsx:64, 71, admin App.jsx:801; constants are excluded with pattern-not, which grep cannot do), eshop-sql-error-leak (15 places). The public ruleset found 0 of these. Two bugs still need code review: CSV import without a transaction, ignored errors. Semgrep prints the JSX element from its first line (799, 68); the sink is on 801, 71. Data-driven check of the rules: semgrep --test on labelled lines, 2/2 and 1/1 passed (run one file per command). Checkpoint: adding --error makes the scan exit with code 1 when a rule matches, so CI blocks the merge. Source: User_Guide §4.1, §4.2; scripts/tests/.",
+      "Trích từ output đã lưu admin/weekly/W05/23120017/semgrep_custom_rules.txt (dòng 4, 22, 28, 59, 67; bỏ qua các finding khác). Rule trong scripts/semgrep_eshop_rules.yaml: eshop-sqli-template-string (server.js:144), eshop-xss-dangerously-set-innerhtml (App.jsx:27, Home.jsx:64, 71, admin App.jsx:801; loại hằng bằng pattern-not, việc grep không làm được), eshop-sql-error-leak (15 chỗ). Ruleset công khai tìm ra 0 lỗi trong số này. Hai lỗi vẫn phải đọc code: import CSV không transaction, bỏ qua lỗi. Semgrep in element JSX từ dòng đầu của nó (799, 68); sink nằm ở dòng 801, 71. Kiểm rule kiểu data-driven: semgrep --test trên các dòng có nhãn, 2/2 và 1/1 passed (mỗi lệnh chạy một file). Checkpoint: Thêm --error thì lệnh quét trả exit code 1 khi có rule khớp, nên CI chặn merge. Nguồn: User_Guide §4.1, §4.2; scripts/tests/."),
   },
   {
     layout: "cards", headSize: 20, size: 18, section: T("Semgrep", "Semgrep"),
@@ -253,8 +253,8 @@ const zap = [
       { icon: "FaSpider", head: T("Baseline", "Quét"), cmd: "zap-baseline.py\n -t http://localhost:3000\n    /api/products -I", text: T("Spider + passive scan, no attacks", "Spider + passive scan, không tấn công") },
       { icon: "FaFileLines", head: T("Read", "Đọc"), cmd: "risk level\nalert name\nevidence", text: T("Open the evidence before you believe it", "Mở evidence ra xem rồi mới tin") },
     ],
-    notes: T("Full command (Git Bash, backend running): docker run --rm --network host -v \"$PWD\":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html -J zap_baseline_api.json -w zap_baseline_api.md. Web shop: -t http://localhost:5173 -j (AJAX spider). -I: exit 0 when there are only warnings. On Docker Desktop use host.docker.internal if localhost does not work. Version check: zap.sh -cmd -version → 2.17.0. The API target is /api/products because the backend has no route at /. For a live demo: ZAP Desktop (Java 17+), Quick Start → Manual Explore, every request appears in History. Source: User_Guide §2.3, §3.2, §6.",
-      "Lệnh đầy đủ (Git Bash, backend đang chạy): docker run --rm --network host -v \"$PWD\":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html -J zap_baseline_api.json -w zap_baseline_api.md. Web shop: -t http://localhost:5173 -j (AJAX spider). -I: Exit code 0 khi chỉ có cảnh báo. Với Docker Desktop, dùng host.docker.internal nếu localhost không gọi được. Kiểm phiên bản: zap.sh -cmd -version → 2.17.0. Target API là /api/products vì backend không có route ở /. Cho live demo: ZAP Desktop (Java 17+), Quick Start → Manual Explore, mọi request hiện trong tab History. Nguồn: User_Guide §2.3, §3.2, §6."),
+    notes: T("Full command (Git Bash, backend running): docker run --rm --network host -v \"$PWD\":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html -J zap_baseline_api.json -w zap_baseline_api.md. Web shop: -t http://localhost:5173 -j (AJAX spider). -I: exit 0 when there are only warnings. The ZAP commands were run on Linux only. Windows (Git Bash, not tested yet): prefix MSYS_NO_PATHCONV=1 and mount \"$(pwd -W)\" instead of \"$PWD\"; Docker Desktop does not route --network host to localhost by default, so use host.docker.internal. Version check: zap.sh -cmd -version → 2.17.0. The API target is /api/products because the backend has no route at /. For a live demo: ZAP Desktop (Java 17+), Quick Start → Manual Explore, every request appears in History. Source: User_Guide §2.3, §3.2, §6.",
+      "Lệnh đầy đủ (Git Bash, backend đang chạy): docker run --rm --network host -v \"$PWD\":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html -J zap_baseline_api.json -w zap_baseline_api.md. Web shop: -t http://localhost:5173 -j (AJAX spider). -I: Exit code 0 khi chỉ có cảnh báo. Lệnh ZAP mới chạy trên Linux. Windows (Git Bash, chưa chạy thử): Thêm MSYS_NO_PATHCONV=1 và mount \"$(pwd -W)\" thay cho \"$PWD\"; Docker Desktop mặc định không cho --network host gọi tới localhost, nên dùng host.docker.internal. Kiểm phiên bản: zap.sh -cmd -version → 2.17.0. Target API là /api/products vì backend không có route ở /. Cho live demo: ZAP Desktop (Java 17+), Quick Start → Manual Explore, mọi request hiện trong tab History. Nguồn: User_Guide §2.3, §3.2, §6."),
   },
   {
     layout: "images", section: ZAP,
@@ -285,8 +285,8 @@ const zap = [
       { file: "zap_a01_checkpoint_one.png", px: [655, 19], w: 11.0, cap: "above", marks: [[378, 0, 274, 19]],
         caption: T("On EShop: Expected 403, received 200", "Trên EShop: Mong đợi 403, nhận về 200") },
     ],
-    notes: T("One command with the backend running: scripts/zap/run_a01.sh. It resets the database, logs in as admin and test, creates test orders, runs the plan scripts/zap/a01_access_control.yaml, prints a summary and resets the database again. Each request carries responseCode, the answer a secure server must give (401 no login, 403 wrong role, 404 not your object, 400 forbidden field). Screenshot: first lines of report/img/a01/01_zap_a01_checkpoints.png (16/10/2026). Source: User_Guide §4.3.",
-      "Một lệnh khi backend đang chạy: scripts/zap/run_a01.sh. Script tạo lại database, đăng nhập admin và test, tạo các đơn hàng test, chạy plan scripts/zap/a01_access_control.yaml, in tóm tắt rồi tạo lại database. Mỗi request mang responseCode, câu trả lời mà server an toàn phải đưa ra (401 chưa đăng nhập, 403 sai vai trò, 404 không phải đối tượng của mình, 400 trường bị cấm). Ảnh: Các dòng đầu của report/img/a01/01_zap_a01_checkpoints.png (16/10/2026). Nguồn: User_Guide §4.3."),
+    notes: T("One command with the backend running, from the repo root: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run (the second argument keeps the output out of scripts/zap/out/, where the saved before and after runs are). It needs bash, curl, python3, node and Docker; tested on Linux only, and the plan has localhost written in it (on Docker Desktop see the install slide). It resets the database, logs in as admin and test, creates test orders, runs the plan scripts/zap/a01_access_control.yaml, prints a summary and resets the database again. Each request carries responseCode, the answer a secure server must give (401 no login, 403 wrong role, 404 not your object, 400 forbidden field). Screenshot: first lines of report/img/a01/01_zap_a01_checkpoints.png (16/10/2026). Source: User_Guide §4.3.",
+      "Một lệnh khi backend đang chạy, ở thư mục gốc repo: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run (tham số thứ hai để output không ghi vào scripts/zap/out/, nơi lưu sẵn lần chạy trước và sau khi sửa). Cần bash, curl, python3, node và Docker; mới chạy trên Linux, và plan ghi cứng localhost (với Docker Desktop xem slide cài đặt). Script tạo lại database, đăng nhập admin và test, tạo các đơn hàng test, chạy plan scripts/zap/a01_access_control.yaml, in tóm tắt rồi tạo lại database. Mỗi request mang responseCode, câu trả lời mà server an toàn phải đưa ra (401 chưa đăng nhập, 403 sai vai trò, 404 không phải đối tượng của mình, 400 trường bị cấm). Ảnh: Các dòng đầu của report/img/a01/01_zap_a01_checkpoints.png (16/10/2026). Nguồn: User_Guide §4.3."),
   },
   {
     layout: "cards", headSize: 20, size: 18, section: ZAP,
@@ -509,11 +509,11 @@ const audit = [
         "    CHECKPOINT: PASS — exfiltrated 6 credential rows; admin password present = True",
       ], mark: ["admin@eshop.com|Admin123!|admin"] },
       { file: "xss_stored_banner.png", px: [1280, 135], w: 12.1, cap: "above",
-        caption: T("XSS: A name with a script runs in the browser and reads the login token", "XSS: Tên chứa mã script chạy trong trình duyệt và đọc được token đăng nhập") },
+        caption: T("XSS: A name with a script runs in the browser and reads the login token (self-XSS)", "XSS: Tên chứa mã script chạy trong trình duyệt và đọc được token đăng nhập (self-XSS)") },
     ],
     takeaway: T("After the fix (bound parameter), the same payloads return 0 rows.", "Sau khi sửa (bind tham số), cùng các payload trả về 0 dòng."),
-    notes: T("SQL injection: excerpt of the saved output admin/weekly/W05/23120017/poc_output.txt (23/10/2026; lines skipped); the run ends with 'Total: 5/5 checkpoints passed'. XSS: crop of the real screenshot admin/weekly/W05/23120017/03_xss_stored_alert.png: a user registered with a name containing <img src=x onerror=...>; when the shop shows the name, the script runs and draws this banner with the session token from localStorage (03_xss_evidence.txt). Python 3, standard library only, backend at http://localhost:3000. The script is data-driven: all SQLi/XSS cases come from a CASES table, each with a checkpoint. SQLi-1 (' OR '1'='1) returns all 5 products. SQLi-2 (') → HTTP 500 with the raw SQLITE_ERROR (A10 #59). XSS-1: a name <img src=x onerror=...> is stored and returned unescaped. Fix: LIKE '%' || ? || '%' with a bound value + a generic error message. AI fixes go the right way but often forget the error leak or write LIKE '%?%', which never binds. Source: User_Guide §4.5.1 step 6; scripts/poc_fix_comparison.md §2, §3.1.",
-      "SQL injection: Trích output đã lưu admin/weekly/W05/23120017/poc_output.txt (23/10/2026; có lược dòng); lần chạy kết thúc bằng 'Total: 5/5 checkpoints passed'. XSS: Cắt từ ảnh chụp thật admin/weekly/W05/23120017/03_xss_stored_alert.png: Một user đăng ký với tên chứa <img src=x onerror=...>; khi shop hiển thị tên, script chạy và vẽ banner này kèm token đăng nhập lấy từ localStorage (03_xss_evidence.txt). Python 3, chỉ thư viện chuẩn, backend ở http://localhost:3000. Script kiểu data-driven: Mọi ca SQLi/XSS lấy từ bảng CASES, mỗi ca một checkpoint. SQLi-1 (' OR '1'='1) returns all 5 products. SQLi-1 (' OR '1'='1) trả về cả 5 sản phẩm. SQLi-2 (') → HTTP 500 kèm SQLITE_ERROR thô (A10 #59). XSS-1: Tên <img src=x onerror=...> được lưu và trả về nguyên văn. Cách sửa: LIKE '%' || ? || '%' với giá trị bind + thông báo lỗi chung. Fix của AI đúng hướng nhưng hay quên lỗi lộ thông báo hoặc viết LIKE '%?%', kiểu này không bao giờ bind. Nguồn: User_Guide §4.5.1 bước 6; scripts/poc_fix_comparison.md §2, §3.1."),
+    notes: T("SQL injection: excerpt of the saved output admin/weekly/W05/23120017/poc_output.txt (23/10/2026; lines skipped); the run ends with 'Total: 5/5 checkpoints passed'. The row count grows with every run (the XSS case registers a user); on a freshly seeded database it is 2. XSS: crop of the real screenshot admin/weekly/W05/23120017/03_xss_stored_alert.png: a user registered with a name containing <img src=x onerror=...>; when the shop shows the name, the script runs and draws this banner with the session token from localStorage (03_xss_evidence.txt). Python 3, standard library only, backend at http://localhost:3000. The script is data-driven: all SQLi/XSS cases come from a CASES table, each with a checkpoint. SQLi-1 (' OR '1'='1) returns all 5 products. SQLi-2 (') → HTTP 500 with the raw SQLITE_ERROR (A10 #59). XSS-1: a name <img src=x onerror=...> is stored and returned unescaped. The PoC proves self-XSS only: the script runs in the session of the user who registered the name. Fix: LIKE '%' || ? || '%' with a bound value + a generic error message. AI fixes go the right way but often forget the error leak or write LIKE '%?%', which never binds. Source: User_Guide §4.5.1 step 6; scripts/poc_fix_comparison.md §2, §3.1.",
+      "SQL injection: Trích output đã lưu admin/weekly/W05/23120017/poc_output.txt (23/10/2026; có lược dòng); lần chạy kết thúc bằng 'Total: 5/5 checkpoints passed'. Số dòng tăng sau mỗi lần chạy (ca XSS đăng ký thêm user); trên database vừa tạo lại thì là 2. XSS: Cắt từ ảnh chụp thật admin/weekly/W05/23120017/03_xss_stored_alert.png: Một user đăng ký với tên chứa <img src=x onerror=...>; khi shop hiển thị tên, script chạy và vẽ banner này kèm token đăng nhập lấy từ localStorage (03_xss_evidence.txt). Python 3, chỉ thư viện chuẩn, backend ở http://localhost:3000. Script kiểu data-driven: Mọi ca SQLi/XSS lấy từ bảng CASES, mỗi ca một checkpoint. SQLi-1 (' OR '1'='1) trả về cả 5 sản phẩm. SQLi-2 (') → HTTP 500 kèm SQLITE_ERROR thô (A10 #59). XSS-1: Tên <img src=x onerror=...> được lưu và trả về nguyên văn. PoC chỉ chứng minh self-XSS: Script chạy trong phiên của chính người đăng ký tên đó. Cách sửa: LIKE '%' || ? || '%' với giá trị bind + thông báo lỗi chung. Fix của AI đúng hướng nhưng hay quên lỗi lộ thông báo hoặc viết LIKE '%?%', kiểu này không bao giờ bind. Nguồn: User_Guide §4.5.1 bước 6; scripts/poc_fix_comparison.md §2, §3.1."),
   },
   {
     layout: "terminal", section: AUDIT,
@@ -522,6 +522,7 @@ const audit = [
     sign: T("Sign: Errors sent to the client, ignored, or left half done", "Dấu hiệu: Lỗi bị gửi ra client, bị bỏ qua, hoặc làm dở giữa chừng"),
     blocks: [
       { label: T("1. Send one quote to the search box, read the response", "1. Gửi một dấu nháy vào ô tìm kiếm, đọc response"), size: 18, lines: [
+        "    GET /api/products?search=\"'\"",
         "    response: <h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: \"'\"</p>",
       ], mark: ["SQLITE_ERROR: unrecognized token"] },
       { label: T("2. Find callbacks that receive err but never use it", "2. Tìm callback nhận err mà không dùng err"), size: 18, lines: [
@@ -535,8 +536,8 @@ const audit = [
         "$",
       ] },
     ],
-    notes: T("Step 1 is the PoC case SQLi-2 (admin/weekly/W05/23120017/poc_output.txt). Steps 2 and 3 re-run 13/11/2026 from the repo root; step 3 prints nothing, so the import has no transaction. The awk part matches the whole word err: a first version with /err/ found only 10 of 14 because it also matched 'error:' (User_Guide §5 row 2). Fix: log the error on the server, send a generic message, wrap the import in a transaction, handle err before using the result. Definition: the app reacts to errors in a way that leaks information or leaves data half-changed. Breaks confidentiality and integrity; CWE-209, CWE-754. #59: the SQL error is sent to the client (server.js:149) and then shown as HTML (Home.jsx:71); rule eshop-sql-error-leak. #60: CSV import without BEGIN / ROLLBACK. #61: 14 places in server.js. p/owasp-top-ten reports no A10 bug. AI labels the leak REAL and the ignored err places NEED MORE INFO (no reproducer yet). Not every oddity is a vulnerability: #62 (200 {} for a missing product) is an API bug. Paper: exception-handling bugs in C++, ICSE 2023 (no code; ESSS, USENIX Security 2024, proposed instead, not decided). Source: User_Guide §4.5.3.",
-      "Bước 1 là ca SQLi-2 của PoC (admin/weekly/W05/23120017/poc_output.txt). Bước 2 và 3 chạy lại 13/11/2026 ở thư mục gốc repo; bước 3 không in ra gì, nghĩa là import không có transaction. Phần awk khớp đúng từ err: bản đầu dùng /err/ chỉ ra 10/14 vì khớp nhầm chữ 'error:' (User_Guide §5 dòng 2). Cách sửa: Log lỗi ở server, trả thông báo chung, bọc import trong transaction, xử lý err trước khi dùng kết quả. Định nghĩa: App phản ứng với lỗi theo cách làm lộ thông tin hoặc để dữ liệu thay đổi dở dang. Vi phạm confidentiality và integrity; CWE-209, CWE-754. #59: Lỗi SQL gửi cho client (server.js:149) rồi hiển thị như HTML (Home.jsx:71); rule eshop-sql-error-leak. #60: Import CSV không có BEGIN / ROLLBACK. #61: 14 chỗ trong server.js. p/owasp-top-ten không báo lỗi A10 nào. AI gán lỗi lộ thông báo là REAL và các chỗ bỏ qua err là NEED MORE INFO (chưa có reproducer). Không phải bất thường nào cũng là lỗ hổng: #62 (200 {} khi sản phẩm không tồn tại) là lỗi API. Paper: Lỗi xử lý exception trong C++, ICSE 2023 (không có code; ESSS, USENIX Security 2024, được đề xuất thay, chưa chốt). Nguồn: User_Guide §4.5.3."),
+    notes: T("Step 1 is the PoC case SQLi-2 (admin/weekly/W05/23120017/poc_output.txt): the search text is a single quote '. Steps 2 and 3 re-run 13/11/2026 from the repo root; step 3 prints nothing, so the import has no transaction. The awk part matches the whole word err: a first version with /err/ found only 10 of 14 because it also matched 'error:' (User_Guide §5 row 2). Fix: log the error on the server, send a generic message, wrap the import in a transaction, handle err before using the result. Definition: the app reacts to errors in a way that leaks information or leaves data half-changed. Breaks confidentiality and integrity; CWE-209, CWE-460, CWE-754. #59: the SQL error is sent to the client (server.js:149) and then shown as HTML (Home.jsx:71); rule eshop-sql-error-leak. #60: CSV import without BEGIN / ROLLBACK. #61: 14 places in server.js. p/owasp-top-ten reports no A10 bug. AI labels the leak REAL and the ignored err places NEED MORE INFO (no reproducer yet). Not every oddity is a vulnerability: #62 (200 {} for a missing product) is an API bug. Paper: exception-handling bugs in C++, ICSE 2023 (no code; ESSS, USENIX Security 2024, proposed instead, not decided). Source: User_Guide §4.5.3.",
+      "Bước 1 là ca SQLi-2 của PoC (admin/weekly/W05/23120017/poc_output.txt): Chữ tìm kiếm là một dấu nháy '. Bước 2 và 3 chạy lại 13/11/2026 ở thư mục gốc repo; bước 3 không in ra gì, nghĩa là import không có transaction. Phần awk khớp đúng từ err: bản đầu dùng /err/ chỉ ra 10/14 vì khớp nhầm chữ 'error:' (User_Guide §5 dòng 2). Cách sửa: Log lỗi ở server, trả thông báo chung, bọc import trong transaction, xử lý err trước khi dùng kết quả. Định nghĩa: App phản ứng với lỗi theo cách làm lộ thông tin hoặc để dữ liệu thay đổi dở dang. Vi phạm confidentiality và integrity; CWE-209, CWE-460, CWE-754. #59: Lỗi SQL gửi cho client (server.js:149) rồi hiển thị như HTML (Home.jsx:71); rule eshop-sql-error-leak. #60: Import CSV không có BEGIN / ROLLBACK. #61: 14 chỗ trong server.js. p/owasp-top-ten không báo lỗi A10 nào. AI gán lỗi lộ thông báo là REAL và các chỗ bỏ qua err là NEED MORE INFO (chưa có reproducer). Không phải bất thường nào cũng là lỗ hổng: #62 (200 {} khi sản phẩm không tồn tại) là lỗi API. Paper: Lỗi xử lý exception trong C++, ICSE 2023 (không có code; ESSS, USENIX Security 2024, được đề xuất thay, chưa chốt). Nguồn: User_Guide §4.5.3."),
   },
   {
     layout: "terminal", section: AUDIT,
@@ -554,11 +555,11 @@ const audit = [
       ], mark: [["(req, res)", 1], ["(req, res)", 3], ["authenticateToken", 5]] },
       { label: T("2. Call it again as the wrong person, then automate with ZAP", "2. Gọi lại bằng danh tính sai, rồi tự động hóa bằng ZAP"), size: 16, lines: [
         "$ curl -H \"Authorization: Bearer $USER_TOKEN\" localhost:3000/api/admin/users",
-        "$ scripts/zap/run_a01.sh",
+        "$ scripts/zap/run_a01.sh eshop-sut /tmp/zap_run",
       ] },
     ],
-    notes: T("Definition: the server lets a caller use another role's function (BFLA), touch someone else's object (BOLA) or set a field they may not set (BOPLA). Breaks authorization, plus confidentiality and integrity. Real CVE: CVE-2025-29927 Next.js, a crafted header skips the authorization middleware (CWE-285), same root cause as #1. EShop (server.js): #1 admin routes check the token, never the role (:100–110); #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Step 1 output re-run 13/11/2026 (31 routes, 3 shown). Lines 167 and 344 have no authenticateToken; admin route 494 has authenticateToken but no role check. Step 2: log in as test@eshop.com, copy the token, call admin, order and profile routes with it, with no token, with another user's id, and with an extra role field. Manual: grep -nE '^app\\.(get|post|put|delete)' eshop-sut/backend/server.js, then replay each request as the wrong identity (curl -H \"Authorization: Bearer $USER_TOKEN\" localhost:3000/api/admin/users → 200). Fix: scripts/zap/fix_a01.patch (requireAdmin on 10 admin/category routes and 3 product routes; WHERE id = ? AND user_id = ?; reject any body with role; list columns instead of SELECT *). Still open: requireAdmin trusts the role in the JWT, safe only once the hardcoded key is gone; passwords are stored in clear text (A04, other group). Papers: BACScan CCS 2025; BolaRay CCS 2024; mass assignment in REST APIs ICSE 2023. Source: User_Guide §4.5.2.",
-      "Định nghĩa: Server để người gọi dùng chức năng của vai trò khác (BFLA), đụng vào đối tượng của người khác (BOLA) hoặc đặt một trường không được phép (BOPLA). Vi phạm authorization, kèm confidentiality và integrity. CVE thật: CVE-2025-29927 Next.js, một header chế sẵn bỏ qua middleware kiểm quyền (CWE-285), cùng gốc lỗi với #1. EShop (server.js): #1 route admin kiểm token, không kiểm role (:100–110); #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Output bước 1 chạy lại 13/11/2026 (31 route, hiện 3). Dòng 167 và 344 không có authenticateToken; route admin 494 có authenticateToken nhưng không kiểm vai trò. Bước 2: Đăng nhập test@eshop.com, chép token, gọi các route admin, đơn hàng, hồ sơ bằng token đó, không token, id của người khác, và thêm trường role. Thủ công: grep -nE '^app\\.(get|post|put|delete)' eshop-sut/backend/server.js, rồi gửi lại từng request với danh tính sai (curl -H \"Authorization: Bearer $USER_TOKEN\" localhost:3000/api/admin/users → 200). Cách sửa: scripts/zap/fix_a01.patch (requireAdmin trên 10 route admin, danh mục và 3 route ghi sản phẩm; WHERE id = ? AND user_id = ?; từ chối body có role; liệt kê cột thay cho SELECT *). Còn mở: requireAdmin tin role trong JWT, chỉ an toàn khi bỏ khóa JWT viết cứng; mật khẩu vẫn lưu dạng rõ (A04, nhóm kia). Paper: BACScan CCS 2025; BolaRay CCS 2024; mass assignment trong REST API ICSE 2023. Nguồn: User_Guide §4.5.2."),
+    notes: T("Definition: the server lets a caller use another role's function (BFLA), touch someone else's object (BOLA) or set a field they may not set (BOPLA). Breaks authorization, plus confidentiality and integrity. Real CVE: CVE-2025-29927 Next.js, a crafted header skips the authorization middleware (CWE-285), same root cause as #1. EShop (server.js): #1 admin routes check the token, never the role (admin and category routes :199, :249–269, :457–525; the token check itself is the middleware at :100–110); #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Step 1 output re-run 13/11/2026 (31 routes, 3 shown). Lines 167 and 344 have no authenticateToken; admin route 494 has authenticateToken but no role check. Step 2: log in as test@eshop.com, copy the token, call admin, order and profile routes with it, with no token, with another user's id, and with an extra role field. Manual: grep -nE '^app\\.(get|post|put|delete)' eshop-sut/backend/server.js, then replay each request as the wrong identity (curl -H \"Authorization: Bearer $USER_TOKEN\" localhost:3000/api/admin/users → 200). Fix: scripts/zap/fix_a01.patch (requireAdmin on 10 admin/category routes and 3 product routes; WHERE id = ? AND user_id = ?; reject any body with role; list columns instead of SELECT *). Still open: requireAdmin trusts the role in the JWT, safe only once the hardcoded key is gone; passwords are stored in clear text (A04, other group). Papers: BACScan CCS 2025; BolaRay CCS 2024; mass assignment in REST APIs ICSE 2023. Source: User_Guide §4.5.2.",
+      "Định nghĩa: Server để người gọi dùng chức năng của vai trò khác (BFLA), đụng vào đối tượng của người khác (BOLA) hoặc đặt một trường không được phép (BOPLA). Vi phạm authorization, kèm confidentiality và integrity. CVE thật: CVE-2025-29927 Next.js, một header chế sẵn bỏ qua middleware kiểm quyền (CWE-285), cùng gốc lỗi với #1. EShop (server.js): #1 route admin kiểm token, không kiểm role (các route admin và danh mục :199, :249–269, :457–525; phần kiểm token là middleware ở :100–110); #2 :167, 179, 191; #3 :344–349; #4 :118–129; #5 :52, 112–115. Output bước 1 chạy lại 13/11/2026 (31 route, hiện 3). Dòng 167 và 344 không có authenticateToken; route admin 494 có authenticateToken nhưng không kiểm vai trò. Bước 2: Đăng nhập test@eshop.com, chép token, gọi các route admin, đơn hàng, hồ sơ bằng token đó, không token, id của người khác, và thêm trường role. Thủ công: grep -nE '^app\\.(get|post|put|delete)' eshop-sut/backend/server.js, rồi gửi lại từng request với danh tính sai (curl -H \"Authorization: Bearer $USER_TOKEN\" localhost:3000/api/admin/users → 200). Cách sửa: scripts/zap/fix_a01.patch (requireAdmin trên 10 route admin, danh mục và 3 route ghi sản phẩm; WHERE id = ? AND user_id = ?; từ chối body có role; liệt kê cột thay cho SELECT *). Còn mở: requireAdmin tin role trong JWT, chỉ an toàn khi bỏ khóa JWT viết cứng; mật khẩu vẫn lưu dạng rõ (A04, nhóm kia). Paper: BACScan CCS 2025; BolaRay CCS 2024; mass assignment trong REST API ICSE 2023. Nguồn: User_Guide §4.5.2."),
   },
   {
     layout: "images", section: AUDIT,
@@ -570,8 +571,8 @@ const audit = [
       { file: "zap_a01_password_alert.png", px: [1020, 123], w: 9.4, marks: [[5, 30, 805, 22]],
         caption: T("Our rule: A response contains a password", "Rule tự viết: Response có trường password") },
     ],
-    notes: T("report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 mismatches cover bugs #1 to #4 (role = admin shows the role change worked). report/img/a01/02_zap_a01_report.png: our passive rule scripts/zap/password_in_response.js reports bug #5 as the High alert \"Password field exposed in API response (EShop custom rule)\". The data-driven job also read 4 of 10 orders of another user (10 rows, 4 checkpoint mismatches). Source: User_Guide §4.3, §4.5.2 step 6.",
-      "report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 chỗ lệch ứng với lỗi #1 đến #4 (role = admin cho thấy đổi vai trò thành công). report/img/a01/02_zap_a01_report.png: Rule passive tự viết scripts/zap/password_in_response.js báo lỗi #5 thành alert High \"Password field exposed in API response (EShop custom rule)\". Job data-driven còn đọc được 4/10 đơn của người khác (10 rows, 4 checkpoint mismatches). Nguồn: User_Guide §4.3, §4.5.2 bước 6."),
+    notes: T("report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 mismatches cover bugs #1 to #4 (role = admin shows the role change worked). report/img/a01/02_zap_a01_report.png: our passive rule scripts/zap/password_in_response.js reports bug #5 as the High alert \"Password field exposed in API response (EShop custom rule)\". The data-driven job also let the test user read all 4 of the admin's orders (10 CSV rows, 4 checkpoint mismatches; the test user's own orders 2 and 5 correctly return 200). Source: User_Guide §4.3, §4.5.2 step 6.",
+      "report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 chỗ lệch ứng với lỗi #1 đến #4 (role = admin cho thấy đổi vai trò thành công). report/img/a01/02_zap_a01_report.png: Rule passive tự viết scripts/zap/password_in_response.js báo lỗi #5 thành alert High \"Password field exposed in API response (EShop custom rule)\". Job data-driven còn cho user test đọc được cả 4 đơn của admin (CSV 10 dòng, 4 checkpoint mismatches; 2 đơn của chính user test, số 2 và 5, trả 200 là đúng). Nguồn: User_Guide §4.3, §4.5.2 bước 6."),
   },
   {
     layout: "terminal", section: AUDIT,
@@ -586,7 +587,7 @@ const audit = [
         "...",
         "+  if (\"role\" in req.body) return res.status(400).json({ error: \"role cannot be changed\" });",
       ], mark: ["req.user.role !== \"admin\"", "\"role\" in req.body"] },
-      { label: T("Run again: scripts/zap/run_a01.sh", "Chạy lại: scripts/zap/run_a01.sh"), size: 18, lines: [
+      { label: T("Run again: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run", "Chạy lại: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run"), size: 18, lines: [
         "Automation plan succeeded!",
         "--- data-driven BOLA: 10 rows, 0 checkpoint mismatches",
         "role = user",
@@ -603,7 +604,7 @@ const audit = [
     takeaway: T("Scanners know no requirements, so design bugs are found by reading and tampering.", "Tool quét không biết yêu cầu, nên lỗi thiết kế phải tìm bằng cách đọc và sửa request."),
     steps: [
       { icon: "FaListCheck", head: T("Match", "Đối chiếu"), cmd: "FR-08 → server.js:297\nFR-09 → server.js:362", text: T("For each rule, find the server line that enforces it", "Mỗi quy tắc: Tìm dòng code ở server ép buộc nó") },
-      { icon: "FaMagnifyingGlass", head: T("Search", "Tìm"), cmd: "grep -n \"req.body.\"\n eshop-sut/backend/\n server.js", text: T("Find values the server should compute itself", "Tìm giá trị lẽ ra server phải tự tính") },
+      { icon: "FaMagnifyingGlass", head: T("Search", "Tìm"), cmd: "grep -n \"req.body\"\n eshop-sut/backend/\n server.js", text: T("Find values the server should compute itself", "Tìm giá trị lẽ ra server phải tự tính") },
       { icon: "FaPenToSquare", head: T("Tamper", "Sửa request"), cmd: "{\"total_amount\": 1}\n{\"total_amount\": 300000}", text: T("Own values, edge values, skipped steps", "Giá trị tự đặt, giá trị biên, bỏ qua một bước") },
     ],
     notes: T("This is how #38–#44 were found. Fields to look for: total_amount, user_id, status. Tampering: change total_amount, send exactly min_order_amount, drop user_id, skip a step (never call /api/coupon-usage), change the status at the wrong time (cancel an order in 'shipping'). Tools: curl or the ZAP Request Editor. Tools found 0 of these: Semgrep (13 rulesets) and the ZAP baseline. AI with Prompt D found all 7, one requirement per run. Source: docs/audit/A06_A09_SSRF_vi.md §1.3, §1.4. Definition: users break a business rule because the server takes from the client a value it should compute, or does not enforce a rule (who, when, how many times). Breaks integrity and authorization. Real CVE: CVE-2025-6025, a WooCommerce tip plugin: no server-side check, so a negative tip becomes a discount down to a free order (CWE-602). EShop: #38 server.js:299, :303 (FR-08); #39–#42 :362–454 (FR-09); #43 :504–507 (FR-19); #44 :329 (FR-10). PoC #38 and #39–#41 confirmed with requests; #42–#44 not run. Paper: YuraScanner, NDSS 2025 (LLM reaches multi-step flows but tests only XSS, not logic). Source: docs/audit/A06_A09_SSRF_vi.md §1.",
@@ -688,21 +689,16 @@ const closing = [
       "ZAP ✗ ở A05/A10: Baseline là passive, không gửi tấn công. AI ✓ ở A06 chỉ khi được đưa yêu cầu và đúng handler; với A01, Claude giải thích vì sao baseline bỏ sót và soạn plan, đã kiểm bằng cách chạy ZAP. SSRF: Không có sink, chỉ grep chứng minh được. Mọi dấu ✓ của AI đều được người kiểm lại bằng code hoặc request thật. Nguồn: User_Guide §4.5, §5."),
   },
   {
-    layout: "table", section: WRAP, colW: [0.19, 0.27, 0.27, 0.27], rowH: 0.95, size: 17, plainFirst: false,
-    kicker: T("Wrap-up | Automation", "Tổng kết | Tự động hóa"),
-    title: T("Record & Playback, Data-driven, Checkpoints", "Record & Playback, Data-driven, Checkpoints"),
-    head: T(["", "Semgrep", "OWASP ZAP", "AI"], ["", "Semgrep", "OWASP ZAP", "AI"]),
-    rows: T([
-      ["Record & Playback", "Rules saved in a YAML file, run again on every scan", "A plan replays 7 recorded access-control requests", "The prompt is saved verbatim and sent again to other agents"],
-      ["Data-driven", "A test file: each code line is labelled must match or must not", "A CSV file: one order and its expected code per row", "One prompt, many inputs: Semgrep findings, then ZAP alerts"],
-      ["Checkpoints", "`semgrep --test` checks every label: 2/2 and 1/1 passed", "An expected status code for every request", "Each answer is scored against human labels"],
-    ], [
-      ["Record & Playback", "Rule lưu trong file YAML, chạy lại ở mỗi lần quét", "Plan phát lại 7 request phân quyền đã ghi", "Lưu nguyên văn prompt, gửi lại y hệt cho agent khác"],
-      ["Data-driven", "File test: Mỗi dòng code có nhãn phải bắt hoặc không được bắt", "File CSV: Mỗi dòng là một đơn hàng và mã mong đợi", "Một prompt, nhiều input: Finding Semgrep, rồi alert ZAP"],
-      ["Checkpoints", "`semgrep --test` kiểm từng nhãn: 2/2 và 1/1 đạt", "Mã trạng thái mong đợi cho từng request", "Chấm từng câu trả lời theo nhãn của người"],
-    ]),
-    notes: T("TRIAL SLIDE (Ngọc decides whether to keep it). Files: Semgrep scripts/semgrep_eshop_rules.yaml, scripts/tests/eshop_rules.test.js and eshop_xss.test.jsx (ruleid: / ok: labels; run --test one file per command because of a Semgrep crash), output scripts/tests/test_output.txt. ZAP scripts/zap/a01_access_control.yaml (requestor job), scripts/zap/a01_bola_orders.csv (10 rows: before 4 mismatches, after 0), responseCode per request with positive controls. AI scripts/ai_triage/promptA_sent_verbatim.txt, semgrep_13_findings_input.md, promptA_zap_filled.txt, comparison_6_runs.md. Also data-driven + checkpoints: scripts/poc_injection.py (CASES table, PASS/FAIL per case, non-zero exit on failure). Source: User_Guide §4.1, §4.3, §4.4.",
-      "SLIDE THỬ (Ngọc quyết định giữ hay bỏ). File: Semgrep scripts/semgrep_eshop_rules.yaml, scripts/tests/eshop_rules.test.js và eshop_xss.test.jsx (nhãn ruleid: / ok:; chạy --test mỗi lệnh một file vì Semgrep bị crash), output scripts/tests/test_output.txt. ZAP scripts/zap/a01_access_control.yaml (job requestor), scripts/zap/a01_bola_orders.csv (10 dòng: trước 4 chỗ lệch, sau 0), responseCode cho từng request kèm đối chứng dương. AI scripts/ai_triage/promptA_sent_verbatim.txt, semgrep_13_findings_input.md, promptA_zap_filled.txt, comparison_6_runs.md. Thêm data-driven + checkpoint: scripts/poc_injection.py (bảng CASES, PASS/FAIL từng ca, exit khác 0 khi có ca fail). Nguồn: User_Guide §4.1, §4.3, §4.4."),
+    layout: "grid", section: WRAP, cols: 3, iconSize: 0.95, headSize: 26, size: 22,
+    kicker: T("Wrap-up | Takeaways", "Tổng kết | Rút ra"),
+    title: T("Three things to remember in security testing", "Ba điều cần nhớ khi kiểm thử bảo mật"),
+    items: [
+      { tone: "teal", head: T("Each tool sees a part", "Mỗi tool thấy một phần"), lines: T(["SAST reads code, DAST calls the app; neither knows the business rules"], ["SAST đọc code, DAST gọi app; không cái nào biết quy tắc nghiệp vụ"]) },
+      { tone: "orange", head: T("Triage is the real work", "Triage mới tốn công"), lines: T(["Many findings may be a few bugs; a clean report can hide real ones"], ["Nhiều finding có thể chỉ là vài lỗi; report sạch vẫn có thể giấu lỗi"]) },
+      { tone: "brick", head: T("AI is fast, check it", "AI nhanh, nhưng phải kiểm"), lines: T(["Give it the requirement and whole handlers, then replay its requests"], ["Đưa AI yêu cầu và nguyên handler, rồi gửi lại request của nó"]) },
+    ],
+    notes: T("13 Semgrep findings had only 3 root causes; the ZAP baseline was clean while 5 access-control bugs were exploitable. Source: User_Guide §1.1, §4.4, §5.",
+      "13 finding Semgrep chỉ có 3 gốc lỗi; ZAP baseline sạch trong khi 5 lỗi phân quyền khai thác được. Nguồn: User_Guide §1.1, §4.4, §5."),
   },
   {
     layout: "qr", section: WRAP,
@@ -718,16 +714,21 @@ const closing = [
       "TODO activity: Link + QR sau khi làm xong activity (quyết định 3/11: Trang web, hoặc quiz). Bản in dự phòng: activity/Activity_Worksheet.md."),
   },
   {
-    layout: "grid", section: WRAP, cols: 3, iconSize: 0.95, headSize: 26, size: 22,
-    kicker: T("Wrap-up | Takeaways", "Tổng kết | Rút ra"),
-    title: T("Three things to remember in security testing", "Ba điều cần nhớ khi kiểm thử bảo mật"),
-    items: [
-      { tone: "teal", head: T("Each tool sees a part", "Mỗi tool thấy một phần"), lines: T(["SAST reads code, DAST calls the app; neither knows the business rules"], ["SAST đọc code, DAST gọi app; không cái nào biết quy tắc nghiệp vụ"]) },
-      { tone: "orange", head: T("Triage is the real work", "Triage mới tốn công"), lines: T(["Many findings may be a few bugs; a clean report can hide real ones"], ["Nhiều finding có thể chỉ là vài lỗi; report sạch vẫn có thể giấu lỗi"]) },
-      { tone: "brick", head: T("AI is fast, check it", "AI nhanh, nhưng phải kiểm"), lines: T(["Give it the requirement and whole handlers, then replay its requests"], ["Đưa AI yêu cầu và nguyên handler, rồi gửi lại request của nó"]) },
-    ],
-    notes: T("13 Semgrep findings had only 3 root causes; the ZAP baseline was clean while 5 access-control bugs were exploitable. Source: User_Guide §1.1, §4.4, §5.",
-      "13 finding Semgrep chỉ có 3 gốc lỗi; ZAP baseline sạch trong khi 5 lỗi phân quyền khai thác được. Nguồn: User_Guide §1.1, §4.4, §5."),
+    layout: "table", section: WRAP, colW: [0.19, 0.27, 0.27, 0.27], rowH: 0.95, size: 17, plainFirst: false,
+    kicker: T("Wrap-up | Automation", "Tổng kết | Tự động hóa"),
+    title: T("Record & Playback, Data-driven, Checkpoints", "Record & Playback, Data-driven, Checkpoints"),
+    head: T(["", "Semgrep", "OWASP ZAP", "AI"], ["", "Semgrep", "OWASP ZAP", "AI"]),
+    rows: T([
+      ["Record & Playback", "Rules in a YAML file and a pinned image: Every run gives the same 20 findings", "A plan replays 7 recorded access-control requests", "The prompt is saved verbatim and sent again to other agents"],
+      ["Data-driven", "Labelled test lines, checked with `semgrep --test`: 2/2 and 1/1 passed", "A CSV file: one order and its expected code per row", "One prompt, many inputs: Semgrep findings, then ZAP alerts"],
+      ["Checkpoints", "`--error`: Exit code 1 when a rule matches, so CI blocks the merge", "An expected status code for every request", "Each answer is scored against human labels"],
+    ], [
+      ["Record & Playback", "Rule trong file YAML, image ghim phiên bản: Lần chạy nào cũng ra 20 finding", "Plan phát lại 7 request phân quyền đã ghi", "Lưu nguyên văn prompt, gửi lại y hệt cho agent khác"],
+      ["Data-driven", "Các dòng test có nhãn, kiểm bằng `semgrep --test`: 2/2 và 1/1 đạt", "File CSV: Mỗi dòng là một đơn hàng và mã mong đợi", "Một prompt, nhiều input: Finding Semgrep, rồi alert ZAP"],
+      ["Checkpoints", "`--error`: Exit code 1 khi có rule khớp, nên CI chặn merge", "Mã trạng thái mong đợi cho từng request", "Chấm từng câu trả lời theo nhãn của người"],
+    ]),
+    notes: T("Files: Semgrep scripts/semgrep_eshop_rules.yaml run with the image semgrep/semgrep:1.180.0 (20 findings), scripts/tests/eshop_rules.test.js and eshop_xss.test.jsx (ruleid: / ok: labels; run --test one file per command because of a Semgrep crash), output scripts/tests/test_output.txt; the same custom-rule scan with --error exits 1 (re-run 13/11/2026). --error only says whether any rule matched; the expected result per case is checked by semgrep --test. ZAP scripts/zap/a01_access_control.yaml (requestor job), scripts/zap/a01_bola_orders.csv (10 rows: before 4 mismatches, after 0), responseCode per request with positive controls. AI scripts/ai_triage/promptA_sent_verbatim.txt, semgrep_13_findings_input.md, promptA_zap_filled.txt, comparison_6_runs.md. Also data-driven + checkpoints: scripts/poc_injection.py (CASES table, PASS/FAIL per case, non-zero exit on failure). Source: User_Guide §4.1, §4.3, §4.4.",
+      "File: Semgrep scripts/semgrep_eshop_rules.yaml chạy bằng image semgrep/semgrep:1.180.0 (20 finding), scripts/tests/eshop_rules.test.js và eshop_xss.test.jsx (nhãn ruleid: / ok:; chạy --test mỗi lệnh một file vì Semgrep bị crash), output scripts/tests/test_output.txt; cùng lệnh quét custom rule thêm --error trả exit 1 (chạy lại 13/11/2026). --error chỉ cho biết có rule khớp hay không; kết quả mong đợi của từng ca do semgrep --test kiểm. ZAP scripts/zap/a01_access_control.yaml (job requestor), scripts/zap/a01_bola_orders.csv (10 dòng: trước 4 chỗ lệch, sau 0), responseCode cho từng request kèm đối chứng dương. AI scripts/ai_triage/promptA_sent_verbatim.txt, semgrep_13_findings_input.md, promptA_zap_filled.txt, comparison_6_runs.md. Thêm data-driven + checkpoint: scripts/poc_injection.py (bảng CASES, PASS/FAIL từng ca, exit khác 0 khi có ca fail). Nguồn: User_Guide §4.1, §4.3, §4.4."),
   },
   {
     layout: "qr", section: WRAP,
@@ -735,13 +736,13 @@ const closing = [
     title: T("Demo videos: Install and run each tool", "Video demo: Cài đặt và chạy từng tool"),
     qr: T("Playlist QR code (to be added)", "Mã QR playlist (bổ sung sau)"),
     items: [
-      { icon: "FaDocker", head: T("Install Semgrep and OWASP ZAP", "Cài Semgrep và OWASP ZAP"), text: T("Link: to be added", "Link: bổ sung sau") },
-      { icon: "FaCode", head: T("Semgrep on EShop", "Semgrep trên EShop"), text: T("First scan, own rules, testing the rules", "Quét lần đầu, tự viết rule, kiểm rule") },
-      { icon: "FaGlobe", head: T("OWASP ZAP on EShop", "OWASP ZAP trên EShop"), text: T("Baseline, checkpoints before and after the fix", "Baseline, checkpoint trước và sau khi sửa") },
-      { icon: "FaRobot", head: T("AI on EShop", "AI trên EShop"), text: T("Prompt A, Prompt D, checking with real requests", "Prompt A, Prompt D, kiểm bằng request thật") },
+      { icon: "FaDocker", head: T("Install Semgrep and OWASP ZAP", "Cài Semgrep và OWASP ZAP"), text: T("Videos semgrep_02, zap_02", "Video semgrep_02, zap_02") },
+      { icon: "FaCode", head: T("Semgrep on EShop", "Semgrep trên EShop"), text: T("First scan, own rules, testing the rules: semgrep_00 to _06", "Quét lần đầu, tự viết rule, kiểm rule: semgrep_00 đến _06") },
+      { icon: "FaGlobe", head: T("OWASP ZAP on EShop", "OWASP ZAP trên EShop"), text: T("Baseline, checkpoints before and after the fix: zap_00 to _06", "Baseline, checkpoint trước và sau khi sửa: zap_00 đến _06") },
+      { icon: "FaRobot", head: T("AI on EShop", "AI trên EShop"), text: T("Background, Prompt A, Prompt D, real requests: theory_01, ai_00 to _06", "Kiến thức chung, Prompt A, Prompt D, request thật: theory_01, ai_00 đến _06") },
     ],
-    notes: T("TODO video link: names, summaries and links once the new videos are recorded (decision 3/11: re-record with install and each demo separately, as a backup for the live demo). List in demo/Demo_Videos.md.",
-      "TODO video link: Tên, tóm tắt và link sau khi quay xong video mới (quyết định 3/11: Quay lại, có phần cài đặt và từng demo riêng, làm bản dự phòng cho live demo). Danh sách trong demo/Demo_Videos.md."),
+    notes: T("Video names follow demo/video-script.md (one video per demo, decision 3/11; install videos are semgrep_02_setup and zap_02_setup). TODO: playlist link, QR and timestamps once the videos are uploaded (list in demo/Demo_Videos.md).",
+      "Tên video theo demo/video-script.md (mỗi demo một video, quyết định 3/11; video cài đặt là semgrep_02_setup và zap_02_setup). TODO: Link playlist, QR và timestamp khi video được đăng (danh sách trong demo/Demo_Videos.md)."),
   },
   {
     layout: "cards", section: WRAP,

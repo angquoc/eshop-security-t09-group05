@@ -5,8 +5,8 @@
 - **Team:** Group05
 - **SUT:** [EShop](https://github.com/ttbhanh/eshop-sut), commit `85af3ba` (Node + Express + SQLite / React + Vite)
 - **Scope:** Group A: A01, A05, A06, A10, A09, SSRF (split agreed with the other T09 team on 06/10/2026)
-- **Version:** Draft 0.3 (all members' sections merged)
-- **Last updated:** 2026-10-23
+- **Version:** Draft 0.4 (review fixes before the Moodle upload)
+- **Last updated:** 2026-11-23
 
 | Student ID | Name | Owns |
 | --- | --- | --- |
@@ -30,10 +30,10 @@ The six principles from lecture S11.1, each with an EShop example that we checke
 
 | Principle | Meaning (lecture S11.1) | EShop example |
 | --- | --- | --- |
-| Confidentiality | Limiting access to sensitive data managed by a system | Any order can be read without login: `GET /api/orders/:id` has no middleware and no owner filter (`backend/server.js:344–348`) |
+| Confidentiality | Limiting access to sensitive data managed by a system | Any order can be read without login: `GET /api/orders/:id` has no middleware and no owner filter (`backend/server.js:344–349`) |
 | Integrity | Data stays consistent and accurate and cannot be modified by unauthorized entities | Checkout stores the total sent by the client; our PoC stored an order with total 1 (§4.5.4) |
 | Authentication | A mechanism verifies the identity of whoever accesses the system | The JWT signing key is hardcoded (`server.js:9`), so anyone who reads the code can forge a login token |
-| Authorization | Access is controlled according to roles or permissions | No route checks the role: all `/api/admin/*` routes use only `authenticateToken` (`server.js:100–110`) |
+| Authorization | Access is controlled according to roles or permissions | No route checks the role: all `/api/admin/*` routes use only `authenticateToken` (for example `server.js:494`; routes listed in §4.5.2) |
 | Availability | Systems and data are available to their users when needed | Two wrong passwords lock an account for 3 minutes (counter `+2`, threshold `>= 3`, `server.js:54–57`), so anyone who knows an email can keep a user locked out (derived from the code, not run) |
 | Non-repudiation | Actions cannot be denied later | Failed logins, rejected tokens and admin deletions are not logged anywhere in the application code (§4.5.5) |
 
@@ -60,7 +60,7 @@ The six principles from lecture S11.1, each with an EShop example that we checke
 
 | Role | Responsibility | What it means on EShop |
 | --- | --- | --- |
-| **Tester** | Finds weaknesses, separates real findings from false positives, proves real ones with a reproducible PoC | 13 Semgrep findings triaged against reference labels; A06 coupon and checkout flaws proven with requests (§4.5.4) |
+| **Tester** | Finds weaknesses, separates real findings from false positives, proves real ones with a reproducible PoC | 13 Semgrep findings triaged against reference labels; four A06 coupon and checkout flaws (#38 to #41) proven with requests (§4.5.4) |
 | **Developer** | Fixes the root cause, not one payload | Recompute totals and discounts on the server instead of filtering one bad value (§4.5.4) |
 | **SOC** (security operations) | Watches production and responds to attacks | Needs security logs and alerts, which EShop's code does not produce (§4.5.5); without them the SOC cannot see a brute-force or an abused coupon |
 
@@ -128,6 +128,7 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version   # → 2.17
 | --- | --- | --- |
 | Claude | `claude-opus-5-5`, Claude Max (paid), effort High | Claude Code; each experiment in a fresh subagent with no file access, so the AI saw only the prompt |
 | Claude + Trail of Bits skill | Same model, skill `vulnerability-triage-brocards` 0.1.3 | Installed as a Claude Code plugin |
+| Claude (Prompt C demo run, 23/10/2026) | Claude Opus 4.8 (model shown in Claude Code), Claude Max, effort High | Claude Code in VS Code with access to the repo, so not isolated and not scored (§4.4 step 5) |
 | ChatGPT | ChatGPT 6 (Plus, paid) and the Free plan with reasoning on | Web chat |
 | Gemini | Gemini 3.1 Pro (Plus, student plan) and Gemini 4 Argon (Pro, paid) | Web chat |
 
@@ -135,7 +136,7 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version   # → 2.17
 
 1. **Scan EShop with 13 public rulesets.** Same Semgrep image as §3.1, no Semgrep login, one run per ruleset so you can see which ruleset finds what, JSON output (run from the repo root in Git Bash):
    ```bash
-   OUT=admin/weekly/W05/23120061
+   OUT=scratchpad/semgrep13; mkdir -p "$OUT"   # scratchpad/ is git-ignored and inside the Docker mount
    for rs in default eslint-plugin-security expressjs insecure-transport javascript jwt nodejsscan \
              owasp-top-ten react secrets security-audit sql-injection xss; do
      MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 \
@@ -143,13 +144,14 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version   # → 2.17
        eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin
    done
    ```
-   Result: 13 JSON files. What each ruleset found, and which ones print a hint to log in for more rules, is in `admin/weekly/W05/23120061/semgrep_extended_triage.md`.
+   Result: 13 JSON files. Our saved run is in `admin/weekly/W05/23120061/`; do not write a new run there, it would overwrite that evidence. What each ruleset found, and which ones print a hint to log in for more rules, is in `admin/weekly/W05/23120061/semgrep_extended_triage.md`.
 
 2. **Prepare the input.** Semgrep's JSON output (without login) replaces the code with the string `"requires login"`, so the code must be added back. Our script merges the JSON files, removes duplicates and copies the real code with line numbers:
    ```bash
-   python scripts/ai_triage/build_semgrep_input.py admin/weekly/W05/23120061/semgrep_*.json \
-       --out scripts/ai_triage/semgrep_13_findings_input.md
+   python scripts/ai_triage/build_semgrep_input.py "$OUT"/semgrep_*.json \
+       --out "$OUT"/semgrep_findings_input.md
    ```
+   The input we sent is `scripts/ai_triage/semgrep_13_findings_input.md`, built the same way from the saved run.
 
 3. **Pick a prompt** from `scripts/ai_prompt_template.md`: Prompt A (triage), B (PoC draft), C (fix draft), D (business-logic review against the spec). Each prompt has a one-line Vietnamese summary.
 4. **Optional skill.** In Claude Code: `/plugin marketplace add trailofbits/skills`, then install `vulnerability-triage-brocards` (we used `claude plugin install vulnerability-triage-brocards@trailofbits --scope user`). We read the plugin first: It contains only Markdown instructions, no hooks or scripts. License CC-BY-SA-4.0.
@@ -244,14 +246,15 @@ The run took about 52 seconds for 13 findings, and its labels matched the refere
 <!-- Demo scenario 3 per tool: complex flows on EShop -->
 
 ### 4.1 Record & Playback, Data-driven, Checkpoints
-How each of the 3 parts required by the course is demonstrated:
-| Part | Tool / feature | Where in this guide |
-| --- | --- | --- |
-| Record & Playback | ZAP Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`) | §4.3 |
-| Data-driven | Second `requestor` job generated from `scripts/zap/a01_bola_orders.csv`: one `GET /api/orders/{id}` per row, expected code taken from the row (BOLA enumeration) | §4.3 |
-| Data-driven | (An) `scripts/poc_injection.py` drives all SQLi/XSS cases from a `CASES` table — add a row, not code | (An) §4.5.1 |
-| Checkpoints | `responseCode` expected per request; mismatch = finding; positive controls `GET /api/users/me` → 200 and the test user's own orders → 200 | §4.3, §4.5.2 |
-| Checkpoints | (An) each PoC case has a `check` asserting PASS/FAIL; non-zero exit on any failure | (An) §4.5.1 |
+How each of the 3 parts required by the course is shown with each tool:
+
+| Part | Semgrep | OWASP ZAP | AI |
+| --- | --- | --- | --- |
+| Record & Playback | The rules are saved in `scripts/semgrep_eshop_rules.yaml` and run with the pinned image `semgrep/semgrep:1.180.0`, so every run gives the same 20 findings (§4.2) | The Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`, §4.3) | The prompt is saved verbatim (`scripts/ai_triage/promptA_sent_verbatim.txt`) and sent unchanged to the other agents (§2.4, §4.4) |
+| Data-driven | `semgrep --test` on the test files in `scripts/tests/`: a line labelled `ruleid:` must match, a line labelled `ok:` must not; 2/2 and 1/1 passed (§4.2) | A second `requestor` job generated from `scripts/zap/a01_bola_orders.csv`: one `GET /api/orders/{id}` per row, expected code taken from the row (§4.3) | One prompt, many inputs: Prompt A on the 13 Semgrep findings (`scripts/ai_triage/semgrep_13_findings_input.md`), then on ZAP alerts (`scripts/ai_triage/promptA_zap_filled.txt`) (§4.4) |
+| Checkpoints | `--error` on the custom-rule scan: exit code 1 when a rule matches, so a CI job can block the merge (§4.2). It only says whether any rule matched; the expected result of each labelled line is checked by `semgrep --test` | `responseCode` expected per request; mismatch = finding; positive controls `GET /api/users/me` → 200 and the test user's own orders → 200 (§4.3, §4.5.2) | Each answer is scored against the human-reviewed reference labels (`scripts/ai_triage/reference_labels.md`, §4.4) |
+
+The PoC script `scripts/poc_injection.py` (§4.5.1) uses the same two ideas outside the tools: its SQLi and XSS cases come from a `CASES` table (add a row, not code), each case has a PASS/FAIL check, and any failure gives a non-zero exit code.
 
 ### 4.2 Custom Semgrep rules
 Because `p/owasp-top-ten` missed every in-scope bug, we wrote three rules aimed
@@ -364,7 +367,7 @@ Before the fix the difference between 200 (exists) and 404 (missing) also tells 
 
 **Step 1: Build a reference you can defend.** Comparing AIs needs correct labels first. We used the warning categories of NIST SP 500-297 §2.9 [3], which says a binary true/false verdict "did not provide adequate resolution". Its five categories map to our three labels: true security or quality weakness = REAL, "not a weakness" = FALSE POSITIVE, "weakness status unknown" = NEED MORE INFO, and **"true but insignificant" = ambiguous, not scored**. Labels were drafted with Claude and then reviewed one by one by a team member against the code; result: 9 real, 2 FP, 2 ambiguous (`scripts/ai_triage/reference_labels.md`).
 
-**Step 2: Same prompt, six setups** (`scripts/ai_triage/comparison_6_runs.md`). Scored on the 11 findings with a clear answer:
+**Step 2: Same input, six runs** (five with Prompt A, one with the brocards skill; `scripts/ai_triage/comparison_6_runs.md`). Scored on the 11 findings with a clear answer:
 
 | Metric | Claude (Prompt A) | Claude + brocards skill | ChatGPT 6 Plus | ChatGPT Free | Gemini 3.1 Pro | Gemini 4 Argon |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -378,9 +381,9 @@ Every disagreement was NEED MORE INFO caused by missing code in the input, not a
 
 **Step 3: Business-logic review (Prompt D).** Scanners do not know the requirements. Given the coupon requirement FR-09 and the coupon handlers (`server.js:362–454`), Claude listed all four coupon flaws in the group list (#39 to #42) in about 40 seconds, with no wrong claims, and marked what it could not see (`scripts/ai_triage/promptD_fr09_claude_output.md`). It did not see the checkout handler, so it could not find #38. On 06/11/2026 the same prompt was run once per requirement: With FR-08 and the checkout handler it found #38; with FR-19 it found #43; with FR-10 it found #44, but a code comment on line 328 states the rule, so that run does not count as an independent find (`scripts/ai_triage/promptD_fr08_*`, `promptD_fr10_*`, `promptD_fr19_*`).
 
-**Step 4: Confirm with a real request.** AI abuse requests are hypotheses. A team member replayed them against a local EShop, and every result matched (§4.5.4, screenshots in `admin/weekly/W05/23120061/`).
+**Step 4: Confirm with a real request.** AI abuse requests are hypotheses. A team member replayed the requests for #38 to #41 against a local EShop, and every result matched (§4.5.4, screenshots in `admin/weekly/W05/23120061/`). #42 was confirmed by reading the code; #43 and #44 have not been run.
 
-**Step 5: AI fix vs real fix.** Prompt C was run once, for the SQL injection at `server.js:144`, during the demo recording (`scripts/ai_triage/demo_n04_promptC_sqli_output.md`). The AI fix binds the search term as a parameter and replaces the SQL error message with a generic one, the same root-cause fix as An's real fix (`scripts/poc_fix_comparison.md` §3.1). Difference: The AI fix logs nothing on the server, while the real fix keeps a server-side log; the AI's claim that the PoC checkpoints would now fail was a prediction, not a run. This run had access to the repository, so it is not isolated and is not used in the agent comparison above. For A06, A09 and SSRF, the fix directions written by the team are in `docs/audit/A06_A09_SSRF.md` §1.6.
+**Step 5: AI fix vs real fix.** Prompt C was run once, for the SQL injection at `server.js:144`, during the demo recording, with Claude Opus 4.8 (`scripts/ai_triage/demo_n04_promptC_sqli_output.md`). The AI fix binds the search term as a parameter and replaces the SQL error message with a generic one, the same root-cause fix as An's real fix (`scripts/poc_fix_comparison.md` §3.1). Difference: The AI fix logs nothing on the server, while the real fix keeps a server-side log; the AI's claim that the PoC checkpoints would now fail was a prediction, not a run. This run had access to the repository, so it is not isolated and is not used in the agent comparison above. That access likely explains why it also fixed the error leak, which AI fixes often miss (§4.5.1): The answer calls the leak "finding #59", the number from our group list. For A06, A09 and SSRF, the fix directions written by the team are in `docs/audit/A06_A09_SSRF.md` §1.6.
 
 ### 4.5 Vulnerability walkthroughs
 Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
@@ -563,12 +566,12 @@ The fix (`scripts/zap/fix_a01.patch`, 51 added/removed lines in `server.js`):
 
 Full audit: `docs/audit/A06_A09_SSRF.md` §1 (Vietnamese version: `A06_A09_SSRF_vi.md`).
 
-1. **Overview.** The design lets users break business rules: values the server should compute come from the client, and rules about who, when and how many times are not enforced. Principles: Integrity, Authorization. Seven EShop findings (group list #38 to #44), each tied to a requirement in EShop's README: checkout trusts the client's total (FR-08); coupon threshold uses `>` instead of `>=`, the percent formula is wrong, coupons work without login and the usage limit trusts a client-sent `user_id` (FR-09); an admin can delete their own account; a user can cancel an order that is being shipped (FR-10). Access-control flaws on the same routes are A01 (§4.5.2), not counted here.
+1. **Overview.** The design lets users break business rules: values the server should compute come from the client, and rules about who, when and how many times are not enforced. Principles: Integrity, Authorization. Seven EShop findings (group list #38 to #44), each tied to a requirement in EShop's README: checkout trusts the client's total (FR-08); coupon threshold uses `>` instead of `>=`, the percent formula is wrong, coupons work without login and the usage limit trusts a client-sent `user_id`, and the client records coupon usage itself (FR-09); an admin can delete their own account (FR-19); a user can cancel an order that is being shipped (FR-10). Access-control flaws on the same routes are A01 (§4.5.2), not counted here.
 2. **CVE.** CVE-2025-6025, Order Tip for WooCommerce up to 1.5.4: no server-side validation of the tip, so a negative tip becomes an unauthorized discount (CWE-602, CVSS 7.5). Same pattern as EShop #38.
-3. **Manual detection.** Put each requirement next to the code that should enforce it; list values the server should compute (price, total, discount, user id, status); tamper with requests (negative or boundary values, missing fields, skipped steps).
+3. **Manual detection.** Put each requirement next to the code that should enforce it; list values the server should compute (price, total, discount, user id, status); tamper with requests (negative or boundary values, missing fields, skipped steps). To list the values the server takes from the client: `grep -n "req.body" eshop-sut/backend/server.js` (for example `total_amount` on line 299, `user_id` on line 364).
 4. **Tools.** Semgrep: 0 findings on any A06 line. ZAP baseline: only GET requests without login, so it never reached checkout or coupons. AI (Prompt D, one run per requirement): found all seven once it was given the requirement and the right handler; #44 was helped by a code comment that states the rule (§4.4). **Pairing:** The AI reads spec and code; a person confirms each claim with a replayed request.
 5. **Paper.** YuraScanner (NDSS 2025, CORE A\*) [6] uses an LLM agent to carry out multi-step web tasks that crawlers miss; it reaches business flows but tests them for XSS, not logic flaws. We found no 2021–2026 paper at a CORE ≥ B venue that directly detects price or coupon abuse; the closest are from 2014 [11], [12].
-6. **PoC (run on a local EShop, 23/10/2026).** Coupon `SAVE10` on a 500,000 order without login returned a discount of −4,500,000 and a final amount of 5,000,000 (#40, #41); a total equal to the 300,000 minimum was rejected with HTTP 400 (#39); a checkout with `total_amount: 1` was stored with total 1 (#38). **Fix:** The client sends only product ids, quantities and a coupon code; the server takes prices from the database, checks every coupon rule with the logged-in user, and records coupon usage in one atomic step.
+6. **PoC (run on a local EShop, 23/10/2026).** Coupon `SAVE10` on a 500,000 order without login returned a discount of −4,500,000 and a final amount of 5,000,000 (#40, #41); a total equal to the 300,000 minimum was rejected with HTTP 400 (#39); a checkout with `total_amount: 1` was stored with total 1 (#38). #42 was confirmed by reading the code, not with a request; #43 and #44 were not run. **Fix:** The client sends only product ids, quantities and a coupon code; the server takes prices from the database, checks every coupon rule with the logged-in user, and records coupon usage in one atomic step.
 7. **Failure modes.** SAST has no specification; a DAST baseline never reaches the flow; AI is only as good as the requirement and code it is given.
 
 #### 4.5.5 A09 Security Logging & Alerting Failures
@@ -576,8 +579,8 @@ Full audit: `docs/audit/A06_A09_SSRF.md` §1 (Vietnamese version: `A06_A09_SSRF_
 Full audit: `docs/audit/A06_A09_SSRF.md` §2.
 
 1. **Overview.** Security events are not recorded or not alerted on, so attacks go unnoticed. Principle: Non-repudiation. In EShop's code, the backend logs only start-up and database messages (`server.js:571`, `database.js:7, 9, 113`); nothing on a failed login, a rejected token or an admin deleting a user. **Scope:** We checked the application code, its dependencies (no logging library) and its console during a local run, not logs outside the application such as a proxy or hosting platform.
-2. **CVE.** CVE-2022-30305, Fortinet FortiSandbox and FortiDeceptor: wrong credentials could be entered repeatedly without a log entry (CWE-778).
-3. **Manual detection.** List the security events, check each handler for a logging call (`grep -n "console\.\|logger" backend/server.js` finds only line 571), then trigger the events and watch the output.
+2. **CVE.** CVE-2022-30305, Fortinet FortiSandbox and FortiDeceptor: wrong credentials could be entered repeatedly without a log entry (CWE-778 per Fortinet, CWE-307 per NVD).
+3. **Manual detection.** List the security events, check each handler for a logging call (`grep -n "console\.\|logger" eshop-sut/backend/server.js` from the repo root finds only line 571), then trigger the events and watch the output.
 4. **Tools.** No Semgrep ruleset reports missing logging, and DAST cannot see server logs. A custom rule (a 401/403 handler without a log call) or an AI review is needed. **AI logging review (06/11/2026):** Given the login, token-check and admin-delete code, Claude listed 10 security events and marked all of them not logged, while saying that logs outside the code cannot be ruled out (`scripts/ai_triage/promptE_a09_logging_claude_output.md`).
 5. **Paper.** SCLogger (FSE 2024, CORE A\*) [7] combines static analysis and an LLM to predict where logging statements are needed; it targets logging in general, not security events.
 6. **PoC.** During the A06 PoC run (login, checkout, coupon requests), the server's console showed nothing beyond its three start-up lines.
@@ -587,9 +590,9 @@ Full audit: `docs/audit/A06_A09_SSRF.md` §2.
 
 Full audit: `docs/audit/A06_A09_SSRF.md` §3.
 
-1. **Overview.** The server fetches a URL that the user controls, reaching internal services. Principle: Confidentiality. **EShop has no SSRF flow:** The backend makes no outbound HTTP request (searched for `http.request`, `axios`, `fetch(` and similar), so this section is theory.
+1. **Overview.** The server fetches a URL that the user controls, reaching internal services. Principle: Confidentiality. **EShop has no SSRF flow:** The server makes no outbound HTTP request. The only one in the backend folder is the hand-run test script `test_profile.js`, which calls a fixed localhost URL (`test_profile.js:6`). So this section is theory.
 2. **CVE.** CVE-2025-57822, Next.js before 14.2.32 and 15.4.7: misuse of `next()` in middleware could lead to SSRF in self-hosted apps (CWE-918).
-3. **Manual detection.** Find every outbound request, trace whether the URL, host or forwarded headers come from the user, then test with internal addresses or a callback server.
+3. **Manual detection.** Find every outbound request, trace whether the URL, host or forwarded headers come from the user, then test with internal addresses or a callback server. On EShop, from the repo root: `grep -rnE "http\.request|https\.request|axios|fetch\(|\bgot\b|request\(" eshop-sut/backend --include=*.js --exclude-dir=node_modules` prints only `test_profile.js:1` and `:6`.
 4. **Tools.** SAST: taint analysis from input to an HTTP client; DAST: a URL parameter plus an out-of-band callback. On EShop neither has anything to find, and the empty result was confirmed by reading the code.
 5. **Papers.** Wessels et al. (USENIX Security 2024, CORE A\*) [8] studied SSRF defenses in 27,078 PHP applications; Artemis (OOPSLA 2025, CORE A) [9] uses an LLM inside taint analysis and found 106 true SSRFs, 24 of which received CVE IDs.
 6. **PoC.** Not applicable (no sink).
@@ -607,7 +610,7 @@ Full audit: `docs/audit/A06_A09_SSRF.md` §3.
 | 5 | Semgrep | **False positives from missing architecture context.** | A CSRF rule fired although EShop sends its token in a header, not a cookie (`server.js:7`); a timing-attack rule fired on `token == null` (`server.js:103`) | Check the attack's precondition: Are cookies used? Is a secret really compared? |
 | 6 | Semgrep, ZAP | **Silent on business logic.** | 0 Semgrep findings on any checkout or coupon line; the ZAP baseline sent only GET requests without login, so it never reached those flows; four coupon flaws and the client-trusted total were still real (§4.5.4) | Review the requirements against the code (by hand or with Prompt D) and replay authenticated requests |
 | 7 | Semgrep, ZAP | **Absence is not reported.** | No tool flagged that EShop logs no security events (§4.5.5) | Keep a checklist of events that must be logged and check each handler |
-| 8 | AI (Claude, ChatGPT, Gemini) | **Confident wording beyond the evidence, and wrong reference codes.** | On the localhost HTTP finding, 4 of 6 runs said it is safe in absolute terms; all 5 runs that gave OWASP codes paired at least one CWE with the wrong OWASP 2025 category | Score AI against reviewed reference labels; look up every OWASP/CWE code on top10.owasp.org |
+| 8 | AI (Claude, ChatGPT, Gemini) | **Confident wording beyond the evidence, and wrong reference codes.** | On the localhost HTTP finding, 4 of 6 runs said it is safe in absolute terms; all 5 runs that gave OWASP codes paired at least one CWE with the wrong OWASP 2025 category; on ZAP alerts, 2 of 4 pairs were wrong (`scripts/ai_triage/demo_n05_promptA_zap_output.md`) | Score AI against reviewed reference labels; look up every OWASP/CWE code on top10.owasp.org |
 | 9 | AI | **Only as good as the input.** | Every AI disagreement was NEED MORE INFO caused by missing code; no run could see the race on the login lockout counter, because the input skipped those lines; a human found it by reading the whole function. Prompt D missed #38 when the checkout handler was left out and found it once the handler was added | Give whole functions, and treat NEED MORE INFO as "go and look", not as "safe" |
 
 ## 6. Troubleshooting
@@ -662,7 +665,7 @@ Full audit: `docs/audit/A06_A09_SSRF.md` §3.
 
 [18] ZAP, "Automation Framework," https://www.zaproxy.org/docs/desktop/addons/automation-framework/ (accessed 23/10/2026).
 
-Papers cited as [P1] to [P5] in §4.5.1 to §4.5.3 are listed in §7.1.
+Papers [P1] to [P3] are cited in §4.5.2; [P4] and [P5] are the papers for A05 and A10 (§4.5.1, §4.5.3). All five are listed in §7.1.
 
 ### 7.1 Research papers (step 5 of the audit frame)
 
@@ -689,14 +692,14 @@ A06, A09, SSRF (Ngọc):
 
 A05 / A10 (An):
 
-- [P4] H. Su et al., "Splendor: Static detection of stored XSS in modern web applications," in *Proc. 32nd ACM SIGSOFT Int. Symp. Software Testing and Analysis (ISSTA)*, 2023, doi: 10.1145/3597926.3598116. — **ISSTA: CORE A, CCF A** (A05/XSS)
-- [P5] H. Zhang et al., "Detecting exception handling bugs in C++ programs," in *Proc. IEEE/ACM 45th Int. Conf. Software Engineering (ICSE)*, 2023, doi: 10.1109/ICSE48619.2023.00098. — **ICSE: CORE A\*, CCF A** (A10, applied to Node callback error handling)
+- [P4] H. Su et al., "Splendor: Static detection of stored XSS in modern web applications," in *Proc. 32nd ACM SIGSOFT Int. Symp. Software Testing and Analysis (ISSTA)*, 2023, doi: 10.1145/3597926.3598116. **ISSTA: CORE A, CCF A** (A05/XSS)
+- [P5] H. Zhang et al., "Detecting exception handling bugs in C++ programs," in *Proc. IEEE/ACM 45th Int. Conf. Software Engineering (ICSE)*, 2023, doi: 10.1109/ICSE48619.2023.00098. **ICSE: CORE A\*, CCF A** (A10, applied to Node callback error handling)
 
 A01 (Hương):
 
-- [P1] F. Liu, Y. Zhang, E. Li, W. Meng, Y. Shi, Q. Wang, C. Wang, Z. Lin, and M. Yang, "BACScan: Automatic black-box detection of broken-access-control vulnerabilities in web applications," in *Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS '25)*, Taipei, Taiwan, 2025, pp. 1320–1333, doi: 10.1145/3719027.3744825. — **CCS: CORE A\*, CCF A**
-- [P2] Y. Huang, C. Shi, J. Lu, H. Li, H. Meng, and L. Li, "Detecting broken object-level authorization vulnerabilities in database-backed applications," in *Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS '24)*, 2024, pp. 2934–2948, doi: 10.1145/3658644.3690227. — **CCS: CORE A\*, CCF A**
-- [P3] D. Corradini, M. Pasqua, and M. Ceccato, "Automated black-box testing of mass assignment vulnerabilities in RESTful APIs," in *Proc. IEEE/ACM 45th Int. Conf. Software Engineering (ICSE)*, 2023. Preprint: arXiv:2301.01261. — **ICSE: CORE A\*, CCF A**
+- [P1] F. Liu, Y. Zhang, E. Li, W. Meng, Y. Shi, Q. Wang, C. Wang, Z. Lin, and M. Yang, "BACScan: Automatic black-box detection of broken-access-control vulnerabilities in web applications," in *Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS '25)*, Taipei, Taiwan, 2025, pp. 1320–1333, doi: 10.1145/3719027.3744825. **CCS: CORE A\*, CCF A**
+- [P2] Y. Huang, C. Shi, J. Lu, H. Li, H. Meng, and L. Li, "Detecting broken object-level authorization vulnerabilities in database-backed applications," in *Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS '24)*, 2024, pp. 2934–2948, doi: 10.1145/3658644.3690227. **CCS: CORE A\*, CCF A**
+- [P3] D. Corradini, M. Pasqua, and M. Ceccato, "Automated black-box testing of mass assignment vulnerabilities in RESTful APIs," in *Proc. IEEE/ACM 45th Int. Conf. Software Engineering (ICSE)*, 2023. Preprint: arXiv:2301.01261. **ICSE: CORE A\*, CCF A**
 
 ### 7.2 CVE examples (step 2 of the audit frame)
 
@@ -720,7 +723,7 @@ Every member used AI. Each row says who used it, for what, and how the output wa
 | --- | --- | --- | --- |
 | Trần Thanh An | Claude Code (Anthropic) | Running EShop locally; running Semgrep and the manual grep checks; writing and running the data-driven PoC (SQLi + stored XSS) and the 3 custom Semgrep rules; drafting §4.5.1 and §4.5.3; finding CVEs and papers; two subagents to review the PoC | Re-ran the PoC (5/5 PASS) and the custom rules (20 findings, 0 parse errors); tested the real fix by hand (payloads return 0 rows, a normal keyword returns 1); every file:line was opened in `eshop-sut/` (this caught a wrong line number for #26); a loose grep (10/14 matches) was fixed by hand |
 | Hồ Thùy Hương | Claude Code (Anthropic), `claude-opus-5-5` | Running EShop locally (Node version errors); explaining why the ZAP baseline missed A01; mapping each route to #1 to #5; drafting the ZAP Automation Framework plan (checkpoints, data-driven BOLA job), the passive rule and the A01 fix | Every claim was checked by running ZAP against the live app, which exposed the AI's first plan bug (`${USER_TOKEN}` not expanded, §6); ZAP alerts re-checked with `curl -I`; route positions opened in `server.js`; the fix was accepted only after the "after" run passed all checkpoints |
-| Nguyễn Thị Ánh Ngọc | Claude Code (Anthropic), `claude-opus-5-5` | Drafting the sections listed for Ngọc in Appendix B, the audit document, the activity worksheet and the prompt template; running Semgrep and helper scripts; drafting reference labels; triage experiments (Prompt A, Prompt D); building the slide deck | Every file:line was opened in the EShop source; CVEs were checked through the NVD API; paper venues and ranks on the publisher pages and the ICORE portal; reference labels were reviewed one by one by a team member; the timing claim for one finding was measured instead of assumed (`scripts/ai_triage/timing_signal_bench.js`) |
+| Nguyễn Thị Ánh Ngọc | Claude Code (Anthropic), `claude-opus-5-5`; Claude Opus 4.8 for the Prompt C demo run (§4.4 step 5) | Drafting the sections listed for Ngọc in Appendix B, the audit document, the activity worksheet and the prompt template; running Semgrep and helper scripts; drafting reference labels; triage experiments (Prompt A, Prompt D); building the slide deck | Every file:line was opened in the EShop source; CVEs were checked through the NVD API; paper venues and ranks on the publisher pages and the ICORE portal; reference labels were reviewed one by one by a team member; the timing claim for one finding was measured instead of assumed (`scripts/ai_triage/timing_signal_bench.js`) |
 | Nguyễn Thị Ánh Ngọc | Trail of Bits skill `vulnerability-triage-brocards` (in Claude Code) | One triage run, used as a comparison method | Scored against the reviewed reference labels; the plugin was read before installation |
 | Nguyễn Thị Ánh Ngọc | ChatGPT (Plus and Free), Gemini (3.1 Pro Plus and 4 Argon Pro) | Triage runs with the same prompt, for comparison only | Scored against the reference labels; OWASP/CWE codes checked on top10.owasp.org |
 
@@ -730,8 +733,8 @@ The AI did not decide labels, scope or tool choices; team members did. Full decl
 
 | Section | Written by |
 | --- | --- |
-| §1, §2.4, §3.3, §4.4, §4.5.4 to §4.5.6, §5 rows 3–9, §6 (first rows), §7, Appendices, merging all sections | Nguyễn Thị Ánh Ngọc |
-| §2.2, §3.1, §4.2, §4.5.1, §4.5.3, §5 rows 1–2, §4.1 (Semgrep/PoC rows) | Trần Thanh An |
-| §2.1, §2.3, §3.2, §4.3, §4.5.2, §6 (ZAP and frontend rows), §4.1 (ZAP rows) | Hồ Thùy Hương |
+| §1, §2.4, §3.3, §4.4, §4.5.4 to §4.5.6, §5 rows 3–9, §6 (first rows), §7, §4.1 (AI column), Appendices, merging all sections | Nguyễn Thị Ánh Ngọc |
+| §2.2, §3.1, §4.2, §4.5.1, §4.5.3, §5 rows 1–2, §4.1 (Semgrep column, PoC note) | Trần Thanh An |
+| §2.1, §2.3, §3.2, §4.3, §4.5.2, §6 (ZAP and frontend rows), §4.1 (ZAP column) | Hồ Thùy Hương |
 
 Commit history: `admin/seminar/Lan2/Git_Commit_Log_Total.md`.
