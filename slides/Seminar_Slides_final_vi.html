@@ -286,12 +286,12 @@ aside.notes{display:none}
 
 <section class="slide">
   <div class="kicker">Vụ 1: Ô tìm kiếm | Demo 1: Cài đặt</div>
-  <h2>Cài Semgrep bằng một lệnh Docker</h2>
+  <h2>Cài Semgrep bằng Docker</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Mở <b>Docker Desktop</b></div><div class="d">Nếu thấy "failed to connect to the docker API" thì Docker chưa chạy.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Gọi Semgrep với phiên bản cố định</div><div class="d">Lần đầu Docker tự tải image về.</div><pre>docker run --rm semgrep/semgrep:1.180.0 semgrep --version</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Thấy <code>1.180.0</code> là dùng được</div><div class="d">Ghim phiên bản để cả nhóm ra cùng một kết quả.</div></div></div></div><p class="small muted">Không có Docker: <code>python -m pip install semgrep</code></p>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tải image Semgrep về máy</div><pre>docker pull semgrep/semgrep:1.180.0</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Kiểm tra phiên bản</div><pre>docker run --rm semgrep/semgrep:1.180.0 semgrep --version</pre></div></div></div>
   </div>
   <footer></footer>
-  <aside class="notes">Windows dùng Git Bash, thêm MSYS_NO_PATHCONV=1 và mount "$(pwd -W)". Nguồn: User_Guide §2.2, §6. Video: semgrep_02_setup.</aside>
+  <aside class="notes">Cần Docker đang chạy. Windows dùng Git Bash: thêm MSYS_NO_PATHCONV=1 và thay "$PWD" bằng "$(pwd -W)" ở các lệnh sau. Cách khác: python -m pip install semgrep. Nguồn: User_Guide §2.2, §6. Video: semgrep_02_setup.</aside>
 </section>
 
 <section class="slide">
