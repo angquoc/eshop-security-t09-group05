@@ -394,7 +394,7 @@ Why: *Mã phân loại là thông tin kiểm được: Tự tra, đừng chép t
 > "Cách phòng: Tra mọi mã trên trang OWASP. Mã phân loại là thông tin bạn kiểm được trong vài giây."
 
 **4. [ANIM] Chỉ tốt bằng input** (~50 s)
-Hình: Cột phải của slide; `server.js:35, :54, :60` sáng lên, không nằm trong input.
+Hình: Cột phải của slide; `server.js:35, :60` sáng lên, không nằm trong input (dòng 54 có trong đoạn code của F6).
 > "Thứ ba: AI chỉ tốt bằng input của nó. Không lần chạy nào thấy race condition trên bộ đếm khóa đăng nhập, vì input bỏ qua các dòng đó. Một người tìm ra nó bằng cách đọc cả hàm. Prompt D bỏ sót lỗi 38 cũng vì lý do này."
 
 **5. [ANIM] Cách phòng** (~20 s)

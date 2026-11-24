@@ -1,10 +1,20 @@
 # Đáp án: False-Positive Triage Sprint (chỉ người điều phối giữ)
 
-**Không chia sẻ trước buổi hoạt động.** Các nhóm dùng `Activity_Worksheet.md`. Trên lớp (5 phút, trên web), người điều phối dùng mục 0; ở bản đầy đủ, file này được mở ở bước 0:13.
+**Không chia sẻ trước buổi hoạt động.** Các nhóm dùng `Activity_Worksheet.md`. Trên lớp (quiz Kahoot, hoặc bản in khi Kahoot lỗi), người điều phối dùng mục 0; ở bản đầy đủ, file này được mở ở bước 0:13.
 
 **Căn cứ:** Nhãn cuối theo `scripts/ai_triage/reference_labels.md`, dựng theo các loại cảnh báo của NIST SP 500-297 §2.9 và đã được Group05 duyệt. Mọi lệnh reproducer đã chạy thử trên EShop commit `85af3ba` ngày 23/10/2026; chạy từ thư mục `eshop-sut`. Câu trích nguyên văn của AI và lệnh giữ tiếng Anh.
 
-## 0. Bản trên lớp (5 phút): Thứ tự ưu tiên và kịch bản công bố
+## 0. Trên lớp (5 phút): Quiz Kahoot, và bản in dự phòng
+
+**Quiz Kahoot:** 8 câu, đáp án và lời giải thích từng câu ở `slides/Kich_ban_thuyet_trinh.md` mục 5.6. Ba câu gắn nhãn lấy từ thẻ của phiếu, nhưng mỗi câu chỉ có một đáp án vì ảnh cho lượng bằng chứng khác với thẻ:
+
+| Câu | Thẻ | Đáp án quiz | Vì sao khác tập nhãn của thẻ |
+| --- | --- | --- | --- |
+| 6 | C03 | NEED MORE INFO | Ảnh chỉ có cảnh báo, chưa có dòng 101 (đọc header `authorization`) như trên thẻ. |
+| 7 | C03 | FALSE POSITIVE | Ảnh có thêm bằng chứng: Token gửi qua header, tìm cookie trong code ra 0 dòng. |
+| 8 | C04 | REAL | Ảnh cho thấy khóa trong file test giống khóa server đang dùng ở `server.js:9`. |
+
+Phần còn lại của mục này dùng cho bản in.
 
 **Vì sao xếp thứ tự này:** Thẻ nào người hoặc AI hay sai nhất thì lên trước. Bằng chứng lấy từ 6 lượt AI của Group05 (`scripts/ai_triage/comparison_6_runs.md`). Mỗi nhóm làm tối thiểu P1 và P2: một false positive và một lỗi thật nặng hơn rule báo.
 
@@ -20,9 +30,7 @@
 | P8–P9 | C02, C11 | REAL rõ; mọi lượt AI đều đồng ý |
 | P10–P12 | C09, C12, C10 | Trùng lỗi gốc với C11 / C04 |
 
-**Trên web:** Đáp án từng thẻ (nội dung mục 1 đến 3 của file này) hiện trên máy mỗi người sau khi nộp, nên người điều phối không cần công bố từng thẻ. Trong 5 phút, người điều phối chiếu bảng xếp hạng (địa chỉ trang thêm `?board`); còn giờ thì nói 1 câu về P1 theo bảng dưới. Bản web thêm một luật cho điểm thưởng: Tích thừa thẻ ngoài nhóm lỗi trùng thì không được thưởng (cách dựng trang: `activity/web/README.md`).
-
-**Kịch bản công bố khi dùng bản in (mất mạng hoặc web lỗi), khoảng 30 giây mỗi thẻ.** Nếu các nhóm chỉ kịp P1 và P2 thì chỉ công bố 2 thẻ đó.
+**Kịch bản công bố khi dùng bản in (mất mạng hoặc Kahoot lỗi), khoảng 30 giây mỗi thẻ.** Nếu các nhóm chỉ kịp P1 và P2 thì chỉ công bố 2 thẻ đó.
 
 | Thẻ | Nói gì | AI đã làm gì | Heuristic |
 | --- | --- | --- | --- |

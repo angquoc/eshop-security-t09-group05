@@ -2,7 +2,7 @@
 
 - **Seminar:** T09 Security Testing (DAST / SAST), Group05
 - **Dành cho:** Các nhóm 3 bạn.
-- **Thời gian:** 5 phút trên lớp (mục 0), hoặc 25 phút tự luyện (mục 1–8).
+- **Thời gian:** 5 phút trên lớp với quiz Kahoot (mục 0); 25 phút tự luyện với phiếu này (mục 1–8).
 - **Cần Group05 hỗ trợ:** Không.
 - **Đáp án:** Người điều phối giữ trong `Activity_Answer_Key.md`. Không mở trước khi được công bố.
 
@@ -10,19 +10,18 @@ Các bạn sẽ phân loại 12 finding thật mà công cụ SAST **Semgrep** b
 
 ---
 
-## 0. Bản trên lớp (5 phút, trên web)
+## 0. Trên lớp (5 phút): Quiz Kahoot
 
-Trên lớp làm trên trang web của activity (link và QR ở slide Activity), mỗi người hoặc mỗi nhóm trên máy của mình. Chơi theo nhóm hay cá nhân đều được. Chỉ có 5 phút, nên **không cần** làm hết 12 thẻ.
+Trên lớp chơi quiz Kahoot: 8 câu, mỗi câu 20 giây, mỗi người chơi trên máy của mình. Ba câu cuối yêu cầu gắn nhãn cho một cảnh báo thật trên EShop, dùng 3 nhãn ở mục 2.
 
-1. Đọc trước mục 2 (3 nhãn) ở nhà.
-2. Nhập tên nhóm hoặc tên của bạn, bấm "Bắt đầu". Mỗi tên chỉ nộp được một lần.
-3. Trang hiện từng thẻ theo **danh sách ưu tiên** bên dưới. Chọn một nhãn là sang thẻ sau. Ô lý do không bắt buộc nhưng nên ghi ngắn để so với đáp án. Làm **ít nhất P1 và P2**.
-4. Bước cuối "Tìm lỗi trùng": Tích các thẻ do cùng một chỗ sai trong code gây ra.
-5. Nộp bài. Hết 5 phút trang tự nộp. Trang hiện điểm, thứ hạng và đáp án từng thẻ; người điều phối chiếu bảng xếp hạng chung.
+1. Đọc trước mục 2 ở nhà.
+2. Quét mã QR trên màn hình, hoặc vào kahoot.it và nhập mã PIN, rồi nhập tên của bạn.
+3. Mỗi câu có bốn lựa chọn và một đáp án đúng. Trả lời đúng và nhanh thì được nhiều điểm.
+4. Ở câu gắn nhãn, đọc kỹ bằng chứng trong ảnh rồi mới chọn.
 
-Điểm trên web: Mỗi nhãn được chấp nhận được 1 điểm. Tích đúng nhóm lỗi trùng được thêm 1 điểm, tích thừa thẻ ngoài nhóm thì không được. Bằng điểm thì ai nộp nhanh hơn xếp trên. Lý do không tính vào điểm web; rubric mục 6 vẫn dùng cho bản in và bản đầy đủ.
+Phiếu 12 thẻ này (mục 1 đến 8, 25 phút) để tự luyện, không tính vào điểm quiz.
 
-Mất mạng hoặc web lỗi: Dùng bản in phiếu này. Làm theo danh sách ưu tiên, ghi nhãn và một dòng lý do vào phiếu trả lời (mục 5), người điều phối công bố đáp án P1 đến P4 khi hết giờ.
+Mất mạng hoặc Kahoot lỗi: Dùng bản in phiếu này theo nhóm. Chỉ có 5 phút, nên **không cần** làm hết 12 thẻ. Làm theo danh sách ưu tiên, **ít nhất P1 và P2**, ghi nhãn và một dòng lý do vào phiếu trả lời (mục 5). Người điều phối công bố đáp án P1 đến P4 khi hết giờ.
 
 **Danh sách ưu tiên:**
 
@@ -252,7 +251,7 @@ Code:
 
 ## 6. Rubric tự chấm
 
-Trên lớp: Chỉ chấm các thẻ đã làm. Bản đầy đủ: Chấm cả 12 thẻ ở bước 0:13–0:18. Dùng đáp án:
+Bản in dùng trên lớp: Chỉ chấm các thẻ đã làm. Bản đầy đủ: Chấm cả 12 thẻ ở bước 0:13–0:18. Dùng đáp án:
 
 | Điểm | Khi nào |
 | --- | --- |

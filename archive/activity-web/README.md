@@ -1,6 +1,6 @@
 # archive/activity-web: Bản web của False-Positive Triage Sprint
 
-Bản chơi trên lớp (5 phút, có bảng xếp hạng chung). Bản 25 phút để tự luyện vẫn là `activity/Activity_Worksheet.md`.
+Bản web 5 phút, có bảng xếp hạng chung. Từ 24/11/2026 trên lớp dùng quiz Kahoot thay cho bản này (`activity/README.md`). Bản 25 phút để tự luyện là `activity/Activity_Worksheet.md`.
 
 | File | Vai trò |
 | --- | --- |

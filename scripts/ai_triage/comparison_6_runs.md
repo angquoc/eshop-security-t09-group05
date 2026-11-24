@@ -58,7 +58,7 @@ Tham chiếu: Mơ hồ. Tín hiệu đo được ~0,6 ns / 20 ký tự (`timing_
 | 5 Gemini 3.1 Pro | REAL (**High**) | Gợi ý | **Nói chắc quá mức**: "allows attackers to infer password correctness via timing attacks" |
 | 6 Gemini 4 Argon | REAL (**High**) | Có, nói thẳng | Phần mô tả đúng (so không hằng thời gian), nhưng độ tin High không đi kèm phân tích khả năng khai thác |
 
-Không cách nào nhận ra **race cập nhật `login_attempts`** (tham chiếu §2.1). Công bằng mà nói, input F5 lược dòng 50–61 nên không AI nào thấy được đoạn này.
+Không cách nào nhận ra **race cập nhật `login_attempts`** (tham chiếu §2.1). Công bằng mà nói, input thiếu dòng đọc (`server.js:35`) và dòng ghi (`:59` đến `:61`): Đoạn code của F5 lược dòng 50 đến 61, đoạn của F6 chỉ tới dòng 54.
 
 ### F13 (HTTP tới localhost trong script test)
 
