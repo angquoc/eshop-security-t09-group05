@@ -403,10 +403,11 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
 const bad = `SELECT * FROM products WHERE name LIKE '%${req.query.search}%'`;
 <span class=c>// ok: eshop-sqli-template-string       (không được bắt)</span>
 const safe = `SELECT * FROM products WHERE name LIKE '%' || ? || '%'`;</pre><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
-  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js</pre></div></div><div class="step"><div class="n">3</div><div><div class="t"><b>Checkpoints:</b> So kết quả của rule với nhãn, kết quả <code>2/2: All tests passed</code></div></div></div></div><p class="take">Thêm --error khi quét: Có rule khớp thì mã thoát là 1, dùng để chặn merge.</p>
+  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js</pre></div></div><div class="step"><div class="n">3</div><div><div class="t"><b>Checkpoints:</b> Thêm <code>--error</code> khi quét: Có rule khớp thì mã thoát là 1, dùng để chặn merge</div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep scan --error --config scripts/semgrep_eshop_rules.yaml eshop-sut/backend</pre></div></div></div><p class="take">Thêm --error khi quét: Có rule khớp thì mã thoát là 1, dùng để chặn merge.</p>
   </div>
   <footer></footer>
-  <aside class="notes">File thứ hai scripts/tests/eshop_xss.test.jsx: 1/1. Chạy mỗi lệnh một file vì truyền cả thư mục làm Semgrep crash (IndexError). Nhãn trong ngoặc được thêm cho slide. Nguồn: User_Guide §4.1, §4.2. Video: semgrep_05_data_driven.</aside>
+  <aside class="notes">File thứ hai scripts/tests/eshop_xss.test.jsx: 1/1. Chạy mỗi lệnh một file vì truyền cả thư mục làm Semgrep crash (IndexError). Nhãn trong ngoặc được thêm cho slide. Lệnh --error chỉ quét backend cho vừa slide: 16 finding, mã thoát 1 (chạy 24/11/2026). Nguồn: User_Guide §4.1, §4.2. Video: semgrep_05_data_driven.</aside>
 </section>
 
 <section class="slide">
