@@ -1,6 +1,6 @@
 # Kịch bản thuyết trình (buổi T4 2/12/2026)
 
-Bản 24/11/2026, soạn theo deck HTML 86 slide `slides/Seminar_Slides_final_vi.html` (PR #35, nhánh `huong/w10`, commit `6d09e82`). Số slide trong file này là số ở góc phải dưới của deck đó. An, Hương sửa lời và lệnh phần của mình; chốt sau buổi trình bày thử với GVTH (`admin/Roadmap_W06-W12.md` mục 1).
+Bản 24/11/2026, soạn theo deck HTML 84 slide `slides/Seminar_Slides_final_vi.html` (PR #35, commit `9e39955`). Số slide trong file này là số ở góc phải dưới của deck đó. An, Hương sửa lời và lệnh phần của mình; chốt sau buổi trình bày thử với GVTH (`admin/Roadmap_W06-W12.md` mục 1).
 
 - Lời nói bằng tiếng Việt, thuật ngữ của tool (finding, rule, checkpoint, triage) giữ tiếng Anh nhưng giải thích ngay lần đầu nói.
 - Mỗi lỗ hổng đi theo cùng một mạch với deck: Công cụ cần đặc điểm gì, chọn công cụ nào, demo trên máy, kết quả, best practice.
@@ -17,7 +17,7 @@ Bản 24/11/2026, soạn theo deck HTML 86 slide `slides/Seminar_Slides_final_vi
 ### Cách chiếu deck
 
 - Mở `slides/Seminar_Slides_final_vi.html` bằng Chrome, giữ nguyên thư mục `slides/` (deck cần `fonts/`, `img_html/`, `deck/img/`).
-- Nhấn `F` để toàn màn hình, nhấn `M` để chỉ chiếu slide chính. Mũi tên phải đi lần lượt qua 22 slide: 1, 2, 3, 12, 13, 21, 25, 29, 33, 34, 43, 46, 49, 53, 54, 62, 64, 69, 75, 76, 80, 86.
+- Nhấn `F` để toàn màn hình, nhấn `M` để chỉ chiếu slide chính. Mũi tên phải đi lần lượt qua 22 slide: 1, 2, 3, 12, 13, 21, 25, 29, 33, 34, 43, 46, 49, 53, 54, 62, 64, 69, 75, 76, 78, 84.
 - Slide 21 và 43 ghi các bước của demo. Nội dung này làm trên máy thật, nên chỉ bấm lướt qua khi quay lại deck; lệnh lỗi thì chiếu chúng làm dự phòng.
 - Không nhấn `N` khi đang chiếu: Ghi chú người nói sẽ hiện lên màn hình.
 - Mở một slide ngoài đường chính (lúc Q&A): Thêm `#số` vào cuối địa chỉ, ví dụ `#71`, rồi nhấn F5. Trở lại đường chính thì nhấn `M`.
@@ -44,8 +44,8 @@ Mỗi người phải tự demo được cả phần của mình mà không cầ
 | 3:49 đến 6:21 | Lỗ hổng 2: Broken Access Control | Hương | 33, 34, rồi 46, 49 | Report baseline trên trình duyệt; VS Code file plan và file CSV; terminal chạy plan trước và sau bản sửa | Output đã lưu `scripts/zap/out/before/`, `after/`; slide 40, 43, 44, 45, 47 |
 | 6:21 đến 8:45 | Lỗ hổng 3: Insecure Design | Ngọc | 53, 54, rồi 62, 64, 69 | Claude Code: Prompt D trên luật coupon FR-09 và câu trả lời; PowerShell 2 request | Câu trả lời đã lưu `scripts/ai_triage/promptD_fr09_claude_output.md`; slide 61, 62, 65 |
 | 8:45 đến 9:30 | Tổng kết | Ngọc | 75, 76 | | |
-| 9:30 đến 14:30 | Activity (Kahoot) | Ngọc điều phối | 80 | Kahoot ở màn hình người tổ chức | Bản in worksheet |
-| 14:30 đến 15:00 | Q&A | Cả nhóm | 86 | | Phần lố dồn vào đây |
+| 9:30 đến 14:30 | Activity (Kahoot) | Ngọc điều phối | 78 | Kahoot ở màn hình người tổ chức | Bản in worksheet |
+| 14:30 đến 15:00 | Q&A | Cả nhóm | 84 | | Phần lố dồn vào đây |
 
 Không chiếu, để GV và lớp tự đọc, mở ra khi có câu hỏi:
 
@@ -53,7 +53,7 @@ Không chiếu, để GV và lớp tự đọc, mở ra khi có câu hỏi:
 - Loại lỗ hổng, dấu hiệu, cách tiếp cận của từng lỗi: Slide 9 đến 11 và 14 đến 17; 30 đến 32 và 35 đến 38; 50 đến 52 và 55 đến 58.
 - Cài đặt, các demo còn lại, cách sửa, giới hạn của từng công cụ.
 - A10, A09, SSRF: Slide 70 đến 73. Trên lớp chỉ nói ngắn ở slide 2 và 75.
-- Video demo: Slide 77 đến 79. Tài liệu tham khảo: Slide 81 đến 85.
+- Video demo: Slide 77. Tài liệu tham khảo: Slide 79 đến 83.
 
 ## 4. Chuẩn bị trước buổi
 
@@ -294,9 +294,9 @@ Dự phòng: Mất mạng hoặc Claude chậm thì mở câu trả lời đã l
 
 ### 5.6 Activity: Kahoot (9:30 đến 14:30, Ngọc điều phối)
 
-Slide 80 "Đến lượt bạn: Quiz về kiểm thử bảo mật", rồi chuyển sang tab Kahoot. Chơi cá nhân, 8 câu, mỗi câu 20 giây.
+Slide 78 "Đến lượt bạn: Quiz về kiểm thử bảo mật", rồi chuyển sang tab Kahoot. Chơi cá nhân, 8 câu, mỗi câu 20 giây.
 
-**9:30 đến 10:15** Slide 80, rồi bắt đầu ván để hiện mã PIN và mã QR.
+**9:30 đến 10:15** Slide 78, rồi bắt đầu ván để hiện mã PIN và mã QR.
 
 > "Bây giờ mời các bạn chơi Kahoot. Các bạn quét mã QR, hoặc vào kahoot.it và nhập mã PIN trên màn hình, rồi nhập tên của mình. Có 8 câu hỏi, mỗi câu 20 giây, mỗi người tự chơi, trả lời đúng và nhanh thì được nhiều điểm."
 >
@@ -327,7 +327,7 @@ Dự phòng: Kahoot lỗi hoặc mất mạng thì phát bản in worksheet, là
 
 ### 5.7 Q&A (14:30 đến 15:00, cả nhóm)
 
-Slide 86 "Hỏi đáp".
+Slide 84 "Hỏi đáp".
 
 > "Phần trình bày của nhóm đến đây là hết. Nhóm xin nhận câu hỏi của mọi người."
 
@@ -342,7 +342,7 @@ Câu hỏi có thể gặp (gợi ý trả lời ngắn, người phụ trách t
 - "Đơn 1 đồng là do AI tìm ra trước hay nhóm biết trước?" (63, 64, Ngọc): Nhóm biết trước. Request thật chạy 23/10; lượt AI với FR-08 chạy 6/11, để xem AI có tìm ra khi được đưa đủ code không.
 - "Sao đơn 1 đồng xếp vào A06?" (51, Ngọc): Việc tính tổng tiền phải do server làm, nhưng EShop lại để cho client. Lỗi kiểu này là CWE-602, và CWE-602 thuộc A06:2025.
 - "A10, A09, SSRF thì sao?" (71, 72, 73; An phần A10, Ngọc phần A09 và SSRF): Với A10, EShop có 15 chỗ gửi lỗi SQL về cho người dùng. Với A09, backend chỉ ghi một dòng log lúc khởi động. Với SSRF, nhóm không tìm thấy lỗi nào.
-- "Nhóm đã chạy lại bài báo nào chưa?" (82 đến 84): Chưa, kế hoạch làm sau buổi trình bày.
+- "Nhóm đã chạy lại bài báo nào chưa?" (80 đến 82): Chưa, kế hoạch làm sau buổi trình bày.
 
 ## 6. Nếu trễ giờ thì cắt theo thứ tự
 
@@ -357,13 +357,11 @@ Không cắt: Phần giải thích 6 mục OWASP ở mở đầu; phần giải 
 
 ## 7. Còn chờ chốt
 
-- ⏳ PR #35 chưa merge. Deck đổi thứ tự hoặc thêm bớt slide thì sửa lại số slide trong file này.
+- Deck đổi thứ tự hoặc thêm bớt slide thì sửa lại số slide trong file này.
 - ⏳ Kahoot: Kiểm số người chơi tối đa của tài khoản; chơi thử và bấm giờ cả 8 câu. Lố 5 phút thì bỏ câu 1 trước.
-- ⏳ Slide 23: Phần Checkpoints cần đổi sang `--error` cho khớp User_Guide §4.1 và `demo/video-script.md`. Không ảnh hưởng lời nói vì slide 23 không chiếu.
 - ⏳ An: Đo lại thời gian 2 lệnh quét trên máy demo, chọn chạy live hay dùng output chạy sẵn cho cửa sổ 2; sửa lời phần Semgrep nếu cần.
 - ⏳ Hương: Đo thời gian `run_a01.sh` (2 lần) và bước khởi động lại backend. Lần đầu phải xong trong khoảng 75 giây (từ slide 33 tới khi xem output), lần sau trong khoảng 15 giây (slide 46); không kịp thì dùng output đã lưu cho lần sau. Lệnh ZAP mới chạy trên Linux; demo trên Windows thì thử trước theo ghi chú Git Bash ở User_Guide §2.3.
 - ⏳ Ngọc: Chạy thử Prompt D bằng mạng của phòng học, đo thời gian trả lời.
-- ⏳ Video dự phòng: Ghi tên video và timestamp cho từng phần khi có link.
-- ⏳ Slide 77 đến 79: Gắn link, mã QR và timestamp.
+- ⏳ Video dự phòng: Ghi tên video và timestamp cho từng phần (link playlist ở slide 77).
 - ⏳ Máy chiếu: Mỗi người một máy hay dùng chung một máy.
 - ⏳ Bấm giờ thật ở buổi demo nội bộ, chấm bằng phiếu của lớp (8 tiêu chí + điểm 1 đến 10).
