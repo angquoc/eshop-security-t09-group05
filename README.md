@@ -24,7 +24,7 @@ report/       User_Guide.md (báo cáo chính) + PDF
 slides/       Seminar_Slides (nền trắng chữ đen) + khung deck bản cuối
 scripts/      Custom Semgrep rules, PoC, ZAP plan, prompt template AI, output AI triage
 demo/         Link video demo + tóm tắt
-activity/     Activity_Worksheet + Answer_Key (False-Positive Triage Sprint)
+activity/     Activity_Worksheet + Answer_Key (False-Positive Triage Sprint); trên lớp chơi quiz Kahoot
 admin/        Phân công, yêu cầu môn, kế hoạch, quy ước
   weekly/W<ID>/   Ghi chú + AI log từng người theo tuần; gói nộp weekly
   seminar/<đợt>/  Gói nộp seminar tổng hợp (Lan2/, Final/): checklist, git log, AI declaration, contribution
@@ -46,7 +46,7 @@ Yêu cầu của môn: `admin/Yeu_cau_mon_hoc.md`. Kế hoạch chi tiết từn
 - [x] Khung deck, khuôn chương cho từng tool, dàn ý kịch bản thuyết trình (W07)
 - [ ] Slide bản đủ theo khuôn chương (W08)
 - [ ] Quay lại video: Setup, khái niệm, demo đơn giản, phức tạp, không xử lý được, data-driven (W08 đến T4 25/11)
-- [ ] Activity bản đúng, web hoặc quiz (T6 20/11)
+- [ ] Activity: Quiz Kahoot (chốt T3 24/11, chạy thử T4 25/11)
 - [ ] Demo nội bộ (tập dượt lần 1) (CN 22/11)
 - [ ] Trình bày thử với GVTH (book lịch 23–24/11 sau buổi demo nội bộ; ngày thử do GVTH xếp)
 - [ ] Đẩy tài liệu lên Moodle + gửi slide cho GV (T5 26/11)
