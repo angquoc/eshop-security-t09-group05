@@ -1,4 +1,4 @@
-# activity/web: Bản web của False-Positive Triage Sprint
+# archive/activity-web: Bản web của False-Positive Triage Sprint
 
 Bản chơi trên lớp (5 phút, có bảng xếp hạng chung). Bản 25 phút để tự luyện vẫn là `activity/Activity_Worksheet.md`.
 
@@ -25,8 +25,8 @@ Bản chơi trên lớp (5 phút, có bảng xếp hạng chung). Bản 25 phút
 Cần Node.js. Chạy từ thư mục gốc repo:
 
 ```bash
-python activity/web/build_web.py
-node activity/web/dev_server.js
+python archive/activity-web/build_web.py
+node archive/activity-web/dev_server.js
 ```
 
 Rồi mở <http://localhost:8765/> (làm bài) và <http://localhost:8765/?board> (bảng xếp hạng). Muốn thử nhiều nhóm trên một máy: Mở thêm một cửa sổ ẩn danh hoặc một trình duyệt khác (cửa sổ thường và cửa sổ ẩn danh không dùng chung bài làm). <http://localhost:8765/clear> xóa bảng. Dữ liệu mất khi tắt server (Ctrl+C).
@@ -36,7 +36,7 @@ Rồi mở <http://localhost:8765/> (làm bài) và <http://localhost:8765/?boar
 Sửa `Activity_Worksheet.md` hoặc `Activity_Answer_Key.md`, rồi chạy từ thư mục gốc repo:
 
 ```bash
-python activity/web/build_web.py
+python archive/activity-web/build_web.py
 ```
 
 Nếu đáp án đổi: Dán lại `leaderboard.gs` vào Apps Script và deploy bản mới (bước 6 bên dưới). Nếu chỉ đổi thẻ: Chép lại `index.html` sang repo trang công khai.

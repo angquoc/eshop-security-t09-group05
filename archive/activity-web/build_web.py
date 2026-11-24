@@ -1,7 +1,7 @@
 """Build the activity page and its leaderboard script from Activity_Worksheet.md and Activity_Answer_Key.md.
 
 The two Markdown files stay the single source: edit them, then run
-    python activity/web/build_web.py
+    python archive/activity-web/build_web.py
 Outputs:
     index.html      the public page (cards only, no answers); reads the Apps Script URL from config.json
     leaderboard.gs  the Google Apps Script that scores submissions; the answer key is embedded only here
@@ -12,8 +12,9 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WORKSHEET = HERE.parent / "Activity_Worksheet.md"
-ANSWER_KEY = HERE.parent / "Activity_Answer_Key.md"
+ACTIVITY = HERE.parents[1] / "activity"
+WORKSHEET = ACTIVITY / "Activity_Worksheet.md"
+ANSWER_KEY = ACTIVITY / "Activity_Answer_Key.md"
 TEMPLATE = HERE / "template.html"
 GS_TEMPLATE = HERE / "leaderboard_template.gs"
 CONFIG = HERE / "config.json"
