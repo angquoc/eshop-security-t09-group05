@@ -7,6 +7,7 @@ description: >-
   business logic review. Trả lời bằng tiếng Việt.
 argument-hint: "[mã yêu cầu] [file yêu cầu] [thư mục code]"
 allowed-tools: Read, Grep, Glob
+effort: medium
 ---
 
 # Đối chiếu yêu cầu với code

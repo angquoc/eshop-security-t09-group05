@@ -7,6 +7,7 @@ description: >-
   Trả lời bằng tiếng Việt.
 argument-hint: "[mã yêu cầu hoặc mã lỗi] [file PoC] [thư mục code]"
 allowed-tools: Read, Grep, Glob
+effort: medium
 ---
 
 # Đề xuất bản sửa

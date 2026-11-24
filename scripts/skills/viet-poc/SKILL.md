@@ -7,6 +7,7 @@ description: >-
   findings into replayable PoC test cases. Trả lời bằng tiếng Việt.
 argument-hint: "[mã yêu cầu hoặc mã lỗi] [file kết quả, nếu không có trong cuộc trò chuyện]"
 allowed-tools: Read, Grep, Glob
+effort: medium
 ---
 
 # Viết ca kiểm (PoC)

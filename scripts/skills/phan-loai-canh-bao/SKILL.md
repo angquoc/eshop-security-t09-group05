@@ -7,6 +7,7 @@ description: >-
   Trả lời bằng tiếng Việt.
 argument-hint: "[file cảnh báo .json hoặc .md] [thư mục code]"
 allowed-tools: Read, Grep, Glob
+effort: medium
 ---
 
 # Phân loại cảnh báo
