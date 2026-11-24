@@ -2,7 +2,7 @@
 
 Seminar_Slides: **nền trắng chữ đen, chữ to** (phòng chiếu sáng mạnh). Nộp cả Markdown nguồn + PPTX/PDF.
 
-**Deck đang chỉnh sửa (bản chính, tiếng Việt, 86 slide):** `Seminar_Slides_final_vi.html`; bản xuất từ file này: `Seminar_Slides_html_vi.pdf` và `.pptx`. Chỉ sửa file HTML rồi xuất lại. Các deck khác (bản 15 slide nộp Lần 2 và bản 46 slide EN + VI) đã chuyển vào `slides/archive/`.
+**Deck đang chỉnh sửa (bản chính, tiếng Việt, 84 slide):** `Seminar_Slides_final_vi.html`; bản xuất từ file này: `Seminar_Slides_html_vi.pdf` và `.pptx`. Chỉ sửa file HTML rồi xuất lại. Các deck khác (bản 15 slide nộp Lần 2 và bản 46 slide EN + VI) đã chuyển vào `slides/archive/`.
 
 Bản cuối: Bỏ giới hạn 15 trang (quyết định 29/10); làm lại deck đầy đủ để người mới tự làm theo được (họp 3/11). Khung deck và khuôn chương: `Khung_deck.md`. Dàn ý thuyết trình: `Kich_ban_thuyet_trinh.md`. `slides/archive/Seminar_Slides.md` / `.pptx` / `.pdf` (15 trang) là bản nộp Lần 2.
 
@@ -18,7 +18,7 @@ Bản cuối: Bỏ giới hạn 15 trang (quyết định 29/10); làm lại dec
   ```
 
   Script ghi `Seminar_Slides_final(.pptx|.md)` và `Seminar_Slides_final_vi(.pptx|.md)` vào `slides/`. PDF xuất từ PowerPoint (File → Save As → PDF). Muốn xem thử mà không đè bản chính: thêm thư mục đích ở cuối lệnh, ví dụ `node slides/deck/build.js slides/deck/preview` (không commit thư mục này).
-- **Còn trống:** Link, QR và timestamp của các video (slide 77 đến 79). Mã QR của quiz (slide 80) chiếu trực tiếp trên lớp nên không để trong slide.
+- **Video:** Slide 77 có link playlist YouTube; timestamp nằm trong mô tả của từng video. Mã QR của quiz (slide 78) chiếu trực tiếp trên lớp nên không để trong slide.
 
 - Ngôn ngữ: Môn **không bắt buộc** ngôn ngữ cho slide (Seminar_Guide chỉ bắt buộc tiếng Anh cho User_Guide, thuyết minh video và Final_Reflection). Nhóm làm **2 bản song song** EN + VI; ở bản cuối, cả hai sinh từ cùng `deck/content.js` nên luôn khớp nhau.
 - Template: Seminar_Guide ghi "use template" nhưng bộ tài liệu môn không có template slide → nhóm tự dựng.
