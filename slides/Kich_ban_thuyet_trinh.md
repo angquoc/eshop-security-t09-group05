@@ -73,7 +73,7 @@ Làm xong trước khi Group05 lên (buổi trình bày thật: T3 1/12 kiểm t
 - [ ] An: Chạy sẵn 2 lệnh quét (mục 5.2) ở 2 cửa sổ Git Bash trước giờ Group05 lên, để nguyên output. VS Code mở sẵn 2 tab: `eshop-sut/backend/server.js` (dòng 142) và `scripts/semgrep_eshop_rules.yaml`.
 - [ ] Hương: Trình duyệt mở sẵn `admin/weekly/W04/23120046/zap_baseline_api.html`. VS Code mở sẵn 2 tab: `scripts/zap/a01_access_control.yaml`, `scripts/zap/a01_bola_orders.csv`. Git Bash ở thư mục gốc repo, gõ sẵn lệnh `run_a01.sh`; một terminal riêng cho backend.
 - [ ] Ngọc: Claude Code đã đăng nhập, phiên mới, dán sẵn prompt nhưng chưa gửi; VS Code mở sẵn `scripts/ai_triage/promptD_fr09_coupon_filled.txt`; PowerShell mở sẵn.
-- [ ] Activity: Bộ 7 câu đã nhập vào Kahoot, có đủ ảnh, đã chơi thử; tài khoản cho đủ số người của lớp; một tab trình duyệt đã đăng nhập Kahoot, mở sẵn bộ câu hỏi (chưa bắt đầu ván); có bản in worksheet.
+- [ ] Activity: Bộ 8 câu đã nhập vào Kahoot, có đủ ảnh, đã chơi thử; tài khoản cho đủ số người của lớp; một tab trình duyệt đã đăng nhập Kahoot, mở sẵn bộ câu hỏi (chưa bắt đầu ván); có bản in worksheet.
 - [ ] Dự phòng: Mở sẵn trong tab các file output đã lưu (bảng ở mục 3) và video offline.
 
 ## 5. Lời nói và thao tác từng phần
@@ -294,33 +294,34 @@ Dự phòng: Mất mạng hoặc Claude chậm thì mở câu trả lời đã l
 
 ### 5.6 Activity: Kahoot (9:30 đến 14:30, Ngọc điều phối)
 
-Slide 80, rồi chuyển sang tab Kahoot. Chơi cá nhân, 7 câu, câu 20 hoặc 30 giây.
+Slide 80 "Đến lượt bạn: Quiz về kiểm thử bảo mật", rồi chuyển sang tab Kahoot. Chơi cá nhân, 8 câu, mỗi câu 20 giây.
 
 **9:30 đến 10:15** Slide 80, rồi bắt đầu ván để hiện mã PIN và mã QR.
 
-> "Bây giờ mời các bạn chơi Kahoot. Các bạn quét mã QR, hoặc vào kahoot.it và nhập mã PIN trên màn hình, rồi nhập tên của mình. Có 7 câu hỏi, mỗi người tự chơi, trả lời đúng và nhanh thì được nhiều điểm."
+> "Bây giờ mời các bạn chơi Kahoot. Các bạn quét mã QR, hoặc vào kahoot.it và nhập mã PIN trên màn hình, rồi nhập tên của mình. Có 8 câu hỏi, mỗi câu 20 giây, mỗi người tự chơi, trả lời đúng và nhanh thì được nhiều điểm."
 >
-> "Trong đó có ba câu yêu cầu gắn nhãn cho một cảnh báo. REAL nghĩa là lỗi thật. FALSE POSITIVE nghĩa là công cụ báo nhầm. NEED MORE INFO nghĩa là chưa đủ thông tin để kết luận. Các bạn nhớ xem kỹ ảnh trước khi chọn."
+> "Ba câu cuối yêu cầu gắn nhãn cho một cảnh báo. REAL nghĩa là lỗi thật. FALSE POSITIVE nghĩa là công cụ báo nhầm. NEED MORE INFO nghĩa là chưa đủ thông tin để kết luận. Các bạn nhớ xem kỹ ảnh trước khi chọn."
 
 An, Hương đi xem các bạn có vào được phòng không. Tới 10:15 thì bắt đầu, không chờ thêm.
 
-**10:15 đến 14:10** Bảy câu. Sau mỗi câu nói một câu giải thích rồi bấm sang câu sau:
+**10:15 đến 14:10** Tám câu. Sau mỗi câu nói một câu giải thích rồi bấm sang câu sau:
 
-| Câu | Nội dung | Giây | Đáp án | Lời giải thích |
-| --- | --- | --- | --- | --- |
-| 1 | Đơn 1 đồng thuộc mục OWASP nào | 20 | A06 Insecure Design | "Code chạy đúng như được viết, nhưng thiết kế thiếu quy định là server phải tự tính tổng tiền." |
-| 2 | Ruleset OWASP không báo SQL injection | 30 | Ruleset có thể thiếu rule cho mẫu lỗi đó | "Bộ rule có thể thiếu, nên không báo gì chưa chắc là không có lỗi." |
-| 3 | Cảnh báo CSRF, chỉ có ảnh cảnh báo | 30 | NEED MORE INFO | "Ảnh chưa cho biết app gửi token bằng cookie hay header, nên chưa kết luận được." |
-| 4 | Vẫn cảnh báo CSRF đó, có thêm bằng chứng | 30 | FALSE POSITIVE | "CSRF chỉ xảy ra khi trình duyệt tự gửi cookie. EShop gửi token qua header, nên đây là báo nhầm." |
-| 5 | AI kết luận không cần đăng nhập vẫn áp được mã | 20 | Gửi request thật không kèm token để kiểm | "AI có thể sai, nên phải gửi request thật để kiểm." |
-| 6 | ZAP: Mong 403, nhận 200 | 20 | Server cho user thường xem dữ liệu của admin | "Đáng lẽ server phải từ chối, nhưng lại trả dữ liệu của admin. Đây là lỗi phân quyền." |
-| 7 | Khóa viết cứng trong file test | 30 | REAL | "Khóa này nằm trong file test nhưng giống hệt khóa server đang dùng, nên là lỗi thật." |
+| Câu | Nội dung | Đáp án | Lời giải thích |
+| --- | --- | --- | --- |
+| 1 | Hướng nào đọc mã nguồn mà không cần chạy app | SAST | "SAST đọc mã nguồn. DAST thì phải gửi request tới app đang chạy." |
+| 2 | Đơn 1 đồng thuộc mục OWASP nào | A06 Insecure Design | "Code chạy đúng như được viết, nhưng thiết kế thiếu quy định là server phải tự tính tổng tiền." |
+| 3 | Ruleset OWASP không báo SQL injection | Ruleset có thể thiếu rule cho mẫu lỗi đó | "Bộ rule có thể thiếu, nên không báo gì chưa chắc là không có lỗi." |
+| 4 | AI kết luận không cần đăng nhập vẫn áp được mã | Gửi request thật không kèm token để kiểm | "AI có thể sai, nên phải gửi request thật để kiểm." |
+| 5 | ZAP: Mong 403, nhận 200 | Server cho user thường xem dữ liệu của admin | "Đáng lẽ server phải từ chối, nhưng lại trả dữ liệu của admin. Đây là lỗi phân quyền." |
+| 6 | Cảnh báo CSRF, chỉ có ảnh cảnh báo | NEED MORE INFO | "Ảnh chưa cho biết app gửi token bằng cookie hay header, nên chưa kết luận được." |
+| 7 | Vẫn cảnh báo CSRF đó, có thêm bằng chứng | FALSE POSITIVE | "CSRF chỉ xảy ra khi trình duyệt tự gửi cookie. EShop gửi token qua header, nên đây là báo nhầm." |
+| 8 | Khóa viết cứng trong file test | REAL | "Khóa này nằm trong file test nhưng giống hệt khóa server đang dùng, nên là lỗi thật." |
 
 **14:10 đến 14:30** Màn hình xếp hạng cuối.
 
 > "Chúc mừng các bạn đứng đầu. Khi công cụ báo lỗi, các bạn nhớ tìm bằng chứng rồi mới kết luận."
 
-Thời gian: 7 câu hết 180 giây suy nghĩ, còn khoảng 55 giây cho mọi lần công bố đáp án, tức khoảng 8 giây mỗi câu. Tới 12:50 mà chưa xong câu 4 thì bỏ câu 5 (bấm bỏ qua). Không bỏ câu 3, 4, 7 vì đó là ba câu gắn nhãn.
+Thời gian: 8 câu hết tối đa 160 giây suy nghĩ, còn khoảng 75 giây cho mọi lần công bố đáp án, tức khoảng 9 giây mỗi câu. Tới 12:40 mà chưa bắt đầu câu 5 thì bỏ câu 5 (bấm bỏ qua). Không bỏ câu 6, 7, 8 vì đó là ba câu gắn nhãn.
 
 Dự phòng: Kahoot lỗi hoặc mất mạng thì phát bản in worksheet, làm P1 và P2, người điều phối công bố đáp án theo `activity/Activity_Answer_Key.md` mục 0.
 
@@ -350,15 +351,14 @@ Câu hỏi có thể gặp (gợi ý trả lời ngắn, người phụ trách t
 3. Phần AI: Bỏ 2 request PowerShell, nói kết quả bằng slide 65.
 4. Phần Semgrep: Không mở file rule, chỉ nói "nhóm tự viết rule cho đúng mẫu này".
 5. Slide 29, 49, 69 (best practice): Mỗi slide nói hai ý đầu.
-6. Activity: Bỏ câu 1, rồi câu 5 của Kahoot. Giữ đủ ba câu gắn nhãn 3, 4, 7.
+6. Activity: Bỏ câu 1, rồi câu 5 của Kahoot. Giữ đủ ba câu gắn nhãn 6, 7, 8.
 
 Không cắt: Phần giải thích 6 mục OWASP ở mở đầu; phần giải thích màn hình tool; ít nhất 1 tính năng truyền thống + 1 tính năng AI chạy live; phần tổng kết (tiêu chí 8 của phiếu đánh giá).
 
 ## 7. Còn chờ chốt
 
 - ⏳ PR #35 chưa merge. Deck đổi thứ tự hoặc thêm bớt slide thì sửa lại số slide trong file này.
-- ⏳ Slide 80: Hương đổi sang Kahoot (hiện vẫn là bản web 12 thẻ). Mã PIN và mã QR do Kahoot tạo khi bắt đầu ván nên không in sẵn lên slide được. Đổi xong thì ghi tên slide mới vào mục 5.6.
-- ⏳ Kahoot: Kiểm số người chơi tối đa của tài khoản; chơi thử và bấm giờ cả 7 câu. Lố 5 phút thì bỏ câu 1 trước.
+- ⏳ Kahoot: Kiểm số người chơi tối đa của tài khoản; chơi thử và bấm giờ cả 8 câu. Lố 5 phút thì bỏ câu 1 trước.
 - ⏳ Slide 23: Phần Checkpoints cần đổi sang `--error` cho khớp User_Guide §4.1 và `demo/video-script.md`. Không ảnh hưởng lời nói vì slide 23 không chiếu.
 - ⏳ An: Đo lại thời gian 2 lệnh quét trên máy demo, chọn chạy live hay dùng output chạy sẵn cho cửa sổ 2; sửa lời phần Semgrep nếu cần.
 - ⏳ Hương: Đo thời gian `run_a01.sh` (2 lần) và bước khởi động lại backend. Lần đầu phải xong trong khoảng 75 giây (từ slide 33 tới khi xem output), lần sau trong khoảng 15 giây (slide 46); không kịp thì dùng output đã lưu cho lần sau. Lệnh ZAP mới chạy trên Linux; demo trên Windows thì thử trước theo ghi chú Git Bash ở User_Guide §2.3.
