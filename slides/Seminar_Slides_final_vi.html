@@ -399,11 +399,11 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
   <div class="kicker">Lỗ hổng 1: Injection | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
   <h2>Rule cũng cần được kiểm thử</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t"><b>Record & Playback:</b> Lưu rule trong một file, lần nào cũng quét lại y hệt bằng file đó</div></div></div><div class="step"><div class="n">2</div><div><div class="t"><b>Data-driven:</b> Gắn nhãn cho từng dòng code mẫu, thêm ca mới chỉ cần thêm dòng</div><pre><span class=c>// ruleid: eshop-sqli-template-string   (phải bắt)</span>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t"><b>Record & Playback:</b> Lưu rule trong một file, lần nào cũng quét lại y hệt bằng file đó</div></div></div><div class="step"><div class="n">2</div><div><div class="t"><b>Data-driven:</b> Gắn nhãn cho từng dòng code mẫu, <code>semgrep --test</code> kiểm từng nhãn, kết quả <code>2/2: All tests passed</code></div><pre><span class=c>// ruleid: eshop-sqli-template-string   (phải bắt)</span>
 const bad = `SELECT * FROM products WHERE name LIKE '%${req.query.search}%'`;
 <span class=c>// ok: eshop-sqli-template-string       (không được bắt)</span>
-const safe = `SELECT * FROM products WHERE name LIKE '%' || ? || '%'`;</pre></div></div><div class="step"><div class="n">3</div><div><div class="t"><b>Checkpoints:</b> So kết quả của rule với nhãn, kết quả <code>2/2: All tests passed</code></div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
-  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js</pre></div></div></div><p class="take">Thêm --error khi quét: Có rule khớp thì mã thoát là 1, dùng để chặn merge.</p>
+const safe = `SELECT * FROM products WHERE name LIKE '%' || ? || '%'`;</pre><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js</pre></div></div><div class="step"><div class="n">3</div><div><div class="t"><b>Checkpoints:</b> So kết quả của rule với nhãn, kết quả <code>2/2: All tests passed</code></div></div></div></div><p class="take">Thêm --error khi quét: Có rule khớp thì mã thoát là 1, dùng để chặn merge.</p>
   </div>
   <footer></footer>
   <aside class="notes">File thứ hai scripts/tests/eshop_xss.test.jsx: 1/1. Chạy mỗi lệnh một file vì truyền cả thư mục làm Semgrep crash (IndexError). Nhãn trong ngoặc được thêm cho slide. Nguồn: User_Guide §4.1, §4.2. Video: semgrep_05_data_driven.</aside>
