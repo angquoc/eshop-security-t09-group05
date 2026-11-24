@@ -394,7 +394,7 @@ Why: *Mã phân loại là thông tin kiểm được: Tự tra, đừng chép t
 > "Cách phòng: Tra mọi mã trên trang OWASP. Mã phân loại là thông tin bạn kiểm được trong vài giây."
 
 **4. [ANIM] Chỉ tốt bằng input** (~50 s)
-Hình: Cột phải của slide; `server.js:35, :54, :60` sáng lên, không nằm trong input.
+Hình: Cột phải của slide; `server.js:35, :60` sáng lên, không nằm trong input (dòng 54 có trong đoạn code của F6).
 > "Thứ ba: AI chỉ tốt bằng input của nó. Không lần chạy nào thấy race condition trên bộ đếm khóa đăng nhập, vì input bỏ qua các dòng đó. Một người tìm ra nó bằng cách đọc cả hàm. Prompt D bỏ sót lỗi 38 cũng vì lý do này."
 
 **5. [ANIM] Cách phòng** (~20 s)
@@ -942,7 +942,7 @@ Why: *Positive control phải đạt trong cùng lần chạy; nếu nó trượ
 5. **Bản Moodle `Demo_Screencast.mp4` (5–8 phút, ≤ 100 MB):** Ghép từ các video `03_simple_demo` và `04_complex_demo` sau khi dựng xong; không cần kịch bản riêng.
 6. **Dịch lời đọc sang tiếng Anh:** Sau khi cả nhóm duyệt bản tiếng Việt, dịch lời đọc và chữ "Why" sang tiếng Anh (bám bản nháp tiếng Anh ở commit `8f4dbb5`), rồi mới sinh giọng TTS.
 7. **Kịch bản thuyết trình (Ngọc):** Cột "Thao tác" và "Dự phòng" của phần demo trong `slides/Kich_ban_thuyet_trinh.md` có thể trỏ thẳng về ô "Live demo trên lớp" của từng người trong file này, để hai file không lệch nhau. An, Ngọc kiểm lại ô của mình (cảnh nào chạy live, điều cần nhớ) trước T7 14/11.
-8. **Checkpoint của Semgrep (An, Ngọc chốt):** Ba nguồn đang ghi ba cách khác nhau. Kịch bản (`semgrep_05`): Data-driven = `semgrep --test`, Checkpoint = mã thoát `--error`. Slide chung "Record & Playback, Data-driven, Checkpoints" (bản thử): Data-driven = file test có nhãn, Checkpoint = `semgrep --test` (2/2, 1/1). User_Guide §4.1: Checkpoint = bước `check` PASS/FAIL của `scripts/poc_injection.py`. Chốt một cách rồi sửa cả kịch bản, slide và User_Guide cho khớp.
+8. **Checkpoint của Semgrep (đã chốt, phương án A):** Data-driven = `semgrep --test` trên dòng code mẫu có gắn nhãn (2/2, 1/1); Checkpoint = `--error`, có rule khớp thì mã thoát là 1, dùng để chặn merge. Kịch bản (`semgrep_05`), slide 23 và User_Guide §4.1 đã khớp.
 
 ## 6. Khai báo (AI Usage Declaration + `demo/demo-videos.md`)
 
