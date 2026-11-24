@@ -252,18 +252,20 @@ Slide "Loại lỗi nào thì dùng cách nào để tìm" (còn giờ thì dừ
 
 > "Ba điều cần nhớ. Một, mỗi tool chỉ thấy một phần: SAST đọc code, DAST gọi app, không cái nào biết quy tắc nghiệp vụ. Hai, triage mới là phần tốn công: 13 finding Semgrep chỉ có 3 gốc lỗi, còn report ZAP sạch trong khi 5 lỗi phân quyền vẫn khai thác được. Ba, AI nhanh nhưng phải kiểm: Đưa nó yêu cầu và nguyên đoạn code, rồi gửi lại request để xác nhận."
 
-### 5.6 Activity (9:30–14:30, Ngọc điều phối)
+### 5.6 Quiz (9:30–14:30, Ngọc điều phối)
 
-Slide "Activity: False-Positive Triage Sprint" (link + QR).
+Slide "Đến lượt bạn: Quiz về kiểm thử bảo mật", rồi chuyển sang màn hình Kahoot có mã QR (chiếu trực tiếp, không đặt trong slide).
 
-> "Giờ tới lượt các bạn. Quét mã QR, nhập tên nhóm hoặc tên mình. Các bạn có 5 phút cho 12 thẻ, là 12 finding Semgrep thật trên EShop. Mỗi thẻ chọn một nhãn: Lỗi thật, báo động giả, hay chưa đủ thông tin. Bước cuối là tìm những thẻ cùng một lỗi. Nộp xong sẽ thấy đáp án, và ai đúng nhiều nhất, nhanh nhất sẽ đứng đầu bảng."
+> "Giờ tới lượt các bạn. Quét mã QR trên màn hình và nhập tên. Quiz có 8 câu trắc nghiệm, mỗi câu 20 giây, bốn lựa chọn, một đáp án đúng. Trả lời đúng và nhanh thì được nhiều điểm. Ba câu cuối là gắn nhãn cảnh báo: Lỗi thật, báo động giả, hay chưa đủ thông tin. Các bạn đọc kỹ bằng chứng trong ảnh trước khi chọn."
 
 Thao tác:
-- Chuyển sang tab bảng xếp hạng (`?board`), để chiếu suốt 5 phút. An, Hương đi xem các nhóm có vào được trang không.
-- Còn khoảng 30 giây: "Còn 30 giây, các bạn nộp bài nhé." Hết 5 phút trang tự nộp.
-- Còn giờ thì nói 1 câu về thẻ P1 (C03): "Thiếu bảo vệ CSRF nghe nguy hiểm, nhưng EShop gửi token qua header chứ không dùng cookie, nên CSRF không áp dụng: Báo động giả."
+- Mở phòng chờ Kahoot, chờ lớp vào rồi bấm bắt đầu. An, Hương đi xem các bạn có vào được không.
+- 8 câu mất ít nhất 2 phút 40 giây trả lời; phần còn lại để chờ lớp vào và xem đáp án. Sau mỗi câu chỉ dừng vài giây.
+- Sau câu 7 thì nói 1 câu: "Câu 6 và câu 7 là cùng một cảnh báo CSRF. Câu 6 chưa có bằng chứng nên là NEED MORE INFO. Câu 7 cho thấy EShop gửi token qua header, không dùng cookie, nên CSRF không áp dụng: FALSE POSITIVE."
+- Còn giờ thì nói thêm sau câu 8: "Khóa nằm trong file test, nhưng server dùng đúng khóa đó để kiểm token, nên đây là lỗi thật."
+- Hết quiz thì để màn hình xếp hạng của Kahoot.
 
-Dự phòng: Trang lỗi hoặc mất mạng thì phát bản in worksheet, làm P1 và P2, người điều phối công bố đáp án theo `activity/Activity_Answer_Key.md` mục 0.
+Dự phòng: Kahoot lỗi hoặc mất mạng thì phát bản in worksheet, làm P1 và P2, người điều phối công bố đáp án theo `activity/Activity_Answer_Key.md` mục 0.
 
 ### 5.7 Q&A (14:30–15:00, cả nhóm)
 
