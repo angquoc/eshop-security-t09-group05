@@ -6,7 +6,7 @@ backgroundColor: "#ffffff"
 color: "#1E333F"
 ---
 
-<!-- Sinh bằng slides/deck/build.js từ slides/deck/content.js. Không sửa ở đây. -->
+<!-- Sinh bằng archive/slides/deck/build.js từ archive/slides/deck/content.js. Không sửa ở đây. -->
 **T09 SECURITY TESTING (SAST / DAST)**
 
 # Kiểm thử bảo mật EShop
@@ -171,9 +171,9 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 
 ## Ruleset OWASP chỉ báo một khóa viết cứng
 
-![Mỗi finding: rule, file, dòng, code](deck/img/semgrep_owasp_finding.png)
+![Mỗi finding: rule, file, dòng, code](../../slides/deck/img/semgrep_owasp_finding.png)
 
-![Đọc hết mọi file. Không báo SQL injection, không báo XSS](deck/img/semgrep_owasp_summary.png)
+![Đọc hết mọi file. Không báo SQL injection, không báo XSS](../../slides/deck/img/semgrep_owasp_summary.png)
 
 
 <!-- Cắt từ ảnh chụp thật admin/weekly/W04/23120017/02_semgrep_scan_summary.png (16/10/2026). Cả 3 finding đều là hardcoded-jwt-secret (server.js:51, :105, test_profile.js:4), cùng một gốc lỗi. Không lỗi nào trong 7 lỗi A05/A10 được báo dù parsed lines ~100%: '0 finding' không có nghĩa là '0 lỗi'. Nguồn: User_Guide §3.1. -->
@@ -266,9 +266,9 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 
 ## Baseline chỉ báo header, bỏ sót lỗi phân quyền
 
-![Web shop: 10 loại alert, không có High, không loại nào về phân quyền](deck/img/zap_web_alerts.png)
+![Web shop: 10 loại alert, không có High, không loại nào về phân quyền](../../slides/deck/img/zap_web_alerts.png)
 
-![API: 6 loại alert, đều nói về header HTTP](deck/img/zap_api_alerts.png)
+![API: 6 loại alert, đều nói về header HTTP](../../slides/deck/img/zap_api_alerts.png)
 
 
 <!-- Cắt từ report thật report/img/zap/03_zap_report_web.png và 04_zap_report_api.png (ZAP 2.17.0, 15/10/2026). Tóm tắt web: High 0, Medium 2, Low 4, Informational 4; API: High 0, Medium 2, Low 3, Informational 1. True positive đã kiểm bằng curl -I: Access-Control-Allow-Origin: *, X-Powered-By: Express, thiếu các header bảo mật. Baseline web (:5173): 45 URL, 9 WARN, Medium vì chưa đặt CSP và header chống clickjacking. False positive (3/16): ?token= trong WebSocket hot-reload của Vite, "suspicious comments" và "timestamp" trong node_modules. Bỏ sót: Cả 5 lỗi phân quyền; spider API chỉ tới được /, /api, /api/products. Nguồn: User_Guide §3.2; admin/weekly/W04/23120046/zap_triage.md. -->
@@ -289,7 +289,7 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
   responseCode: 403
 ```
 
-![Trên EShop: Mong đợi 403, nhận về 200](deck/img/zap_a01_checkpoint_one.png)
+![Trên EShop: Mong đợi 403, nhận về 200](../../slides/deck/img/zap_a01_checkpoint_one.png)
 
 
 <!-- Một lệnh khi backend đang chạy, ở thư mục gốc repo: scripts/zap/run_a01.sh eshop-sut /tmp/zap_run (tham số thứ hai để output không ghi vào scripts/zap/out/, nơi lưu sẵn lần chạy trước và sau khi sửa). Cần bash, curl, python3, node và Docker; mới chạy trên Linux, và plan ghi cứng localhost (với Docker Desktop xem slide cài đặt). Script tạo lại database, đăng nhập admin và test, tạo các đơn hàng test, chạy plan scripts/zap/a01_access_control.yaml, in tóm tắt rồi tạo lại database. Mỗi request mang responseCode, câu trả lời mà server an toàn phải đưa ra (401 chưa đăng nhập, 403 sai vai trò, 404 không phải đối tượng của mình, 400 trường bị cấm). Ảnh: Các dòng đầu của report/img/a01/01_zap_a01_checkpoints.png (16/10/2026). Nguồn: User_Guide §4.3. -->
@@ -394,11 +394,11 @@ CS423/CSC13003 Kiểm thử phần mềm (AI-First 2026)
 
 ## Kiểm lại AI bằng request thật trên EShop
 
-![Không đăng nhập, tổng tiền 500.000](deck/img/a06_coupon_request.png)
+![Không đăng nhập, tổng tiền 500.000](../../slides/deck/img/a06_coupon_request.png)
 
-![Giảm giá thành số âm: Tổng tiền tăng gấp 10](deck/img/a06_coupon_response.png)
+![Giảm giá thành số âm: Tổng tiền tăng gấp 10](../../slides/deck/img/a06_coupon_response.png)
 
-![Tổng tiền đúng bằng mức tối thiểu 300.000 bị từ chối](deck/img/a06_coupon_threshold.png)
+![Tổng tiền đúng bằng mức tối thiểu 300.000 bị từ chối](../../slides/deck/img/a06_coupon_threshold.png)
 
 
 <!-- Cắt từ ảnh chụp thật admin/weekly/W05/23120061/01_ và 02_ (PowerShell, EShop chạy local, 23/10/2026). POST /api/apply-coupon {"code":"SAVE10","total_amount":500000} không có token → success True, discount_amount -4500000, final_amount 5000000: Xác nhận #40 (công thức) và #41 (không đăng nhập, không user_id). Cùng request với total_amount 300000 → HTTP 400: Xác nhận #39. #42 được xác nhận bằng đọc code, không bằng request. Nguồn: docs/audit/A06_A09_SSRF.md §1 (bảng PoC và lệnh). -->
@@ -514,7 +514,7 @@ $ python scripts/poc_injection.py
     CHECKPOINT: PASS — exfiltrated 6 credential rows; admin password present = True
 ```
 
-![XSS: Tên chứa mã script chạy trong trình duyệt và đọc được token đăng nhập (self-XSS)](deck/img/xss_stored_banner.png)
+![XSS: Tên chứa mã script chạy trong trình duyệt và đọc được token đăng nhập (self-XSS)](../../slides/deck/img/xss_stored_banner.png)
 
 
 *Sau khi sửa (bind tham số), cùng các payload trả về 0 dòng.*
@@ -587,9 +587,9 @@ $ scripts/zap/run_a01.sh eshop-sut /tmp/zap_run
 
 ## PoC: Trước khi sửa, ZAP chỉ ra cả 5 lỗi
 
-![Checkpoint: Server cho phép điều lẽ ra phải từ chối](deck/img/zap_a01_checkpoints.png)
+![Checkpoint: Server cho phép điều lẽ ra phải từ chối](../../slides/deck/img/zap_a01_checkpoints.png)
 
-![Rule tự viết: Response có trường password](deck/img/zap_a01_password_alert.png)
+![Rule tự viết: Response có trường password](../../slides/deck/img/zap_a01_password_alert.png)
 
 
 <!-- report/img/a01/01_zap_a01_checkpoints.png (16/10/2026): 6 chỗ lệch ứng với lỗi #1 đến #4 (role = admin cho thấy đổi vai trò thành công). report/img/a01/02_zap_a01_report.png: Rule passive tự viết scripts/zap/password_in_response.js báo lỗi #5 thành alert High "Password field exposed in API response (EShop custom rule)". Job data-driven còn cho user test đọc được cả 4 đơn của admin (CSV 10 dòng, 4 checkpoint mismatches; 2 đơn của chính user test, số 2 và 5, trả 200 là đúng). Nguồn: User_Guide §4.3, §4.5.2 bước 6. -->
@@ -641,11 +641,11 @@ role = user
 
 ## PoC: Đơn hàng chỉ có giá 1 đồng
 
-![1. Checkout với tổng tiền tự đặt là 1](deck/img/a06_checkout_request.png)
+![1. Checkout với tổng tiền tự đặt là 1](../../slides/deck/img/a06_checkout_request.png)
 
-![2. Server chấp nhận](deck/img/a06_checkout_response.png)
+![2. Server chấp nhận](../../slides/deck/img/a06_checkout_response.png)
 
-![3. Đơn hàng được lưu với tổng tiền 1](deck/img/a06_order_stored.png)
+![3. Đơn hàng được lưu với tổng tiền 1](../../slides/deck/img/a06_order_stored.png)
 
 
 *Cách sửa: Client chỉ gửi sản phẩm và số lượng; server tự tính tổng tiền từ giá trong database.*

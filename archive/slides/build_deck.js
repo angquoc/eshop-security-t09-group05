@@ -1,6 +1,6 @@
 // Builds the seminar deck as real, editable PowerPoint files (EN + VI) from the same layout.
-// Content mirrors slides/Seminar_Slides.md and slides/Seminar_Slides_vi.md; edit both .md and this file together.
-// Usage: npm install pptxgenjs@3.12.0, then: node slides/build_deck.js
+// Content mirrors archive/slides/Seminar_Slides.md and archive/slides/Seminar_Slides_vi.md; edit both .md and this file together.
+// Usage: npm install pptxgenjs@3.12.0, then: node archive/slides/build_deck.js
 // Course rule: white background, black text, large font (bright projector room).
 
 const pptxgen = require("pptxgenjs");

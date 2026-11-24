@@ -1,6 +1,6 @@
 // Local preview: serves index.html and runs leaderboard.gs against an in-memory sheet, so the
 // leaderboard works before (or without) deploying Apps Script. Data is lost when the server stops.
-// Run from the repo root:  node activity/web/dev_server.js [port]
+// Run from the repo root:  node archive/activity-web/dev_server.js [port]
 const fs = require("fs"), http = require("http"), path = require("path"), vm = require("vm");
 const dir = __dirname;
 const port = Number(process.argv[2]) || 8765;

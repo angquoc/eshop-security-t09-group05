@@ -1,7 +1,7 @@
 // Google Apps Script for the activity leaderboard. Generated into leaderboard.gs by build_web.py:
 // edit this template, not leaderboard.gs. The answer key lives only here, so the public page
 // cannot reveal it before a group submits.
-// Setup steps: activity/web/README.md.
+// Setup steps: archive/activity-web/README.md.
 
 var SHEET_NAME = 'Submissions';
 var HEADER = ['time', 'group', 'group_key', 'score', 'correct', 'bonus', 'elapsed_ms', 'labels', 'reasons', 'root_group'];

@@ -21,13 +21,14 @@ docs/
   audit/      Bài audit A06, A09, SSRF (EN + VI)
   Group05_Tool_Survey_Proposal.*   Proposal Lần 1 (đã nộp)
 report/       User_Guide.md (báo cáo chính) + PDF
-slides/       Seminar_Slides (nền trắng chữ đen) + khung deck bản cuối
+slides/       Deck HTML bản chính + bản xuất PDF, PPTX, kịch bản thuyết trình
 scripts/      Custom Semgrep rules, PoC, ZAP plan, prompt template AI, output AI triage
 demo/         Link video demo + tóm tắt
 activity/     Activity_Worksheet + Answer_Key (False-Positive Triage Sprint); trên lớp chơi quiz Kahoot
 admin/        Phân công, yêu cầu môn, kế hoạch, quy ước
   weekly/W<ID>/   Ghi chú + AI log từng người theo tuần; gói nộp weekly
   seminar/<đợt>/  Gói nộp seminar tổng hợp (Lan2/, Final/): checklist, git log, AI declaration, contribution
+archive/      Bản cũ không còn dùng (slide cũ, activity bản web); xem archive/README.md
 ```
 
 > Không nằm trong repo (gitignore, chỉ có ở máy local): `eshop-sut/` (mã nguồn SUT, clone riêng từ repo gốc) và `draft/` (file cũ, nháp cá nhân).
