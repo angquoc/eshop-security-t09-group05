@@ -35,7 +35,7 @@ Chỉ viết một file `sua/<mã>.diff`. Không sửa code gốc, không chạy
 
 ## Cách trả lời
 
-Tiếng Việt, ngắn, đúng bốn phần:
+Viết tiếng Việt, ngắn gọn, đúng bốn phần:
 
 1. Bảng: Lỗi | Gốc lỗi (`file:dòng`) | Cách sửa.
 2. Có thể làm hỏng gì, và phần chưa sửa trọn.

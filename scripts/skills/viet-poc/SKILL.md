@@ -20,7 +20,7 @@ Chỉ viết một file `poc/<mã>.json`. Không chạy request, không sửa co
 
 ## Cách viết
 
-1. Dùng lại những gì đã đọc trong cuộc trò chuyện. Chỉ đọc thêm khi thiếu đường dẫn, tên trường, dữ liệu mẫu. Không cần đọc `chay_poc.py`, dạng file ở dưới là đủ.
+1. Dùng lại những gì đã đọc trong cuộc trò chuyện. Chỉ đọc thêm khi thiếu đường dẫn, tên trường, dữ liệu mẫu. Không đọc `chay_poc.py`: Phần "Dạng file" bên dưới đã đủ.
 2. Mỗi lỗi một ca `kiem_loi`, dùng request nhỏ nhất. Nhiều quy tắc cùng một gốc lỗi thì chỉ viết một ca.
 3. Thêm đúng một ca `doi_chung`, không đổi dữ liệu: Trường hợp bình thường mà code hiện tại làm đúng. Ca này không đạt nghĩa là môi trường hỏng, các ca khác không đáng tin.
 4. `mong_doi` là kết quả theo **yêu cầu**, không phải theo code hiện tại. Vì vậy code còn lỗi thì ca không đạt, sửa đúng thì ca đạt.
@@ -62,8 +62,9 @@ Chỉ viết một file `poc/<mã>.json`. Không chạy request, không sửa co
 
 - `loai`: `kiem_loi` hoặc `doi_chung`.
 - `vai`: `user`, `admin` hoặc `null` (không đăng nhập).
+- `luu`: Lưu giá trị từ response để dùng ở bước sau, viết `{ten_bien}` trong `path` hoặc `body`. Trong `body`, chuỗi chỉ có `"{ten_bien}"` giữ nguyên kiểu số.
 - `mong_doi`: Bỏ mục nào không cần. `status` là danh sách mã được chấp nhận; `json` là giá trị phải bằng; `json_khac` là giá trị phải khác. Tên trường dùng dấu chấm để đi sâu (`0.id`); dấu `.` một mình là cả response.
-- `tu_choi_la_dat`: `true` khi server trả 4xx ở bước này thì cả ca được tính là đạt. Chỉ dùng khi các bước trước đã chuẩn bị đủ (có đăng nhập, giỏ có hàng hợp lệ), để server không từ chối vì lý do khác.
+- `tu_choi_la_dat`: `true` khi server trả 4xx ở bước này thì cả ca được tính là đạt. Chỉ dùng khi các bước trước đã chuẩn bị đủ (đăng nhập, dữ liệu hợp lệ), để server không từ chối vì lý do khác.
 - Bước chuẩn bị thì không có `mong_doi`. Ca có bước chuẩn bị làm đổi trạng thái thì thêm một bước `"chuan_bi": true` có `mong_doi`, gửi request bình thường mà code hiện tại xử lý đúng, để chắc trạng thái đã đổi. Bước này không khớp thì ca là không kết luận, không phải không đạt.
 
 ## Cách trả lời

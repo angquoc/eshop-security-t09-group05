@@ -16,7 +16,7 @@ effort: medium
 
 - Mã yêu cầu, ví dụ `FR-01`. Có thể nhiều mã. Để trống thì chạy chế độ lọc.
 - File yêu cầu. Để trống thì tìm `README.md` hoặc file đặc tả trong thư mục hiện tại.
-- Thư mục code. Để trống thì tìm thư mục backend.
+- Thư mục code. Để trống thì tìm thư mục code phía server.
 
 Chỉ đọc file. Không sửa file, không chạy lệnh, không gửi request.
 
@@ -53,7 +53,7 @@ Chỉ đọc file. Không sửa file, không chạy lệnh, không gửi request
 
 ## Cách trả lời
 
-Viết tiếng Việt, ngắn, dễ hiểu với người chưa học bảo mật, vì câu trả lời sẽ được chiếu lên màn hình. Giữ nguyên tiếng Anh cho code và tên endpoint. Đúng năm phần sau, không thêm phần khác, không lặp lại ý:
+Viết tiếng Việt, ngắn gọn, rõ nghĩa, hạn chế thuật ngữ. Giữ nguyên tiếng Anh cho code và tên endpoint. Đúng năm phần sau, không thêm phần khác, không lặp lại ý:
 
 **Tóm tắt:** Một câu: Yêu cầu nào, có mấy quy tắc, mấy quy tắc Sai hoặc Một phần.
 

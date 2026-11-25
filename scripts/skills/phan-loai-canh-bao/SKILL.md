@@ -41,7 +41,7 @@ Chỉ đọc file. Không sửa file, không chạy lệnh. Quá 20 cảnh báo 
 
 ## Cách trả lời
 
-Tiếng Việt, ngắn, vì sẽ được chiếu lên màn hình. Đúng bốn phần:
+Viết tiếng Việt, ngắn gọn, rõ nghĩa. Đúng bốn phần:
 
 **Tóm tắt:** Một câu: Bao nhiêu cảnh báo, bao nhiêu REAL (tách riêng số ít đáng kể), FALSE POSITIVE, NEED MORE INFO, và các REAL còn lại quy về bao nhiêu gốc lỗi.
 
