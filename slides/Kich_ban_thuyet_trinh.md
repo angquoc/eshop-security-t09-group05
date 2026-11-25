@@ -94,7 +94,7 @@ Làm xong trước khi Group05 lên (buổi trình bày thật: T3 1/12 kiểm t
 >
 > "A06 là lỗi thiết kế: Ứng dụng cho phép làm những việc mà quy định nghiệp vụ cấm."
 >
-> "A09 là thiếu ghi log: Ứng dụng bị tấn công mà không ai biết."
+> "A09 là thiếu ghi log và cảnh báo: Ứng dụng không ghi lại sự kiện bảo mật, nên bị tấn công mà không ai biết."
 >
 > "A10 là xử lý lỗi sai, ví dụ để lộ thông báo lỗi của database cho người dùng."
 >
