@@ -633,12 +633,12 @@ order_id,placed_by,expected_code
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Bằng chứng</div>
-  <h2>Một lần chạy chỉ ra đủ năm lỗi</h2>
+  <h2>Năm lỗi hiện ra nhờ đáp án và rule nhóm viết cho ZAP</h2>
   <div class="content">
-<div class="shot"><div class="cap">Checkpoint lệch cho lỗi #1 đến #4. Dòng cuối: User test đã tự đổi được vai trò thành admin</div><img src="deck/img/zap_a01_checkpoints.png" style="height:215px" alt="Checkpoint lệch cho lỗi #1 đến #4. Dòng cuối: User test đã tự đổi được vai trò thành admin"></div><div class="shot"><div class="cap">Rule tự viết cho ZAP bắt lỗi #5: Response chứa trường password</div><img src="deck/img/zap_a01_password_alert.png" style="height:115px" alt="Rule tự viết cho ZAP bắt lỗi #5: Response chứa trường password"></div>
+<div class="shot"><div class="cap">Lỗi #1 đến #4: ZAP so với mã nhóm ghi trong plan. Dòng cuối do script in: User test đã thành admin</div><img src="deck/img/zap_a01_checkpoints.png" style="height:215px" alt="Lỗi #1 đến #4: ZAP so với mã nhóm ghi trong plan. Dòng cuối do script in: User test đã thành admin"></div><div class="shot"><div class="cap">Lỗi #5: ZAP chạy rule nhóm viết trên mọi response, tự báo khi thấy trường password</div><img src="deck/img/zap_a01_password_alert.png" style="height:115px" alt="Lỗi #5: ZAP chạy rule nhóm viết trên mọi response, tự báo khi thấy trường password"></div>
   </div>
   <footer></footer>
-  <aside class="notes">report/img/a01/01_zap_a01_checkpoints.png, 02_zap_a01_report.png (16/10/2026). 6 chỗ lệch ứng với #1 đến #4. Rule: scripts/zap/password_in_response.js. Nguồn: User_Guide §4.3, §4.5.2.</aside>
+  <aside class="notes">report/img/a01/01_zap_a01_checkpoints.png, 02_zap_a01_report.png (16/10/2026). 6 chỗ lệch ứng với #1 đến #4. Rule: scripts/zap/password_in_response.js. ZAP không tự phát hiện #1 đến #4: Nó gửi request rồi so mã nhận được với responseCode nhóm ghi theo đặc tả (slide 41). Phần ZAP tự làm: Ghi lại request thật (slide 42), chạy rule trên mọi response đi qua nó (#5), chạy lại đúng plan sau khi sửa. Dòng role = admin do run_a01.sh đọc lại bằng curl. Nguồn: User_Guide §4.3, §4.5.2.</aside>
 </section>
 
 <section class="slide main">
@@ -667,7 +667,7 @@ role = user</pre></div></div></div>
   <div class="kicker">Lỗ hổng 2: Phân quyền | Giới hạn</div>
   <h2>Khi nào ZAP khiến ta hiểu sai</h2>
   <div class="content">
-<table><tr><th>Dễ hiểu sai</th><th>Chuyện thật trên EShop</th></tr><tr><td>Baseline sạch là an toàn</td><td>0 cảnh báo phân quyền, trong khi 5 lỗi khai thác được</td></tr><tr><td>Nhận 403 là đã chặn đúng</td><td>ZAP gửi nguyên chữ <code>${USER_TOKEN}</code>, nên request nào cũng bị 403</td></tr><tr><td>Mã trạng thái nói lên tất cả</td><td>Nhóm phải đọc lại <code>role</code> mới biết server có ghi thật hay không</td></tr><tr><td>Cảnh báo nào cũng đúng</td><td>6 trên 30 loại cảnh báo là báo nhầm, ví dụ <code>?token=</code> của Vite</td></tr></table>
+<table><tr><th style=width:370px>Dễ hiểu sai</th><th>Chuyện thật trên EShop</th></tr><tr><td>Baseline sạch là an toàn</td><td>0 cảnh báo phân quyền, trong khi 5 lỗi khai thác được</td></tr><tr><td>ZAP tự biết ai được làm gì</td><td>Chỉ báo khi lệch với mã hoặc rule nhóm viết. Đáp án sai thì ZAP so theo cái sai</td></tr><tr><td>Nhận 403 là đã chặn đúng</td><td>ZAP gửi nguyên chữ <code>${USER_TOKEN}</code>, nên request nào cũng bị 403</td></tr><tr><td>Mã trạng thái nói lên tất cả</td><td>Nhóm phải đọc lại <code>role</code> mới biết server có ghi thật hay không</td></tr><tr><td>Cảnh báo nào cũng đúng</td><td>6 trên 30 loại cảnh báo là báo nhầm, ví dụ <code>?token=</code> của Vite</td></tr></table>
   </div>
   <footer></footer>
   <aside class="notes">Vì checkpoint chỉ so mã trạng thái, lỗi #4 được kiểm thêm bằng cách đọc lại role. Rule password chỉ khớp đúng khóa "password". Nguồn: User_Guide §3.2, §4.3, §4.5.2 bước 7. Video: zap_06_failure_modes.</aside>
