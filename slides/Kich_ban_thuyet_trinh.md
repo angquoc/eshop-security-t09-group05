@@ -41,7 +41,7 @@ Mỗi người phải tự demo được cả phần của mình mà không cầ
 | --- | --- | --- | --- | --- | --- |
 | 0:00 đến 1:21 | Mở đầu | Ngọc | 1, 2, 3 | | |
 | 1:21 đến 3:49 | Lỗ hổng 1: Injection | An | 12, 13, rồi 25, 29 | Terminal có output ruleset OWASP và custom rule; VS Code `server.js:144` và file rule | Output đã lưu; slide 19, 21, 22 |
-| 3:49 đến 6:21 | Lỗ hổng 2: Broken Access Control | Hương | 33, 34, rồi 46, 49 | Report baseline trên trình duyệt; VS Code file plan và file CSV; terminal chạy plan trước và sau bản sửa | Output đã lưu `scripts/zap/out/before/`, `after/`; slide 40, 43, 44, 45, 47 |
+| 3:49 đến 6:21 | Lỗ hổng 2: Broken Access Control | Hương | 33, 34, rồi 46, 49 | Report baseline trên trình duyệt; VS Code file plan và file CSV; terminal chạy plan trước và sau bản sửa | Output đã lưu `scripts/zap/out/before/`, `after/`; slide 37, 43, 44, 45, 47 |
 | 6:21 đến 8:45 | Lỗ hổng 3: Insecure Design | Ngọc | 53, 54, rồi 62, 64, 69 | Claude Code: Prompt D trên luật coupon FR-09 và câu trả lời; PowerShell 2 request | Câu trả lời đã lưu `scripts/ai_triage/promptD_fr09_claude_output.md`; slide 61, 62, 65 |
 | 8:45 đến 9:30 | Tổng kết | Ngọc | 75, 76 | | |
 | 9:30 đến 14:30 | Activity (Kahoot) | Ngọc điều phối | 78 | Kahoot ở màn hình người tổ chức | Bản in worksheet |
@@ -50,7 +50,7 @@ Mỗi người phải tự demo được cả phần của mình mà không cầ
 Không chiếu, để GV và lớp tự đọc, mở ra khi có câu hỏi:
 
 - Mục tiêu và kiến thức nền: Slide 4 đến 8.
-- Loại lỗ hổng, dấu hiệu, cách tiếp cận của từng lỗi: Slide 9 đến 11 và 14 đến 17; 30 đến 32 và 35 đến 38; 50 đến 52 và 55 đến 58.
+- Loại lỗ hổng, dấu hiệu, cách tiếp cận của từng lỗi: Slide 9 đến 11 và 14 đến 17; 30 đến 32, 35 và 39 đến 41; 50 đến 52 và 55 đến 58.
 - Cài đặt, các demo còn lại, cách sửa, giới hạn của từng công cụ.
 - A10, A09, SSRF: Slide 70 đến 73. Trên lớp chỉ nói ngắn ở slide 2 và 75.
 - Video demo: Slide 77. Tài liệu tham khảo: Slide 79 đến 83.
