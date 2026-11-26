@@ -200,18 +200,26 @@ docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:sta
 docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
   zap-baseline.py -t http://localhost:3000/api/products -I \
   -r zap_baseline_api.html -J zap_baseline_api.json -w zap_baseline_api.md
+# Admin panel (added 27/11/2026). The default -j browser spider hung in Docker,
+# so this run uses the AJAX spider with Chrome (Troubleshooting, §6)
+docker run --rm --shm-size=2g --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
+  zap-baseline.py -t http://localhost:5174 -j --ajax-spider -z "-config ajaxSpider.browserId=chrome-headless" -I \
+  -r zap_baseline_admin.html -J zap_baseline_admin.json -w zap_baseline_admin.md
 ```
 
 `-I` keeps the exit code 0 when there are only warnings; `-r/-J/-w` write HTML/JSON/Markdown reports.
 
-**Result on EShop (16/10/2026 Vietnam time; the report header shows 15/10 in UTC; ZAP 2.17.0):**
+**Result on EShop (ZAP 2.17.0; web and API on 16/10/2026 Vietnam time, the report header shows 15/10 in UTC; admin on 27/11/2026):**
 
 | Target | URLs found | WARN | FAIL | PASS | Highest risk |
 | --- | --- | --- | --- | --- | --- |
 | Web `:5173` | 45 | 9 | 0 | 58 | Medium — CSP not set, anti-clickjacking header missing |
 | API `:3000` | 6 | 6 | 0 | 61 | Medium — CORS `*` (Cross-Domain Misconfiguration), CSP |
+| Admin `:5174` | 18 endpoints in the report | – | – | – | Medium — CSP not set, anti-clickjacking header missing |
 
-Alert types in the HTML reports (the screenshots on the slide "Baseline: Header warnings, no access bugs"): web 10 (High 0, Medium 2, Low 4, Informational 4), API 6 (High 0, Medium 2, Low 3, Informational 1).
+The admin run wrote its three reports but ZAP did not exit, so there is no console summary (URLs, WARN, FAIL, PASS); the count is the report's "Count of total endpoints".
+
+Alert types in the HTML reports (the screenshots on the slide "Baseline: Header warnings, no access bugs"): web 10 (High 0, Medium 2, Low 4, Informational 4), API 6 (High 0, Medium 2, Low 3, Informational 1), admin 14 (High 0, Medium 2, Low 6, Informational 6).
 
 ![ZAP baseline report — web](img/zap/03_zap_report_web.png)
 
@@ -219,10 +227,10 @@ Alert types in the HTML reports (the screenshots on the slide "Baseline: Header 
 
 1. *Summary of Alerts* — count per risk (High/Medium/Low/Informational). A **WARN** in the console is an alert whose rule is set to warn; **FAIL** would break a CI pipeline (configurable in a rules file).
 2. Each alert lists the **rule id** (e.g. `10098`), **CWE**, affected URLs, and **evidence**. Always open the evidence before trusting the alert.
-3. Triage on EShop (full table: `admin/weekly/W04/23120046/zap_triage.md`):
-   - **True positives** (confirmed with `curl -I`): `Access-Control-Allow-Origin: *`, `X-Powered-By: Express`, missing `X-Content-Type-Options` / `Permissions-Policy` → A02 Security Misconfiguration.
-   - **False positives (3 of 16):** "Sensitive information in URL" is Vite's hot-reload WebSocket `?token=`; "Suspicious comments" and "Timestamp disclosure" are inside `node_modules`.
-   - **Missed: all 5 A01 issues.** The API spider only reached `/`, `/api`, `/api/products` — no admin, order or profile routes — and a passive scan cannot compare what *different users* are allowed to do. §4.3 shows how to close this gap.
+3. Triage on EShop (full tables: `admin/weekly/W04/23120046/zap_triage.md` for web and API, `admin/weekly/W10/23120046/zap_baseline_admin_triage.md` for admin):
+   - **True positives** (confirmed with `curl -I`): `Access-Control-Allow-Origin: *`, `X-Powered-By: Express`, missing `X-Content-Type-Options` / `Permissions-Policy`; on the admin panel also missing CSP, `X-Frame-Options` and the three `Cross-Origin-*-Policy` headers (Vite dev server) → A02 Security Misconfiguration.
+   - **False positives (6 of 30 alert types; web 3/10, API 0/6, admin 3/14):** "Sensitive information in URL" is Vite's hot-reload WebSocket `?token=`; "Suspicious comments" and "Timestamp disclosure" are inside `node_modules`. The same three appear on the web shop and on the admin panel.
+   - **Missed: all 5 A01 issues.** The API spider only reached `/`, `/api`, `/api/products` — no admin, order or profile routes; the admin panel scan, not logged in, only saw the login form and called no API — and a passive scan cannot compare what *different users* are allowed to do. §4.3 shows how to close this gap.
 
 ### 3.3 First AI triage
 
@@ -624,6 +632,7 @@ Full audit: `docs/audit/A06_A09_SSRF.md` §3.
 | `npm run dev` fails: *"Vite requires Node.js version 20.19+"* / `CustomEvent is not defined` | EShop frontends | Machine default is Node 18 | Run the frontends with Node 22 (`nvm use 22`); the backend still works on 18 |
 | `Cannot find module …rolldown-binding…` after switching Node | EShop frontends | `node_modules` installed under Node 18 skipped the native binding | `rm -rf node_modules && npm install` again with Node 22 |
 | ZAP spider error *"status code returned : 404 expected 200"* on the API | ZAP baseline | The backend has no route at `/` | Harmless; target a real endpoint (`-t http://localhost:3000/api/products`) |
+| `zap-baseline.py -j` hangs after a Selenium `WebDriverException` (Client spider) or a Firefox `nssFailure2` page (`--ajax-spider`) | ZAP baseline | The browser in the container cannot load the page through ZAP's proxy | Add `--shm-size=2g` and use `-j --ajax-spider -z "-config ajaxSpider.browserId=chrome-headless"`. If ZAP still does not exit, the reports are already written: stop the container |
 | Every authenticated requestor call returns 403 | ZAP Automation Framework | `${VAR}` is not expanded inside `headers:` → literal `${USER_TOKEN}` sent | Fill values into a temp copy of the plan (`run_a01.sh`); verify with a positive-control request |
 | `mapping values are not allowed here` when loading the plan | ZAP Automation Framework | YAML reads `ECMAScript : Graal.js` as a key | Quote it: `engine: "ECMAScript : Graal.js"` |
 
