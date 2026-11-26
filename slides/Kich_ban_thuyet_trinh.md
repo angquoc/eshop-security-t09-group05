@@ -94,7 +94,7 @@ Làm xong trước khi Group05 lên (buổi trình bày thật: T3 1/12 kiểm t
 >
 > "A06 là lỗi thiết kế: Ứng dụng cho phép làm những việc mà quy định nghiệp vụ cấm."
 >
-> "A09 là thiếu ghi log: Ứng dụng bị tấn công mà không ai biết."
+> "A09 là thiếu ghi log và cảnh báo: Ứng dụng không ghi lại sự kiện bảo mật, nên bị tấn công mà không ai biết."
 >
 > "A10 là xử lý lỗi sai, ví dụ để lộ thông báo lỗi của database cho người dùng."
 >
@@ -339,7 +339,7 @@ Câu hỏi có thể gặp (gợi ý trả lời ngắn, người phụ trách t
 - "Làm sao biết bắt đầu tìm từ đâu trên một app khác?" (14 đến 16, 35 đến 37, 55 đến 57): Với Injection, nhóm liệt kê mọi chỗ dữ liệu đi vào câu lệnh; trên EShop có 40 chỗ, lọc còn 6 chỗ cần xem kỹ. Với phân quyền, nhóm liệt kê các API; có 31 API, lọc còn 17. Với nghiệp vụ, nhóm liệt kê các yêu cầu; có 24 yêu cầu, lọc còn 5.
 - "ZAP có cần biết mật khẩu, tài khoản không?" (43, Hương): Có. Script đăng nhập bằng tài khoản mẫu của EShop để lấy token, rồi gửi cùng một request bằng nhiều danh tính khác nhau.
 - "AI có thay được Semgrep, ZAP không?" (58, Ngọc): Không. AI chỉ biết những gì mình gửi cho nó, và mọi kết luận của nó vẫn phải kiểm bằng request thật.
-- "Đơn 1 đồng là do AI tìm ra trước hay nhóm biết trước?" (63, 64, Ngọc): Nhóm biết trước. Request thật chạy 23/10; lượt AI với FR-08 chạy 6/11, để xem AI có tìm ra khi được đưa đủ code không.
+- "Đơn 1 đồng là do AI tìm ra trước hay nhóm biết trước?" (63, 64, Ngọc): Lỗi này có trong danh sách nhóm lập đầu tháng 10, khi đọc code cùng AI, nên không tách được là người hay AI thấy trước. Nhóm xác nhận bằng request thật ngày 23/10. Lượt Prompt D với FR-08 chạy 6/11 ở phiên mới, chỉ đưa yêu cầu và đoạn code thanh toán, để xem AI có tìm lại được không. Vì vậy kết quả này không chứng minh AI tự tìm ra lỗi trên một ứng dụng lạ.
 - "Sao đơn 1 đồng xếp vào A06?" (51, Ngọc): Việc tính tổng tiền phải do server làm, nhưng EShop lại để cho client. Lỗi kiểu này là CWE-602, và CWE-602 thuộc A06:2025.
 - "A10, A09, SSRF thì sao?" (71, 72, 73; An phần A10, Ngọc phần A09 và SSRF): Với A10, EShop có 15 chỗ gửi lỗi SQL về cho người dùng. Với A09, backend chỉ ghi một dòng log lúc khởi động. Với SSRF, nhóm không tìm thấy lỗi nào.
 - "Nhóm đã chạy lại bài báo nào chưa?" (80 đến 82): Chưa, kế hoạch làm sau buổi trình bày.
