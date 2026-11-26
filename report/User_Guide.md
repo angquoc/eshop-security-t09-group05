@@ -6,7 +6,7 @@
 - **SUT:** [EShop](https://github.com/ttbhanh/eshop-sut), commit `85af3ba` (Node + Express + SQLite / React + Vite)
 - **Scope:** Group A: A01, A05, A06, A10, A09, SSRF (split agreed with the other T09 team on 06/10/2026)
 - **Version:** Draft 0.4 (review fixes before the Moodle upload)
-- **Last updated:** 2026-11-23
+- **Last updated:** 2026-11-27
 
 | Student ID | Name | Owns |
 | --- | --- | --- |
