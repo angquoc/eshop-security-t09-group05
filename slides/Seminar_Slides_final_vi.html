@@ -521,36 +521,6 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
-  <h2>Điểm bắt đầu trên EShop</h2>
-  <div class="content">
-<p class="lead">Bắt đầu từ danh sách API của backend, vì ba lý do:</p><div class="bp"><div><b>1. Mọi thao tác đều đi qua đây</b><span>Web shop và trang admin gọi chung một backend. Giao diện giấu nút không chặn được người gọi thẳng API.</span></div><div><b>2. Lỗi cần tìm là một bước kiểm tra bị thiếu</b><span>Muốn biết chỗ nào thiếu, trước hết phải có đủ danh sách những chỗ cần kiểm.</span></div><div><b>3. Đúng hướng dẫn của OWASP</b><span>Liệt kê entry point trước khi kiểm thử để biết vùng nào có thể yếu (<a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/06-Identify_Application_Entry_Points/">WSTG-INFO-06</a>).</span></div></div><p class="big">Lệnh liệt kê entry point, kết quả <b>31 route</b>:</p><pre>grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js</pre>
-  </div>
-  <footer></footer>
-  <aside class="notes">WSTG-INFO-06: Liệt kê bề mặt tấn công là bước cần có trước khi kiểm thử kỹ. 31 route: grep trên eshop-sut/backend/server.js, commit 85af3ba.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
-  <h2>Từ 31 route tới những chỗ cần kiểm</h2>
-  <div class="content">
-<p class="lead">Dùng ba dạng lỗi phân quyền để lọc 31 route:</p><table><tr><th style=width:430px>Route có đặc điểm</th><th style=width:260px>Dạng lỗi cần kiểm</th><th>Ví dụ</th><th style=width:110px>Số route</th></tr><tr><td>Chức năng dành cho admin</td><td><b>Chức năng</b> (BFLA)</td><td><code>GET /api/admin/users</code></td><td><b>13</b></td></tr><tr><td>Có mã đơn hàng của người dùng</td><td><b>Đối tượng</b> (BOLA)</td><td><code>GET /api/orders/:id</code></td><td><b>2</b></td></tr><tr><td>Đọc, sửa hồ sơ của chính mình</td><td><b>Thuộc tính</b> (BOPLA)</td><td><code>PUT /api/users/me</code></td><td><b>2</b></td></tr></table><p class="big">Từ 31 route còn <b>17</b> route cần kiểm phân quyền trước. Cách lọc này áp dụng được cho hệ thống khác, vì chỉ dựa vào dạng lỗi.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">13 route quản trị: 7 route /api/admin/* (199, 457, 483, 494, 504, 510, 525), 3 route ghi danh mục (249, 257, 269), 3 route ghi sản phẩm (167, 179, 191). 2 route đơn hàng: 321, 344. 2 route hồ sơ: 112, 118. Số dòng trong eshop-sut/backend/server.js. Plan ZAP kiểm các route đại diện, không kiểm cả 17. Cách chia nhóm này được lập cho slide, dựa trên FR-12, FR-14 đến FR-19 và ba dạng lỗi OWASP API 2023.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
-  <h2>Câu trả lời đúng cho từng route</h2>
-  <div class="content">
-<p class="lead">Với mỗi route cần kiểm, tra đặc tả: Ai được gọi, và người khác gọi thì server phải trả gì?</p><table><tr><th style=width:300px>Route</th><th>Đặc tả EShop</th><th style=width:330px>Server an toàn phải trả</th></tr><tr><td><code>GET /api/admin/users</code></td><td>SEC-03: Phải kiểm vai trò admin</td><td>User thường: <b>403</b></td></tr><tr><td><code>POST /api/products</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Không đăng nhập: <b>401</b></td></tr><tr><td><code>GET /api/orders/:id</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Đơn của người khác: <b>404</b></td></tr><tr><td><code>PUT /api/users/me</code></td><td>SEC-06: Không được đổi <code>role</code></td><td>Gửi kèm <code>role</code>: <b>400</b></td></tr></table>
-  </div>
-  <footer></footer>
-  <aside class="notes">Đặc tả: eshop-sut/README.md SEC-02, SEC-03, SEC-06. Mã mong đợi: scripts/zap/a01_access_control.yaml. Mã 404 cho đơn của người khác và 400 khi gửi kèm role là lựa chọn của nhóm, đặc tả không ghi mã cụ thể. Nguồn: User_Guide §4.3, §4.5.2. Bốn route đại diện cho ba dạng lỗi; plan có 7 request.</aside>
-</section>
-
-<section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Công cụ</div>
   <h2>ZAP đứng giữa, nhìn và gửi lại mọi request</h2>
   <div class="content">
@@ -589,6 +559,36 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes">EShop không có file OpenAPI nên ZAP không có danh sách route. Nguồn: User_Guide §3.2, §4.5.2 bước 7.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
+  <h2>Điểm bắt đầu trên EShop</h2>
+  <div class="content">
+<p class="lead">Bắt đầu từ danh sách API của backend, vì ba lý do:</p><div class="bp"><div><b>1. Mọi thao tác đều đi qua đây</b><span>Web shop và trang admin gọi chung một backend. Giao diện giấu nút không chặn được người gọi thẳng API.</span></div><div><b>2. Lỗi cần tìm là một bước kiểm tra bị thiếu</b><span>Muốn biết chỗ nào thiếu, trước hết phải có đủ danh sách những chỗ cần kiểm.</span></div><div><b>3. Đúng hướng dẫn của OWASP</b><span>Liệt kê entry point trước khi kiểm thử để biết vùng nào có thể yếu (<a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/06-Identify_Application_Entry_Points/">WSTG-INFO-06</a>).</span></div></div><p class="big">Lệnh liệt kê entry point, kết quả <b>31 route</b>:</p><pre>grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js</pre>
+  </div>
+  <footer></footer>
+  <aside class="notes">WSTG-INFO-06: Liệt kê bề mặt tấn công là bước cần có trước khi kiểm thử kỹ. 31 route: grep trên eshop-sut/backend/server.js, commit 85af3ba.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
+  <h2>Từ 31 route tới những chỗ cần kiểm</h2>
+  <div class="content">
+<p class="lead">Dùng ba dạng lỗi phân quyền để lọc 31 route:</p><table><tr><th style=width:430px>Route có đặc điểm</th><th style=width:260px>Dạng lỗi cần kiểm</th><th>Ví dụ</th><th style=width:110px>Số route</th></tr><tr><td>Chức năng dành cho admin</td><td><b>Chức năng</b> (BFLA)</td><td><code>GET /api/admin/users</code></td><td><b>13</b></td></tr><tr><td>Có mã đơn hàng của người dùng</td><td><b>Đối tượng</b> (BOLA)</td><td><code>GET /api/orders/:id</code></td><td><b>2</b></td></tr><tr><td>Đọc, sửa hồ sơ của chính mình</td><td><b>Thuộc tính</b> (BOPLA)</td><td><code>PUT /api/users/me</code></td><td><b>2</b></td></tr></table><p class="big">Từ 31 route còn <b>17</b> route cần kiểm phân quyền trước. Cách lọc này áp dụng được cho hệ thống khác, vì chỉ dựa vào dạng lỗi.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">13 route quản trị: 7 route /api/admin/* (199, 457, 483, 494, 504, 510, 525), 3 route ghi danh mục (249, 257, 269), 3 route ghi sản phẩm (167, 179, 191). 2 route đơn hàng: 321, 344. 2 route hồ sơ: 112, 118. Số dòng trong eshop-sut/backend/server.js. Plan ZAP kiểm các route đại diện, không kiểm cả 17. Cách chia nhóm này được lập cho slide, dựa trên FR-12, FR-14 đến FR-19 và ba dạng lỗi OWASP API 2023.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
+  <h2>Câu trả lời đúng cho từng route</h2>
+  <div class="content">
+<p class="lead">Với mỗi route cần kiểm, tra đặc tả: Ai được gọi, và người khác gọi thì server phải trả gì?</p><table><tr><th style=width:300px>Route</th><th>Đặc tả EShop</th><th style=width:330px>Server an toàn phải trả</th></tr><tr><td><code>GET /api/admin/users</code></td><td>SEC-03: Phải kiểm vai trò admin</td><td>User thường: <b>403</b></td></tr><tr><td><code>POST /api/products</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Không đăng nhập: <b>401</b></td></tr><tr><td><code>GET /api/orders/:id</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Đơn của người khác: <b>404</b></td></tr><tr><td><code>PUT /api/users/me</code></td><td>SEC-06: Không được đổi <code>role</code></td><td>Gửi kèm <code>role</code>: <b>400</b></td></tr></table>
+  </div>
+  <footer></footer>
+  <aside class="notes">Đặc tả: eshop-sut/README.md SEC-02, SEC-03, SEC-06. Mã mong đợi: scripts/zap/a01_access_control.yaml. Mã 404 cho đơn của người khác và 400 khi gửi kèm role là lựa chọn của nhóm, đặc tả không ghi mã cụ thể. Nguồn: User_Guide §4.3, §4.5.2. Bốn route đại diện cho ba dạng lỗi; plan có 7 request.</aside>
 </section>
 
 <section class="slide">
