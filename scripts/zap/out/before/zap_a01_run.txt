@@ -1,33 +1,18 @@
-Found Java version 17.0.21
-Available memory: 14872 MB
-Using JVM args: -Xmx3718m
-443 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
-542 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
-542 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
-543 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
-543 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
-Nov 26, 2026 7:14:15 PM java.util.prefs.FileSystemPreferences$1 run
+Found Java version 17.0.20.1
+Available memory: 15385 MB
+Using JVM args: -Xmx3846m
+449 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+559 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+560 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+560 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+560 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Oct 23, 2026 5:55:42 AM java.util.prefs.FileSystemPreferences$1 run
 INFO: Created user preferences directory.
 Job script set action = add
 Job script set type = passive
 Job script set engine = ECMAScript : Graal.js
 Job script set name = eshop-password-in-response
 Job script set file = /zap/wrk/password_in_response.js
-Job script set action = add
-Job script set type = passive
-Job script set engine = ECMAScript : Graal.js
-Job script set name = eshop-bola-owner-mismatch
-Job script set file = /zap/wrk/bola_owner_mismatch.js
-Job script set action = add
-Job script set type = passive
-Job script set engine = ECMAScript : Graal.js
-Job script set name = eshop-bfla-admin-route
-Job script set file = /zap/wrk/bfla_admin_route.js
-Job script set action = add
-Job script set type = passive
-Job script set engine = ECMAScript : Graal.js
-Job script set name = eshop-db-error-in-response
-Job script set file = /zap/wrk/db_error_in_response.js
 Job a01-checkpoints set name = STT1 admin users list with user token
 Job a01-checkpoints set url = http://localhost:3000/api/admin/users
 Job a01-checkpoints set method = GET
@@ -114,9 +99,6 @@ Job a01-bola-data-driven set url = http://localhost:3000/api/orders/10
 Job a01-bola-data-driven set method = GET
 Job a01-bola-data-driven set headers = [Authorization:Bearer <JWT redacted>]
 Job a01-bola-data-driven set responseCode = 404
-Job a10-error-probe set name = A10 product search with a quote
-Job a10-error-probe set url = http://localhost:3000/api/products?search=%27
-Job a10-error-probe set method = GET
 Job passiveScan-wait set maxDuration = 1
 Job report set template = traditional-html
 Job report set reportDir = /zap/wrk/out
@@ -126,15 +108,6 @@ Job report set template = traditional-json
 Job report set reportDir = /zap/wrk/out
 Job report set reportFile = zap_a01_report.json
 Job report set reportTitle = EShop A01 access control checks
-Job script started
-Job: script Start action: add
-Job script finished, time taken: 00:00:00
-Job script started
-Job: script Start action: add
-Job script finished, time taken: 00:00:00
-Job script started
-Job: script Start action: add
-Job script finished, time taken: 00:00:00
 Job script started
 Job: script Start action: add
 Job script finished, time taken: 00:00:00
@@ -169,9 +142,6 @@ Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/8
 Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/9
 Job a01-bola-data-driven requesting URL http://localhost:3000/api/orders/10
 Job requestor finished, time taken: 00:00:00
-Job requestor started
-Job a10-error-probe requesting URL http://localhost:3000/api/products?search=%27
-Job requestor finished, time taken: 00:00:00
 Job passiveScan-wait started
 Job passiveScan-wait finished, time taken: 00:00:02
 Job report started
@@ -192,16 +162,4 @@ Automation plan warnings:
 	Difference in response code values for message GET http://localhost:3000/api/orders/4 Expected : 404 Received : 200
 	Difference in response code values for message GET http://localhost:3000/api/orders/6 Expected : 404 Received : 200
 --- data-driven BOLA: 10 rows, 4 checkpoint mismatches
---- custom rules: 11 alerts
-  Admin function allowed for non-admin: GET /api/admin/orders
-  Admin function allowed for non-admin: GET /api/admin/users
-  Admin function allowed for non-admin: POST /api/products
-  Database error message in response: GET /api/products
-  Object of another user returned: GET /api/admin/orders
-  Object of another user returned: GET /api/orders/1
-  Object of another user returned: GET /api/orders/3
-  Object of another user returned: GET /api/orders/4
-  Object of another user returned: GET /api/orders/6
-  Password field exposed in API response: GET /api/users/me
-  Reset token field exposed in API response: GET /api/users/me
 role = admin

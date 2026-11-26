@@ -1,8 +1,8 @@
 {
 	"@programName": "ZAP",
 	"@version": "2.17.0",
-	"@generated": "Thu, 26 Nov 2026 19:14:19",
-	"created": "2026-11-26T19:14:19.979089494Z",
+	"@generated": "Fri, 23 Oct 2026 05:55:46",
+	"created": "2026-10-23T05:55:46.492947883Z",
 	"insights":[
 		{
 			"level": "Info",
@@ -10,7 +10,7 @@
 			"site": "http://localhost:3000",
 			"key": "insight.code.2xx",
 			"description": "Percentage of responses with status code 2xx",
-			"statistic": "72"
+			"statistic": "76"
 		},
 		{
 			"level": "Info",
@@ -18,15 +18,7 @@
 			"site": "http://localhost:3000",
 			"key": "insight.code.4xx",
 			"description": "Percentage of responses with status code 4xx",
-			"statistic": "22"
-		},
-		{
-			"level": "Info",
-			"reason": "Informational",
-			"site": "http://localhost:3000",
-			"key": "insight.code.5xx",
-			"description": "Percentage of responses with status code 5xx",
-			"statistic": "5"
+			"statistic": "23"
 		},
 		{
 			"level": "Info",
@@ -34,15 +26,7 @@
 			"site": "http://localhost:3000",
 			"key": "insight.endpoint.ctype.application/json",
 			"description": "Percentage of endpoints with content type application/json",
-			"statistic": "93"
-		},
-		{
-			"level": "Info",
-			"reason": "Informational",
-			"site": "http://localhost:3000",
-			"key": "insight.endpoint.ctype.text/html",
-			"description": "Percentage of endpoints with content type text/html",
-			"statistic": "6"
+			"statistic": "100"
 		},
 		{
 			"level": "Info",
@@ -50,7 +34,7 @@
 			"site": "http://localhost:3000",
 			"key": "insight.endpoint.method.GET",
 			"description": "Percentage of endpoints with method GET",
-			"statistic": "87"
+			"statistic": "86"
 		},
 		{
 			"level": "Info",
@@ -74,7 +58,7 @@
 			"site": "http://localhost:3000",
 			"key": "insight.endpoint.total",
 			"description": "Count of total endpoints",
-			"statistic": "16"
+			"statistic": "15"
 		}
 	],
 	"site":[ 
@@ -87,126 +71,6 @@
 				{
 					"pluginid": "50001",
 					"alertRef": "50001",
-					"alert": "Admin function allowed for non-admin (EShop custom rule)",
-					"name": "Admin function allowed for non-admin (EShop custom rule)",
-					"riskcode": "3",
-					"confidence": "3",
-					"riskdesc": "High (High)",
-					"desc": "<p>GET /api/admin/orders is admin-only (SEC-03), but it answered 200 to user 2 (role user) (OWASP API5:2023 BFLA, CWE-285).</p>",
-					"instances":[ 
-						{
-							"id": "44",
-							"uri": "http://localhost:3000/api/admin/orders",
-							"nodeName": "http:\/\/localhost:3000\/api\/admin\/orders",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "200",
-							"otherinfo": ""
-						},
-						{
-							"id": "47",
-							"uri": "http://localhost:3000/api/admin/users",
-							"nodeName": "http:\/\/localhost:3000\/api\/admin\/users",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "200",
-							"otherinfo": ""
-						},
-						{
-							"id": "43",
-							"uri": "http://localhost:3000/api/products",
-							"nodeName": "http:\/\/localhost:3000\/api\/products ()({name,price,description,imageUrl,category_id})",
-							"method": "POST",
-							"param": "",
-							"attack": "",
-							"evidence": "200",
-							"otherinfo": ""
-						}
-					],
-					"count": "3",
-					"systemic": false,
-					"solution": "<p>Add authenticateToken and a role check (requireAdmin) to every admin-only route.</p>",
-					"otherinfo": "",
-					"reference": "",
-					"cweid": "285",
-					"wascid": "2",
-					"sourceid": "5"
-				},
-				{
-					"pluginid": "50001",
-					"alertRef": "50001",
-					"alert": "Object of another user returned (EShop custom rule)",
-					"name": "Object of another user returned (EShop custom rule)",
-					"riskcode": "3",
-					"confidence": "2",
-					"riskdesc": "High (Medium)",
-					"desc": "<p>The response returns an object owned by user 1, but the request was sent by user 2 (role user). The server does not check object ownership (OWASP API1:2023 BOLA, CWE-639).</p>",
-					"instances":[ 
-						{
-							"id": "48",
-							"uri": "http://localhost:3000/api/admin/orders",
-							"nodeName": "http:\/\/localhost:3000\/api\/admin\/orders",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "\"user_id\":1",
-							"otherinfo": ""
-						},
-						{
-							"id": "36",
-							"uri": "http://localhost:3000/api/orders/1",
-							"nodeName": "http:\/\/localhost:3000\/api\/orders\/1",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "\"user_id\":1",
-							"otherinfo": ""
-						},
-						{
-							"id": "51",
-							"uri": "http://localhost:3000/api/orders/3",
-							"nodeName": "http:\/\/localhost:3000\/api\/orders\/3",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "\"user_id\":1",
-							"otherinfo": ""
-						},
-						{
-							"id": "42",
-							"uri": "http://localhost:3000/api/orders/4",
-							"nodeName": "http:\/\/localhost:3000\/api\/orders\/4",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "\"user_id\":1",
-							"otherinfo": ""
-						},
-						{
-							"id": "63",
-							"uri": "http://localhost:3000/api/orders/6",
-							"nodeName": "http:\/\/localhost:3000\/api\/orders\/6",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "\"user_id\":1",
-							"otherinfo": ""
-						}
-					],
-					"count": "5",
-					"systemic": false,
-					"solution": "<p>Filter by the caller: WHERE id = ? AND user_id = ? (or return 404).</p>",
-					"otherinfo": "",
-					"reference": "",
-					"cweid": "639",
-					"wascid": "2",
-					"sourceid": "5"
-				},
-				{
-					"pluginid": "50001",
-					"alertRef": "50001",
 					"alert": "Password field exposed in API response (EShop custom rule)",
 					"name": "Password field exposed in API response (EShop custom rule)",
 					"riskcode": "3",
@@ -215,7 +79,7 @@
 					"desc": "<p>The JSON response contains a 'password' property. User objects should be serialised with an allow-list of safe fields (OWASP API3:2023 BOPLA, CWE-200).</p>",
 					"instances":[ 
 						{
-							"id": "45",
+							"id": "38",
 							"uri": "http://localhost:3000/api/users/me",
 							"nodeName": "http:\/\/localhost:3000\/api\/users\/me",
 							"method": "GET",
@@ -235,66 +99,6 @@
 					"sourceid": "12"
 				},
 				{
-					"pluginid": "50001",
-					"alertRef": "50001",
-					"alert": "Reset token field exposed in API response (EShop custom rule)",
-					"name": "Reset token field exposed in API response (EShop custom rule)",
-					"riskcode": "3",
-					"confidence": "3",
-					"riskdesc": "High (High)",
-					"desc": "<p>The JSON response contains a 'reset_token' property. User objects should be serialised with an allow-list of safe fields (OWASP API3:2023 BOPLA, CWE-200).</p>",
-					"instances":[ 
-						{
-							"id": "46",
-							"uri": "http://localhost:3000/api/users/me",
-							"nodeName": "http:\/\/localhost:3000\/api\/users\/me",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "\"reset_token\"",
-							"otherinfo": ""
-						}
-					],
-					"count": "1",
-					"systemic": false,
-					"solution": "<p>Select only the needed columns (no SELECT *) or strip 'reset_token' before res.json().</p>",
-					"otherinfo": "",
-					"reference": "",
-					"cweid": "200",
-					"wascid": "13",
-					"sourceid": "12"
-				},
-				{
-					"pluginid": "10038",
-					"alertRef": "10038-1",
-					"alert": "Content Security Policy (CSP) Header Not Set",
-					"name": "Content Security Policy (CSP) Header Not Set",
-					"riskcode": "2",
-					"confidence": "3",
-					"riskdesc": "Medium (High)",
-					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
-					"instances":[ 
-						{
-							"id": "54",
-							"uri": "http://localhost:3000/api/products?search=%27",
-							"nodeName": "http:\/\/localhost:3000\/api\/products (search)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": ""
-						}
-					],
-					"count": "1",
-					"systemic": false,
-					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
-					"otherinfo": "",
-					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
-					"cweid": "693",
-					"wascid": "15",
-					"sourceid": "23"
-				},
-				{
 					"pluginid": "10098",
 					"alertRef": "10098",
 					"alert": "Cross-Domain Misconfiguration",
@@ -304,16 +108,6 @@
 					"riskdesc": "Medium (Medium)",
 					"desc": "<p>Web browser data loading may be possible, due to a Cross Origin Resource Sharing (CORS) misconfiguration on the web server.</p>",
 					"instances":[ 
-						{
-							"id": "4",
-							"uri": "http://localhost:3000/api/admin/users",
-							"nodeName": "http:\/\/localhost:3000\/api\/admin\/users",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "Access-Control-Allow-Origin: *",
-							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
-						},
 						{
 							"id": "0",
 							"uri": "http://localhost:3000/api/orders/1",
@@ -325,9 +119,29 @@
 							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
 						},
 						{
-							"id": "1",
-							"uri": "http://localhost:3000/api/orders/2",
-							"nodeName": "http:\/\/localhost:3000\/api\/orders\/2",
+							"id": "2",
+							"uri": "http://localhost:3000/api/orders/4",
+							"nodeName": "http:\/\/localhost:3000\/api\/orders\/4",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "4",
+							"uri": "http://localhost:3000/api/orders/5",
+							"nodeName": "http:\/\/localhost:3000\/api\/orders\/5",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "Access-Control-Allow-Origin: *",
+							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
+						},
+						{
+							"id": "3",
+							"uri": "http://localhost:3000/api/users/me",
+							"nodeName": "http:\/\/localhost:3000\/api\/users\/me",
 							"method": "GET",
 							"param": "",
 							"attack": "",
@@ -345,74 +159,14 @@
 							"otherinfo": "The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing."
 						}
 					],
-					"count": "4",
+					"count": "5",
 					"systemic": true,
 					"solution": "<p>Ensure that sensitive data is not available in an unauthenticated manner (using IP address white-listing, for instance).</p><p>Configure the \"Access-Control-Allow-Origin\" HTTP header to a more restrictive set of domains, or remove all CORS headers entirely, to allow the web browser to enforce the Same Origin Policy (SOP) in a more restrictive manner.</p>",
 					"otherinfo": "<p>The CORS misconfiguration on the web server permits cross-domain read requests from arbitrary third party domains, using unauthenticated APIs on this domain. Web browser implementations do not permit arbitrary third parties to read the response from authenticated APIs, however. This reduces the risk somewhat. This misconfiguration could be used by an attacker to access data that is available in an unauthenticated manner, but which uses some other form of security, such as IP address white-listing.</p>",
 					"reference": "<p>https://vulncat.fortify.com/en/detail?category=HTML5&subcategory=Overly%20Permissive%20CORS%20Policy</p>",
 					"cweid": "264",
 					"wascid": "14",
-					"sourceid": "1"
-				},
-				{
-					"pluginid": "50001",
-					"alertRef": "50001",
-					"alert": "Database error message in response (EShop custom rule)",
-					"name": "Database error message in response (EShop custom rule)",
-					"riskcode": "2",
-					"confidence": "3",
-					"riskdesc": "Medium (High)",
-					"desc": "<p>The response shows a raw database error. It reveals the database engine and the query, and confirms that the input reached the SQL statement (OWASP A10, CWE-209).</p>",
-					"instances":[ 
-						{
-							"id": "62",
-							"uri": "http://localhost:3000/api/products?search=%27",
-							"nodeName": "http:\/\/localhost:3000\/api\/products (search)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "SQLITE_ERROR",
-							"otherinfo": ""
-						}
-					],
-					"count": "1",
-					"systemic": false,
-					"solution": "<p>Log the error on the server; return a generic message such as {\"error\":\"Search failed\"}.</p>",
-					"otherinfo": "",
-					"reference": "",
-					"cweid": "209",
-					"wascid": "13",
-					"sourceid": "23"
-				},
-				{
-					"pluginid": "90022",
-					"alertRef": "90022",
-					"alert": "Application Error Disclosure",
-					"name": "Application Error Disclosure",
-					"riskcode": "1",
-					"confidence": "2",
-					"riskdesc": "Low (Medium)",
-					"desc": "<p>This page contains an error/warning message that may disclose sensitive information like the location of the file that produced the unhandled exception. This information can be used to launch further attacks against the web application. The alert could be a false positive if the error message is found inside a documentation page.</p>",
-					"instances":[ 
-						{
-							"id": "53",
-							"uri": "http://localhost:3000/api/products?search=%27",
-							"nodeName": "http:\/\/localhost:3000\/api\/products (search)",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "HTTP/1.1 500 Internal Server Error",
-							"otherinfo": ""
-						}
-					],
-					"count": "1",
-					"systemic": false,
-					"solution": "<p>Review the source code of this page. Implement custom error pages. Consider implementing a mechanism to provide a unique error reference/identifier to the client (browser) while logging the details on the server side and not exposing them to the user.</p>",
-					"otherinfo": "",
-					"reference": "",
-					"cweid": "550",
-					"wascid": "13",
-					"sourceid": "23"
+					"sourceid": "7"
 				},
 				{
 					"pluginid": "10037",
@@ -425,7 +179,17 @@
 					"desc": "<p>The web/application server is leaking information via one or more \"X-Powered-By\" HTTP response headers. Access to such information may facilitate attackers identifying other frameworks/components your web application is reliant upon and the vulnerabilities such components may be subject to.</p>",
 					"instances":[ 
 						{
-							"id": "27",
+							"id": "29",
+							"uri": "http://localhost:3000/api/admin/orders",
+							"nodeName": "http:\/\/localhost:3000\/api\/admin\/orders",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "34",
 							"uri": "http://localhost:3000/api/orders/1",
 							"nodeName": "http:\/\/localhost:3000\/api\/orders\/1",
 							"method": "GET",
@@ -435,40 +199,30 @@
 							"otherinfo": ""
 						},
 						{
-							"id": "28",
-							"uri": "http://localhost:3000/api/orders/3",
-							"nodeName": "http:\/\/localhost:3000\/api\/orders\/3",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "X-Powered-By: Express",
-							"otherinfo": ""
-						},
-						{
-							"id": "25",
-							"uri": "http://localhost:3000/api/orders/4",
-							"nodeName": "http:\/\/localhost:3000\/api\/orders\/4",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "X-Powered-By: Express",
-							"otherinfo": ""
-						},
-						{
-							"id": "26",
-							"uri": "http://localhost:3000/api/orders/5",
-							"nodeName": "http:\/\/localhost:3000\/api\/orders\/5",
-							"method": "GET",
-							"param": "",
-							"attack": "",
-							"evidence": "X-Powered-By: Express",
-							"otherinfo": ""
-						},
-						{
 							"id": "32",
-							"uri": "http://localhost:3000/api/products",
-							"nodeName": "http:\/\/localhost:3000\/api\/products ()({name,price,description,imageUrl,category_id})",
-							"method": "POST",
+							"uri": "http://localhost:3000/api/orders/2",
+							"nodeName": "http:\/\/localhost:3000\/api\/orders\/2",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "30",
+							"uri": "http://localhost:3000/api/users/me",
+							"nodeName": "http:\/\/localhost:3000\/api\/users\/me",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "X-Powered-By: Express",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://localhost:3000/api/users/me",
+							"nodeName": "http:\/\/localhost:3000\/api\/users\/me ()({name,shipping_address,phone,role})",
+							"method": "PUT",
 							"param": "",
 							"attack": "",
 							"evidence": "X-Powered-By: Express",
@@ -482,7 +236,7 @@
 					"reference": "<p>https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/08-Fingerprint_Web_Application_Framework</p><p>https://www.troyhunt.com/shhh-dont-let-your-response-headers/</p>",
 					"cweid": "497",
 					"wascid": "13",
-					"sourceid": "13"
+					"sourceid": "5"
 				},
 				{
 					"pluginid": "10021",
@@ -495,7 +249,7 @@
 					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
 					"instances":[ 
 						{
-							"id": "15",
+							"id": "22",
 							"uri": "http://localhost:3000/api/admin/users",
 							"nodeName": "http:\/\/localhost:3000\/api\/admin\/users",
 							"method": "GET",
@@ -506,26 +260,6 @@
 						},
 						{
 							"id": "13",
-							"uri": "http://localhost:3000/api/orders/1",
-							"nodeName": "http:\/\/localhost:3000\/api\/orders\/1",
-							"method": "GET",
-							"param": "x-content-type-options",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
-						},
-						{
-							"id": "16",
-							"uri": "http://localhost:3000/api/orders/3",
-							"nodeName": "http:\/\/localhost:3000\/api\/orders\/3",
-							"method": "GET",
-							"param": "x-content-type-options",
-							"attack": "",
-							"evidence": "",
-							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
-						},
-						{
-							"id": "12",
 							"uri": "http://localhost:3000/api/orders/4",
 							"nodeName": "http:\/\/localhost:3000\/api\/orders\/4",
 							"method": "GET",
@@ -535,10 +269,30 @@
 							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
 						},
 						{
-							"id": "18",
+							"id": "20",
 							"uri": "http://localhost:3000/api/orders/5",
 							"nodeName": "http:\/\/localhost:3000\/api\/orders\/5",
 							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "23",
+							"uri": "http://localhost:3000/api/products",
+							"nodeName": "http:\/\/localhost:3000\/api\/products ()({name,price,description,imageUrl,category_id})",
+							"method": "POST",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "12",
+							"uri": "http://localhost:3000/api/users/me",
+							"nodeName": "http:\/\/localhost:3000\/api\/users\/me ()({name,shipping_address,phone,role})",
+							"method": "PUT",
 							"param": "x-content-type-options",
 							"attack": "",
 							"evidence": "",
