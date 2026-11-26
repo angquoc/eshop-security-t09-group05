@@ -157,7 +157,7 @@ aside.notes{display:none}
 .node.bad{border-color:var(--bad)} .node.bad small{color:var(--bad)}
 .diag.row{justify-content:flex-start}
 .flow.f4{grid-template-columns:repeat(4,1fr)}
-.flow{column-gap:30px}.flow>div{padding-right:0}
+.flow{column-gap:30px}.flow>div{padding-right:0}.flow>div>b{margin-bottom:14px}
 .ex{font-size:21px;line-height:1.35;color:var(--muted);margin-top:8px}
 </style>
 </head>
@@ -201,14 +201,9 @@ aside.notes{display:none}
 
 <section class="slide main">
   <div class="kicker">Lý thuyết 1: Kiểm thử bảo mật là gì</div>
-  <h2>Bốn từ dùng suốt buổi, xem trên ô tìm kiếm của EShop</h2>
+  <h2>Các khái niệm dùng suốt buổi</h2>
   <div class="content">
-<div class="flow f4"><div><b>Lỗ hổng</b><span>Điểm yếu trong code: Server ghép chữ người dùng gõ vào câu SQL</span></div><div><b>Payload</b><span>Dữ liệu cố tình nhập để thử tấn công</span></div><div><b>Khai thác</b><span>Dùng payload để gây hại thật</span></div><div><b>PoC</b><span>Bằng chứng để người khác làm lại được</span></div></div>
-<pre><span class="c">// Lỗ hổng, server.js:144</span>
-`SELECT * FROM products WHERE name LIKE '%<span class="h">${searchQuery}</span>%'`
-<span class="c">// Payload gõ vào ô tìm kiếm</span>
-<span class="h">' OR '1'='1</span>
-<span class="c">// Khai thác: Trả về cả 5 sản phẩm thay vì 0</span></pre>
+<table><tr><th style=width:470px>Khái niệm</th><th>Nghĩa</th></tr><tr><td><b>Lỗ hổng</b></td><td>Điểm yếu trong code hoặc cấu hình</td></tr><tr><td><b>Payload</b></td><td>Dữ liệu cố tình nhập để thử tấn công</td></tr><tr><td><b>Khai thác</b></td><td>Dùng payload để gây hại thật</td></tr><tr><td><b>PoC</b> (Proof of Concept)</td><td>Bằng chứng cho thấy lỗi khai thác được, người khác làm lại được</td></tr><tr><td><b>Finding</b> (cảnh báo)</td><td>Một chỗ công cụ báo là có thể có lỗi</td></tr><tr><td><b>False positive</b></td><td>Cảnh báo sai, thực ra không có lỗi</td></tr><tr><td><b>Triage</b></td><td>Xem từng cảnh báo, quyết định thật hay sai</td></tr></table>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -218,7 +213,7 @@ aside.notes{display:none}
   <div class="kicker">Lý thuyết 1: Kiểm thử bảo mật là gì</div>
   <h2>Mỗi test bảo mật kiểm một trong sáu nguyên tắc</h2>
   <div class="content">
-<div class="cols c3"><div class="box bad"><h3>Confidentiality</h3><p>Chỉ người được phép mới thấy dữ liệu.</p><p class="ex">Trên EShop: Ô tìm kiếm làm lộ mật khẩu</p></div><div class="box bad"><h3>Integrity</h3><p>Dữ liệu không bị sửa trái phép.</p><p class="ex">Trên EShop: Đặt được đơn hàng giá 1 đồng</p></div><div class="box"><h3>Authentication</h3><p>Kiểm đúng người dùng là ai.</p></div><div class="box bad"><h3>Authorization</h3><p>Chỉ cho làm việc đúng quyền.</p><p class="ex">Trên EShop: Người mua xem được dữ liệu admin</p></div><div class="box"><h3>Availability</h3><p>Ứng dụng vẫn chạy khi bị lạm dụng.</p></div><div class="box bad"><h3>Non-repudiation</h3><p>Truy được ai đã làm việc gì.</p><p class="ex">Trên EShop: Backend gần như không ghi log</p></div></div>
+<div class="cols c3"><div class="box"><h3>Confidentiality</h3><p>Chỉ người được phép mới thấy dữ liệu.</p></div><div class="box"><h3>Integrity</h3><p>Dữ liệu không bị sửa trái phép.</p></div><div class="box"><h3>Authentication</h3><p>Kiểm đúng người dùng là ai.</p></div><div class="box"><h3>Authorization</h3><p>Chỉ cho làm việc đúng quyền.</p></div><div class="box"><h3>Availability</h3><p>Ứng dụng vẫn chạy khi bị lạm dụng.</p></div><div class="box"><h3>Non-repudiation</h3><p>Truy được ai đã làm việc gì.</p></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -295,11 +290,11 @@ response: [{"id":1,"name":
 
 <section class="slide main">
   <div class="kicker">Lý thuyết 3: Công cụ</div>
-  <h2>Cài đặt: Máy có Docker thì hai lệnh là chạy được</h2>
+  <h2>Các bước cài đặt (có Docker)</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Semgrep: Tải image, rồi kiểm phiên bản</div><pre>docker pull semgrep/semgrep:1.180.0
-docker run --rm semgrep/semgrep:1.180.0 semgrep --version</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">OWASP ZAP: Tải image, rồi kiểm phiên bản</div><pre>docker pull ghcr.io/zaproxy/zaproxy:stable
-docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Muốn bấm bằng giao diện: Cài ZAP Desktop <span class="muted">(zaproxy.org/download, cần Java 17 trở lên)</span></div></div></div></div>
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Semgrep</div><pre>docker pull semgrep/semgrep:1.180.0
+docker run --rm semgrep/semgrep:1.180.0 semgrep --version</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">OWASP ZAP</div><pre>docker pull ghcr.io/zaproxy/zaproxy:stable
+docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">ZAP Desktop, nếu cần giao diện <span class="muted">(zaproxy.org/download, Java 17 trở lên)</span></div></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -307,9 +302,9 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
 
 <section class="slide main">
   <div class="kicker">Lý thuyết 3: Công cụ</div>
-  <h2>Ai làm gì: Developer, tester, đội bảo mật, SOC</h2>
+  <h2>Trách nhiệm của mỗi thành viên trong team</h2>
   <div class="content">
-<div class="flow f4"><div><b>Developer</b><span>Sửa lỗi SAST ngay khi mở pull request</span></div><div><b>Tester</b><span>Viết abuse case, chạy DAST, viết PoC trước khi phát hành</span></div><div><b>Đội bảo mật</b><span>Pentest, chấm mức rủi ro để quyết định sửa gì trước</span></div><div><b>SOC</b><span>Theo dõi log và cảnh báo khi ứng dụng chạy thật</span></div></div>
+<div class="flow f4"><div><b style="font-size:26px;line-height:1.2;min-height:2.4em;margin-bottom:18px">Developer</b><span>Sửa lỗi SAST ngay khi mở pull request</span></div><div><b style="font-size:26px;line-height:1.2;min-height:2.4em;margin-bottom:18px">Tester</b><span>Viết abuse case, chạy DAST, viết PoC trước khi phát hành</span></div><div><b style="font-size:26px;line-height:1.2;min-height:2.4em;margin-bottom:18px">Đội bảo mật</b><span>Pentest, chấm mức rủi ro để quyết định sửa gì trước</span></div><div><b style="font-size:26px;line-height:1.2;min-height:2.4em;margin-bottom:18px">SOC (Security Operations Center)</b><span>Theo dõi log, cảnh báo khi ứng dụng chạy thật</span></div></div>
 <p class="lead">EShop gần như không ghi log, nên dù bị tấn công, SOC cũng không thấy gì.</p>
   </div>
   <footer></footer>
@@ -318,75 +313,10 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
 
 <section class="slide main">
   <div class="kicker">Lý thuyết 4: Kiểm thử bảo mật một ứng dụng</div>
-  <h2>Kiểm thử bảo mật một ứng dụng web: Đi qua năm bước</h2>
+  <h2>Năm bước kiểm thử bảo mật cho một ứng dụng web</h2>
   <div class="content">
 <div class="flow"><div><b>1. Hiểu</b><span>Đọc yêu cầu: Ai được làm gì</span></div><div><b>2. Liệt kê</b><span>Mọi chỗ ứng dụng nhận dữ liệu: Route, form, tham số</span></div><div><b>3. Hỏi</b><span>Mỗi loại lỗi OWASP một câu hỏi</span></div><div><b>4. Công cụ</b><span>Thu hẹp chỗ cần xem</span></div><div><b>5. Chứng minh</b><span>Request thật, báo cáo, sửa, chạy lại</span></div></div>
 <p class="lead">Không biết thế nào là đúng thì không nhận ra chỗ sai, nên luôn bắt đầu từ yêu cầu.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide main">
-  <div class="kicker">Lý thuyết 4: Ví dụ trên EShop</div>
-  <h2>Bước 1 và 2: Đếm xem EShop nhận dữ liệu ở đâu</h2>
-  <div class="content">
-<div class="stats"><div><div class="v">24</div><div class="l">yêu cầu chức năng trong đặc tả</div></div><div><div class="v">31</div><div class="l">route của backend</div></div><div><div class="v">36</div><div class="l">lệnh gọi database</div></div><div><div class="v">4</div><div class="l">chỗ in thẳng HTML ra trang</div></div></div>
-<pre>grep -nE '^### FR-' eshop-sut/README.md
-grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js
-grep -nE 'db\.(all|get|run|prepare)\(' eshop-sut/backend/server.js
-grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide main">
-  <div class="kicker">Lý thuyết 4: Ví dụ trên EShop</div>
-  <h2>Bước 3: Mỗi loại lỗi hỏi đúng một câu</h2>
-  <div class="content">
-<table><tr><th style=width:230px>Loại lỗi</th><th>Câu hỏi</th><th style=width:420px>Trên EShop</th></tr><tr><td><b>Injection</b> (A05)</td><td>Chữ người dùng nhập có bị ghép vào câu lệnh không?</td><td class="n" style="text-align:left;font-family:inherit">Có: Ô tìm kiếm</td></tr><tr><td><b>Phân quyền</b> (A01)</td><td>Đổi người gọi thì server có chặn không?</td><td class="n" style="text-align:left;font-family:inherit">Không: User thường xem được danh sách user</td></tr><tr><td><b>Nghiệp vụ</b> (A06)</td><td>Client có tự quyết định con số quan trọng không?</td><td class="n" style="text-align:left;font-family:inherit">Có: Client tự gửi tổng tiền</td></tr><tr><td><b>Ghi log</b> (A09)</td><td>Bị tấn công thì có ai biết không?</td><td class="n" style="text-align:left;font-family:inherit">Không: Backend gần như không ghi log</td></tr></table>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide main">
-  <div class="kicker">Lý thuyết 4: Ví dụ trên EShop</div>
-  <h2>Bước 4: Công cụ thu hẹp chỗ cần xem, nhưng phải chỉnh theo ứng dụng</h2>
-  <div class="content">
-<table><tr><th style=width:200px>Công cụ</th><th>Dùng cấu hình có sẵn</th><th>Chỉnh theo EShop</th></tr><tr><td><b>Semgrep</b></td><td>Bộ rule OWASP: <b>0</b> lỗi Injection</td><td>Rule tự viết: <b>20</b> finding, có dòng 144</td></tr><tr><td><b>ZAP</b></td><td>Quét baseline: <b>0</b> trong 5 lỗi phân quyền</td><td>Ghi sẵn câu trả lời đúng: Thấy đủ <b>5</b> lỗi</td></tr><tr><td><b>AI</b></td><td><span class="muted">Không có cấu hình sẵn</span></td><td>Đưa yêu cầu kèm code: <b>4</b> chỗ lệch</td></tr></table>
-<p class="lead">Công cụ chỉ đưa ra manh mối. Báo "0 lỗi" chưa có nghĩa là ứng dụng an toàn.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide main">
-  <div class="kicker">Lý thuyết 4: Ví dụ trên EShop</div>
-  <h2>Bước 5: Chỉ báo cáo lỗi đã tái hiện được</h2>
-  <div class="content">
-<div class="cols c2"><div style="display:flex;flex-direction:column;gap:14px"><div class="shot"><div class="cap">Tổng tiền tự đặt là 1: Server báo thành công</div><img src="deck/img/a06_checkout_response.png" style="width:385px" alt="Server báo thành công"></div><div class="shot"><div class="cap">Database lưu đơn với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:465px" alt="Đơn được lưu với tổng tiền 1"></div></div><div class="bp"><div><b>Cách tái hiện</b><span>Request mà người khác gửi lại được</span></div><div><b>Bằng chứng</b><span>Response, ảnh chụp, dòng code</span></div><div><b>Mức độ</b><span>Tác động lớn tới đâu, dễ xảy ra tới đâu</span></div><div><b>Cách sửa</b><span>Server tự tính tổng tiền, rồi gửi lại đúng request đó</span></div></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide main">
-  <div class="kicker">Chuyển sang demo</div>
-  <h2>Ba lỗi thật trên EShop, ba cách tìm khác nhau</h2>
-  <div class="content">
-<table><tr><th style=width:330px>Lỗ hổng</th><th>Dấu vết nằm ở đâu</th><th style=width:310px>Nên nhìn bằng</th></tr><tr><td><b>1.</b> Ô tìm kiếm làm lộ mật khẩu</td><td>Ngay trên một dòng code: Chữ người dùng bị ghép vào câu SQL</td><td><b>Semgrep</b>: Đọc mã nguồn</td></tr><tr><td><b>2.</b> Người mua xem được dữ liệu của admin</td><td>Trong cách server trả lời từng người dùng</td><td><b>OWASP ZAP</b>: Gọi app đang chạy</td></tr><tr><td><b>3.</b> Đặt được đơn hàng giá 1 đồng</td><td>Ở khoảng cách giữa yêu cầu và code</td><td><b>AI</b>: Đọc yêu cầu cùng code</td></tr></table><p class="take">Câu hỏi của cả buổi: Gặp loại lỗi nào thì nên dùng cách nào, và tin kết quả tới đâu?</p>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Hành trang</div>
-  <h2>Giải thích thuật ngữ</h2>
-  <div class="content">
-<table><tr><th style=width:210px>Từ</th><th>Nghĩa đơn giản</th><th style=width:420px>Ví dụ trên EShop</th></tr><tr><td><b>Finding / alert</b></td><td>Một cảnh báo do công cụ đưa ra</td><td>"Dòng 144 ghép chuỗi vào SQL"</td></tr><tr><td><b>Payload</b></td><td>Dữ liệu cố tình nhập để thử tấn công</td><td><code>' OR '1'='1</code></td></tr><tr><td><b>PoC</b> (Proof of Concept)</td><td>Bằng chứng cho thấy lỗi khai thác được</td><td>Response chứa mật khẩu admin</td></tr><tr><td><b>False positive</b></td><td>Cảnh báo sai, thực ra không có lỗi</td><td>Báo CSRF dù app không dùng cookie</td></tr><tr><td><b>Triage</b></td><td>Xem từng cảnh báo để quyết định thật hay sai</td><td>13 cảnh báo, 9 cảnh báo thật</td></tr></table>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -1093,7 +1023,7 @@ An order is created with `total_amount = 1` whatever the cart holds.</pre><p cla
 </section>
 
 <section class="slide divider">
-  <div class="inner"><div class="num">Tổng kết</div><h2>Kinh nghiệm đạt được trong quá trình thực hiện</h2><p>Cách chọn công cụ, best practice, video và quiz</p><div class="rule"></div></div>
+  <div class="inner"><div class="num">Tổng kết</div><p style="margin-top:18px">Cách chọn công cụ, best practice, video và quiz</p><div class="rule"></div></div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
