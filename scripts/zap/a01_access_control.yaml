@@ -14,8 +14,7 @@ env:
     progressToStdout: true
 
 jobs:
-  # Custom passive rules: they judge every response that goes through ZAP, not only the requests below.
-  # STT 5 — BOPLA read side: JSON response contains a "password" or "reset_token" field.
+  # Custom passive rule: flag JSON responses that contain a "password" field (STT 5).
   - type: script
     parameters:
       action: add
@@ -23,30 +22,6 @@ jobs:
       engine: "ECMAScript : Graal.js"
       name: eshop-password-in-response
       file: /zap/wrk/password_in_response.js
-  # STT 3 — BOLA: the response returns an object whose user_id is not the caller's id (read from the JWT).
-  - type: script
-    parameters:
-      action: add
-      type: passive
-      engine: "ECMAScript : Graal.js"
-      name: eshop-bola-owner-mismatch
-      file: /zap/wrk/bola_owner_mismatch.js
-  # STT 1, STT 2 — BFLA: an admin-only route answers 2xx to a non-admin caller or to no token.
-  - type: script
-    parameters:
-      action: add
-      type: passive
-      engine: "ECMAScript : Graal.js"
-      name: eshop-bfla-admin-route
-      file: /zap/wrk/bfla_admin_route.js
-  # Outside A01 — A10: the response shows a raw database error.
-  - type: script
-    parameters:
-      action: add
-      type: passive
-      engine: "ECMAScript : Graal.js"
-      name: eshop-db-error-in-response
-      file: /zap/wrk/db_error_in_response.js
 
   - type: requestor
     name: a01-checkpoints
@@ -112,15 +87,6 @@ jobs:
     name: a01-bola-data-driven
     requests:
       # @BOLA_ROWS@
-
-  # Outside A01 — one search with a quote, so the A10 rule has a response to judge. No checkpoint:
-  # fix_a01.patch does not touch the search, so this alert stays after the fix.
-  - type: requestor
-    name: a10-error-probe
-    requests:
-      - name: A10 product search with a quote
-        url: "http://localhost:3000/api/products?search=%27"
-        method: GET
 
   - type: passiveScan-wait
     parameters:

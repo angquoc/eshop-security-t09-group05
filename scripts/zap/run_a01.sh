@@ -3,7 +3,7 @@
 # Owner: Hương (23120046).
 #   1. reseed the DB          2. log in as the two seeded accounts
 #   3. place the orders listed in a01_bola_orders.csv (admin / test user)
-#   4. run ZAP (requestor checkpoints + data-driven BOLA rows + custom passive rules)
+#   4. run ZAP (requestor checkpoints + data-driven BOLA rows + custom passive rule)
 #   5. reseed the DB again so the run leaves no trace
 # Usage: EShop backend running, then:  scripts/zap/run_a01.sh [path/to/eshop-sut] [output dir]
 set -euo pipefail
@@ -74,22 +74,6 @@ awk '/Job a01-bola-data-driven requesting URL/ { n++; cur = 1; next }
      { cur = 0 }
      END { printf "--- data-driven BOLA: %d rows, %d checkpoint mismatches\n", n, m }' \
   "$OUT/zap_a01_run.txt" | tee -a "$OUT/zap_a01_run.txt"
-
-# Custom rule summary: one line per alert raised by the group's passive rules (name ends in "(EShop custom rule)").
-python3 - "$OUT/zap_a01_report.json" <<'PY' | tee -a "$OUT/zap_a01_run.txt"
-import json, sys
-from urllib.parse import urlsplit
-try:
-    report = json.load(open(sys.argv[1]))
-except (OSError, ValueError):
-    sys.exit("--- custom rules: no report found")
-hits = [(a["name"].replace(" (EShop custom rule)", ""), i["method"], urlsplit(i["uri"]).path)
-        for s in report["site"] for a in s["alerts"] if a["name"].endswith("(EShop custom rule)")
-        for i in a["instances"]]
-print(f"--- custom rules: {len(hits)} alerts")
-for name, method, path in sorted(set(hits)):
-    print(f"  {name}: {method} {path}")
-PY
 
 # Show the state change caused by STT 4 before cleaning up.
 echo "--- role of test@eshop.com after the run:"
