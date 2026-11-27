@@ -38,7 +38,7 @@
 ### Ngọc (23120061): Kịch bản, activity, skill AI, deck dự phòng, điều phối
 - Kịch bản thuyết trình bản đủ (lời nói, lệnh dán sẵn) (PR #33), sửa deck và User_Guide §4.1 theo góp ý của An, Hương (PR #34), rồi soạn lại kịch bản theo deck HTML mới của Hương (PR #37).
 - Activity: Soạn bộ câu hỏi, dựng quiz Kahoot 8 câu, ảnh bằng chứng chụp từ terminal thật; sửa `activity/README.md`, mục 0 của worksheet và đáp án, xuất lại PDF (PR #37).
-- Quay lại 7 cảnh clip AI bản chậm, chèn phụ đề, ghép `ai_full_sub.mp4` (7:57) gửi Hương.
+- Clip AI bản chậm: Quay 3 clip mới, dùng lại 3 clip của Lần 2, chèn phụ đề, ghép `ai_full_sub.mp4` (7:57) gửi Hương.
 - 4 skill AI dùng lại được trong `scripts/skills/` (gán nhãn cảnh báo, đối chiếu yêu cầu với code, viết và chạy ca kiểm PoC, đề xuất bản sửa); chạy thử trên bản sao EShop; quay video skill 5:47 (PR #40).
 - Deck dự phòng 91 slide có phần lý thuyết chung, xuất PDF, PPTX (PR #41).
 - Sửa số dòng race trong input AI (PR #36), câu Q&A và câu giải thích A09 (PR #39); dọn file cũ vào `archive/` (PR #38).
@@ -70,7 +70,7 @@ Phần Injection (số slide theo deck dự phòng, chi tiết ở `23120017.md`
 - Activity: `activity/README.md`, `activity/Activity_Worksheet.md`, `activity/Activity_Answer_Key.md` (quiz Kahoot); bản web cũ ở `archive/`.
 - Skill AI: `scripts/skills/`.
 - User_Guide: `report/User_Guide.md` (§4.1 và các mục AI, A06, A09, SSRF đã sửa).
-- Minh chứng của thành viên: `23120017/` (timeline và phụ đề video Semgrep), `23120046/` (kết quả quét baseline trang admin và triage).
+- Minh chứng của thành viên: `23120017/` (timeline và phụ đề video Semgrep), `23120046/` (kết quả quét baseline trang admin và triage), `23120061/` (timeline và phụ đề video AI, quiz Kahoot, kết quả chạy thử skill, buổi trình bày thử với GVTH).
 - Video: Playlist YouTube của nhóm (link ở slide 77 deck chính).
 - Ghi chú tuần + log AI: `23120017.md`, `23120046.md`, `23120061.md` và các file `_prompt_log.md` đi kèm.
 

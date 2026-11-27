@@ -82,12 +82,12 @@
     - [ ] Khác
 3. **Nhiệm vụ chính giao cho AI:**
     - Viết kịch bản thuyết trình bản đủ, rồi soạn lại theo deck HTML mới; kịch bản live riêng của Ngọc (file nháp, không nộp).
-    - Soạn kịch bản quay lại clip AI, chèn phụ đề, ghép video và timeline.
+    - Soạn kịch bản quay clip AI, chèn phụ đề, ghép video và timeline.
     - Soạn bộ câu hỏi quiz Kahoot, chụp ảnh bằng chứng từ terminal thật; sửa activity cho khớp.
     - Đóng gói 4 prompt của nhóm thành 4 skill, chạy thử, quay video skill.
     - Làm deck dự phòng có phần lý thuyết chung và bộ xuất PDF, PPTX.
     - Soạn thư book lịch GVTH; dọn file cũ vào `archive/`; gỡ conflict PR; gộp weekly W10.
-4. **Phần cụ thể AI đóng góp:** Bản nháp `slides/Kich_ban_thuyet_trinh.md`, `slides/Seminar_Slides_backup_vi.html`, `slides/tools/export_deck.js`, `scripts/skills/`, đoạn sửa trong `activity/`, `report/User_Guide.md`, `README.md`; phụ đề hai video AI; các file gộp weekly. **AI không quyết định thay:** Ngọc chốt đổi activity sang Kahoot chơi cá nhân (cùng nhóm, sau buổi demo nội bộ 23/11), câu hỏi dùng ảnh bằng chứng; làm deck dự phòng khi chưa liên lạc được nhóm T09 kia, chỉ làm bản dự phòng, không đụng deck chính; bỏ chuỗi tấn công SQLi, khóa JWT khỏi deck vì thuộc nhóm kia; bỏ skill phân loại cảnh báo khỏi phần live; HTML và PPTX trong repo không có lời thoại.
+4. **Phần cụ thể AI đóng góp:** Bản nháp `slides/Kich_ban_thuyet_trinh.md`, `slides/Seminar_Slides_backup_vi.html`, `slides/tools/export_deck.js`, `scripts/skills/`, đoạn sửa trong `activity/`, `report/User_Guide.md`, `README.md`; phụ đề hai video AI; các file minh chứng trong `23120061/`; các file gộp weekly. **AI không quyết định thay:** Ngọc chốt đổi activity sang Kahoot chơi cá nhân (cùng nhóm, sau buổi demo nội bộ 23/11), câu hỏi dùng ảnh bằng chứng; làm deck dự phòng khi chưa liên lạc được nhóm T09 kia, chỉ làm bản dự phòng, không đụng deck chính; bỏ chuỗi tấn công SQLi, khóa JWT khỏi deck vì thuộc nhóm kia; bỏ skill phân loại cảnh báo khỏi phần live; HTML và PPTX trong repo không có lời thoại.
 5. **Cách rà soát / xác minh:**
     - Kịch bản: Ngọc bắt nói rõ từng mục OWASP là gì, ghi lý do chọn tool, tập trung vào phần mềm và kết quả thay vì đọc slide, viết lại các câu khó hiểu.
     - Quiz: Ngọc bác bản câu hỏi mớm sẵn nhãn của nhóm, đổi sang ảnh bằng chứng; bắt chụp lại ảnh nền trắng, chữ to; thêm câu giải thích CSRF vào câu hỏi.
