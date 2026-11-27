@@ -1,10 +1,10 @@
-# Timeline video Semgrep (An gửi Hương, 24/11/2026)
+# Timeline video Semgrep (24/11/2026)
 
-Hương ơi, An đã quay lại 14 cảnh `[REC]` của phần Semgrep, **chèn sẵn sub tiếng Việt** và **ghép mỗi video thành 1 file**. File này ghi mốc từng đoạn để Hương chèn các cảnh `[ANIM]` và lồng TTS (nếu dùng).
+14 cảnh `[REC]` của phần Semgrep đã quay lại, **chèn sẵn sub tiếng Việt** và **ghép mỗi video thành 1 file**. File này ghi mốc từng đoạn để chèn các cảnh `[ANIM]` và lồng TTS (nếu dùng).
 
 ## 1. File gửi kèm (thư mục `ghep/`)
 
-| File | Dài | Gồm cảnh `[REC]` | Cảnh `[ANIM]` Hương chèn |
+| File | Dài | Gồm cảnh `[REC]` | Cảnh `[ANIM]` cần chèn |
 | --- | --- | --- | --- |
 | `semgrep_02_setup_rec.mp4` | 0:52 | s2, s3 | ANIM 1 **trước** 0:00; ANIM 4 **sau** 0:51.9 |
 | `semgrep_03_simple_demo_rec.mp4` | 2:29 | s1, s2, s3 | ANIM 4 **sau** 2:28.7 |
@@ -17,7 +17,7 @@ Số cảnh theo `demo/video-script.md` mục 2.
 
 ### Video full: `semgrep_full_An.mp4` (10:21, cả 14 cảnh)
 
-Là 5 file trên nối liền theo thứ tự 02 → 06, không có `[ANIM]`. Dùng để xem trọn phần Semgrep một lần, hoặc nếu Hương dựng thành 1 video Semgrep chung thì chèn `[ANIM]` tại các mốc dưới.
+Là 5 file trên nối liền theo thứ tự 02 → 06, không có `[ANIM]`. Dùng để xem trọn phần Semgrep một lần, hoặc khi dựng thành 1 video Semgrep chung thì chèn `[ANIM]` tại các mốc dưới.
 
 | Mốc trong video full | Cảnh | Chèn `[ANIM]` ngay trước mốc này |
 | --- | --- | --- |
@@ -39,10 +39,10 @@ Là 5 file trên nối liền theo thứ tự 02 → 06, không có `[ANIM]`. D�
 
 Mốc kết quả chính trong video full: 0:12 `1.180.0`; 0:23 lỗi docker API; 2:03 `Ran 75 rules on 50 files: 3 findings`; 3:11 khóa JWT ở `server.js:9`; 3:45 `${searchQuery}` ở `server.js:144`; 5:28 custom rule bắt SQLi; 6:15 `20 findings`; 7:07 PoC lộ mật khẩu admin; 7:28 `5/5 checkpoints passed`; 8:15 `2/2 ✓`; 8:46 `1/1 ✓`; 9:38 exit `1`; 10:04 CSRF là FP; 10:14 timing attack là FP.
 
-## 2. Hương cần biết trước khi dựng
+## 2. Lưu ý khi dựng
 
-- **Sub đã chèn sẵn vào hình** (tiếng Việt, chữ đen trong dải trắng 140 px ở đáy, hình thu còn 87%). Hương **không chèn thêm dòng "Why"** cho các cảnh này, nếu không sẽ có 2 dải chữ. Sub đã nói đủ: đang làm gì, vì sao, kết quả nghĩa là gì.
-- **Clip không có tiếng.** Nếu lồng TTS tiếng Anh theo lời đọc trong `video-script.md`, Hương canh theo cột "Cảnh" trong bảng mục 4: mỗi cảnh dài hơn hoặc bằng lời đọc dự kiến của cảnh đó.
+- **Sub đã chèn sẵn vào hình** (tiếng Việt, chữ đen trong dải trắng 140 px ở đáy, hình thu còn 87%). Không chèn thêm dòng "Why" cho các cảnh này, nếu không sẽ có 2 dải chữ. Sub đã nói đủ: đang làm gì, vì sao, kết quả nghĩa là gì.
+- **Clip không có tiếng.** Nếu lồng TTS tiếng Anh theo lời đọc trong `video-script.md`, canh theo cột "Cảnh" trong bảng mục 4: mỗi cảnh dài hơn hoặc bằng lời đọc dự kiến của cảnh đó.
 - **Đã cắt sẵn đoạn chờ quét**, chỉ giữ 2–3 giây có sub "Đang quét… (khoảng 3 phút trên máy nhóm)" để người xem biết lệnh chạy lâu:
   - `semgrep_03` s1: bỏ 3:00 chờ (clip gốc 0:33 → 3:27) và 37 giây màn hình đứng yên sau khi quét xong (3:37 → 4:14).
   - `semgrep_04` s4: bỏ 2:27 chờ (0:08 → 2:35) và 32 giây đứng yên (2:47 → 3:19).
@@ -51,7 +51,7 @@ Mốc kết quả chính trong video full: 0:12 `1.180.0`; 0:23 lỗi docker API
 - **Cảnh `semgrep_04` s5 (`[ANIM]` Trước / sau)** chèn tại 3:06.9, ngay sau dòng sub "Parsed lines ~100%… 3 rule tự viết: 20".
 - **Con số trên màn hình** (lời đọc chỉ nói các số này): `1.180.0`; 75 rule / 50 file / 3 finding / ~100%; dòng 51, 105, `test_profile.js:4`, dòng 9; 20 finding = 1 SQLi + 4 XSS + 15 lộ lỗi; PoC: 1 sản phẩm, 5 sản phẩm, HTTP 500 + `SQLITE_ERROR`, **2 dòng credential** (lần chạy 23/10 ra 6, nay ra 2 vì DB vừa tạo lại), 5/5 PASS; `--test` 2/2 và 1/1; exit 1.
 - **Một chỗ khác kịch bản:** Ô Scan Status của `semgrep_03` có dòng "560 Code rules". Sub đã giải thích: 560 rule tải về, chỉ 75 rule hợp ngôn ngữ của file được chạy (6 multilang + 65 js + 3 json + 1 html). Lời đọc giữ con số 75.
-- **Bảo mật:** Không có MSSV, token. Ở `semgrep_02` s3 (khoảng 0:26–0:31 trong file ghép) Start menu hiện tên tài khoản "Tran An"; An đã đồng ý để nguyên.
+- **Bảo mật:** Không có MSSV, token. Ở `semgrep_02` s3 (khoảng 0:26–0:31 trong file ghép) Start menu hiện tên tài khoản Windows; giữ nguyên, không che.
 
 ## 3. Mốc kết quả chính (dùng cho mô tả YouTube và timestamp)
 
@@ -76,7 +76,7 @@ Mốc kết quả chính trong video full: 0:12 `1.180.0`; 0:23 lỗi docker API
 
 ## 4. Timeline chi tiết từng câu sub
 
-Cột "Trong file ghép" là mốc trong file `ghep/…_rec.mp4`. Cột "Clip gốc" là mốc trong clip quay `semgrep_XX_sY.mp4`, dùng khi Hương muốn lấy lại đoạn nào từ bản gốc. Hai dòng liền nhau cùng câu sub nhưng mốc clip gốc nhảy cóc là chỗ đã cắt đoạn chờ.
+Cột "Trong file ghép" là mốc trong file `ghep/…_rec.mp4`. Cột "Clip gốc" là mốc trong clip quay `semgrep_XX_sY.mp4`, dùng khi cần lấy lại một đoạn từ bản gốc. Hai dòng liền nhau cùng câu sub nhưng mốc clip gốc nhảy cóc là chỗ đã cắt đoạn chờ.
 
 ### semgrep_02_setup (0:51.9)
 
