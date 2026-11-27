@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:10,500
+Checkpoint: lệnh quét custom rule, thêm --error
+
+2
+00:00:10,500 --> 00:02:52,000
+Đang quét... (khoảng 3 phút trên máy nhóm)
+
+3
+00:02:52,000 --> 00:03:34,000
+Kết quả giống lần quét trước: 20 finding
+
+4
+00:03:34,000 --> 00:03:42,000
+Findings: 20 (20 blocking): mọi finding đều tính là chặn
+
+5
+00:03:42,000 --> 00:03:50,000
+Ran 3 rules on 25 files: 20 findings
+
+6
+00:03:50,000 --> 00:03:55,000
+echo $? in mã thoát của lệnh vừa chạy
+
+7
+00:03:55,000 --> 00:03:57,400
+Mã thoát 1 (khác 0): pipeline CI đánh trượt bước này và chặn merge

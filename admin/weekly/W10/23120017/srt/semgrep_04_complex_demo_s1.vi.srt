@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:05,000
+Bắt đầu từ một lỗi đọc code là hiểu: mở backend/server.js
+
+2
+00:00:05,000 --> 00:00:12,000
+Tìm tới API tìm kiếm sản phẩm
+
+3
+00:00:12,000 --> 00:00:16,000
+GET /api/products: ô tìm kiếm của web gọi vào đây
+
+4
+00:00:16,000 --> 00:00:21,000
+Dòng 142: searchQuery lấy thẳng từ ?search= trên URL, không lọc
+
+5
+00:00:21,000 --> 00:00:24,500
+Dòng 144: câu SQL ghép bằng template string
+
+6
+00:00:24,500 --> 00:00:30,800
+$\{searchQuery\} đưa chữ người dùng vào giữa câu SQL → SQL injection (CWE-89, A05)

@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:08,000
+Ruleset công khai bỏ sót dòng 144, nên nhóm tự viết rule: semgrep_eshop_rules.yaml
+
+2
+00:00:08,000 --> 00:00:14,000
+id, languages, severity: tên rule, chỉ chạy trên JavaScript, mức ERROR
+
+3
+00:00:14,000 --> 00:00:20,000
+message: lỗi gì và cách sửa (dùng ? và mảng giá trị)
+
+4
+00:00:20,000 --> 00:00:26,000
+metadata: gắn finding với CWE-89 và OWASP A05:2025
+
+5
+00:00:26,000 --> 00:00:33,000
+pattern-regex: template string có từ SELECT/INSERT/UPDATE/DELETE và có $\{...\}

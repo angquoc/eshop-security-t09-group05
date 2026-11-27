@@ -1,0 +1,51 @@
+1
+00:00:00,000 --> 00:00:03,750
+Quét backend và 2 frontend của EShop bằng ruleset p/owasp-top-ten
+
+2
+00:00:03,750 --> 00:00:06,750
+Lệnh đầy đủ chạy trong Git Bash, ở thư mục gốc của repo
+
+3
+00:00:06,750 --> 00:00:10,750
+MSYS_NO_PATHCONV=1: chặn Git Bash tự đổi đường dẫn /src thành đường dẫn Windows
+
+4
+00:00:10,750 --> 00:00:16,750
+$(pwd -W): đường dẫn repo dạng D:/..., Docker Desktop mới hiểu được
+
+5
+00:00:16,750 --> 00:00:21,250
+-v ...:/src gắn repo vào container; -w /src để Semgrep quét từ thư mục đó
+
+6
+00:00:21,250 --> 00:00:24,250
+--metrics=off: không gửi số liệu sử dụng về máy chủ Semgrep
+
+7
+00:00:24,250 --> 00:00:26,250
+--config p/owasp-top-ten: ruleset "OWASP Top Ten" tải từ registry (cần mạng)
+
+8
+00:00:26,250 --> 00:00:29,750
+Chỉ quét 3 thư mục source của app, không quét node_modules
+
+9
+00:00:29,750 --> 00:03:29,500
+Đang quét... (khoảng 3 phút trên máy nhóm)
+
+10
+00:03:29,500 --> 00:03:33,500
+Scan Status: Semgrep đã tải rule và bắt đầu đọc 50 file
+
+11
+00:03:33,500 --> 00:04:16,500
+Quét xong: 3 finding (đọc chi tiết ở clip sau)
+
+12
+00:04:16,500 --> 00:04:23,500
+Kéo xuống cuối: khối Scan Summary
+
+13
+00:04:23,500 --> 00:04:33,300
+560 rule tải về, nhưng chỉ 75 rule hợp ngôn ngữ của file (js, json, html...) được chạy

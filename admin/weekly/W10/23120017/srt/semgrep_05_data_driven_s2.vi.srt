@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:09,000
+Data-driven: file test có nhãn eshop_rules.test.js
+
+2
+00:00:09,000 --> 00:00:16,000
+// ruleid: dòng dưới PHẢI bị rule báo (mẫu SQL ghép chuỗi như server.js:144)
+
+3
+00:00:16,000 --> 00:00:20,500
+// ok: dòng dưới KHÔNG được báo (câu SQL an toàn dùng placeholder ?)
+
+4
+00:00:20,500 --> 00:00:25,200
+Rule lộ lỗi: 2 ca phải khớp (HTML, JSON), 1 ca không được khớp. Thêm ca = thêm dòng
