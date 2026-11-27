@@ -1,0 +1,23 @@
+1
+00:00:00,000 --> 00:00:07,000
+Báo động giả vì rule không biết ngữ cảnh: mở server.js
+
+2
+00:00:07,000 --> 00:00:14,000
+Dòng 7: rule báo app Express thiếu middleware chống CSRF
+
+3
+00:00:14,000 --> 00:00:19,000
+Các dòng app.use chỉ có cors và bodyParser, không có csurf
+
+4
+00:00:19,000 --> 00:00:24,000
+Nhưng EShop xác thực ra sao? Tới hàm authenticateToken
+
+5
+00:00:24,000 --> 00:00:34,000
+Dòng 101: token đi trong header Authorization, không phải cookie → CSRF không xảy ra
+
+6
+00:00:34,000 --> 00:00:40,800
+Dòng 103: rule timing attack báo, nhưng token so với null, không phải với secret → FP

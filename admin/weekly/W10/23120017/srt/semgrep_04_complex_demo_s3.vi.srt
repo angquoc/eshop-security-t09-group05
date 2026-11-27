@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:04,500
+Rule thứ 2: XSS trong React
+
+2
+00:00:04,500 --> 00:00:12,000
+dangerouslySetInnerHTML chèn HTML thô, bỏ qua bước escape của React
+
+3
+00:00:12,000 --> 00:00:20,000
+pattern-either: khớp cả thẻ tự đóng lẫn thẻ có nội dung; $EL, $X khớp mọi thẻ, mọi giá trị
+
+4
+00:00:20,000 --> 00:00:25,500
+pattern-not loại chuỗi hằng "...": việc mà grep thông thường không làm được

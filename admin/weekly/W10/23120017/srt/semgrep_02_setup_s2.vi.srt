@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:03,750
+Kiểm Semgrep chạy được trên Windows qua Docker
+
+2
+00:00:03,750 --> 00:00:07,250
+docker run --rm: chạy image rồi xóa container; tag :1.180.0 ghim đúng một phiên bản
+
+3
+00:00:07,250 --> 00:00:12,250
+semgrep --version chỉ hỏi phiên bản, không quét gì
+
+4
+00:00:12,250 --> 00:00:14,900
+Ra 1.180.0: đúng bản nhóm ghim, nên mọi thành viên quét ra cùng kết quả

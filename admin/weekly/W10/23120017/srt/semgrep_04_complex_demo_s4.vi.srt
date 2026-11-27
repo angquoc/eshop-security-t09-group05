@@ -1,0 +1,63 @@
+1
+00:00:00,000 --> 00:00:05,000
+Lệnh giống lần quét OWASP, chỉ thay --config bằng file rule của nhóm
+
+2
+00:00:05,000 --> 00:02:37,000
+Đang quét... (khoảng 3 phút trên máy nhóm)
+
+3
+00:02:37,000 --> 00:02:42,000
+Scan Status: 3 rule của nhóm chạy trên các file JavaScript
+
+4
+00:02:42,000 --> 00:03:20,000
+Quét xong. Có nhiều khối finding XSS và lộ lỗi
+
+5
+00:03:20,000 --> 00:03:29,000
+Scan Summary đã ra, kéo lên đọc từ đầu
+
+6
+00:03:29,000 --> 00:03:37,000
+Scanning 25 files with 3 js rules: rule chỉ dành cho JS nên bỏ file JSON, HTML
+
+7
+00:03:37,000 --> 00:03:45,000
+SQLi: server.js:144, đúng lỗi đọc tay, ruleset OWASP đã bỏ sót
+
+8
+00:03:45,000 --> 00:03:50,000
+4 sink XSS (dangerouslySetInnerHTML) ở cả 2 frontend
+
+9
+00:03:50,000 --> 00:03:54,000
+frontend-web App.jsx:27: tên user hiển thị dạng HTML thô
+
+10
+00:03:54,000 --> 00:03:58,000
+Home.jsx:64: chữ tìm kiếm hiển thị dạng HTML thô
+
+11
+00:03:58,000 --> 00:04:00,500
+Home.jsx:71: errorHtml, HTML lỗi SQL gửi về từ server.js:149
+
+12
+00:04:00,500 --> 00:04:08,000
+Admin App.jsx:801: thẻ bắt đầu ở 799 nên in từ 799, sink thật ở 801 (không báo sai)
+
+13
+00:04:08,000 --> 00:04:17,500
+Lộ lỗi (A10): server.js:149 gửi nguyên văn err.message về client
+
+14
+00:04:17,500 --> 00:04:24,000
+Cùng lỗi dạng JSON ở 14 chỗ khác (173, 185...): tổng 15 chỗ lộ lỗi SQL
+
+15
+00:04:24,000 --> 00:04:31,500
+Dòng tổng: Ran 3 rules on 25 files: 20 findings = 1 SQLi + 4 XSS + 15 lộ lỗi
+
+16
+00:04:31,500 --> 00:04:36,600
+Parsed lines ~100%. Ruleset OWASP: 0 lỗi trong phạm vi; 3 rule tự viết: 20

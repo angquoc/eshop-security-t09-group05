@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:05,000
+Khối Scan Status: 50 file của app được quét
+
+2
+00:00:05,000 --> 00:00:08,500
+Scan Summary: đọc phần tổng trước khi tin con số finding
+
+3
+00:00:08,500 --> 00:00:14,000
+Ran 75 rules on 50 files: 3 findings: đã kiểm bao nhiêu và ra bao nhiêu
+
+4
+00:00:14,000 --> 00:00:19,100
+Parsed lines ~100%: mọi file đều đọc được, không có file nào bị bỏ sót vì lỗi parse
