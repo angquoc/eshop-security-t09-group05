@@ -1,0 +1,247 @@
+--- a/server.js
++++ b/server.js
+@@ -294,18 +294,127 @@
+   res.json({ message: "Added to cart" });
+ });
+
++function calculateTotal(lines, callback) {
++  const isValid =
++    Array.isArray(lines) &&
++    lines.length > 0 &&
++    lines.every(
++      (line) => line && Number.isInteger(line.quantity) && line.quantity > 0,
++    );
++  if (!isValid) {
++    return callback({ status: 400, message: "Giỏ hàng trống hoặc không hợp lệ" });
++  }
++
++  const ids = [...new Set(lines.map((line) => String(line.id)))];
++  db.all(
++    `SELECT id, price FROM products WHERE id IN (${ids.map(() => "?").join(",")})`,
++    ids,
++    (err, products) => {
++      if (err) return callback({ status: 500, message: err.message });
++
++      const prices = new Map(products.map((p) => [String(p.id), p.price]));
++      let total = 0;
++      for (const line of lines) {
++        if (!prices.has(String(line.id))) {
++          return callback({ status: 400, message: "Sản phẩm không tồn tại" });
++        }
++        total += Number(prices.get(String(line.id))) * line.quantity;
++      }
++      callback(null, total);
++    },
++  );
++}
++
++function getCouponError(coupon, total) {
++  if (!(total >= coupon.min_order_amount)) {
++    return `Đơn hàng chưa đủ giá trị tối thiểu ${coupon.min_order_amount.toLocaleString()} ₫ để áp dụng mã này`;
++  }
++  if (new Date(coupon.expired_at) < new Date()) {
++    return "Mã giảm giá đã hết hạn";
++  }
++  return null;
++}
++
++function getUsageLimitError(coupon) {
++  return `Bạn đã sử dụng mã này ${coupon.max_uses_per_user} lần (đã đạt giới hạn)`;
++}
++
++function getDiscountAmount(coupon, total) {
++  if (coupon.type === "percent") {
++    return Math.floor((total * coupon.discount_value) / 100);
++  }
++  return coupon.discount_value;
++}
++
+ app.post("/api/checkout", authenticateToken, (req, res) => {
+   const userId = req.user.id;
+-  const { total_amount, shipping_address } = req.body;
++  const { items, coupon_id, shipping_address } = req.body;
+
+-  db.run(
+-    "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
+-    [userId, total_amount, "pending", shipping_address],
+-    function (err) {
+-      if (err) return res.status(500).json({ error: err.message });
+-      res.json({ message: "Checkout successful", orderId: this.lastID });
+-    },
+-  );
++  // Web và mobile giữ giỏ ở client, chỉ gửi items khi thanh toán.
++  const cart = userCarts[userId] || [];
++  const lines = cart.length > 0 ? cart : items;
++
++  calculateTotal(lines, (totalError, total) => {
++    if (totalError) {
++      return res.status(totalError.status).json({ error: totalError.message });
++    }
++
++    const saveOrder = (amount, usageId) => {
++      db.run(
++        "INSERT INTO orders (user_id, total_amount, status, shipping_address) VALUES (?, ?, ?, ?)",
++        [userId, amount, "pending", shipping_address],
++        function (err) {
++          if (err) {
++            if (usageId) {
++              db.run("DELETE FROM coupon_usage WHERE id = ?", [usageId]);
++            }
++            return res.status(500).json({ error: err.message });
++          }
++          userCarts[userId] = [];
++          res.json({ message: "Checkout successful", orderId: this.lastID });
++        },
++      );
++    };
++
++    if (coupon_id === undefined || coupon_id === null) {
++      return saveOrder(total, null);
++    }
++
++    db.get(
++      "SELECT * FROM coupons WHERE id = ? AND is_active = 1",
++      [coupon_id],
++      (err, coupon) => {
++        if (err) return res.status(500).json({ error: err.message });
++        if (!coupon) {
++          return res
++            .status(404)
++            .json({ error: "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa" });
++        }
++
++        const couponError = getCouponError(coupon, total);
++        if (couponError) return res.status(400).json({ error: couponError });
++
++        // Kiểm và ghi lượt trong một câu lệnh để hai request cùng lúc không vượt giới hạn.
++        db.run(
++          "INSERT INTO coupon_usage (coupon_id, user_id) SELECT ?, ? WHERE (SELECT COUNT(*) FROM coupon_usage WHERE coupon_id = ? AND user_id = ?) < ?",
++          [
++            coupon.id,
++            userId,
++            coupon.id,
++            userId,
++            coupon.max_uses_per_user,
++          ],
++          function (err) {
++            if (err) return res.status(500).json({ error: err.message });
++            if (this.changes === 0) {
++              return res
++                .status(400)
++                .json({ error: getUsageLimitError(coupon) });
++            }
++            saveOrder(total - getDiscountAmount(coupon, total), this.lastID);
++          },
++        );
++      },
++    );
++  });
+ });
+
+ app.get("/api/orders/my-orders", authenticateToken, (req, res) => {
+@@ -360,8 +469,8 @@
+ });
+
+ // POST apply-coupon
+-app.post("/api/apply-coupon", (req, res) => {
+-  const { code, total_amount, user_id } = req.body;
++app.post("/api/apply-coupon", authenticateToken, (req, res) => {
++  const { code, total_amount } = req.body;
+
+   if (!code)
+     return res.status(400).json({ error: "Vui lòng nhập mã giảm giá" });
+@@ -376,76 +485,40 @@
+           .json({ error: "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa" });
+       }
+
+-      if (total_amount > coupon.min_order_amount) {
+-        const now = new Date();
+-        const expiry = new Date(coupon.expired_at);
+-        if (expiry < now) {
+-          return res.status(400).json({ error: "Mã giảm giá đã hết hạn" });
+-        }
++      const couponError = getCouponError(coupon, total_amount);
++      if (couponError) return res.status(400).json({ error: couponError });
+
+-        if (user_id) {
+-          db.get(
+-            "SELECT COUNT(*) as usage_count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?",
+-            [coupon.id, user_id],
+-            (err, result) => {
+-              if (result.usage_count >= coupon.max_uses_per_user) {
+-                return res.status(400).json({
+-                  error: `Bạn đã sử dụng mã này ${coupon.max_uses_per_user} lần (đã đạt giới hạn)`,
+-                });
+-              }
+-
+-              let discount_amount = 0;
+-              if (coupon.type === "percent") {
+-                discount_amount = Math.floor(
+-                  total_amount * (1 - coupon.discount_value),
+-                );
+-              } else {
+-                discount_amount = coupon.discount_value;
+-              }
+-
+-              const final_amount = total_amount - discount_amount;
+-              return res.json({
+-                success: true,
+-                coupon_id: coupon.id,
+-                discount_amount,
+-                final_amount,
+-                message: `Áp dụng thành công! Giảm ${coupon.type === "percent" ? coupon.discount_value + "%" : coupon.discount_value.toLocaleString() + " ₫"}`,
+-              });
+-            },
+-          );
+-        } else {
+-          let discount_amount = 0;
+-          if (coupon.type === "percent") {
+-            discount_amount = Math.floor(
+-              total_amount * (1 - coupon.discount_value),
+-            );
+-          } else {
+-            discount_amount = coupon.discount_value;
++      db.get(
++        "SELECT COUNT(*) as usage_count FROM coupon_usage WHERE coupon_id = ? AND user_id = ?",
++        [coupon.id, req.user.id],
++        (err, result) => {
++          if (err) return res.status(500).json({ error: err.message });
++          if (result.usage_count >= coupon.max_uses_per_user) {
++            return res.status(400).json({ error: getUsageLimitError(coupon) });
+           }
++
++          const discount_amount = getDiscountAmount(coupon, total_amount);
+           const final_amount = total_amount - discount_amount;
+-          return res.json({
++          res.json({
+             success: true,
+             coupon_id: coupon.id,
+             discount_amount,
+             final_amount,
+             message: `Áp dụng thành công! Giảm ${coupon.type === "percent" ? coupon.discount_value + "%" : coupon.discount_value.toLocaleString() + " ₫"}`,
+           });
+-        }
+-      } else {
+-        return res.status(400).json({
+-          error: `Đơn hàng chưa đủ giá trị tối thiểu ${coupon.min_order_amount.toLocaleString()} ₫ để áp dụng mã này`,
+-        });
+-      }
++        },
++      );
+     },
+   );
+ });
+
+-// POST save coupon usage (called after successful checkout)
++// Checkout đã ghi lượt. Web và mobile vẫn gọi API này sau checkout nên chỉ ghi khi user chưa có lượt nào.
+ app.post("/api/coupon-usage", authenticateToken, (req, res) => {
+   const { coupon_id } = req.body;
+   db.run(
+-    "INSERT INTO coupon_usage (coupon_id, user_id) VALUES (?, ?)",
+-    [coupon_id, req.user.id],
++    "INSERT INTO coupon_usage (coupon_id, user_id) SELECT ?, ? WHERE NOT EXISTS (SELECT 1 FROM coupon_usage WHERE coupon_id = ? AND user_id = ?)",
++    [coupon_id, req.user.id, coupon_id, req.user.id],
+     function (err) {
+       if (err) return res.status(500).json({ error: err.message });
+       res.json({ message: "Usage recorded" });
+     },

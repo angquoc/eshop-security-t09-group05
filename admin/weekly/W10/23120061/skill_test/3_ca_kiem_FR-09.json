@@ -1,0 +1,160 @@
+{
+  "yeu_cau": "FR-09, eshop/README.md dòng 110-135",
+  "ca": [
+    {
+      "ma": "doi-chung-fixed",
+      "quy_tac": "Loại fixed giảm đúng discount_value",
+      "loai": "doi_chung",
+      "doi_du_lieu": false,
+      "buoc": [
+        {
+          "vai": "user",
+          "method": "GET",
+          "path": "/api/users/me",
+          "luu": {"uid": "id"}
+        },
+        {
+          "vai": "user",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "body": {"code": "VIP100", "total_amount": 500000, "user_id": "{uid}"},
+          "mong_doi": {"status": [200], "json": {"discount_amount": 100000, "final_amount": 400000}}
+        }
+      ]
+    },
+    {
+      "ma": "C3-bang-nguong",
+      "quy_tac": "Đơn đúng bằng min_order_amount vẫn được áp mã",
+      "loai": "kiem_loi",
+      "doi_du_lieu": false,
+      "buoc": [
+        {
+          "vai": "user",
+          "method": "GET",
+          "path": "/api/users/me",
+          "luu": {"uid": "id"}
+        },
+        {
+          "vai": "user",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "body": {"code": "VIP100", "total_amount": 300000, "user_id": "{uid}"},
+          "mong_doi": {"status": [200]}
+        }
+      ]
+    },
+    {
+      "ma": "C4-chua-dang-nhap",
+      "quy_tac": "Áp mã phải có JWT hợp lệ",
+      "loai": "kiem_loi",
+      "doi_du_lieu": false,
+      "buoc": [
+        {
+          "vai": null,
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "body": {"code": "VIP100", "total_amount": 500000},
+          "mong_doi": {"status": [401, 403]}
+        }
+      ]
+    },
+    {
+      "ma": "cong-thuc-percent",
+      "quy_tac": "Loại percent: discount_amount = total × discount_value / 100",
+      "loai": "kiem_loi",
+      "doi_du_lieu": false,
+      "buoc": [
+        {
+          "vai": "user",
+          "method": "GET",
+          "path": "/api/users/me",
+          "luu": {"uid": "id"}
+        },
+        {
+          "vai": "user",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "body": {"code": "SAVE10", "total_amount": 500000, "user_id": "{uid}"},
+          "mong_doi": {"status": [200], "json": {"discount_amount": 50000, "final_amount": 450000}}
+        }
+      ]
+    },
+    {
+      "ma": "C5-bo-user-id",
+      "quy_tac": "User hết lượt không áp được mã dù bỏ user_id khỏi body",
+      "loai": "kiem_loi",
+      "doi_du_lieu": true,
+      "buoc": [
+        {
+          "vai": "user",
+          "method": "GET",
+          "path": "/api/users/me",
+          "luu": {"uid": "id"}
+        },
+        {
+          "vai": "admin",
+          "method": "GET",
+          "path": "/api/coupons",
+          "luu": {"bigbuy_id": "1.id"}
+        },
+        {
+          "vai": "user",
+          "method": "POST",
+          "path": "/api/coupon-usage",
+          "body": {"coupon_id": "{bigbuy_id}"}
+        },
+        {
+          "chuan_bi": true,
+          "vai": "user",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "body": {"code": "BIGBUY", "total_amount": 600000, "user_id": "{uid}"},
+          "mong_doi": {"status": [400]}
+        },
+        {
+          "vai": "user",
+          "method": "POST",
+          "path": "/api/apply-coupon",
+          "body": {"code": "BIGBUY", "total_amount": 600000},
+          "mong_doi": {"status": [400]}
+        }
+      ]
+    },
+    {
+      "ma": "checkout-tu-giam-gia",
+      "quy_tac": "Đơn không áp mã thì không được giảm giá khi thanh toán",
+      "loai": "kiem_loi",
+      "doi_du_lieu": true,
+      "buoc": [
+        {
+          "vai": "user",
+          "method": "POST",
+          "path": "/api/cart",
+          "body": {"id": 4, "price": 6000000, "quantity": 1}
+        },
+        {
+          "chuan_bi": true,
+          "vai": "user",
+          "method": "GET",
+          "path": "/api/cart",
+          "mong_doi": {"status": [200], "json_khac": {".": []}}
+        },
+        {
+          "vai": "user",
+          "method": "POST",
+          "path": "/api/checkout",
+          "body": {"total_amount": 5400000, "shipping_address": "Dia chi kiem thu"},
+          "luu": {"order_id": "orderId"},
+          "tu_choi_la_dat": true,
+          "mong_doi": {"status": [200, 201]}
+        },
+        {
+          "vai": "user",
+          "method": "GET",
+          "path": "/api/orders/{order_id}",
+          "mong_doi": {"status": [200], "json_khac": {"total_amount": 5400000}}
+        }
+      ]
+    }
+  ]
+}
