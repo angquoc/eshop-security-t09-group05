@@ -6456,7 +6456,7 @@ Phần 3 và 6 quan trọng nhất. Không định nghĩa nhãn thì mỗi lần
 
 Bạn muốn đưa phần này vào đâu? Có thể làm một slide "Cách viết một prompt kiểm thử bảo mật" đặt ở phần AI của bản dự phòng (trước DEMO 1), thêm vào kịch bản, hoặc thêm vào User_Guide.
 
-## Phiên 7: 19:55 27/11/2026 → 20:44 27/11/2026  (session `303047cc`)
+## Phiên 7: 19:55 27/11/2026 → 21:30 27/11/2026  (session `303047cc`)
 
 ### Prompt 7.1 (19:55 27/11/2026)
 
@@ -6587,3 +6587,157 @@ Ngọc merge PR #45 chứ không phải Hương, tôi sửa lại cho đúng và
 **Claude:**
 
 Xuất lại log của Ngọc để có cả các prompt tối nay, rồi đóng gói bản cuối.
+
+**Claude:**
+
+Zip đủ 18 file. Tôi cập nhật checklist rồi báo kết quả.
+
+**Claude:**
+
+Bản cuối đã gói xong: `D:/Dang/Test/Group05-10.zip` (4,9 MB). Kiểm bằng `7z t` báo OK, đủ 18 file md + pdf, script không báo thiếu file nào.
+
+- `main` đã pull tới `58dac19`, có PR #45 của Hương. Git log trong zip tính tới commit này: Tuần W10 có 273 commit + 16 merge, không còn commit nào nằm ngoài `main`.
+- Phần Hương trong [Weekly_Report_W10.md](admin/weekly/W10/Weekly_Report_W10.md) và [AI_Usage_Declaration.md](admin/weekly/W10/AI_Usage_Declaration.md) đã điền theo ghi chú của Hương. Mục này giờ có thêm quét ZAP trang admin, video ZAP và video lý thuyết, cùng hai công cụ VieNeu-TTS và faster-whisper.
+- PR #45 là Ngọc merge, nên tôi ghi vào phần của Ngọc chứ không ghi vào phần Hương.
+- Log của Ngọc đã xuất lại, giờ có 151 prompt (thêm các prompt tối nay).
+- Checklist cá nhân đã cập nhật.
+
+Một chỗ nhỏ trong file của Hương: Mục Minh chứng ở [23120046.md](admin/weekly/W10/23120046.md) còn ghi "60 commit mới trên `huong/w10` chưa có PR". Câu này đã cũ vì PR #45 đã merge. File của Hương nên tôi không sửa. Ngọc muốn thì nhắn Hương sửa, không sửa thì cũng không ảnh hưởng gì nhiều.
+
+**Cần Ngọc duyệt**
+4 commit thẳng `main`, như đã đề xuất lúc trước:
+- `[admin] add Ngoc week-10 note and prompt log`
+- `[admin] add the week-10 report and AI usage declaration`
+- `[admin] export the week-10 files to PDF`
+- `[admin] add the week-10 git commit log`
+
+Git log trong zip đang tính tới `58dac19`, nên chưa có 4 commit này. Tuần W09 cũng làm như vậy. Nếu Ngọc muốn git log có cả 4 commit này thì sau khi commit, tôi chạy lại script đóng gói, mất khoảng 1 phút.
+
+Duyệt xong thì tôi commit và push. Sau đó Ngọc nộp zip qua form.
+
+### Prompt 7.3 (21:03 27/11/2026)
+
+```text
+Duyệt, commit rồi push, gói lại git log luôn đi
+```
+
+**Claude:**
+
+Tôi commit theo thứ tự: Ghi chú và log, báo cáo và khai báo, PDF. Sau đó gói lại để git log có cả 3 commit này, rồi commit git log cuối cùng.
+
+**Claude:**
+
+Đã có 3 commit. Giờ gói lại để git log tính tới `6ceda46`.
+
+**Claude:**
+
+Lần gói này xuất lại 8 PDF đã commit. Tôi kiểm xem chữ trong các PDF có khác bản đã commit không.
+
+**Claude:**
+
+Chữ giống hệt bản đã commit, chỉ khác byte do xuất lại. Tôi trả 8 file đó về bản đã commit, commit git log rồi push.
+
+**Claude:**
+
+Lệnh trả file bị dừng vì glob bắt cả file git log chưa được track. Tôi chạy lại với danh sách file cụ thể.
+
+**Claude:**
+
+Đã commit và push, `main` giờ ở `2e54fea`. Bản zip cuối là `D:/Dang/Test/Group05-10.zip` (4,9 MB, kiểm bằng `7z t` báo OK).
+
+4 commit đã lên `main`:
+- `a3e67ae` [admin] add Ngoc week-10 note and prompt log
+- `730b856` [admin] add the week-10 report and AI usage declaration
+- `6ceda46` [admin] export the week-10 files to PDF
+- `2e54fea` [admin] add the week-10 git commit log
+
+Git log trong zip tính tới `6ceda46`, nên đã có 3 commit ghi chú, báo cáo và PDF. Tuần W10 có 276 commit + 16 merge, không còn commit nào nằm ngoài `main`. Chỉ commit git log `2e54fea` là không có trong log, vì file log không tự ghi được commit chứa chính nó (W09 cũng vậy).
+
+Lúc gói lại, script xuất lại 8 PDF đã commit. Tôi so chữ thì giống hệt bản đã commit, chỉ khác byte, nên tôi trả 8 file đó về bản đã commit. Trong zip là bản vừa xuất lại, nội dung không đổi.
+
+Checklist cá nhân đã ghi hash các commit. Còn lại Ngọc nộp zip qua form. Tên file `Group05-10.zip` đã đúng quy định.
+
+### Prompt 7.4 (21:28 27/11/2026)
+
+```text
+Sao trong nén còn có .gitkeep vậy? Nộp các file theo yêu cầu thôi chứ.
+```
+
+**Claude:**
+
+Đúng, `.gitkeep` chỉ là file giữ chỗ cho git, không phải file nộp. Script đang chép nguyên folder của từng thành viên nên kéo theo cả file này, và folder `23120061/` rỗng cũng lọt vào zip. Tôi xóa chúng khỏi zip, rồi sửa script cho các tuần sau.
+
+**Claude:**
+
+Zip đã sạch, kiểm `7z t` báo OK. Giờ sửa script đóng gói để các tuần sau không bị lại.
+
+**Claude:**
+
+Chạy thử script đã sửa, xuất zip ra scratchpad để không đụng bản nộp.
+
+**Claude:**
+
+Tôi đã bỏ `.gitkeep` và folder rỗng `23120061/` khỏi `D:/Dang/Test/Group05-10.zip`. Kiểm bằng `7z t` báo OK. Tôi xóa thẳng trong zip nên các file còn lại giữ nguyên, git log vẫn tính tới `6ceda46`.
+
+Trong zip giờ còn:
+- 18 file theo yêu cầu (bản md và pdf): Báo cáo tuần, AI declaration, git log, ghi chú và prompt log của từng người.
+- Minh chứng của An trong `23120017/`: Timeline video và 14 file phụ đề.
+- Minh chứng của Hương trong `23120046/`: Kết quả quét ZAP trang admin và bản triage.
+
+Hai folder minh chứng này thuộc mục "báo cáo, ảnh, video minh chứng" của quy định nộp. Nếu Ngọc chỉ muốn nộp 18 file kia thì báo tôi bỏ nốt.
+
+Tôi cũng đã sửa `draft/tools/package_weekly.py` để các tuần sau không chép `.gitkeep`, và không chép folder không có file thật. Chạy thử ra scratchpad thì zip không còn `.gitkeep`, không thiếu file. Sau đó tôi đã trả các file trong repo về bản đã commit. Script nằm trong `draft/` nên không cần commit, repo vẫn sạch.
+
+### Prompt 7.5 (21:30 27/11/2026)
+
+```text
+Sao khong có 23120061 của tôi? Cái đó là của tôi và tôi đã làm việc cả tuần W10 mà, đọc tất cả các session liên quan và viết file cho tôi.
+```
+
+**Claude:**
+
+Ngọc nói đúng: Cả tuần W10 Ngọc làm nhiều việc mà phần minh chứng chưa có trong folder `23120061/`. Tôi kiểm xem các phiên làm việc đã tạo ra những file nào nằm ngoài repo.
+
+**Claude:**
+
+Tôi làm cả 4 phần. Trước hết tôi xem vì sao folder của Hương không có video.
+
+**Claude:**
+
+Phần quiz đã đủ nguồn. Tôi xem 6 ảnh bằng chứng để chắc là không lộ MSSV hay token cá nhân.
+
+**Claude:**
+
+Ảnh sạch: Chỉ có code và output của EShop, không lộ MSSV hay token cá nhân. Tôi tra xem mỗi ảnh gắn với câu nào.
+
+**Claude:**
+
+Phần quiz đủ. Giờ tới kết quả chạy thử skill.
+
+**Claude:**
+
+Kết quả chạy thử skill đã đủ nguồn. Giờ đọc phần book lịch GVTH (phiên 5) và kế hoạch deck dự phòng.
+
+**Claude:**
+
+Đủ nguồn cho cả 4 phần. Tôi dựng folder và chép các file gốc vào trước: Phụ đề, ảnh quiz, output skill. Chép xong sẽ kiểm xem có lộ token hay MSSV không.
+
+**Claude:**
+
+Tôi viết 4 file mô tả. Đầu tiên là timeline video AI.
+
+**Claude:**
+
+Tiếp theo là phần quiz: Một file mô tả quiz Kahoot, và bộ 25 câu chép từ bản nháp. Bỏ mục "Bộ chơi trên lớp" 7 câu đã cũ và sửa lại phần đầu file.
+
+**Claude:**
+
+Giờ viết file tóm tắt các lượt chạy thử skill, lấy số từ các bảng kết quả trong log.
+
+**Claude:**
+
+Còn file cuối: Buổi trình bày thử với GVTH và deck dự phòng. Tôi đọc phần thứ tự slide trong kế hoạch deck dự phòng.
+
+**Claude:**
+
+Folder `23120061/` đủ 22 file, không có ký tự bị cấm. Giờ sửa lỗi "quay lại 7 cảnh" và thêm folder minh chứng vào ghi chú tuần, báo cáo tuần.
