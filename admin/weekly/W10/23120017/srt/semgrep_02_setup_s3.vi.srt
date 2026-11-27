@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:05,000
+Lỗi hay gặp nhất: Docker Desktop đang tắt
+
+2
+00:00:05,000 --> 00:00:08,500
+Chạy lệnh kiểm phiên bản khi Docker Desktop chưa bật
+
+3
+00:00:08,500 --> 00:00:12,500
+"failed to connect to the docker API": client không gọi được Docker Engine
+
+4
+00:00:12,500 --> 00:00:17,000
+Lỗi không do Semgrep hay lệnh sai. Cách sửa: mở Docker Desktop
+
+5
+00:00:17,000 --> 00:00:23,000
+Chờ Docker Desktop khởi động xong (Engine running)
+
+6
+00:00:23,000 --> 00:00:31,000
+Quay lại terminal, chạy lại đúng lệnh cũ (phím mũi tên lên)
+
+7
+00:00:31,000 --> 00:00:37,000
+Ra 1.180.0: chỉ cần bật Docker là chạy được

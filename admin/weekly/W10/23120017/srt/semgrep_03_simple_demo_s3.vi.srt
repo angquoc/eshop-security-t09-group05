@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:05,500
+Đọc từng finding trong khối 3 Code Findings
+
+2
+00:00:05,500 --> 00:00:09,500
+Dòng đầu mỗi khối: file chứa finding
+
+3
+00:00:09,500 --> 00:00:12,500
+Rule id: hardcoded-jwt-secret (khóa JWT viết cứng trong code)
+
+4
+00:00:12,500 --> 00:00:15,500
+Message: lỗi gì và cách sửa (dùng biến môi trường hoặc vault)
+
+5
+00:00:15,500 --> 00:00:21,500
+server.js:51: số dòng và đoạn code khớp, ở đây là jwt.sign khi đăng nhập
+
+6
+00:00:21,500 --> 00:00:24,500
+server.js:105: jwt.verify dùng cùng biến SECRET_KEY
+
+7
+00:00:24,500 --> 00:00:27,500
+Dấu ⋮┆---- ngăn 2 chỗ khớp cùng rule trong cùng file
+
+8
+00:00:27,500 --> 00:00:31,500
+Finding thứ 3 nằm ở file khác: test_profile.js
+
+9
+00:00:31,500 --> 00:00:38,500
+test_profile.js:4 viết cứng lại đúng chuỗi khóa bí mật
+
+10
+00:00:38,500 --> 00:00:46,500
+Mở code ra trước khi tin finding: server.js trong VS Code
+
+11
+00:00:46,500 --> 00:00:57,500
+Dòng 51 không chứa chuỗi khóa, chỉ dùng biến SECRET_KEY
+
+12
+00:00:57,500 --> 00:01:07,200
+Dòng 9: khóa nằm thẳng trong source. 3 finding = 1 nguyên nhân gốc

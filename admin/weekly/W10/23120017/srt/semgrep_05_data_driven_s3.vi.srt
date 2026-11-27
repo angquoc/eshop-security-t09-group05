@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:05,500
+Chạy semgrep --test trên file test có nhãn
+
+2
+00:00:05,500 --> 00:00:09,500
+--test so từng nhãn ruleid/ok với kết quả thật, không quét EShop
+
+3
+00:00:09,500 --> 00:00:13,500
+Mỗi lệnh chỉ đưa 1 file test (cả thư mục sẽ lỗi IndexError)
+
+4
+00:00:13,500 --> 00:00:18,500
+Đang chạy...
+
+5
+00:00:18,500 --> 00:00:38,500
+2/2 ✓: đếm theo rule (SQLi và lộ lỗi), cả 5 dòng nhãn đều đúng
+
+6
+00:00:38,500 --> 00:00:44,500
+Lệnh thứ 2: file test XSS
+
+7
+00:00:44,500 --> 00:00:49,500
+Đang chạy...
+
+8
+00:00:49,500 --> 00:00:56,800
+1/1 ✓: rule XSS đúng ở cả 3 dòng nhãn, kể cả ca chuỗi hằng

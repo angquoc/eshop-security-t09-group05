@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:06,500
+Finding tĩnh chỉ là giả thuyết: chứng minh bằng request thật (PoC)
+
+2
+00:00:06,500 --> 00:00:12,500
+Script gửi payload vào API tìm kiếm của EShop và tự kiểm kết quả
+
+3
+00:00:12,500 --> 00:00:15,500
+Target: localhost:3000. Chỉ chạy trên EShop local
+
+4
+00:00:15,500 --> 00:00:21,500
+SQLi-0 (đối chứng): tìm "iPhone" ra đúng 1 sản phẩm
+
+5
+00:00:21,500 --> 00:00:26,500
+SQLi-1: payload ' OR '1'='1 làm điều kiện luôn đúng
+
+6
+00:00:26,500 --> 00:00:30,500
+Trả về cả 5 sản phẩm: input đã đổi được logic câu truy vấn
+
+7
+00:00:30,500 --> 00:00:39,500
+SQLi-2: một dấu ' làm hỏng câu SQL; lỗi SQLite gửi nguyên văn về client (A10)
+
+8
+00:00:39,500 --> 00:00:45,500
+SQLi-3: UNION đọc bảng users, ra email|mật khẩu|role của admin
+
+9
+00:00:45,500 --> 00:00:54,500
+2 dòng credential, mật khẩu admin lưu dạng chữ thường
+
+10
+00:00:54,500 --> 00:01:00,500
+XSS-1: tên chứa <img onerror> được lưu và trả về nguyên văn
+
+11
+00:01:00,500 --> 00:01:04,300
+5/5 checkpoint PASS: cả 3 lỗi tìm bằng Semgrep đều là lỗi thật
