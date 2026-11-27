@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:06,500
+Record & Playback: Prompt đã gửi được lưu nguyên văn trong promptA_sent_verbatim.txt.
+
+2
+00:00:06,500 --> 00:00:12,000
+Gửi lại đúng file này cho các agent khác thì so sánh mới công bằng.
+
+3
+00:00:12,000 --> 00:00:19,000
+Data-driven: Giữ nguyên luật và cột trả lời của Prompt A, chỉ đổi tên tool và phần Findings.
+
+4
+00:00:19,000 --> 00:00:25,000
+Findings giờ là alert của ZAP: Z1 (lộ trường password), Z2 (cấu hình CORS).
+
+5
+00:00:25,000 --> 00:00:30,000
+Z3 (lộ X-Powered-By) và Z4 (thiếu X-Content-Type-Options).
+
+6
+00:00:30,000 --> 00:00:34,500
+Dán vào phiên Claude Code mới rồi gửi.
+
+7
+00:00:34,500 --> 00:00:39,600
+AI trả lời theo đúng các cột của Prompt A (đoạn chờ đã được cắt). (×2)
+
+8
+00:00:39,600 --> 00:00:46,100
+Z1: NEED MORE INFO, vì alert chỉ có chữ "password", không có nội dung response.
+
+9
+00:00:46,100 --> 00:00:52,100
+Z2, Z3: REAL. Mỗi dòng đều ghi người phải kiểm lại thế nào.
+
+10
+00:00:52,100 --> 00:00:57,600
+Cùng một template dùng được cho cả Semgrep (SAST) và ZAP (DAST).
+
+11
+00:00:57,600 --> 00:01:04,600
+Checkpoints: Cùng 13 finding được chạy theo 6 cách, gồm Claude, ChatGPT và Gemini.
+
+12
+00:01:04,600 --> 00:01:10,600
+Nhãn của từng cách được so với cột Tham chiếu. Hàng F3 và F7 có chỗ lệch.
+
+13
+00:01:10,600 --> 00:01:17,600
+Claude + Prompt A khớp 11/11, 5 cách còn lại khớp 10/11. Không có kết luận ngược.
+
+14
+00:01:17,600 --> 00:01:22,600
+Các chỗ lệch đều là NEED MORE INFO, do input thiếu code.

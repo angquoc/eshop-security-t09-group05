@@ -1,0 +1,255 @@
+1
+00:00:00,000 --> 00:00:05,500
+Cài skill: Chép folder skills của nhóm vào .claude/skills. Kết quả: 6 file được chép.
+
+2
+00:00:05,500 --> 00:00:11,900
+Kiểm tra: Đủ 4 skill de-xuat-sua, doi-chieu-yeu-cau, phan-loai-canh-bao, viet-poc.
+
+3
+00:00:11,900 --> 00:00:17,933
+Gõ / trong Claude Code là thấy skill vừa cài.
+
+4
+00:00:17,933 --> 00:00:23,433
+Mở file SKILL.md của skill doi-chieu-yeu-cau và bản xem trước. (×2)
+
+5
+00:00:23,433 --> 00:00:28,033
+Skill là một file hướng dẫn. Skill này chỉ được đọc: Read, Grep, Glob.
+
+6
+00:00:28,033 --> 00:00:37,233
+Các bước: Đọc yêu cầu, tự tìm hàm xử lý, kết luận từng quy tắc là Sai, Một phần, Đúng hay Chưa đủ thông tin.
+
+7
+00:00:37,233 --> 00:00:43,633
+Luật: Mỗi kết luận phải trích dòng code. Không có dòng để trích thì ghi Chưa đủ thông tin.
+
+8
+00:00:43,633 --> 00:00:49,233
+Mọi kết luận là giả thuyết cho tới khi người dùng chạy thật.
+
+9
+00:00:49,233 --> 00:00:54,167
+Skill 1, phân loại cảnh báo: Đầu vào là 13 cảnh báo của Semgrep. (×1.5)
+
+10
+00:00:54,167 --> 00:00:59,567
+Mỗi cảnh báo có quy tắc, vị trí và đoạn code. F3: Thiếu chống CSRF ở server.js dòng 7.
+
+11
+00:00:59,567 --> 00:01:04,800
+F10: Semgrep báo nối chuỗi SQL ở server.js dòng 144. (×2)
+
+12
+00:01:04,800 --> 00:01:09,600
+Gọi skill: Chỉ cần đưa file cảnh báo và thư mục code.
+
+13
+00:01:09,600 --> 00:01:15,000
+Skill tự đọc code EShop, không chạy lệnh.
+
+14
+00:01:15,000 --> 00:01:18,200
+Skill trả lời xong, cuộn lên xem từ đầu. (×1.5)
+
+15
+00:01:18,200 --> 00:01:25,200
+Kết quả: 13 cảnh báo, 11 REAL (2 ít đáng kể), 2 FALSE POSITIVE. 9 REAL còn lại quy về 3 gốc lỗi.
+
+16
+00:01:25,200 --> 00:01:30,700
+F3 là báo nhầm: Token gửi qua header, trình duyệt không tự gửi. Tìm cookie: 0 kết quả.
+
+17
+00:01:30,700 --> 00:01:37,200
+F5 đúng về kỹ thuật nhưng khó khai thác, nên skill ghi REAL, ít đáng kể. (×2)
+
+18
+00:01:37,200 --> 00:01:43,700
+F10 là lỗi thật: req.query.search (dòng 142) được ghép thẳng vào câu SQL ở dòng 144.
+
+19
+00:01:43,700 --> 00:01:51,200
+Gốc lỗi: Khóa JWT viết cứng (7 cảnh báo), mã đặt lại mật khẩu yếu (F7), ghép chuỗi SQL (F10). (×2)
+
+20
+00:01:51,200 --> 00:01:57,200
+Skill 2, đối chiếu yêu cầu: FR-09 của EShop có 5 điều kiện C1 đến C5 cho mã giảm giá. (×1.5)
+
+21
+00:01:57,200 --> 00:02:01,200
+Công thức: Tiền giảm = tổng × giá trị / 100.
+
+22
+00:02:01,200 --> 00:02:06,700
+Gọi skill: Chỉ đưa mã FR-09, file yêu cầu và thư mục code. Skill tự tìm hàm xử lý.
+
+23
+00:02:06,700 --> 00:02:10,200
+Skill đang chạy.
+
+24
+00:02:10,200 --> 00:02:15,700
+Kết quả: Mỗi dòng là một quy tắc, có kết luận, dòng code làm bằng chứng và lý do. (×1.5)
+
+25
+00:02:15,700 --> 00:02:20,700
+C3 sai: Yêu cầu là >=, code dùng >, nên đơn đúng ngưỡng bị từ chối.
+
+26
+00:02:20,700 --> 00:02:25,700
+C4 sai: Dòng 363 không có authenticateToken, chưa đăng nhập vẫn áp được mã.
+
+27
+00:02:25,700 --> 00:02:32,700
+Phần trăm sai: Code nhân với (1 - 10) = -9. Đơn 500.000 bị giảm âm 4.500.000, phải trả 5.000.000.
+
+28
+00:02:32,700 --> 00:02:38,200
+Lỗi chung: Checkout lưu thẳng tổng tiền client gửi. Đây là lỗi đơn 1 đồng.
+
+29
+00:02:38,200 --> 00:02:44,200
+C5 đúng một phần: So sánh đúng, nhưng bỏ user_id, hoặc không gọi API ghi lượt, là né được.
+
+30
+00:02:44,200 --> 00:02:48,467
+Mở server.js để đối chiếu. (×2)
+
+31
+00:02:48,467 --> 00:02:52,967
+Dòng 400 đúng như skill trích.
+
+32
+00:02:52,967 --> 00:02:56,967
+Quay lại câu trả lời, cuộn xuống phần 4. (×1.5)
+
+33
+00:02:56,967 --> 00:03:01,967
+Skill tự ghi phần đã đọc và chưa đọc. Kết luận tới đây vẫn là giả thuyết.
+
+34
+00:03:01,967 --> 00:03:06,967
+Skill 3, viết ca kiểm: Gọi trong cùng phiên, dùng lại kết luận vừa có.
+
+35
+00:03:06,967 --> 00:03:10,833
+Skill đang viết file ca kiểm. (×6)
+
+36
+00:03:10,833 --> 00:03:14,833
+Kết quả: Bảng các ca kiểm và lệnh để người tự chạy. (×2)
+
+37
+00:03:14,833 --> 00:03:20,333
+Mỗi lỗi thành một ca kiểm, thêm một ca đối chứng phải đạt (doi-chung-fixed).
+
+38
+00:03:20,333 --> 00:03:26,333
+Mong đợi tính từ yêu cầu: Đơn 500.000 dùng SAVE10 phải giảm 50.000, còn 450.000.
+
+39
+00:03:26,333 --> 00:03:32,467
+Data-driven: Các ca nằm trong một file JSON. Thêm một mục là thêm một ca. (×1.5)
+
+40
+00:03:32,467 --> 00:03:38,967
+Checkpoint: mong_doi của ca C4, không đăng nhập thì phải nhận 401 hoặc 403. (×2)
+
+41
+00:03:38,967 --> 00:03:43,400
+Các ca tiếp theo: Phần trăm, C5 và checkout. (×2.5)
+
+42
+00:03:43,400 --> 00:03:47,533
+Người tự chạy ca kiểm. Chương trình chỉ gửi request tới localhost.
+
+43
+00:03:47,533 --> 00:03:52,533
+Ca đối chứng ĐẠT: Môi trường chạy đúng, kết quả các ca khác đáng tin.
+
+44
+00:03:52,533 --> 00:03:57,533
+C3 KHÔNG ĐẠT: Đơn đúng 300.000 phải được áp mã, server trả 400.
+
+45
+00:03:57,533 --> 00:04:02,533
+C4 KHÔNG ĐẠT: Không đăng nhập, mong 401/403 nhưng server trả 200.
+
+46
+00:04:02,533 --> 00:04:09,033
+Phần trăm KHÔNG ĐẠT: Mong giảm 50.000, thực tế -4.500.000. Phải trả 5.000.000 thay vì 450.000.
+
+47
+00:04:09,033 --> 00:04:13,533
+C5 KHÔNG ĐẠT: Đã hết lượt, bỏ user_id thì vẫn áp được mã.
+
+48
+00:04:13,533 --> 00:04:18,033
+Checkout KHÔNG ĐẠT: Đơn lưu đúng số 5.400.000 do client gửi.
+
+49
+00:04:18,033 --> 00:04:24,033
+1 đạt, 5 không đạt. KHÔNG ĐẠT nghĩa là code lệch yêu cầu: Cả 5 lỗi AI báo đều có thật.
+
+50
+00:04:24,033 --> 00:04:29,033
+Skill 4, đề xuất bản sửa: Chỉ sửa lỗi đã được ca kiểm xác nhận.
+
+51
+00:04:29,033 --> 00:04:33,300
+Skill đọc thêm code rồi viết bản sửa. (×1.5)
+
+52
+00:04:33,300 --> 00:04:40,800
+Mỗi lỗi có gốc lỗi và cách sửa: C3 đổi thành >=, phần trăm thành total × discount_value / 100. (×1.5)
+
+53
+00:04:40,800 --> 00:04:46,300
+Checkout: Server tính tổng theo giá trong database, kiểm lại mã rồi mới lưu đơn.
+
+54
+00:04:46,300 --> 00:04:53,800
+Skill tự nêu chỗ có thể hỏng: App mobile chưa gửi token nên sẽ nhận 401. Người phải duyệt bản sửa. (×2)
+
+55
+00:04:53,800 --> 00:04:58,200
+Bản sửa là file diff, chưa áp vào code. (×2.5)
+
+56
+00:04:58,200 --> 00:05:06,200
+Tìm trong file diff: Dòng 39 dùng >=, dòng 54 chia 100. (×1.5)
+
+57
+00:05:06,200 --> 00:05:10,400
+Chép backend sang bản sao ban_sua, không đụng code gốc.
+
+58
+00:05:10,400 --> 00:05:17,000
+Áp file diff vào bản sao bằng git apply: Không báo lỗi.
+
+59
+00:05:17,000 --> 00:05:22,000
+Bản sao không có node_modules, nên chỉ chỗ lấy thư viện bằng biến NODE_PATH.
+
+60
+00:05:22,000 --> 00:05:27,067
+Bật bản đã sửa ở cổng 3000. (×1.5)
+
+61
+00:05:27,067 --> 00:05:30,800
+Record & Playback: Chạy lại đúng file ca kiểm, đúng lệnh cũ.
+
+62
+00:05:30,800 --> 00:05:35,800
+Phần trăm giờ ĐẠT. Không đăng nhập giờ bị chặn bằng 401.
+
+63
+00:05:35,800 --> 00:05:41,800
+Cùng 6 ca: Trước khi sửa 1 đạt, 5 không đạt. Sau khi sửa 6 đạt, 0 không đạt.
+
+64
+00:05:41,800 --> 00:05:46,800
+AI đọc code và viết file. Người chạy ca kiểm, áp bản sửa và kết luận.

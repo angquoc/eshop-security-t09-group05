@@ -1,0 +1,287 @@
+1
+00:00:00,000 --> 00:00:06,000
+Bước 1: Mở prompt template dùng chung, để mọi lần chạy gửi cùng một nội dung.
+
+2
+00:00:06,000 --> 00:00:15,700
+Prompt A (triage): Chỉ điền {TOOL_NAME} và dán finding vào chỗ trống, không viết lại prompt.
+
+3
+00:00:15,700 --> 00:00:23,800
+Prompt B: Viết PoC tối thiểu cho finding đã được người xác nhận.
+
+4
+00:00:23,800 --> 00:00:33,800
+Prompt C: Viết bản sửa nháp, sau đó so với bản sửa thật.
+
+5
+00:00:33,800 --> 00:00:40,800
+Prompt D: Đối chiếu yêu cầu với code, để tìm lỗi logic mà scanner ít khi thấy.
+
+6
+00:00:40,800 --> 00:00:48,800
+Bước 2: Quét EShop bằng 13 ruleset của Semgrep. Mỗi ruleset chạy riêng, lưu một file JSON.
+
+7
+00:00:48,800 --> 00:00:53,800
+Kết quả ruleset đầu tiên: Quét 50 file, ra 5 finding.
+
+8
+00:00:53,800 --> 00:01:03,000
+Các ruleset còn lại chạy lần lượt (đoạn chờ đã được cắt).
+
+9
+00:01:03,000 --> 00:01:09,000
+Kết quả: ls hiện đủ 13 file semgrep_*.json, mỗi ruleset một file.
+
+10
+00:01:09,000 --> 00:01:16,000
+Bước 3: Gộp 13 file JSON bằng script. Kết quả: 13 findings from 13 files.
+
+11
+00:01:16,000 --> 00:01:22,500
+Mở file kết quả. F1: Mỗi finding có rule, vị trí file:dòng và đoạn code thật để AI đọc.
+
+12
+00:01:22,500 --> 00:01:32,400
+Cuộn qua các finding. File không có nhãn của người, để AI không bị dẫn dắt. (×2)
+
+13
+00:01:32,400 --> 00:01:37,400
+F13 là finding cuối. 13 finding không trùng, sẵn sàng gửi cho AI.
+
+14
+00:01:37,400 --> 00:01:43,400
+Bước 1: Mở một phiên Claude Code mới, để chat cũ không ảnh hưởng tới câu trả lời.
+
+15
+00:01:43,400 --> 00:01:50,400
+Bước 2: Mở Prompt A đã điền 13 finding. Dòng đầu cấm AI dùng tool, chỉ trả lời từ prompt.
+
+16
+00:01:50,400 --> 00:01:57,400
+Luật: Chỉ dùng code được đưa, thiếu thì trả lời NEED MORE INFO, không bịa CVE hay số dòng.
+
+17
+00:01:57,400 --> 00:02:00,900
+Chọn hết nội dung rồi copy.
+
+18
+00:02:00,900 --> 00:02:06,900
+Bước 3: Dán vào phiên mới, kiểm lại model (Opus 5.5 High) rồi gửi.
+
+19
+00:02:06,900 --> 00:02:10,400
+AI bắt đầu trả lời (đoạn chờ đã được cắt).
+
+20
+00:02:10,400 --> 00:02:16,733
+AI viết bảng kết quả. Từ lúc gửi tới lúc xong khoảng 57 giây. (×3)
+
+21
+00:02:16,733 --> 00:02:23,733
+Bước 4: Đọc bảng. Mỗi finding có nhãn, lý do trích từ code, vị trí, mã OWASP/CWE và việc cần kiểm.
+
+22
+00:02:23,733 --> 00:02:30,733
+F3 (thiếu chống CSRF): FALSE POSITIVE, vì token đi trong header, không phải cookie.
+
+23
+00:02:30,733 --> 00:02:37,733
+F8 (timing attack): FALSE POSITIVE, vì token được so với null, không phải với một secret.
+
+24
+00:02:37,733 --> 00:02:44,733
+F10 (SQL injection): REAL, vì tham số search được nối thẳng vào câu SQL ở server.js dòng 144.
+
+25
+00:02:44,733 --> 00:02:50,733
+Cột Human check là danh sách việc của tester: Nhãn REAL vẫn phải kiểm bằng request thật.
+
+26
+00:02:50,733 --> 00:02:58,033
+Bước 1: Mở Prompt D. Phần đầu là yêu cầu FR-09: 5 điều kiện C1 đến C5 và công thức giảm giá.
+
+27
+00:02:58,033 --> 00:03:04,533
+C3: Đơn >= mức tối thiểu. C4: Phải đăng nhập. C5: Mỗi người có giới hạn lượt dùng.
+
+28
+00:03:04,533 --> 00:03:14,933
+Phần sau là code thật xử lý coupon: server.js dòng 362 đến 454. (×1.5)
+
+29
+00:03:14,933 --> 00:03:19,933
+Cuối prompt: 4 câu hỏi, và chỉ được dùng yêu cầu cùng code ở trên.
+
+30
+00:03:19,933 --> 00:03:26,233
+Bước 2: Dán prompt vào phiên Claude Code mới, dừng lại kiểm rồi gửi.
+
+31
+00:03:26,233 --> 00:03:32,033
+AI suy nghĩ (đoạn chờ đã được cắt). Model Opus 5.5 High, không gọi tool nào.
+
+32
+00:03:32,033 --> 00:03:37,333
+AI viết câu trả lời. Từ lúc gửi tới lúc xong khoảng 57 giây. (×4)
+
+33
+00:03:37,333 --> 00:03:44,333
+Bước 3: Đọc kết quả. 4 dòng không được code làm đúng: C3, C4, C5 và công thức phần trăm.
+
+34
+00:03:44,333 --> 00:03:51,533
+C3: Dòng 379 dùng dấu > thay vì >=, nên đơn đúng 300.000 đ bị từ chối oan.
+
+35
+00:03:51,533 --> 00:03:57,533
+C4: Dòng 363 không có authenticateToken, nên chưa đăng nhập vẫn áp được mã.
+
+36
+00:03:57,533 --> 00:04:04,533
+C5: Lượt dùng chỉ được kiểm khi client tự gửi user_id, và đếm theo user_id client gửi.
+
+37
+00:04:04,533 --> 00:04:11,533
+Lượt dùng chỉ được ghi nếu client gọi thêm /api/coupon-usage. Client có thể bỏ qua bước này.
+
+38
+00:04:11,533 --> 00:04:19,533
+Công thức phần trăm sai: Nếu giá trị lưu là 10, đơn 400.000 bị giảm âm 3.600.000.
+
+39
+00:04:19,533 --> 00:04:26,533
+AI ghi rõ phần nó không biết: Code checkout không có trong input nên không kết luận được.
+
+40
+00:04:26,533 --> 00:04:32,533
+Bước 4: Câu trả lời của AI mới là giả thuyết. Gửi request thật lên EShop local để kiểm.
+
+41
+00:04:32,533 --> 00:04:40,533
+Không token, không user_id, đơn 500.000: Vẫn thành công, giảm âm 4.500.000, phải trả 5.000.000.
+
+42
+00:04:40,533 --> 00:04:46,533
+Vậy là đúng: Không cần đăng nhập vẫn áp được mã, và công thức phần trăm sai.
+
+43
+00:04:46,533 --> 00:04:53,533
+Đơn đúng 300.000: HTTP 400, báo chưa đủ tối thiểu. Lỗi dấu > ở C3 là thật.
+
+44
+00:04:53,533 --> 00:05:00,533
+Bước 5: So bản sửa SQL injection. Bên trái do AI viết (Prompt C), bên phải là bản sửa của nhóm.
+
+45
+00:05:00,533 --> 00:05:08,533
+Cả hai truyền tham số thay vì nối chuỗi: AI dùng LIKE ?, nhóm dùng LIKE '%' || ? || '%'.
+
+46
+00:05:08,533 --> 00:05:14,533
+Khác nhau: Nhóm có console.error để ghi log phía server, bản của AI không có.
+
+47
+00:05:14,533 --> 00:05:20,033
+Giống nhau: Cả hai chỉ trả thông báo lỗi chung, không lộ lỗi SQL.
+
+48
+00:05:20,033 --> 00:05:27,033
+Chạy thật bản của nhóm: 'iPhone' ra 1 dòng, hai payload injection ra 0 dòng.
+
+49
+00:05:27,033 --> 00:05:33,533
+Record & Playback: Prompt đã gửi được lưu nguyên văn trong promptA_sent_verbatim.txt.
+
+50
+00:05:33,533 --> 00:05:39,033
+Gửi lại đúng file này cho các agent khác thì so sánh mới công bằng.
+
+51
+00:05:39,033 --> 00:05:46,033
+Data-driven: Giữ nguyên luật và cột trả lời của Prompt A, chỉ đổi tên tool và phần Findings.
+
+52
+00:05:46,033 --> 00:05:52,033
+Findings giờ là alert của ZAP: Z1 (lộ trường password), Z2 (cấu hình CORS).
+
+53
+00:05:52,033 --> 00:05:57,033
+Z3 (lộ X-Powered-By) và Z4 (thiếu X-Content-Type-Options).
+
+54
+00:05:57,033 --> 00:06:01,533
+Dán vào phiên Claude Code mới rồi gửi.
+
+55
+00:06:01,533 --> 00:06:06,633
+AI trả lời theo đúng các cột của Prompt A (đoạn chờ đã được cắt). (×2)
+
+56
+00:06:06,633 --> 00:06:13,133
+Z1: NEED MORE INFO, vì alert chỉ có chữ "password", không có nội dung response.
+
+57
+00:06:13,133 --> 00:06:19,133
+Z2, Z3: REAL. Mỗi dòng đều ghi người phải kiểm lại thế nào.
+
+58
+00:06:19,133 --> 00:06:24,633
+Cùng một template dùng được cho cả Semgrep (SAST) và ZAP (DAST).
+
+59
+00:06:24,633 --> 00:06:31,633
+Checkpoints: Cùng 13 finding được chạy theo 6 cách, gồm Claude, ChatGPT và Gemini.
+
+60
+00:06:31,633 --> 00:06:37,633
+Nhãn của từng cách được so với cột Tham chiếu. Hàng F3 và F7 có chỗ lệch.
+
+61
+00:06:37,633 --> 00:06:44,633
+Claude + Prompt A khớp 11/11, 5 cách còn lại khớp 10/11. Không có kết luận ngược.
+
+62
+00:06:44,633 --> 00:06:49,633
+Các chỗ lệch đều là NEED MORE INFO, do input thiếu code.
+
+63
+00:06:49,633 --> 00:06:56,633
+Trường hợp 1, mã sai: AI ghép alert Z3 (X-Powered-By) với A02 / CWE-497. Phải tự tra lại.
+
+64
+00:06:56,633 --> 00:07:01,633
+Mở trang A02:2025 của OWASP, dùng Ctrl+F tìm 497.
+
+65
+00:07:01,633 --> 00:07:08,633
+Kết quả 0/0: CWE-497 không nằm trong danh sách của A02, vậy AI ghép sai.
+
+66
+00:07:08,633 --> 00:07:12,633
+Tìm tiếp 497 trên trang A01:2025.
+
+67
+00:07:12,633 --> 00:07:20,633
+Kết quả 1/1: CWE-497 nằm ở A01. Mã OWASP và CWE do AI đưa ra phải tự tra lại.
+
+68
+00:07:20,633 --> 00:07:28,633
+Trường hợp 2, nói quá chắc: F13 (HTTP tới localhost), 4/6 cách chạy nói tuyệt đối là an toàn.
+
+69
+00:07:28,633 --> 00:07:35,133
+Nhãn tham chiếu chỉ ghi rủi ro thấp khi test cục bộ, chưa kiểm môi trường khác.
+
+70
+00:07:35,133 --> 00:07:43,133
+Trường hợp 3, bỏ sót: Không cách nào thấy race ở bộ đếm login_attempts, vì input thiếu dòng đọc (35) và dòng ghi (59 đến 61).
+
+71
+00:07:43,133 --> 00:07:50,633
+Trường hợp 4, không kết luận được: Code checkout không có trong input của Prompt D.
+
+72
+00:07:50,633 --> 00:07:57,133
+Cách phòng: Đưa đủ code liên quan vào prompt, và người tự kiểm mọi kết luận.

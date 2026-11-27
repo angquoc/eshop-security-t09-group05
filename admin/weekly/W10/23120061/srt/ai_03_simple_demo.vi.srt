@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:06,000
+Bước 1: Mở một phiên Claude Code mới, để chat cũ không ảnh hưởng tới câu trả lời.
+
+2
+00:00:06,000 --> 00:00:13,000
+Bước 2: Mở Prompt A đã điền 13 finding. Dòng đầu cấm AI dùng tool, chỉ trả lời từ prompt.
+
+3
+00:00:13,000 --> 00:00:20,000
+Luật: Chỉ dùng code được đưa, thiếu thì trả lời NEED MORE INFO, không bịa CVE hay số dòng.
+
+4
+00:00:20,000 --> 00:00:23,500
+Chọn hết nội dung rồi copy.
+
+5
+00:00:23,500 --> 00:00:29,500
+Bước 3: Dán vào phiên mới, kiểm lại model (Opus 5.5 High) rồi gửi.
+
+6
+00:00:29,500 --> 00:00:33,000
+AI bắt đầu trả lời (đoạn chờ đã được cắt).
+
+7
+00:00:33,000 --> 00:00:39,333
+AI viết bảng kết quả. Từ lúc gửi tới lúc xong khoảng 57 giây. (×3)
+
+8
+00:00:39,333 --> 00:00:46,333
+Bước 4: Đọc bảng. Mỗi finding có nhãn, lý do trích từ code, vị trí, mã OWASP/CWE và việc cần kiểm.
+
+9
+00:00:46,333 --> 00:00:53,333
+F3 (thiếu chống CSRF): FALSE POSITIVE, vì token đi trong header, không phải cookie.
+
+10
+00:00:53,333 --> 00:01:00,333
+F8 (timing attack): FALSE POSITIVE, vì token được so với null, không phải với một secret.
+
+11
+00:01:00,333 --> 00:01:07,333
+F10 (SQL injection): REAL, vì tham số search được nối thẳng vào câu SQL ở server.js dòng 144.
+
+12
+00:01:07,333 --> 00:01:13,333
+Cột Human check là danh sách việc của tester: Nhãn REAL vẫn phải kiểm bằng request thật.

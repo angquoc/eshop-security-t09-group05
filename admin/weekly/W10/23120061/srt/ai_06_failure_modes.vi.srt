@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:07,000
+Trường hợp 1, mã sai: AI ghép alert Z3 (X-Powered-By) với A02 / CWE-497. Phải tự tra lại.
+
+2
+00:00:07,000 --> 00:00:12,000
+Mở trang A02:2025 của OWASP, dùng Ctrl+F tìm 497.
+
+3
+00:00:12,000 --> 00:00:19,000
+Kết quả 0/0: CWE-497 không nằm trong danh sách của A02, vậy AI ghép sai.
+
+4
+00:00:19,000 --> 00:00:23,000
+Tìm tiếp 497 trên trang A01:2025.
+
+5
+00:00:23,000 --> 00:00:31,000
+Kết quả 1/1: CWE-497 nằm ở A01. Mã OWASP và CWE do AI đưa ra phải tự tra lại.
+
+6
+00:00:31,000 --> 00:00:39,000
+Trường hợp 2, nói quá chắc: F13 (HTTP tới localhost), 4/6 cách chạy nói tuyệt đối là an toàn.
+
+7
+00:00:39,000 --> 00:00:45,500
+Nhãn tham chiếu chỉ ghi rủi ro thấp khi test cục bộ, chưa kiểm môi trường khác.
+
+8
+00:00:45,500 --> 00:00:53,500
+Trường hợp 3, bỏ sót: Không cách nào thấy race ở bộ đếm login_attempts, vì input thiếu dòng đọc (35) và dòng ghi (59 đến 61).
+
+9
+00:00:53,500 --> 00:01:01,000
+Trường hợp 4, không kết luận được: Code checkout không có trong input của Prompt D.
+
+10
+00:01:01,000 --> 00:01:07,500
+Cách phòng: Đưa đủ code liên quan vào prompt, và người tự kiểm mọi kết luận.

@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:07,300
+Bước 1: Mở Prompt D. Phần đầu là yêu cầu FR-09: 5 điều kiện C1 đến C5 và công thức giảm giá.
+
+2
+00:00:07,300 --> 00:00:13,800
+C3: Đơn >= mức tối thiểu. C4: Phải đăng nhập. C5: Mỗi người có giới hạn lượt dùng.
+
+3
+00:00:13,800 --> 00:00:24,200
+Phần sau là code thật xử lý coupon: server.js dòng 362 đến 454. (×1.5)
+
+4
+00:00:24,200 --> 00:00:29,200
+Cuối prompt: 4 câu hỏi, và chỉ được dùng yêu cầu cùng code ở trên.
+
+5
+00:00:29,200 --> 00:00:35,500
+Bước 2: Dán prompt vào phiên Claude Code mới, dừng lại kiểm rồi gửi.
+
+6
+00:00:35,500 --> 00:00:41,300
+AI suy nghĩ (đoạn chờ đã được cắt). Model Opus 5.5 High, không gọi tool nào.
+
+7
+00:00:41,300 --> 00:00:46,600
+AI viết câu trả lời. Từ lúc gửi tới lúc xong khoảng 57 giây. (×4)
+
+8
+00:00:46,600 --> 00:00:53,600
+Bước 3: Đọc kết quả. 4 dòng không được code làm đúng: C3, C4, C5 và công thức phần trăm.
+
+9
+00:00:53,600 --> 00:01:00,800
+C3: Dòng 379 dùng dấu > thay vì >=, nên đơn đúng 300.000 đ bị từ chối oan.
+
+10
+00:01:00,800 --> 00:01:06,800
+C4: Dòng 363 không có authenticateToken, nên chưa đăng nhập vẫn áp được mã.
+
+11
+00:01:06,800 --> 00:01:13,800
+C5: Lượt dùng chỉ được kiểm khi client tự gửi user_id, và đếm theo user_id client gửi.
+
+12
+00:01:13,800 --> 00:01:20,800
+Lượt dùng chỉ được ghi nếu client gọi thêm /api/coupon-usage. Client có thể bỏ qua bước này.
+
+13
+00:01:20,800 --> 00:01:28,800
+Công thức phần trăm sai: Nếu giá trị lưu là 10, đơn 400.000 bị giảm âm 3.600.000.
+
+14
+00:01:28,800 --> 00:01:35,800
+AI ghi rõ phần nó không biết: Code checkout không có trong input nên không kết luận được.
+
+15
+00:01:35,800 --> 00:01:41,800
+Bước 4: Câu trả lời của AI mới là giả thuyết. Gửi request thật lên EShop local để kiểm.
+
+16
+00:01:41,800 --> 00:01:49,800
+Không token, không user_id, đơn 500.000: Vẫn thành công, giảm âm 4.500.000, phải trả 5.000.000.
+
+17
+00:01:49,800 --> 00:01:55,800
+Vậy là đúng: Không cần đăng nhập vẫn áp được mã, và công thức phần trăm sai.
+
+18
+00:01:55,800 --> 00:02:02,800
+Đơn đúng 300.000: HTTP 400, báo chưa đủ tối thiểu. Lỗi dấu > ở C3 là thật.
+
+19
+00:02:02,800 --> 00:02:09,800
+Bước 5: So bản sửa SQL injection. Bên trái do AI viết (Prompt C), bên phải là bản sửa của nhóm.
+
+20
+00:02:09,800 --> 00:02:17,800
+Cả hai truyền tham số thay vì nối chuỗi: AI dùng LIKE ?, nhóm dùng LIKE '%' || ? || '%'.
+
+21
+00:02:17,800 --> 00:02:23,800
+Khác nhau: Nhóm có console.error để ghi log phía server, bản của AI không có.
+
+22
+00:02:23,800 --> 00:02:29,300
+Giống nhau: Cả hai chỉ trả thông báo lỗi chung, không lộ lỗi SQL.
+
+23
+00:02:29,300 --> 00:02:36,300
+Chạy thật bản của nhóm: 'iPhone' ra 1 dòng, hai payload injection ra 0 dòng.
