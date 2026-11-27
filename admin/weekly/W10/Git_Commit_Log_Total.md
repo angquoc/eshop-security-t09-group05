@@ -1,7 +1,7 @@
 # Git Commit Log Total: Group05, tuần thực hành 10
 
 - **Repo:** https://github.com/angquoc/eshop-security-t09-group05
-- **Nhánh:** `main` tại `6ceda46`
+- **Nhánh:** `main` tại `e586f9e`
 - **Tuần W10:** 21/11 đến 27/11/2026 (thứ Bảy đến thứ Sáu)
 - **Lệnh:** `git log main --no-merges --reverse --format="%h %ad %an %s"`; commit merge liệt kê riêng
 
@@ -21,8 +21,8 @@ Merge bấm trên GitHub mang tên hiển thị của tài khoản (`Nguyễn Th
 | --- | --- | --- | --- |
 | Trần Thanh An (23120017) | 6 | 0 | 37 |
 | Hồ Thùy Hương (23120046) | 231 | 7 | 290 |
-| Nguyễn Thị Ánh Ngọc (23120061) | 39 | 9 | 194 |
-| **Tổng** | **276** | **16** | **521** |
+| Nguyễn Thị Ánh Ngọc (23120061) | 47 | 9 | 202 |
+| **Tổng** | **284** | **16** | **529** |
 
 Số commit đo mức hoạt động, không đo công sức; công việc cụ thể xem `Weekly_Report`.
 
@@ -306,6 +306,14 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 274 | `a3e67ae` | 27/11/2026 21:03 | Nguyễn Thị Ánh Ngọc | [admin] add Ngoc week-10 note and prompt log |
 | 275 | `730b856` | 27/11/2026 21:03 | Nguyễn Thị Ánh Ngọc | [admin] add the week-10 report and AI usage declaration |
 | 276 | `6ceda46` | 27/11/2026 21:03 | Nguyễn Thị Ánh Ngọc | [admin] export the week-10 files to PDF |
+| 277 | `2e54fea` | 27/11/2026 21:04 | Nguyễn Thị Ánh Ngọc | [admin] add the week-10 git commit log |
+| 278 | `15ec3c0` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the AI video timelines and subtitles to Ngoc week-10 evidence |
+| 279 | `25ceaf7` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the Kahoot quiz to Ngoc week-10 evidence |
+| 280 | `ac6dcff` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the skill trial results to Ngoc week-10 evidence |
+| 281 | `ec12a37` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the trial talk with the lab instructor to Ngoc week-10 evidence |
+| 282 | `42118ea` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] correct the clip recording note and list Ngoc evidence in the week-10 files |
+| 283 | `20933a1` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] update Ngoc week-10 prompt log |
+| 284 | `e586f9e` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] re-export the week-10 files to PDF |
 
 ## 3. Merge (pull request) trong tuần W10
 
@@ -667,7 +675,7 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 289 | `665932c` | 27/11/2026 20:21 | Hồ Thùy Hương | [admin] add Hương week-10 note |
 | 290 | `3277968` | 27/11/2026 20:21 | Hồ Thùy Hương | [admin] add Hương week-10 prompt log |
 
-### Nguyễn Thị Ánh Ngọc (23120061): 194 commit
+### Nguyễn Thị Ánh Ngọc (23120061): 202 commit
 
 | # | Hash | Ngày | Thành viên | Nội dung |
 | --- | --- | --- | --- | --- |
@@ -865,6 +873,14 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 192 | `a3e67ae` | 27/11/2026 21:03 | Nguyễn Thị Ánh Ngọc | [admin] add Ngoc week-10 note and prompt log |
 | 193 | `730b856` | 27/11/2026 21:03 | Nguyễn Thị Ánh Ngọc | [admin] add the week-10 report and AI usage declaration |
 | 194 | `6ceda46` | 27/11/2026 21:03 | Nguyễn Thị Ánh Ngọc | [admin] export the week-10 files to PDF |
+| 195 | `2e54fea` | 27/11/2026 21:04 | Nguyễn Thị Ánh Ngọc | [admin] add the week-10 git commit log |
+| 196 | `15ec3c0` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the AI video timelines and subtitles to Ngoc week-10 evidence |
+| 197 | `25ceaf7` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the Kahoot quiz to Ngoc week-10 evidence |
+| 198 | `ac6dcff` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the skill trial results to Ngoc week-10 evidence |
+| 199 | `ec12a37` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the trial talk with the lab instructor to Ngoc week-10 evidence |
+| 200 | `42118ea` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] correct the clip recording note and list Ngoc evidence in the week-10 files |
+| 201 | `20933a1` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] update Ngoc week-10 prompt log |
+| 202 | `e586f9e` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] re-export the week-10 files to PDF |
 
 ## 5. Toàn bộ commit từ đầu dự án (cũ đến mới)
 
@@ -1391,3 +1407,11 @@ Số commit đo mức hoạt động, không đo công sức; công việc cụ 
 | 519 | `a3e67ae` | 27/11/2026 21:03 | Nguyễn Thị Ánh Ngọc | [admin] add Ngoc week-10 note and prompt log |
 | 520 | `730b856` | 27/11/2026 21:03 | Nguyễn Thị Ánh Ngọc | [admin] add the week-10 report and AI usage declaration |
 | 521 | `6ceda46` | 27/11/2026 21:03 | Nguyễn Thị Ánh Ngọc | [admin] export the week-10 files to PDF |
+| 522 | `2e54fea` | 27/11/2026 21:04 | Nguyễn Thị Ánh Ngọc | [admin] add the week-10 git commit log |
+| 523 | `15ec3c0` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the AI video timelines and subtitles to Ngoc week-10 evidence |
+| 524 | `25ceaf7` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the Kahoot quiz to Ngoc week-10 evidence |
+| 525 | `ac6dcff` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the skill trial results to Ngoc week-10 evidence |
+| 526 | `ec12a37` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] add the trial talk with the lab instructor to Ngoc week-10 evidence |
+| 527 | `42118ea` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] correct the clip recording note and list Ngoc evidence in the week-10 files |
+| 528 | `20933a1` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] update Ngoc week-10 prompt log |
+| 529 | `e586f9e` | 27/11/2026 21:47 | Nguyễn Thị Ánh Ngọc | [admin] re-export the week-10 files to PDF |
