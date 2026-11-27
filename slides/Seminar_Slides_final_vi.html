@@ -153,6 +153,8 @@ aside.notes{display:none}
   .slide{display:grid!important;position:relative;width:1280px;height:720px;box-shadow:none;break-after:page}
   #notes,#hud{display:none!important}
 }
+.slide table.vids{font-size:19px;table-layout:fixed;line-height:1.3;margin:0 0 12px}
+.slide .vids th,.slide .vids td{padding-top:5px;padding-bottom:5px;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -519,6 +521,47 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 </section>
 
 <section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Công cụ</div>
+  <h2>ZAP đứng giữa, nhìn và gửi lại mọi request</h2>
+  <div class="content">
+<div class="diag" style="margin-bottom:22px"><div class="node">Trình duyệt<small>hoặc script</small></div><div style="position:relative;width:150px;height:76px;margin:0 4px"><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:0">request</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:27px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;right:-3px;top:21px">▶</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:47px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;left:-3px;top:41px">◀</div><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:54px">response</div></div><div class="node fill">ZAP<small>ghi, xem, sửa, gửi lại</small></div><div style="position:relative;width:150px;height:76px;margin:0 4px"><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:0">request</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:27px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;right:-3px;top:21px">▶</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:47px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;left:-3px;top:41px">◀</div><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:54px">response</div></div><div class="node">EShop<small>đang chạy</small></div></div><div class="cols c2"><div class="box "><h3>Spider</h3><p>Đi tìm các URL của app.</p></div><div class="box "><h3>Passive scan</h3><p>Chỉ xem response, không tấn công.</p></div><div class="box "><h3>Active scan</h3><p>Gửi dữ liệu tấn công vào app.</p></div><div class="box "><h3>Alert</h3><p>Cảnh báo, kèm mức rủi ro và evidence.</p></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">ZAP không đọc mã nguồn. App React một trang cần AJAX spider. Nhóm không chạy active scan cho A01 vì nó vẫn thiếu danh tính thứ hai. Nguồn: User_Guide §1.3, §2.3, §4.3. Video: zap_01_concepts.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 1: Cài đặt</div>
+  <h2>Cài OWASP ZAP</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tải image ZAP về máy</div><pre>docker pull ghcr.io/zaproxy/zaproxy:stable</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Kiểm tra phiên bản</div><pre>docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Cài ZAP Desktop để thao tác bằng giao diện</div><div class="d">Tải tại <a href="https://www.zaproxy.org/download/">zaproxy.org/download</a></div></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes">Nhóm dùng ZAP 2.17.0; ZAP Desktop cần Java 17 trở lên. Windows, macOS dùng host.docker.internal thay cho localhost. Nguồn: User_Guide §2.3. Video: zap_02_setup.</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 2: Baseline scan</div>
+  <h2>Bắt đầu bằng một lần quét an toàn</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét API: ZAP tìm URL rồi chỉ xem response, không gửi dữ liệu tấn công</div><pre>docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
+  zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre><div class="d">Chạy ở thư mục gốc repo, khi backend đang chạy ở <code>:3000</code>. Report ghi vào thư mục đang đứng.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc bảng <b>Alerts</b> trong <code>zap_baseline_api.html</code>, rồi kiểm lại header bằng request thật</div><pre>curl -I http://localhost:3000/api/products</pre></div></div></div><div class="shot"><div class="cap">Kết quả: 6 loại cảnh báo, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:110px" alt="Kết quả: 6 loại cảnh báo, đều về header HTTP"></div><p style="font-size:19px;color:var(--muted);margin-top:4px">Web shop <code>:5173</code> và trang admin <code>:5174</code> (thêm <code>-j</code>): 10 và 14 loại cảnh báo, 0 lỗi phân quyền.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">Web shop: -t http://localhost:5173 -j; 10 loại alert, không có High (16/10/2026). Trang admin: -t http://localhost:5174 -j --ajax-spider -z "-config ajaxSpider.browserId=chrome-headless" (26/11/2026; Client spider mặc định của -j và Firefox bị treo trong container); 18 endpoint, 14 loại alert (Medium 2, Low 6, Informational 6), không có High; chưa đăng nhập nên chỉ thấy form đăng nhập, không gọi API admin nào. False positive 6/30: ?token= của Vite, comment và timestamp trong node_modules, gặp ở cả web shop và trang admin. Nguồn: User_Guide §3.2; admin/weekly/W10/23120046/zap_baseline_admin_triage.md. Video: zap_03_simple_demo (chưa có trang admin). Lệnh ZAP mới chạy trên Linux; Windows chưa chạy thử: Docker Desktop mặc định không cho --network host gọi tới localhost của máy, nên gọi host.docker.internal; Git Bash cần MSYS_NO_PATHCONV=1 và "$(pwd -W)" để không đổi đường dẫn /zap/wrk (User_Guide §2.3).</aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Phân tích</div>
+  <h2>Vì sao baseline không thấy lỗi nào trong năm lỗi?</h2>
+  <div class="content">
+<style>.bl .side{width:250px;min-width:0}.bl .tree{display:block;width:100%;height:46px}.bl .kid{border:1.5px solid var(--navy);padding:10px 18px 12px}.bl .kid b{display:block;font-size:26px;color:var(--navy)}.bl .kid .do{font-size:21px;color:var(--muted)}.bl .kid .miss{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:21px;line-height:1.4;color:var(--bad)}.bl .kid code{font-size:18px}</style><div class="bl"><div class="diag"><div class="node side">EShop<small>API, web, admin</small></div><div class="arrow"></div><div class="node fill">Baseline scan<small>không đăng nhập, không tấn công</small></div><div class="arrow"></div><div class="node side">Report<small>0/5 lỗi phân quyền</small></div></div><div class="tree" aria-hidden="true" style="position:relative"><div style="position:absolute;background:#1f2d4d;left:50%;top:0;width:1.5px;height:18px"></div><div style="position:absolute;background:#1f2d4d;left:24.4%;top:17px;width:51.2%;height:1.5px"></div><div style="position:absolute;background:#1f2d4d;left:24.4%;top:17px;width:1.5px;height:18px"></div><div style="position:absolute;background:#1f2d4d;left:75.6%;top:17px;width:1.5px;height:18px"></div><div style="position:absolute;top:31px;width:16px;margin-left:-7.25px;text-align:center;font-size:15px;line-height:15px;color:#1f2d4d;left:24.4%">▼</div><div style="position:absolute;top:31px;width:16px;margin-left:-7.25px;text-align:center;font-size:15px;line-height:15px;color:#1f2d4d;left:75.6%">▼</div></div><div class="cols c2"><div class="kid"><b>1. Spider</b><div class="do">Đi theo link để tìm URL của app.</div><div class="miss">Thiếu: API trả JSON, không có link, EShop không có OpenAPI. Chỉ tới <code>/</code>, <code>/api</code>, <code>/api/products</code>. Trang admin: Chưa đăng nhập, chỉ thấy form đăng nhập.</div></div><div class="kid"><b>2. Passive scan</b><div class="do">Chỉ đọc từng response, không gửi tấn công.</div><div class="miss">Thiếu: Không thử user khác, không biết ai được xem gì. "200 OK" trông hoàn toàn bình thường.</div></div></div></div><p class="big" style="margin-top:14px">Muốn ZAP tìm ra, ta phải cho nó <b>hai thứ</b>: Thêm một danh tính, và câu trả lời mà server an toàn phải đưa ra.</p><p class="take">Report sạch không có nghĩa là app an toàn.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes">EShop không có file OpenAPI nên ZAP không có danh sách route. Nguồn: User_Guide §3.2, §4.5.2 bước 7.</aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
   <h2>Điểm bắt đầu trên EShop</h2>
   <div class="content">
@@ -546,47 +589,6 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes">Đặc tả: eshop-sut/README.md SEC-02, SEC-03, SEC-06. Mã mong đợi: scripts/zap/a01_access_control.yaml. Mã 404 cho đơn của người khác và 400 khi gửi kèm role là lựa chọn của nhóm, đặc tả không ghi mã cụ thể. Nguồn: User_Guide §4.3, §4.5.2. Bốn route đại diện cho ba dạng lỗi; plan có 7 request.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Công cụ</div>
-  <h2>ZAP đứng giữa, nhìn và gửi lại mọi request</h2>
-  <div class="content">
-<div class="diag"><div class="node">Trình duyệt<small>hoặc script</small></div><div class="arrow"></div><div class="node fill">ZAP<small>ghi, xem, sửa, gửi lại</small></div><div class="arrow"></div><div class="node">EShop<small>đang chạy</small></div></div><div class="cols c2"><div class="box "><h3>Spider</h3><p>Đi tìm các URL của app.</p></div><div class="box "><h3>Passive scan</h3><p>Chỉ xem response, không tấn công.</p></div><div class="box "><h3>Active scan</h3><p>Gửi dữ liệu tấn công vào app.</p></div><div class="box "><h3>Alert</h3><p>Cảnh báo, kèm mức rủi ro và evidence.</p></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">ZAP không đọc mã nguồn. App React một trang cần AJAX spider. Nhóm không chạy active scan cho A01 vì nó vẫn thiếu danh tính thứ hai. Nguồn: User_Guide §1.3, §2.3, §4.3. Video: zap_01_concepts.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 1: Cài đặt</div>
-  <h2>Cài OWASP ZAP</h2>
-  <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tải image ZAP về máy</div><pre>docker pull ghcr.io/zaproxy/zaproxy:stable</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Kiểm tra phiên bản</div><pre>docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Cài ZAP Desktop để thao tác bằng giao diện</div><div class="d">Tải tại <a href="https://www.zaproxy.org/download/">zaproxy.org/download</a></div></div></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Nhóm dùng ZAP 2.17.0; ZAP Desktop cần Java 17 trở lên. Windows, macOS dùng host.docker.internal thay cho localhost. Nguồn: User_Guide §2.3. Video: zap_02_setup.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 2: Baseline scan</div>
-  <h2>Bắt đầu bằng một lần quét an toàn</h2>
-  <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét API: ZAP tìm URL rồi chỉ xem response, không gửi dữ liệu tấn công</div><pre>docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
-  zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Mở <code>zap_baseline_api.html</code>, đọc bảng <b>Alerts</b>: Mức rủi ro, tên, evidence</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Kiểm lại header bằng một request thật</div><pre>curl -I http://localhost:3000/api/products</pre></div></div></div><div class="shot"><div class="cap">Kết quả: 6 loại cảnh báo, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:125px" alt="Kết quả: 6 loại cảnh báo, đều về header HTTP"></div>
-  </div>
-  <footer></footer>
-  <aside class="notes">Web shop: -t http://localhost:5173 -j; 10 loại alert, không có High. False positive 3/16: ?token= của Vite, comment và timestamp trong node_modules. Nguồn: User_Guide §3.2. Video: zap_03_simple_demo.</aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Phân tích</div>
-  <h2>Vì sao baseline không thấy lỗi nào trong năm lỗi?</h2>
-  <div class="content">
-<div class="cols c2"><div class="box "><h3>Không tìm thấy đường</h3><p>Spider API chỉ tới <code>/</code>, <code>/api</code>, <code>/api/products</code>. Nó không biết có route admin, đơn hàng, hồ sơ.</p></div><div class="box "><h3>Không biết câu trả lời đúng</h3><p>Passive scan không biết ai được xem gì. Với ZAP, "200 OK" trông hoàn toàn bình thường.</p></div></div><p class="big">Muốn ZAP tìm ra, ta phải cho nó <b>hai thứ</b>: Thêm một danh tính, và câu trả lời mà server an toàn phải đưa ra.</p><p class="take">Report sạch không có nghĩa là app an toàn.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes">EShop không có file OpenAPI nên ZAP không có danh sách route. Nguồn: User_Guide §3.2, §4.5.2 bước 7.</aside>
 </section>
 
 <section class="slide">
@@ -631,12 +633,12 @@ order_id,placed_by,expected_code
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Bằng chứng</div>
-  <h2>Một lần chạy chỉ ra đủ năm lỗi</h2>
+  <h2>Năm lỗi hiện ra nhờ rule nhóm viết cho ZAP</h2>
   <div class="content">
-<div class="shot"><div class="cap">Checkpoint lệch cho lỗi #1 đến #4. Dòng cuối: User test đã tự đổi được vai trò thành admin</div><img src="deck/img/zap_a01_checkpoints.png" style="height:215px" alt="Checkpoint lệch cho lỗi #1 đến #4. Dòng cuối: User test đã tự đổi được vai trò thành admin"></div><div class="shot"><div class="cap">Rule tự viết cho ZAP bắt lỗi #5: Response chứa trường password</div><img src="deck/img/zap_a01_password_alert.png" style="height:115px" alt="Rule tự viết cho ZAP bắt lỗi #5: Response chứa trường password"></div>
+<div class="shot"><div class="cap">Lỗi #1 đến #4: ZAP so với mã nhóm ghi trong plan. Dòng cuối do script in: User test đã thành admin</div><img src="deck/img/zap_a01_checkpoints.png" style="height:215px" alt="Lỗi #1 đến #4: ZAP so với mã nhóm ghi trong plan. Dòng cuối do script in: User test đã thành admin"></div><div class="shot"><div class="cap">Lỗi #5: ZAP chạy rule nhóm viết trên mọi response, tự báo khi thấy trường password</div><img src="deck/img/zap_a01_password_alert.png" style="height:115px" alt="Lỗi #5: ZAP chạy rule nhóm viết trên mọi response, tự báo khi thấy trường password"></div>
   </div>
   <footer></footer>
-  <aside class="notes">report/img/a01/01_zap_a01_checkpoints.png, 02_zap_a01_report.png (16/10/2026). 6 chỗ lệch ứng với #1 đến #4. Rule: scripts/zap/password_in_response.js. Nguồn: User_Guide §4.3, §4.5.2.</aside>
+  <aside class="notes">report/img/a01/01_zap_a01_checkpoints.png, 02_zap_a01_report.png (16/10/2026). 6 chỗ lệch ứng với #1 đến #4. Rule: scripts/zap/password_in_response.js. ZAP không tự phát hiện #1 đến #4: Nó gửi request rồi so mã nhận được với responseCode nhóm ghi theo đặc tả (slide 41). Phần ZAP tự làm: Ghi lại request thật (slide 42), chạy rule trên mọi response đi qua nó (#5), chạy lại đúng plan sau khi sửa. Dòng role = admin do run_a01.sh đọc lại bằng curl. Nguồn: User_Guide §4.3, §4.5.2.</aside>
 </section>
 
 <section class="slide main">
@@ -665,7 +667,7 @@ role = user</pre></div></div></div>
   <div class="kicker">Lỗ hổng 2: Phân quyền | Giới hạn</div>
   <h2>Khi nào ZAP khiến ta hiểu sai</h2>
   <div class="content">
-<table><tr><th>Dễ hiểu sai</th><th>Chuyện thật trên EShop</th></tr><tr><td>Baseline sạch là an toàn</td><td>0 cảnh báo phân quyền, trong khi 5 lỗi khai thác được</td></tr><tr><td>Nhận 403 là đã chặn đúng</td><td>ZAP gửi nguyên chữ <code>${USER_TOKEN}</code>, nên request nào cũng bị 403</td></tr><tr><td>Mã trạng thái nói lên tất cả</td><td>Nhóm phải đọc lại <code>role</code> mới biết server có ghi thật hay không</td></tr><tr><td>Cảnh báo nào cũng đúng</td><td>3 trên 16 cảnh báo là báo nhầm, ví dụ <code>?token=</code> của Vite</td></tr></table>
+<table><tr><th style=width:370px>Dễ hiểu sai</th><th>Chuyện thật trên EShop</th></tr><tr><td>Baseline sạch là an toàn</td><td>0 cảnh báo phân quyền, trong khi 5 lỗi khai thác được</td></tr><tr><td>ZAP tự biết ai được làm gì</td><td>Chỉ báo khi lệch với mã hoặc rule nhóm viết. Đáp án sai thì ZAP so theo cái sai</td></tr><tr><td>Nhận 403 là đã chặn đúng</td><td>ZAP gửi nguyên chữ <code>${USER_TOKEN}</code>, nên request nào cũng bị 403</td></tr><tr><td>Mã trạng thái nói lên tất cả</td><td>Nhóm phải đọc lại <code>role</code> mới biết server có ghi thật hay không</td></tr><tr><td>Cảnh báo nào cũng đúng</td><td>6 trên 30 loại cảnh báo là báo nhầm, ví dụ <code>?token=</code> của Vite</td></tr></table>
   </div>
   <footer></footer>
   <aside class="notes">Vì checkpoint chỉ so mã trạng thái, lỗi #4 được kiểm thêm bằng cách đọc lại role. Rule password chỉ khớp đúng khóa "password". Nguồn: User_Guide §3.2, §4.3, §4.5.2 bước 7. Video: zap_06_failure_modes.</aside>
@@ -955,13 +957,13 @@ An order is created with `total_amount = 1` whatever the cart holds.</pre><p cla
 </section>
 
 <section class="slide">
-  <div class="kicker">Tổng kết | Video demo</div>
-  <h2>Video demo</h2>
+  <div class="kicker">Tổng kết | Video</div>
+  <h2>Playlist các video lý thuyết và demo</h2>
   <div class="content">
-<table style=font-size:22px><tr><th style=width:200px>Phần</th><th>1. Semgrep</th><th>2. OWASP ZAP</th><th>3. AI</th></tr><tr><td>Cài đặt</td><td>Tải image, kiểm tra phiên bản</td><td>Docker image 2.17.0, ZAP Desktop</td><td>13 ruleset gộp thành 13 cảnh báo</td></tr><tr><td>Demo đơn giản</td><td>Ruleset OWASP: 3 finding, cùng một khóa</td><td>Baseline: 6 cảnh báo, 0 lỗi phân quyền</td><td>Prompt A: 11/11 nhãn khớp</td></tr><tr><td>Demo phức tạp</td><td>Ba rule tự viết: 20 finding, xác nhận bằng PoC</td><td>Checkpoint, rule tự viết, sửa code rồi chạy lại</td><td>Prompt D: 4 lỗi coupon, kiểm bằng request thật</td></tr><tr><td>Data-driven</td><td><code>semgrep --test</code>, <code>--error</code></td><td>CSV 10 dòng: 4 chỗ lệch xuống 0; Fuzzer</td><td>Một prompt, nhiều input</td></tr></table><p class="small center">Playlist: <a href="https://www.youtube.com/playlist?list=PLHFjf_dr87Y0">https://www.youtube.com/playlist?list=PLHFjf_dr87Y0</a></p>
+<table class="vids"><tr><th style=width:150px>Lý thuyết</th><th>Kiến thức nền</th><th>Quét và thiết kế test case</th><th>Từ lỗi tới công cụ</th></tr><tr><td>Nội dung</td><td>Sáu điều cần bảo vệ; request, token, bảng quyền; SQL và XSS</td><td>Báo nhầm, bỏ sót; đáp án để so; cách AI trả lời</td><td>CWE, CVE, OWASP; từ dấu vết của lỗi suy ra công cụ</td></tr></table><table class="vids"><tr><th style=width:150px>Demo</th><th>1. Semgrep</th><th>2. OWASP ZAP</th><th>3. AI</th></tr><tr><td>Cài đặt</td><td>Tải image, kiểm tra phiên bản</td><td>Docker image 2.17.0, ZAP Desktop</td><td>13 ruleset gộp thành 13 cảnh báo</td></tr><tr><td>Demo đơn giản</td><td>Ruleset OWASP: 3 finding, cùng một khóa</td><td>Baseline: 6 cảnh báo, 0 lỗi phân quyền</td><td>Prompt A: 11/11 nhãn khớp</td></tr><tr><td>Demo phức tạp</td><td>Ba rule tự viết: 20 finding, xác nhận bằng PoC</td><td>Checkpoint, rule tự viết, sửa code rồi chạy lại</td><td>Prompt D: 4 lỗi coupon, kiểm bằng request thật</td></tr><tr><td>Data-driven</td><td><code>semgrep --test</code>, <code>--error</code></td><td>CSV 10 dòng: 4 chỗ lệch xuống 0; Fuzzer</td><td>Một prompt, nhiều input</td></tr></table><p class="small center" style="margin:6px 0 0;font-size:20px">Playlist: <a href="https://www.youtube.com/playlist?list=PLHFjf_dr87Y0">https://www.youtube.com/playlist?list=PLHFjf_dr87Y0</a></p>
   </div>
   <footer></footer>
-  <aside class="notes">Mỗi video chia chapter trên YouTube theo các phần trong bảng. Theo demo/video-script.md mục 1 đến 3.</aside>
+  <aside class="notes">Video lý thuyết 13:06, chín chapter: ba cột của bảng trên là chapter 1 đến 4 (từ 0:00), chapter 5 đến 7 (từ 5:19), chapter 8 và 9 (từ 9:16). Mỗi video demo chia chapter trên YouTube theo các hàng của bảng dưới, theo demo/video-script.md mục 1 đến 3.</aside>
 </section>
 
 <section class="slide main">
