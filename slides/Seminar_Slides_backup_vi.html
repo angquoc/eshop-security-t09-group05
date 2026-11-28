@@ -769,7 +769,7 @@ jobs:
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
   <h2>Vì sao cần rule riêng?</h2>
   <div class="content" style="gap:16px">
-<div class="bp" style="gap:14px"><div><b>Checkpoint chỉ so mã trạng thái</b><span><code>GET /api/users/me</code> của user thường trả 200 là đúng, nhưng body lại chứa <code>password</code>. Checkpoint không thấy lỗi.</span></div><div><b>Rule có sẵn của ZAP tìm lỗi chung</b><span>Ví dụ header, cookie. Quy tắc "API không được trả password" là quy tắc riêng của EShop (đặc tả SEC-01).</span></div><div><b>Vì vậy cần rule riêng</b><span>Rule đọc nội dung mọi response đi qua ZAP, thấy trường <code>"password"</code> thì báo.</span></div></div>
+<div class="bp" style="gap:14px"><div><b>Checkpoint chỉ so mã trạng thái</b><span>Ví dụ: <code>GET /api/users/me</code> của user thường trả 200 là đúng, nhưng body lại chứa <code>password</code>. Checkpoint không thấy lỗi.</span></div><div><b>Rule có sẵn của ZAP tìm lỗi chung</b><span>Ví dụ header, cookie. Quy tắc "API không được trả password" là quy tắc riêng của EShop (đặc tả SEC-01).</span></div><div><b>Vì vậy cần rule riêng</b><span>Rule đọc nội dung mọi response đi qua ZAP, thấy trường <code>"password"</code> thì báo.</span></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
