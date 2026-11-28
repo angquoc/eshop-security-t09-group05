@@ -361,6 +361,8 @@ Không cắt: Phần giải thích 6 mục OWASP ở mở đầu; phần giải 
 ## 7. Còn chờ chốt
 
 - Deck đổi thứ tự hoặc thêm bớt slide thì sửa lại số slide trong file này.
+- ⏳ Cả nhóm: Deck chính thức có 13 slide lý thuyết chung (slide 2 đến 14) nằm trên đường chính, nhưng khung 15 phút ở mục 1 vẫn để phần lý thuyết cho nhóm T09 kia. Chốt nhóm mình có trình bày phần này không, ai nói, bao lâu; nếu không thì bỏ slide 2 đến 6 và 8 đến 14 khỏi đường chính.
+- ⏳ Ngọc: Slide 3 cũ "Ba lỗi thật trên EShop, ba cách tìm khác nhau" (mở đầu, 0:51 đến 1:21) không có trong deck chính thức. Chọn slide thay hoặc sửa lời mở đầu.
 - ⏳ Kahoot: Kiểm số người chơi tối đa của tài khoản; chơi thử và bấm giờ cả 8 câu. Lố 5 phút thì bỏ câu 1 trước.
 - ⏳ An: Đo lại thời gian 2 lệnh quét trên máy demo, chọn chạy live hay dùng output chạy sẵn cho cửa sổ 2; sửa lời phần Semgrep nếu cần.
 - ⏳ Hương: Đo thời gian `run_a01.sh` (2 lần) và bước khởi động lại backend. Lần đầu phải xong trong khoảng 75 giây (từ slide 41 tới khi xem output), lần sau trong khoảng 15 giây (slide 61); không kịp thì dùng output đã lưu cho lần sau. Lệnh ZAP mới chạy trên Linux; demo trên Windows thì thử trước theo ghi chú Git Bash ở User_Guide §2.3.
