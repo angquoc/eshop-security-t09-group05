@@ -491,11 +491,14 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 1: Injection | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
-  <h2>Rule cũng cần được kiểm thử, như một bộ test case</h2>
-  <div class="content" style="gap:14px">
-<p class="lead" style="font-size:24px">File test chứa code mẫu. Trên mỗi dòng mẫu có một <b>nhãn</b>: Dòng chú thích ghi rule phải báo hay không.</p><div class="cols c2" style="gap:24px"><div class="box bad"><h3><code>// ruleid:</code> Rule PHẢI báo dòng dưới</h3><p style="font-size:21px">Mô phỏng lỗi #23 SQL injection: Từ khóa tìm kiếm bị ghép vào câu SQL</p><pre style="font-size:17px;margin-top:6px"><span class=c>// ruleid: eshop-sqli-template-string</span>
-`SELECT ... LIKE '%${req.query.search}%'`</pre></div><div class="box ok"><h3><code>// ok:</code> Rule KHÔNG được báo</h3><p style="font-size:21px">Code đã sửa: Từ khóa tìm kiếm gửi riêng qua dấu <code>?</code>, không có lỗi</p><pre style="font-size:17px;margin-top:6px"><span class=c>// ok: eshop-sqli-template-string</span>
-`SELECT ... LIKE '%' || ? || '%'`</pre></div></div><div style="display:flex;gap:24px;align-items:center"><img src="img_html/semgrep_test_passed.png" alt="Kết quả semgrep --test: 2/2 và 1/1 All tests passed" style="width:640px;display:block"><p style="font-size:22px;line-height:1.4"><code>semgrep --test</code> so từng nhãn với kết quả quét. <b>2/2</b>: Rule báo đúng dòng lỗi, bỏ qua dòng an toàn. Rule báo thiếu hay báo thừa thì test fail và in số dòng sai.</p></div><p style="font-size:21px;color:var(--muted)"><b>Data-driven:</b> Mỗi nhãn là một test case. <b>Record &amp; Playback:</b> Rule lưu trong file, lần nào cũng quét lại y hệt. <b>Checkpoints:</b> Quét với <code>--error</code>, rule khớp thì mã thoát 1, chặn merge.</p>
+  <h2>Rule cũng cần được kiểm thử</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t"><b>Record & Playback:</b> Lưu rule trong một file, lần nào cũng quét lại y hệt bằng file đó</div></div></div><div class="step"><div class="n">2</div><div><div class="t"><b>Data-driven:</b> Gắn nhãn cho từng dòng code mẫu, <code>semgrep --test</code> kiểm từng nhãn, kết quả <code>2/2: All tests passed</code></div><pre><span class=c>// ruleid: eshop-sqli-template-string   (phải bắt)</span>
+const bad = `SELECT * FROM products WHERE name LIKE '%${req.query.search}%'`;
+<span class=c>// ok: eshop-sqli-template-string       (không được bắt)</span>
+const safe = `SELECT * FROM products WHERE name LIKE '%' || ? || '%'`;</pre><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js</pre></div></div><div class="step"><div class="n">3</div><div><div class="t"><b>Checkpoints:</b> Thêm <code>--error</code> khi quét: Có rule khớp thì mã thoát là 1, dùng để chặn merge</div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep scan --error --config scripts/semgrep_eshop_rules.yaml eshop-sut/backend</pre></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
