@@ -695,9 +695,9 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 
 <section class="slide main">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 4: Checkpoints</div>
-  <h2>Ghi sẵn câu trả lời an toàn để ZAP tự so</h2>
+  <h2>Checkpoints</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết request vào plan, kèm <b>nhãn</b> <code>responseCode</code>: Mã server an toàn phải trả</div><pre># scripts/zap/a01_access_control.yaml
+<p class="lead" style="font-size:23px"><b>Checkpoints:</b> Ghi sẵn kết quả mong đợi cho mỗi request (mã trạng thái). ZAP tự so với kết quả thật, lệch thì báo.</p><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết request vào plan, kèm <b>nhãn</b> <code>responseCode</code>: Mã server an toàn phải trả</div><pre># scripts/zap/a01_access_control.yaml
 - name: STT1 admin users list with user token
   url: http://localhost:3000/api/admin/users
   method: GET
