@@ -767,6 +767,16 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
+  <h2>Nguồn rule có sẵn</h2>
+  <div class="content" style="gap:12px">
+<div class="box"><h3>Lấy rule có sẵn</h3><ul style="font-size:23px;line-height:1.45"><li>Rule ZAP đã có: <a style="color:var(--navy-2)" href="https://www.zaproxy.org/docs/alerts/">zaproxy.org/docs/alerts</a>. Baseline đã chạy các passive rule này</li><li>Xem và bật, tắt rule có sẵn: <b>Tools → Options → Passive Scan Rules</b> (passive rule), <b>Analyse → Scan Policy Manager</b> (active rule)</li><li>Thêm gói rule: <b>Manage Add-ons → Marketplace</b> (gói rule beta, alpha)</li><li>Script mẫu để tự viết rule: Template trong tab <b>Scripts</b>, hoặc thư mục <code>passive/</code> của <a style="color:var(--navy-2)" href="https://github.com/zaproxy/community-scripts">zaproxy/community-scripts</a></li></ul></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
   <h2>Khi nào cần rule riêng?</h2>
   <div class="content" style="gap:6px">
 <p class="lead" style="font-size:21px;margin:0"><b>Rule chạy trong chức năng nào của ZAP</b> (viết rule theo lỗi cần tìm, không theo chức năng):</p><table style="font-size:18px" class="tight"><tr><th style=width:330px>Chức năng của ZAP</th><th>Có dùng rule không</th></tr><tr><td>Passive scan (baseline)</td><td>Có: Rule có sẵn và rule tự viết; rule có sẵn bật, tắt được</td></tr><tr><td>Active scan</td><td>Có: Rule có sẵn và rule tự viết, chọn trong Scan Policy</td></tr><tr><td>Checkpoint (plan)</td><td>Không: So mã trạng thái với <code>responseCode</code></td></tr><tr><td>Requester, Fuzzer</td><td>Không: Tester tự đọc kết quả</td></tr></table><div class="bp" style="gap:6px;margin-top:0"><div><b>Cần rule riêng khi</b></div><ul style="margin:-4px 0 0 22px;padding-left:1.2em;font-size:20px;line-height:1.35"><li><b style="display:inline;font-size:inherit;color:var(--navy)">Lỗi nằm trong nội dung response, mã trạng thái vẫn đúng:</b> Checkpoint không thấy.<br>Ví dụ: User xem hồ sơ của mình (<code>GET /api/users/me</code>), server trả 200 là đúng nên checkpoint cho qua. Lỗi nằm trong response: Có cả trường <code>password</code>.</li><li><b style="display:inline;font-size:inherit;color:var(--navy)">Quy tắc riêng của ứng dụng:</b> Rule có sẵn chỉ tìm lỗi chung.<br>Ví dụ: App nào cũng cần header bảo mật, nên ZAP có sẵn rule báo khi thiếu. Còn "không được trả <code>password</code>" là đặc tả riêng của EShop (SEC-01), nên không có rule có sẵn nào kiểm tra.</li></ul></div><p class="take" style="font-size:22px">Trên EShop: Lỗi BFLA (lỗi chức năng), BOLA (lỗi đối tượng) và lỗi đổi role đã có checkpoint; chỉ lỗi trả <code>password</code> cần rule riêng.</p>
@@ -783,16 +793,6 @@ jobs:
 if (!body.match(/"password"\s*:/)) return;
 ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   .setEvidence('"password"').setSolution("Không trả trường password").raise();</pre><div class="d" style="font-size:19px;margin-top:2px"><code>setName</code>: lỗi gì · <code>setRisk</code>: mức độ · <code>setEvidence</code>: bằng chứng · <code>setSolution</code>: cách sửa</div></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Bấm <b>Save</b> và bật script</div></div></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
-  <h2>Nguồn rule có sẵn</h2>
-  <div class="content" style="gap:12px">
-<div class="box"><h3>Lấy rule có sẵn</h3><ul style="font-size:23px;line-height:1.45"><li>Rule ZAP đã có: <a style="color:var(--navy-2)" href="https://www.zaproxy.org/docs/alerts/">zaproxy.org/docs/alerts</a>. Baseline đã chạy các passive rule này</li><li>Xem và bật, tắt rule có sẵn: <b>Tools → Options → Passive Scan Rules</b> (passive rule), <b>Analyse → Scan Policy Manager</b> (active rule)</li><li>Thêm gói rule: <b>Manage Add-ons → Marketplace</b> (gói rule beta, alpha)</li><li>Script mẫu để tự viết rule: Template trong tab <b>Scripts</b>, hoặc thư mục <code>passive/</code> của <a style="color:var(--navy-2)" href="https://github.com/zaproxy/community-scripts">zaproxy/community-scripts</a></li></ul></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
