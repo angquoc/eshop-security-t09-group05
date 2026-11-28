@@ -358,6 +358,58 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
   <aside class="notes"></aside>
 </section>
 
+<section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Cách tiếp cận</div>
+  <h2>Điểm bắt đầu tìm Injection</h2>
+  <div class="content">
+<p class="lead">Đã biết dấu hiệu, bước tiếp theo là <b>liệt kê</b> mọi chỗ dữ liệu đi vào câu lệnh, vì ba lý do:</p><div class="bp"><div><b>1. Lỗi chỉ xảy ra tại đây</b><span>Dữ liệu đi đường nào cũng chỉ gây hại khi tới câu SQL hoặc HTML.</span></div><div><b>2. Dấu hiệu nằm ngay tại đây</b><span>Nhìn cách viết câu lệnh là biết dữ liệu bị ghép thẳng hay được gửi riêng.</span></div><div><b>3. Đúng hướng dẫn của OWASP</b><span>Trước khi thử, phải biết lúc nào ứng dụng làm việc với database (<a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection/">WSTG-INPV-05</a>).</span></div></div><p class="big">Lệnh liệt kê, kết quả <b>36</b> lệnh gọi database và <b>4</b> chỗ in HTML thô:</p><pre style="font-size:19px">grep -nE 'db\.(all|get|run|prepare)\(' eshop-sut/backend/server.js
+grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Cách tiếp cận</div>
+  <h2>Từ 40 chỗ tới những chỗ cần xem</h2>
+  <div class="content">
+<p class="lead">Chuỗi cố định thì người dùng không sửa được. Chỉ giữ lại những chỗ có phần thay đổi:</p><div class="cols c2"><div class="box grey"><h3>Loại: Chuỗi cố định</h3><p><code>db.get("SELECT ... WHERE id = ?", [id])</code><br>Câu lệnh không đổi, dữ liệu gửi riêng.</p></div><div class="box bad"><h3>Giữ lại: Có phần thay đổi</h3><p><code>`SELECT ... LIKE '%${searchQuery}%'`</code><br>Câu lệnh đổi theo nội dung người dùng gõ.</p></div></div><table style="font-size:21px"><tr><th style=width:230px>Chỗ nhận dữ liệu</th><th style=width:110px>Tổng số</th><th>Còn lại cần xem kỹ</th></tr><tr><td>Lệnh gọi database</td><td>36</td><td><b>2</b>: <code>server.js:131</code> (câu SQL nối thêm chuỗi), <code>server.js:145</code> (câu SQL chứa biến). 34 lệnh còn lại là chuỗi cố định.</td></tr><tr><td>In HTML thô</td><td>4</td><td><b>4</b>: <code>App.jsx:27</code>, <code>Home.jsx:64</code>, <code>Home.jsx:71</code>, admin <code>App.jsx:801</code>. Cả 4 lấy nội dung từ biến.</td></tr></table><p class="big">Từ 40 chỗ còn <b>6</b> chỗ cần xem kỹ. Cách lọc chỉ dựa vào cách viết câu lệnh, nên dùng được cho hệ thống khác.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Cách tiếp cận</div>
+  <h2>Xem kỹ: Hai ví dụ có lỗi</h2>
+  <div class="content">
+<div class="box bad"><h3>Ví dụ 1: SQL injection ở <code>server.js:144</code></h3><img src="img_html/inj_code_144.png" style="width:820px;display:block;margin:6px 0" alt="server.js dòng 142 đến 145"><p style="font-size:20px">Dòng 144 ghép thẳng từ khóa tìm kiếm vào câu SQL bằng <code>${searchQuery}</code>. Dòng 145 chạy câu đó với mảng tham số rỗng <code>[]</code>. Gõ <code>' OR '1'='1</code> là sửa được điều kiện.</p></div>
+<div class="box bad" style="margin-top:14px"><h3>Ví dụ 2: Stored XSS ở <code>App.jsx:27</code></h3><img src="img_html/inj_html_27.png" style="width:732px;display:block;margin:6px 0" alt="App.jsx dòng 27"><p style="font-size:20px">Tên người dùng lưu trong database được in như HTML. Đặt tên là <code>&lt;img src=x onerror=alert(1)&gt;</code> thì script chạy mỗi lần trang hiện tên.</p></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Cách tiếp cận</div>
+  <h2>Xem kỹ: Nối chuỗi nhưng vẫn an toàn</h2>
+  <div class="content">
+<div class="cols c2" style="grid-template-columns:auto 1fr;align-items:start"><img src="img_html/inj_code_131.png" style="width:560px" alt="server.js dòng 124 đến 131"><div class="box ok"><h3>Ví dụ 3: <code>server.js:131</code> an toàn</h3><p>Câu SQL được nối thêm bằng <code>+=</code>, nên bị giữ lại khi lọc. Nhưng thứ được nối chỉ là <b>đoạn cố định</b> có dấu <code>?</code>. Giá trị <code>role</code>, <code>req.user.id</code> đi riêng trong <code>params</code>.</p></div></div><p class="big">Nối chuỗi chưa chắc là lỗi. Phải xem thứ được nối là <b>chuỗi cố định</b> hay <b>dữ liệu người dùng</b>. Sau khi xem kỹ, 6 chỗ còn <b>5</b> chỗ có lỗi.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Cách tiếp cận</div>
+  <h2>Viết thế nào thì an toàn?</h2>
+  <div class="content">
+<p class="lead">Với 5 chỗ có lỗi, tra đặc tả EShop để biết code đúng phải viết thế nào:</p><table style="font-size:21px"><tr><th style=width:420px>Chỗ cần xem</th><th>Đặc tả EShop</th><th style=width:400px>Code an toàn phải</th></tr><tr><td><code>server.js:144</code> từ khóa tìm kiếm</td><td>SEC-05: Không nối chuỗi vào truy vấn</td><td>Gửi từ khóa riêng qua dấu <code>?</code></td></tr><tr><td><code>App.jsx:27</code> tên người dùng</td><td>SEC-04: Phải escape khi hiển thị</td><td>In dạng văn bản <code>{user.name}</code></td></tr><tr><td><code>Home.jsx:64</code> từ khóa tìm kiếm</td><td>SEC-04, FR-05: Hiển thị an toàn</td><td>In dạng văn bản <code>{search}</code></td></tr><tr><td><code>Home.jsx:71</code> thông báo lỗi</td><td>SEC-04: Không dùng <code>innerHTML</code></td><td>Chỉ in một thông báo chung</td></tr><tr><td><code>App.jsx:801</code> địa chỉ (admin)</td><td>SEC-04, FR-18: Hiển thị an toàn</td><td>In dạng văn bản <code>{o.shipping_address}</code></td></tr></table><p class="big">Cột cuối là <b>cách sửa</b> mà output của công cụ cần chỉ cho tester.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
 <section class="slide main">
   <div class="kicker">Lỗ hổng 1: Injection | Tiêu chí chọn công cụ</div>
   <h2>Công cụ tìm Injection cần có đặc điểm gì?</h2>
@@ -373,37 +425,6 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
   <h2>Chọn công cụ tìm Injection cho EShop</h2>
   <div class="content">
 <table><tr><th style=width:230px>Công cụ</th><th style=width:390px>Cách tìm lỗi</th><th>Với EShop</th></tr><tr><td><b>Semgrep</b></td><td>So code với mẫu, thêm được rule riêng</td><td><b>Phù hợp:</b> Đủ tiêu chí 1, 2, 5; chạy ngay trên máy mình</td></tr><tr><td><a href="https://codeql.github.com/">CodeQL</a></td><td>Truy vấn luồng dữ liệu trong code</td><td>Được, nhưng rule viết bằng ngôn ngữ QL, nhóm chưa chạy thử</td></tr><tr><td><a href="https://github.com/formalsec/graphjs">Graph.js</a> <a href="https://doi.org/10.1145/3656394">[P10]</a></td><td>Phân tích tĩnh gói npm</td><td>Tìm bốn loại lỗi, không có SQL injection và XSS</td></tr><tr><td>Splendor <a href="https://doi.org/10.1145/3597926.3598116">[P1]</a></td><td>Nối chỗ ghi và chỗ đọc database</td><td>Nguyên mẫu cho PHP, EShop viết bằng Node.js</td></tr><tr><td><a href="https://sqlmap.org">sqlmap</a></td><td>Tự thử và khai thác trên app</td><td>Chỉ tìm SQL injection, không chỉ ra dòng code</td></tr><tr><td><a href="https://www.zaproxy.org/docs/alerts/40018/">ZAP active scan</a></td><td>Gửi payload vào app đang chạy</td><td>Không đọc mã nguồn nên không chỉ ra dòng code</td></tr></table>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 1: Injection | Cách tiếp cận</div>
-  <h2>Điểm bắt đầu tìm Injection</h2>
-  <div class="content">
-<p class="lead">Bắt đầu từ những chỗ dữ liệu đi vào câu lệnh, vì ba lý do:</p><div class="bp"><div><b>1. Lỗi chỉ xảy ra tại đây</b><span>Dữ liệu đi đường nào cũng chỉ gây hại khi tới câu SQL hoặc HTML.</span></div><div><b>2. Dấu hiệu nằm ngay tại đây</b><span>Nhìn cách viết câu lệnh là biết dữ liệu bị ghép thẳng hay được gửi riêng.</span></div><div><b>3. Đúng hướng dẫn của OWASP</b><span>Trước khi thử, phải biết lúc nào ứng dụng làm việc với database (<a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/07-Input_Validation_Testing/05-Testing_for_SQL_Injection/">WSTG-INPV-05</a>).</span></div></div><p class="big">Lệnh liệt kê, kết quả <b>36</b> lệnh gọi database và <b>4</b> chỗ in HTML thô:</p><pre style="font-size:19px">grep -nE 'db\.(all|get|run|prepare)\(' eshop-sut/backend/server.js
-grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 1: Injection | Cách tiếp cận</div>
-  <h2>Từ 40 chỗ tới những chỗ cần xem</h2>
-  <div class="content">
-<p class="lead">Chuỗi cố định thì người dùng không sửa được. Chỉ giữ lại những chỗ có phần thay đổi:</p><table><tr><th style=width:290px>Chỗ nhận dữ liệu</th><th style=width:130px>Tổng số</th><th>Dấu hiệu cần xem kỹ</th><th style=width:150px>Còn lại</th></tr><tr><td>Lệnh gọi database</td><td>36</td><td>Câu SQL không phải một chuỗi cố định</td><td><b>2</b></td></tr><tr><td>In HTML thô</td><td>4</td><td>Nội dung không phải một chuỗi cố định</td><td><b>4</b></td></tr></table><p class="big">Từ 40 chỗ còn <b>6</b> chỗ cần xem kỹ. Cách lọc này áp dụng được cho hệ thống khác, vì chỉ dựa vào cách viết câu lệnh.</p><p class="big">Semgrep thay cho việc lọc bằng mắt: Mẫu cần tìm viết thành rule, chạy lại được mỗi khi code thay đổi.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 1: Injection | Cách tiếp cận</div>
-  <h2>Viết thế nào thì an toàn?</h2>
-  <div class="content">
-<p class="lead">Với mỗi chỗ còn lại, tra đặc tả để biết code đúng phải viết thế nào:</p><table><tr><th style=width:330px>Chỗ cần xem</th><th>Đặc tả EShop</th><th style=width:390px>Code an toàn phải</th></tr><tr><td><code>server.js:144</code> từ khóa</td><td>SEC-05: Không nối chuỗi vào truy vấn</td><td>Gửi từ khóa riêng qua dấu <code>?</code></td></tr><tr><td><code>App.jsx:27</code> tên người dùng</td><td>SEC-04: Phải escape khi hiển thị</td><td>In dạng chữ <code>{user.name}</code></td></tr><tr><td><code>Home.jsx:64</code> từ khóa</td><td>SEC-04, FR-05: Hiển thị an toàn</td><td>In dạng chữ <code>{search}</code></td></tr><tr><td><code>Home.jsx:71</code> thông báo lỗi</td><td>SEC-04: Không dùng <code>innerHTML</code></td><td>Chỉ in một thông báo chung</td></tr><tr><td><code>App.jsx:801</code> địa chỉ (admin)</td><td>SEC-04, FR-18: Hiển thị an toàn</td><td>In dạng chữ <code>{o.shipping_address}</code></td></tr></table>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
