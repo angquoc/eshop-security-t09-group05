@@ -655,9 +655,9 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
-  <h2>Điểm bắt đầu trên EShop</h2>
+  <h2>Liệt kê API của EShop</h2>
   <div class="content">
-<p class="lead">Bắt đầu từ danh sách API của backend, vì ba lý do:</p><div class="bp"><div><b>1. Mọi thao tác đều đi qua đây</b><span>Web shop và trang admin gọi chung một backend. Giao diện giấu nút không chặn được người gọi thẳng API.</span></div><div><b>2. Lỗi cần tìm là một bước kiểm tra bị thiếu</b><span>Muốn biết chỗ nào thiếu, trước hết phải có đủ danh sách những chỗ cần kiểm.</span></div><div><b>3. Đúng hướng dẫn của OWASP</b><span>Liệt kê entry point trước khi kiểm thử để biết vùng nào có thể yếu (<a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/06-Identify_Application_Entry_Points/">WSTG-INFO-06</a>).</span></div></div><p class="big">Lệnh liệt kê entry point, kết quả <b>31 route</b>:</p><pre>grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js</pre>
+<p class="lead">Bắt đầu từ danh sách API của backend, vì 3 lý do:</p><div class="bp"><div><b>1. Mọi thao tác đều đi qua đây</b><span>Web shop và trang admin gọi chung một backend. Giao diện giấu nút không chặn được người gọi thẳng API.</span></div><div><b>2. Lỗi cần tìm là một bước kiểm tra bị thiếu</b><span>Muốn biết chỗ nào thiếu, trước hết phải có đủ danh sách những chỗ cần kiểm.</span></div><div><b>3. Đúng hướng dẫn của OWASP</b><span>Liệt kê entry point trước khi kiểm thử để biết vùng nào có thể yếu (<a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/06-Identify_Application_Entry_Points/">WSTG-INFO-06</a>).</span></div></div><p class="big">Lệnh liệt kê entry point, kết quả <b>31 route</b>:</p><pre>grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js</pre>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
