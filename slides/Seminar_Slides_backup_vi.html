@@ -710,11 +710,11 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 5: Data-driven</div>
   <h2>Một request mẫu, mười dòng dữ liệu</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Ghi mỗi ca kiểm thành một dòng trong file CSV</div><div class="d">Đơn của người khác hoặc không tồn tại phải nhận 404, đơn của chính mình phải nhận 200.</div><pre># scripts/zap/a01_bola_orders.csv
+<div class="steps" style="gap:12px"><div class="step"><div class="n">1</div><div><div class="t">Ghi mỗi ca kiểm thành một dòng CSV. Cột <code>expected_code</code> là <b>nhãn</b>: Mã server an toàn phải trả cho user <code>test</code></div><div style="display:flex;gap:24px;align-items:center;margin-top:6px"><pre style="font-size:19px"># scripts/zap/a01_bola_orders.csv
 order_id,placed_by,expected_code
 1,admin,404
 2,test,200
-7,none,404</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy cùng lệnh, ZAP gửi một request cho mỗi dòng</div><pre>scripts/zap/run_a01.sh eshop-sut /tmp/zap_before</pre></div></div></div><div class="stats"><div><div class="v">10</div><div class="l">Dòng trong CSV</div></div><div><div class="v">4</div><div class="l">Chỗ lệch trước khi sửa</div></div><div><div class="v">0</div><div class="l">Chỗ lệch sau khi sửa</div></div></div>
+7,none,404</pre><div style="font-size:21px;line-height:1.5"><b>1,admin,404</b>: Đơn của admin, user test không được đọc<br><b>2,test,200</b>: Đơn của chính mình, phải đọc được<br><b>7,none,404</b>: Đơn không tồn tại</div></div></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy <code>scripts/zap/run_a01.sh</code>, ZAP gửi một request cho mỗi dòng và so với nhãn</div></div></div></div><div class="shot" style="gap:4px"><div class="cap" style="font-size:19px">Trước khi sửa: 4/10 dòng lệch. Đây là lỗi #3 BOLA: User test đọc được đơn 1, 3, 4, 6 của admin. Sau khi sửa: 0/10</div><img src="img_html/zap_a01_bola_csv_run.png" style="width:1000px" alt="Output run_a01.sh: 4 dòng lệch cho đơn 1, 3, 4, 6"></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
