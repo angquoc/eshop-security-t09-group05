@@ -777,6 +777,16 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
+  <h2>Khi nào cần setup rule?</h2>
+  <div class="content" style="gap:14px">
+<table style="font-size:21px" class="tight"><tr><th style=width:330px>Chức năng của ZAP</th><th>Có dùng rule không</th></tr><tr><td>Passive scan (baseline)</td><td>Có: Passive rule có sẵn, tự chạy</td></tr><tr><td>Active scan</td><td>Có: Active rule có sẵn</td></tr><tr><td>Checkpoint (plan)</td><td>Không: So mã trạng thái với <code>responseCode</code></td></tr><tr><td>Requester, Fuzzer</td><td>Không: Tester tự đọc kết quả</td></tr></table><div class="cols c2" style="gap:28px"><div class="box"><h3 style="font-size:23px">Cần setup rule riêng khi</h3><ul style="font-size:20px;line-height:1.35"><li>Lỗi nằm trong nội dung response, còn mã trạng thái vẫn đúng</li><li>Đó là quy tắc riêng của ứng dụng mà rule có sẵn không biết</li><li>Muốn ZAP tự báo trên mọi response, không phải xem bằng mắt</li></ul></div><div class="box"><h3 style="font-size:23px">Ví dụ trên EShop</h3><ul style="font-size:20px;line-height:1.35"><li>Không cần rule riêng: Lỗi BFLA, BOLA và lỗi đổi role. Checkpoint đã so được mã trạng thái</li><li>Cần rule riêng: <code>GET /api/users/me</code> trả 200 nhưng response có <code>password</code></li></ul></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
   <h2>Set up rule cho ZAP</h2>
   <div class="content" style="gap:12px">
 <div class="steps" style="gap:12px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Tab <b>Scripts</b> → <b>Passive Rules</b>, chuột phải → <b>New Script</b>: Chọn engine ECMAScript và template mẫu cho passive rule</div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Trong hàm <code>scan()</code>, đọc body của response và tạo alert khi thấy <code>"password"</code></div><pre style="font-size:17px;margin-top:4px">var body = msg.getResponseBody().toString();
@@ -804,7 +814,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <div class="content" style="gap:12px">
 <div class="cols c2" style="gap:32px"><div class="box"><h3>Lấy rule có sẵn</h3><ul style="font-size:21px;line-height:1.35"><li>Rule ZAP đã có: <a style="color:var(--navy-2)" href="https://www.zaproxy.org/docs/alerts/">zaproxy.org/docs/alerts</a>. Baseline đã chạy các passive rule này</li><li>Thêm gói rule: <b>Manage Add-ons → Marketplace</b> (gói rule beta, alpha)</li><li>Script mẫu: Template trong tab <b>Scripts</b>, hoặc thư mục <code>passive/</code> của <a style="color:var(--navy-2)" href="https://github.com/zaproxy/community-scripts">zaproxy/community-scripts</a></li></ul></div><div class="box"><h3>Chạy rule không cần giao diện</h3><p style="font-size:21px">Lưu rule thành file, đặt cạnh <code>plan.yaml</code>, thêm job dưới đây vào đầu <code>jobs:</code> rồi chạy lại lệnh docker ở slide "Checkpoints: Chạy plan".</p></div></div><pre style="font-size:18px;margin-top:4px">  - type: script
     parameters: { action: add, type: passive, engine: "ECMAScript : Graal.js",
-                  name: password-rule, file: /zap/wrk/password_in_response.js }</pre><p style="font-size:21px;color:var(--muted)">Lỗi BFLA, BOLA và lỗi đổi role không cần rule riêng: Checkpoint đã so mã trạng thái.</p>
+                  name: password-rule, file: /zap/wrk/password_in_response.js }</pre>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
