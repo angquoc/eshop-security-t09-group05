@@ -603,13 +603,13 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 4: Checkpoints</div>
   <h2>Ghi sẵn câu trả lời an toàn để ZAP tự so</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết request và mã mà server an toàn phải trả vào plan</div><pre># scripts/zap/a01_access_control.yaml
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết request vào plan, kèm <b>nhãn</b> <code>responseCode</code>: Mã server an toàn phải trả</div><pre># scripts/zap/a01_access_control.yaml
 - name: STT1 admin users list with user token
   url: http://localhost:3000/api/admin/users
   method: GET
   headers:
     - "Authorization:Bearer ${USER_TOKEN}"
-  <span class=h>responseCode: 403</span></pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy plan</div><pre>scripts/zap/run_a01.sh eshop-sut /tmp/zap_before</pre></div></div></div><div class="shot"><div class="cap">Mong đợi 403, nhận về 200: Mỗi chỗ lệch là một finding</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Mong đợi 403, nhận về 200: Mỗi chỗ lệch là một finding"></div>
+  <span class=h>responseCode: 403</span></pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy plan</div><pre>scripts/zap/run_a01.sh eshop-sut /tmp/zap_before</pre></div></div></div><div class="shot"><div class="cap">Mong đợi 403, nhận về 200: Lỗi #1 BFLA, user thường xem được danh sách user</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Mong đợi 403, nhận về 200: Lỗi #1 BFLA, user thường xem được danh sách user"></div>
   </div>
   <footer></footer>
   <aside class="notes">401 chưa đăng nhập, 403 sai vai trò, 404 không phải của mình, 400 trường bị cấm. Script tạo lại dữ liệu, đăng nhập, tạo đơn test, gọi ZAP. Nguồn: User_Guide §4.3. Video: zap_04_complex_demo.</aside>
