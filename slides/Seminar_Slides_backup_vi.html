@@ -757,6 +757,16 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
+  <h2>Rule trong ZAP là gì?</h2>
+  <div class="content" style="gap:16px">
+<div class="bp" style="gap:14px"><div><b>Rule (scan rule)</b><span>Một đoạn kiểm tra ZAP chạy trên request hoặc response. Khớp điều kiện thì ZAP tạo 1 alert.</span></div><div><b>Passive rule</b><span>Chỉ đọc request, response đi qua ZAP, không gửi thêm gì. Ví dụ: Rule báo response thiếu header <code>X-Content-Type-Options</code>, baseline scan đã báo trên EShop.</span></div><div><b>Active rule</b><span>Gửi request đã sửa để thử tấn công. <span class="tag" style="font-size:17px">Ngoài EShop</span>Ví dụ: Gửi <code>' OR '1'='1</code> để thử SQL injection.</span></div><div><b>Rule có sẵn hoặc tự viết</b><span>ZAP có sẵn nhiều rule, và có thể tự viết thêm rule bằng script.</span></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
   <h2>Vì sao cần rule riêng?</h2>
   <div class="content" style="gap:16px">
 <div class="bp" style="gap:14px"><div><b>Checkpoint chỉ so mã trạng thái</b><span><code>GET /api/users/me</code> của user thường trả 200 là đúng, nhưng body lại chứa <code>password</code>. Checkpoint không thấy lỗi.</span></div><div><b>Rule có sẵn của ZAP tìm lỗi chung</b><span>Ví dụ header, cookie. Quy tắc "API không được trả password" là quy tắc riêng của EShop (đặc tả SEC-01).</span></div><div><b>Vì vậy cần rule riêng</b><span>Rule đọc nội dung mọi response đi qua ZAP, thấy trường <code>"password"</code> thì báo.</span></div></div>
