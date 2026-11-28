@@ -787,9 +787,12 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
-  <h2>Nguồn rule có sẵn</h2>
+  <h2>Set up rule cho ZAP</h2>
   <div class="content" style="gap:12px">
-<div class="box"><h3>Lấy rule có sẵn</h3><ul style="font-size:23px;line-height:1.45"><li>Rule ZAP đã có: <a style="color:var(--navy-2)" href="https://www.zaproxy.org/docs/alerts/">zaproxy.org/docs/alerts</a>. Baseline đã chạy các passive rule này</li><li>Xem và bật, tắt rule có sẵn: <b>Tools → Options → Passive Scan Rules</b> (passive rule), <b>Analyse → Scan Policy Manager</b> (active rule)</li><li>Thêm gói rule: <b>Manage Add-ons → Marketplace</b> (gói rule beta, alpha)</li><li>Script mẫu để tự viết rule: Template trong tab <b>Scripts</b>, hoặc thư mục <code>passive/</code> của <a style="color:var(--navy-2)" href="https://github.com/zaproxy/community-scripts">zaproxy/community-scripts</a></li></ul></div>
+<div class="steps" style="gap:12px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Tab <b>Scripts</b> → <b>Passive Rules</b>, chuột phải → <b>New Script</b>: Chọn engine ECMAScript và template mẫu cho passive rule</div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Trong hàm <code>scan()</code>, đọc body của response và tạo alert khi thấy <code>"password"</code></div><pre style="font-size:17px;margin-top:4px">var body = msg.getResponseBody().toString();
+if (!body.match(/"password"\s*:/)) return;
+ps.newAlert().setRisk(3).setName("Password field exposed in API response")
+  .setEvidence('"password"').setSolution("Không trả trường password").raise();</pre><div class="d" style="font-size:19px;margin-top:2px"><code>setName</code>: lỗi gì · <code>setRisk</code>: mức độ · <code>setEvidence</code>: bằng chứng · <code>setSolution</code>: cách sửa</div></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Bấm <b>Save</b> và bật script</div></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -797,12 +800,9 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
-  <h2>Set up rule cho ZAP</h2>
+  <h2>Nguồn rule có sẵn</h2>
   <div class="content" style="gap:12px">
-<div class="steps" style="gap:12px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Tab <b>Scripts</b> → <b>Passive Rules</b>, chuột phải → <b>New Script</b>: Chọn engine ECMAScript và template mẫu cho passive rule</div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Trong hàm <code>scan()</code>, đọc body của response và tạo alert khi thấy <code>"password"</code></div><pre style="font-size:17px;margin-top:4px">var body = msg.getResponseBody().toString();
-if (!body.match(/"password"\s*:/)) return;
-ps.newAlert().setRisk(3).setName("Password field exposed in API response")
-  .setEvidence('"password"').setSolution("Không trả trường password").raise();</pre><div class="d" style="font-size:19px;margin-top:2px"><code>setName</code>: lỗi gì · <code>setRisk</code>: mức độ · <code>setEvidence</code>: bằng chứng · <code>setSolution</code>: cách sửa</div></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Bấm <b>Save</b> và bật script</div></div></div></div>
+<div class="box"><h3>Lấy rule có sẵn</h3><ul style="font-size:23px;line-height:1.45"><li>Rule ZAP đã có: <a style="color:var(--navy-2)" href="https://www.zaproxy.org/docs/alerts/">zaproxy.org/docs/alerts</a>. Baseline đã chạy các passive rule này</li><li>Xem và bật, tắt rule có sẵn: <b>Tools → Options → Passive Scan Rules</b> (passive rule), <b>Analyse → Scan Policy Manager</b> (active rule)</li><li>Thêm gói rule: <b>Manage Add-ons → Marketplace</b> (gói rule beta, alpha)</li><li>Script mẫu để tự viết rule: Template trong tab <b>Scripts</b>, hoặc thư mục <code>passive/</code> của <a style="color:var(--navy-2)" href="https://github.com/zaproxy/community-scripts">zaproxy/community-scripts</a></li></ul></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
