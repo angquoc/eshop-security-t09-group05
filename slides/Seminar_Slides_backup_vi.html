@@ -777,7 +777,7 @@ order_id,placed_by,expected_code
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Giới hạn</div>
-  <h2>Khi nào ZAP khiến ta hiểu sai</h2>
+  <h2>Giới hạn của ZAP</h2>
   <div class="content">
 <table><tr><th style=width:370px>Dễ hiểu sai</th><th>Chuyện thật trên EShop</th></tr><tr><td>Baseline sạch là an toàn</td><td>0 cảnh báo phân quyền, trong khi 5 lỗi khai thác được</td></tr><tr><td>ZAP tự biết ai được làm gì</td><td>Chỉ báo khi lệch với mã hoặc rule nhóm viết. Đáp án sai thì ZAP so theo cái sai</td></tr><tr><td>Nhận 403 là đã chặn đúng</td><td>ZAP gửi nguyên chữ <code>${USER_TOKEN}</code>, nên request nào cũng bị 403</td></tr><tr><td>Mã trạng thái nói lên tất cả</td><td>Nhóm phải đọc lại <code>role</code> mới biết server có ghi thật hay không</td></tr><tr><td>Cảnh báo nào cũng đúng</td><td>6 trên 30 loại cảnh báo là báo nhầm, ví dụ <code>?token=</code> của Vite</td></tr></table>
   </div>
