@@ -757,7 +757,7 @@ order_id,placed_by,expected_code
 
 <section class="slide main">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Kết quả</div>
-  <h2>EShop có đủ ba dạng lỗi phân quyền</h2>
+  <h2>5 lỗi được chia thành 3 dạng</h2>
   <div class="content">
 <table><tr><th style=width:240px>Dạng</th><th style=width:310px>Nghĩa là</th><th>Trên EShop</th></tr><tr><td><b>Chức năng</b> (BFLA)</td><td>Dùng chức năng của vai trò khác</td><td>User thường gọi <code>/api/admin/users</code> nhận 200</td></tr><tr><td><b>Đối tượng</b> (BOLA)</td><td>Đụng vào dữ liệu của người khác</td><td>Ai cũng đọc được <code>/api/orders/1</code>, không cần đăng nhập</td></tr><tr><td><b>Thuộc tính</b> (BOPLA)</td><td>Đọc hoặc sửa trường không được phép</td><td>Tự đổi <code>role</code> thành admin; response trả cả <code>password</code></td></tr></table><p class="take">Tổng cộng 5 lỗi, cùng vi phạm nguyên lý Authorization.</p>
   </div>
