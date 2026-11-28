@@ -787,9 +787,9 @@ order_id,placed_by,expected_code
 
 <section class="slide main">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Best practice</div>
-  <h2>Nhóm rút ra gì khi dùng ZAP</h2>
+  <h2>Best practice khi dùng ZAP</h2>
   <div class="content">
-<div class="bp"><div><b>1. Chạy baseline trước, nhưng đừng dừng ở đó</b><span>Nhanh và an toàn, nhưng mù với phân quyền.</span></div><div><b>2. Luôn kiểm bằng nhiều danh tính</b><span>Không đăng nhập, user thường và admin, trên cùng một request.</span></div><div><b>3. Có ít nhất một request hợp lệ phải nhận 200</b><span>Plan đầu tiên gửi sai token: Request nào cũng 403, trông như an toàn.</span></div><div><b>4. Kiểm cả dữ liệu sau khi gọi</b><span>Đọc lại <code>role</code> mới biết server có ghi hay không.</span></div><div><b>5. Tạo lại dữ liệu trước và sau mỗi lần chạy</b><span>Kết quả lần sau không bị lần trước làm sai.</span></div></div>
+<div class="bp"><div><b>1. Chạy baseline trước, nhưng đừng dừng ở đó</b><span>Nhanh và an toàn, nhưng mù với phân quyền.</span></div><div><b>2. Luôn kiểm bằng nhiều danh tính</b><span>Không đăng nhập, user thường và admin, trên cùng một request.</span></div><div><b>3. Có ít nhất 1 request hợp lệ phải nhận 200</b><span>Plan đầu tiên gửi sai token: Request nào cũng 403, trông như an toàn.</span></div><div><b>4. Kiểm cả dữ liệu sau khi gọi</b><span>Đọc lại <code>role</code> mới biết server có ghi hay không.</span></div><div><b>5. Tạo lại dữ liệu trước và sau mỗi lần chạy</b><span>Kết quả lần sau không bị lần trước làm sai.</span></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
