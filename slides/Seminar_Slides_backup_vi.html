@@ -675,7 +675,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
-  <h2>Câu trả lời đúng cho từng route</h2>
+  <h2>Kết quả mong đợi cho từng route</h2>
   <div class="content">
 <p class="lead">Với mỗi route cần kiểm, tra đặc tả: Ai được gọi, và người khác gọi thì server phải trả gì?</p><table><tr><th style=width:300px>Route</th><th>Đặc tả EShop</th><th style=width:330px>Server an toàn phải trả</th></tr><tr><td><code>GET /api/admin/users</code></td><td>SEC-03: Phải kiểm vai trò admin</td><td>User thường: <b>403</b></td></tr><tr><td><code>POST /api/products</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Không đăng nhập: <b>401</b></td></tr><tr><td><code>GET /api/orders/:id</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Đơn của người khác: <b>404</b></td></tr><tr><td><code>PUT /api/users/me</code></td><td>SEC-06: Không được đổi <code>role</code></td><td>Gửi kèm <code>role</code>: <b>400</b></td></tr></table>
   </div>
