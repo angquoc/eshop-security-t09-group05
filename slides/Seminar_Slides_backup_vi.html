@@ -583,17 +583,6 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Loại lỗ hổng</div>
-  <h2>BFLA: Broken Function Level Authorization</h2>
-  <div class="content" style="gap:16px">
-<div class="bp"><div><b>Định nghĩa</b><span>Người dùng gọi được chức năng dành cho vai trò khác, thường là chức năng của admin.</span></div><div><b>Câu hỏi cần trả lời</b><span>User thường gọi được API của admin không?</span></div></div><div><p style="font-size:22px;margin-bottom:6px"><span class="tag">Ngoài EShop</span><b>Ví dụ</b></p><pre style="font-size:20px">POST /api/admin/refund                 <span class=c># API dành cho nhân viên</span>
-Authorization: Bearer &lt;token của khách hàng&gt;</pre><p style="font-size:22px;margin-top:6px">Server trả <b>200 OK</b>: Khách hàng tự hoàn tiền cho mình.</p></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Dấu hiệu</div>
   <h2>Dấu hiệu lỗi phân quyền ở đâu?</h2>
   <div class="content" style="gap:14px">
