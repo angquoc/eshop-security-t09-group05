@@ -7,11 +7,11 @@
 <!-- Bản HTML để duyệt. Số liệu lấy từ report/User_Guide.md, scripts/ và admin/weekly/; trình bày theo ba lỗi thật trên EShop. Font: Latin Modern (font mặc định của LaTeX), đóng gói trong slides/fonts/.
      Phím: ← → / Space chuyển slide, N ghi chú người nói, F toàn màn hình, M chỉ chiếu slide chính, Home/End. In PDF: Ctrl+P, bật Background graphics. -->
 <style>
-@font-face{font-family:"LM Sans";src:url("fonts/lmsans10-regular.otf") format("opentype");font-weight:400}
-@font-face{font-family:"LM Sans";src:url("fonts/lmsans10-bold.otf") format("opentype");font-weight:700}
-@font-face{font-family:"LM Sans";src:url("fonts/lmsans10-oblique.otf") format("opentype");font-style:italic}
-@font-face{font-family:"LM Sans Display";src:url("fonts/lmsans17-regular.otf") format("opentype")}
-@font-face{font-family:"LM Mono";src:url("fonts/lmmono10-regular.otf") format("opentype")}
+@font-face{font-family:"LM Sans";src:url("../../../slides/fonts/lmsans10-regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"LM Sans";src:url("../../../slides/fonts/lmsans10-bold.otf") format("opentype");font-weight:700}
+@font-face{font-family:"LM Sans";src:url("../../../slides/fonts/lmsans10-oblique.otf") format("opentype");font-style:italic}
+@font-face{font-family:"LM Sans Display";src:url("../../../slides/fonts/lmsans17-regular.otf") format("opentype")}
+@font-face{font-family:"LM Mono";src:url("../../../slides/fonts/lmmono10-regular.otf") format("opentype")}
 :root{
   --ink:#161a22; --muted:#4a5263; --faint:#7a8291; --line:#d6dbe4; --soft:#f4f6fa;
   --navy:#1f2d4d; --navy-2:#34466e; --navy-soft:#eef1f7;
@@ -345,7 +345,7 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Vào thư mục gốc của repo, chạy Semgrep trên backend và hai frontend</div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
   semgrep scan --config p/owasp-top-ten \
-  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc khung <b>Scan Summary</b>: Số rule đã chạy, số file đã đọc, số finding</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Mở đúng file và dòng của từng finding để xem code</div></div></div></div><div class="shot"><div class="cap">Kết quả: 75 rule, 50 file, 3 finding. Cả ba là cùng một khóa JWT viết cứng</div><img src="deck/img/semgrep_owasp_summary.png" style="height:140px" alt="Kết quả: 75 rule, 50 file, 3 finding. Cả ba là cùng một khóa JWT viết cứng"></div>
+  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc khung <b>Scan Summary</b>: Số rule đã chạy, số file đã đọc, số finding</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Mở đúng file và dòng của từng finding để xem code</div></div></div></div><div class="shot"><div class="cap">Kết quả: 75 rule, 50 file, 3 finding. Cả ba là cùng một khóa JWT viết cứng</div><img src="../../../slides/deck/img/semgrep_owasp_summary.png" style="height:140px" alt="Kết quả: 75 rule, 50 file, 3 finding. Cả ba là cùng một khóa JWT viết cứng"></div>
   </div>
   <footer></footer>
   <aside class="notes">Finding: server.js:51, :105, test_profile.js:4. Ảnh: admin/weekly/W04/23120017/02_semgrep_scan_summary.png (16/10/2026). Trên Docker Desktop Windows mất khoảng 2,5 phút. Nguồn: User_Guide §3.1. Video: semgrep_03_simple_demo.</aside>
@@ -438,7 +438,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <div class="kicker">Lỗ hổng 1: Injection | Kết quả</div>
   <h2>Cùng một gốc lỗi, trên trình duyệt thì gọi là XSS</h2>
   <div class="content">
-<p class="lead">Nhóm đăng ký một tài khoản có tên chứa mã script:</p><div class="shot"><div class="cap">Script chạy và đọc được token đăng nhập (đã che MSSV và token)</div><img src="img_html/xss_stored_banner_masked.png" style="width:100%" alt="Script chạy và đọc được token đăng nhập (đã che MSSV và token)"></div><p class="take">PoC này là self-XSS: Script chạy trong phiên của chính người đặt tên đó.</p>
+<p class="lead">Nhóm đăng ký một tài khoản có tên chứa mã script:</p><div class="shot"><div class="cap">Script chạy và đọc được token đăng nhập (đã che MSSV và token)</div><img src="../../../slides/img_html/xss_stored_banner_masked.png" style="width:100%" alt="Script chạy và đọc được token đăng nhập (đã che MSSV và token)"></div><p class="take">PoC này là self-XSS: Script chạy trong phiên của chính người đặt tên đó.</p>
   </div>
   <footer></footer>
   <aside class="notes">XSS #25. Trường hợp chéo tài khoản là #26: địa chỉ giao hàng hiện ở trang admin. 4 chỗ in HTML thô: App.jsx:27, Home.jsx:64, Home.jsx:71, admin App.jsx:801. Ảnh gốc: admin/weekly/W05/23120017/03_xss_stored_alert.png. CVE cùng loại: CVE-2023-34362 (SQLi), CVE-2024-4439 (stored XSS).</aside>
@@ -494,7 +494,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <div class="kicker">Lỗ hổng 2: Phân quyền | Dấu hiệu</div>
   <h2>Dấu hiệu của lỗi nằm ở đâu?</h2>
   <div class="content">
-<img src="img_html/a01_code_344_494.png" alt="server.js dòng 344 đến 349 và 494 đến 499" style="width:100%;display:block;margin-bottom:6px"><p style="font-size:19px;color:#555;margin:0 0 14px">Dòng 344, 345: Không kiểm đăng nhập, không kiểm chủ đơn hàng. Dòng 494: Chỉ kiểm token, không kiểm vai trò.</p><div class="cols c2"><div class="box"><h3>Trong code</h3><p>Không có dòng nào trông nguy hiểm. Lỗi là <b>thiếu</b> một bước kiểm tra.</p></div><div class="box"><h3>Khi chạy</h3><p>Server vẫn trả lời 200 OK như bình thường, chỉ <b>sai người nhận</b>.</p></div></div><p class="big">Muốn thấy lỗi, ta cần <b>ít nhất hai danh tính</b> và <b>câu trả lời đúng</b> cho từng người.</p>
+<img src="../../../slides/img_html/a01_code_344_494.png" alt="server.js dòng 344 đến 349 và 494 đến 499" style="width:100%;display:block;margin-bottom:6px"><p style="font-size:19px;color:#555;margin:0 0 14px">Dòng 344, 345: Không kiểm đăng nhập, không kiểm chủ đơn hàng. Dòng 494: Chỉ kiểm token, không kiểm vai trò.</p><div class="cols c2"><div class="box"><h3>Trong code</h3><p>Không có dòng nào trông nguy hiểm. Lỗi là <b>thiếu</b> một bước kiểm tra.</p></div><div class="box"><h3>Khi chạy</h3><p>Server vẫn trả lời 200 OK như bình thường, chỉ <b>sai người nhận</b>.</p></div></div><p class="big">Muốn thấy lỗi, ta cần <b>ít nhất hai danh tính</b> và <b>câu trả lời đúng</b> cho từng người.</p>
   </div>
   <footer></footer>
   <aside class="notes">Ảnh: eshop-sut/backend/server.js dòng 344 đến 349 và 494 đến 499 (commit 85af3ba; bỏ dòng 500 đến 502, chỉ là dấu đóng ngoặc), dựng lại theo màu giao diện sáng của VS Code. Dòng 344 không có authenticateToken; dòng 345 chỉ lọc theo id, không lọc theo user_id; dòng 494 chỉ kiểm token, không kiểm role. Nguồn: User_Guide §4.5.2.</aside>
@@ -545,7 +545,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <h2>Bắt đầu bằng một lần quét an toàn</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét API: ZAP tìm URL rồi chỉ xem response, không gửi dữ liệu tấn công</div><pre>docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
-  zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre><div class="d">Chạy ở thư mục gốc repo, khi backend đang chạy ở <code>:3000</code>. Report ghi vào thư mục đang đứng.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc bảng <b>Alerts</b> trong <code>zap_baseline_api.html</code>, rồi kiểm lại header bằng request thật</div><pre>curl -I http://localhost:3000/api/products</pre></div></div></div><div class="shot"><div class="cap">Kết quả: 6 loại cảnh báo, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:110px" alt="Kết quả: 6 loại cảnh báo, đều về header HTTP"></div><p style="font-size:19px;color:var(--muted);margin-top:4px">Web shop <code>:5173</code> và trang admin <code>:5174</code> (thêm <code>-j</code>): 10 và 14 loại cảnh báo, 0 lỗi phân quyền.</p>
+  zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre><div class="d">Chạy ở thư mục gốc repo, khi backend đang chạy ở <code>:3000</code>. Report ghi vào thư mục đang đứng.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc bảng <b>Alerts</b> trong <code>zap_baseline_api.html</code>, rồi kiểm lại header bằng request thật</div><pre>curl -I http://localhost:3000/api/products</pre></div></div></div><div class="shot"><div class="cap">Kết quả: 6 loại cảnh báo, đều về header HTTP</div><img src="../../../slides/deck/img/zap_api_alerts.png" style="height:110px" alt="Kết quả: 6 loại cảnh báo, đều về header HTTP"></div><p style="font-size:19px;color:var(--muted);margin-top:4px">Web shop <code>:5173</code> và trang admin <code>:5174</code> (thêm <code>-j</code>): 10 và 14 loại cảnh báo, 0 lỗi phân quyền.</p>
   </div>
   <footer></footer>
   <aside class="notes">Web shop: -t http://localhost:5173 -j; 10 loại alert, không có High (16/10/2026). Trang admin: -t http://localhost:5174 -j --ajax-spider -z "-config ajaxSpider.browserId=chrome-headless" (26/11/2026; Client spider mặc định của -j và Firefox bị treo trong container); 18 endpoint, 14 loại alert (Medium 2, Low 6, Informational 6), không có High; chưa đăng nhập nên chỉ thấy form đăng nhập, không gọi API admin nào. False positive 6/30: ?token= của Vite, comment và timestamp trong node_modules, gặp ở cả web shop và trang admin. Nguồn: User_Guide §3.2; admin/weekly/W10/23120046/zap_baseline_admin_triage.md. Video: zap_03_simple_demo (chưa có trang admin). Lệnh ZAP mới chạy trên Linux; Windows chưa chạy thử: Docker Desktop mặc định không cho --network host gọi tới localhost của máy, nên gọi host.docker.internal; Git Bash cần MSYS_NO_PATHCONV=1 và "$(pwd -W)" để không đổi đường dẫn /zap/wrk (User_Guide §2.3).</aside>
@@ -611,7 +611,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   method: GET
   headers:
     - "Authorization:Bearer ${USER_TOKEN}"
-  <span class=h>responseCode: 403</span></pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy plan</div><pre>scripts/zap/run_a01.sh eshop-sut /tmp/zap_before</pre></div></div></div><div class="shot"><div class="cap">Mong đợi 403, nhận về 200: Mỗi chỗ lệch là một finding</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Mong đợi 403, nhận về 200: Mỗi chỗ lệch là một finding"></div>
+  <span class=h>responseCode: 403</span></pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy plan</div><pre>scripts/zap/run_a01.sh eshop-sut /tmp/zap_before</pre></div></div></div><div class="shot"><div class="cap">Mong đợi 403, nhận về 200: Mỗi chỗ lệch là một finding</div><img src="../../../slides/deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Mong đợi 403, nhận về 200: Mỗi chỗ lệch là một finding"></div>
   </div>
   <footer></footer>
   <aside class="notes">401 chưa đăng nhập, 403 sai vai trò, 404 không phải của mình, 400 trường bị cấm. Script tạo lại dữ liệu, đăng nhập, tạo đơn test, gọi ZAP. Nguồn: User_Guide §4.3. Video: zap_04_complex_demo.</aside>
@@ -635,7 +635,7 @@ order_id,placed_by,expected_code
   <div class="kicker">Lỗ hổng 2: Phân quyền | Bằng chứng</div>
   <h2>Năm lỗi hiện ra nhờ rule nhóm viết cho ZAP</h2>
   <div class="content">
-<div class="shot"><div class="cap">Lỗi #1 đến #4: ZAP so với mã nhóm ghi trong plan. Dòng cuối do script in: User test đã thành admin</div><img src="deck/img/zap_a01_checkpoints.png" style="height:215px" alt="Lỗi #1 đến #4: ZAP so với mã nhóm ghi trong plan. Dòng cuối do script in: User test đã thành admin"></div><div class="shot"><div class="cap">Lỗi #5: ZAP chạy rule nhóm viết trên mọi response, tự báo khi thấy trường password</div><img src="deck/img/zap_a01_password_alert.png" style="height:115px" alt="Lỗi #5: ZAP chạy rule nhóm viết trên mọi response, tự báo khi thấy trường password"></div>
+<div class="shot"><div class="cap">Lỗi #1 đến #4: ZAP so với mã nhóm ghi trong plan. Dòng cuối do script in: User test đã thành admin</div><img src="../../../slides/deck/img/zap_a01_checkpoints.png" style="height:215px" alt="Lỗi #1 đến #4: ZAP so với mã nhóm ghi trong plan. Dòng cuối do script in: User test đã thành admin"></div><div class="shot"><div class="cap">Lỗi #5: ZAP chạy rule nhóm viết trên mọi response, tự báo khi thấy trường password</div><img src="../../../slides/deck/img/zap_a01_password_alert.png" style="height:115px" alt="Lỗi #5: ZAP chạy rule nhóm viết trên mọi response, tự báo khi thấy trường password"></div>
   </div>
   <footer></footer>
   <aside class="notes">report/img/a01/01_zap_a01_checkpoints.png, 02_zap_a01_report.png (16/10/2026). 6 chỗ lệch ứng với #1 đến #4. Rule: scripts/zap/password_in_response.js. ZAP không tự phát hiện #1 đến #4: Nó gửi request rồi so mã nhận được với responseCode nhóm ghi theo đặc tả (slide 41). Phần ZAP tự làm: Ghi lại request thật (slide 42), chạy rule trên mọi response đi qua nó (#5), chạy lại đúng plan sau khi sửa. Dòng role = admin do run_a01.sh đọc lại bằng curl. Nguồn: User_Guide §4.3, §4.5.2.</aside>
@@ -835,7 +835,7 @@ An order is created with `total_amount = 1` whatever the cart holds.</pre><p cla
   <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Kết quả</div>
   <h2>Người mua tự quyết định số tiền phải trả</h2>
   <div class="content">
-<p class="lead">Nhóm gửi request thanh toán với tổng tiền tự đặt là 1:</p><div class="shot"><div class="cap">Request gửi đi</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request gửi đi"></div><div class="cols c2"><div class="shot"><div class="cap">Server báo thành công</div><img src="deck/img/a06_checkout_response.png" style="width:430px" alt="Server báo thành công"></div><div class="shot"><div class="cap">Đơn được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:500px" alt="Đơn được lưu với tổng tiền 1"></div></div><p class="take">Code không hề "hỏng". Nó chạy đúng như được viết, chỉ là viết khác yêu cầu.</p>
+<p class="lead">Nhóm gửi request thanh toán với tổng tiền tự đặt là 1:</p><div class="shot"><div class="cap">Request gửi đi</div><img src="../../../slides/deck/img/a06_checkout_request.png" style="width:100%" alt="Request gửi đi"></div><div class="cols c2"><div class="shot"><div class="cap">Server báo thành công</div><img src="../../../slides/deck/img/a06_checkout_response.png" style="width:430px" alt="Server báo thành công"></div><div class="shot"><div class="cap">Đơn được lưu với tổng tiền 1</div><img src="../../../slides/deck/img/a06_order_stored.png" style="width:500px" alt="Đơn được lưu với tổng tiền 1"></div></div><p class="take">Code không hề "hỏng". Nó chạy đúng như được viết, chỉ là viết khác yêu cầu.</p>
   </div>
   <footer></footer>
   <aside class="notes">Lỗi #38. POST /api/checkout {"total_amount": 1, "shipping_address": "test"}. Ảnh: admin/weekly/W05/23120061/03_, 04_ (23/10/2026, tài khoản demo). CVE cùng kiểu: CVE-2025-6025 (WooCommerce, tip âm thành giảm giá). Nguồn: User_Guide §4.5.4.</aside>
@@ -845,7 +845,7 @@ An order is created with `total_amount = 1` whatever the cart holds.</pre><p cla
   <div class="kicker">Lỗ hổng 3: Nghiệp vụ | Bằng chứng</div>
   <h2>Kiểm lại lời AI bằng request thật</h2>
   <div class="content">
-<div class="shot"><div class="cap">Áp mã SAVE10 cho đơn 500.000, không đăng nhập</div><img src="deck/img/a06_coupon_request.png" style="width:100%" alt="Áp mã SAVE10 cho đơn 500.000, không đăng nhập"></div><div class="cols c2"><div class="shot"><div class="cap">Được "giảm" âm 4,5 triệu, phải trả 5 triệu</div><img src="deck/img/a06_coupon_response.png" style="width:100%" alt="Được "giảm" âm 4,5 triệu, phải trả 5 triệu"></div><div style="align-self:center"><p class="big">Xác nhận lỗi <b>#40</b> (công thức sai) và <b>#41</b> (không cần đăng nhập).</p></div></div><div class="shot"><div class="cap">Đơn đúng 300.000 bị từ chối: Xác nhận lỗi #39</div><img src="deck/img/a06_coupon_threshold.png" style="width:100%" alt="Đơn đúng 300.000 bị từ chối: Xác nhận lỗi #39"></div>
+<div class="shot"><div class="cap">Áp mã SAVE10 cho đơn 500.000, không đăng nhập</div><img src="../../../slides/deck/img/a06_coupon_request.png" style="width:100%" alt="Áp mã SAVE10 cho đơn 500.000, không đăng nhập"></div><div class="cols c2"><div class="shot"><div class="cap">Được "giảm" âm 4,5 triệu, phải trả 5 triệu</div><img src="../../../slides/deck/img/a06_coupon_response.png" style="width:100%" alt="Được "giảm" âm 4,5 triệu, phải trả 5 triệu"></div><div style="align-self:center"><p class="big">Xác nhận lỗi <b>#40</b> (công thức sai) và <b>#41</b> (không cần đăng nhập).</p></div></div><div class="shot"><div class="cap">Đơn đúng 300.000 bị từ chối: Xác nhận lỗi #39</div><img src="../../../slides/deck/img/a06_coupon_threshold.png" style="width:100%" alt="Đơn đúng 300.000 bị từ chối: Xác nhận lỗi #39"></div>
   </div>
   <footer></footer>
   <aside class="notes">Lỗi #42 xác nhận bằng đọc code; #43, #44 chưa chạy request. Ảnh: admin/weekly/W05/23120061/01_, 02_ (23/10/2026). Nguồn: User_Guide §4.5.4.</aside>
