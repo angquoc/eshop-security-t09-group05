@@ -594,17 +594,6 @@ Authorization: Bearer &lt;token của khách hàng&gt;</pre><p style="font-size:
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Loại lỗ hổng</div>
-  <h2>BOLA: Broken Object Level Authorization</h2>
-  <div class="content" style="gap:16px">
-<div class="bp"><div><b>Định nghĩa</b><span>Người dùng đọc, sửa hoặc xóa được dữ liệu (đối tượng) của người khác, chỉ bằng cách đổi mã đối tượng trong request.</span></div><div><b>Câu hỏi cần trả lời</b><span>Đọc được đơn hàng của người khác không?</span></div></div><div><p style="font-size:22px;margin-bottom:6px"><span class="tag">Ngoài EShop</span><b>Ví dụ</b></p><pre style="font-size:20px">GET /api/invoices/1002                 <span class=c># hóa đơn của khách khác</span>
-Authorization: Bearer &lt;token của khách có hóa đơn 1001&gt;</pre><p style="font-size:22px;margin-top:6px">Server trả <b>200 OK</b>: Xem được hóa đơn của khách khác.</p></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Dấu hiệu</div>
   <h2>Dấu hiệu lỗi phân quyền ở đâu?</h2>
   <div class="content" style="gap:14px">
