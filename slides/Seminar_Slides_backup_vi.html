@@ -586,7 +586,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <div class="kicker">Lỗ hổng 2: Phân quyền | Dấu hiệu</div>
   <h2>Dấu hiệu lỗi phân quyền ở đâu?</h2>
   <div class="content" style="gap:14px">
-<table style="font-size:21px" class="tight"><tr><th style=width:200px>Nơi nhìn</th><th>Dấu hiệu</th><th style=width:400px>Ví dụ trên EShop</th></tr><tr><td><b>Đặc tả</b></td><td>Quy định vai trò nào được dùng chức năng nào, được xem dữ liệu của ai. Hệ thống làm khác quy định là lỗi</td><td>SEC-03: Chỉ admin được xem danh sách user</td></tr><tr><td><b>Giao diện</b></td><td>Chức năng bị ẩn hoặc chặn theo vai trò. Chặn ở giao diện không có nghĩa là server cũng chặn</td><td>Trang admin từ chối user thường lúc đăng nhập, nhưng API admin vẫn trả dữ liệu</td></tr><tr><td><b>Request, response</b></td><td>URL chứa mã đối tượng dễ đoán; body gửi được trường nhạy cảm; response trả thừa trường; đổi danh tính vẫn nhận 200</td><td><code>GET /api/orders/1</code>: Đổi 1 thành 2 vẫn đọc được đơn của người khác</td></tr><tr><td><b>Code</b></td><td>Route thiếu bước kiểm tra quyền</td><td>Thiếu kiểm tra vai trò, thiếu điều kiện chủ đơn</td></tr></table><p class="big">Lỗi phân quyền lộ ra khi <b>so sánh</b>: Cùng một request, đổi <b>người gửi</b> hoặc đổi <b>dữ liệu được hỏi</b>, rồi xem server có trả lời khác đi không.<br>Đáp án để so là <b>đặc tả quyền</b>: Ai được làm gì, với dữ liệu nào.</p>
+<table style="font-size:21px" class="tight"><tr><th style=width:200px>Nơi nhìn</th><th>Dấu hiệu</th><th style=width:400px>Ví dụ trên EShop</th></tr><tr><td><b>Đặc tả</b></td><td>Quy định vai trò nào được dùng chức năng nào, được xem dữ liệu của ai. Hệ thống làm khác quy định là lỗi</td><td>SEC-03: Chỉ admin được xem danh sách user</td></tr><tr><td><b>Giao diện</b></td><td>Chức năng bị ẩn hoặc chặn theo vai trò. Chặn ở giao diện không có nghĩa là server cũng chặn</td><td>Trang admin từ chối user thường lúc đăng nhập, nhưng API admin vẫn trả dữ liệu</td></tr><tr><td><b>Request, response</b></td><td>URL chứa mã đối tượng dễ đoán; body gửi được trường nhạy cảm; response trả thừa trường; đổi danh tính vẫn nhận 200</td><td><code>GET /api/orders/1</code>: Đổi 1 thành 2 vẫn đọc được đơn của người khác</td></tr><tr><td><b>Code</b></td><td>Route thiếu bước kiểm tra quyền</td><td>Thiếu kiểm tra vai trò, thiếu điều kiện chủ đơn</td></tr></table><p class="big">Lỗi phân quyền lộ ra khi <b>so sánh</b>: Cùng một request, đổi <b>người gửi</b> hoặc đổi <b>dữ liệu được hỏi</b>, rồi xem server có trả lời khác đi không.<br>Đáp án để so là <b>đặc tả</b>: Ai được làm gì, với dữ liệu nào.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -818,7 +818,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <aside class="notes"></aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Bằng chứng</div>
   <h2>Kết quả chạy ZAP trên EShop</h2>
   <div class="content">
