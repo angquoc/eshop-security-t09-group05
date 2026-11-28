@@ -707,7 +707,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
   <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 4: Checkpoints</div>
   <h2>Checkpoints</h2>
   <div class="content" style="gap:12px">
-<p class="lead" style="font-size:22px"><b>Checkpoints:</b> Ghi sẵn kết quả mong đợi cho mỗi request (mã trạng thái). ZAP tự so với kết quả thật, lệch thì báo.</p><div class="steps" style="gap:8px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Lấy token của user thường, sao chép giá trị <code>token</code> trong kết quả</div><pre style="font-size:18px;margin-top:4px">curl -s -X POST http://localhost:3000/api/login -H "Content-Type: application/json" \
+<p class="lead" style="font-size:22px"><b>Checkpoints:</b> Ghi sẵn mã trạng thái mong đợi cho mỗi request. Server trả mã khác thì ZAP đánh dấu request đó là lỗi và in mã mong đợi cạnh mã nhận được.</p><div class="steps" style="gap:8px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Lấy token của user thường, sao chép giá trị <code>token</code> trong kết quả</div><pre style="font-size:18px;margin-top:4px">curl -s -X POST http://localhost:3000/api/login -H "Content-Type: application/json" \
   -d '{"email":"test@eshop.com","password":"Test1234!"}'</pre></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Tạo file <code>plan.yaml</code>, dán token thật vào header, kèm <code>responseCode</code>: Mã server an toàn phải trả</div><pre style="font-size:17px;margin-top:4px">env:
   contexts:
     - name: eshop
