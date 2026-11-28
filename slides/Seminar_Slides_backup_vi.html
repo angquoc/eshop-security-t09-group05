@@ -777,16 +777,6 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
-  <h2>Khi nào cần setup rule?</h2>
-  <div class="content" style="gap:14px">
-<div class="cols c2" style="gap:28px"><div class="box"><h3 style="font-size:23px">Cần setup rule riêng khi</h3><ul style="font-size:20px;line-height:1.35"><li>Lỗi nằm trong nội dung response, còn mã trạng thái vẫn đúng</li><li>Đó là quy tắc riêng của ứng dụng mà rule có sẵn không biết</li><li>Muốn ZAP tự báo trên mọi response, không phải xem bằng mắt</li></ul></div><div class="box"><h3 style="font-size:23px">Ví dụ trên EShop</h3><ul style="font-size:20px;line-height:1.35"><li>Không cần rule riêng: Lỗi BFLA (lỗi chức năng), BOLA (lỗi đối tượng) và lỗi đổi role. Checkpoint đã so được mã trạng thái</li><li>Cần rule riêng: <code>GET /api/users/me</code> trả 200 nhưng response có <code>password</code></li></ul></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
   <h2>Set up rule cho ZAP</h2>
   <div class="content" style="gap:12px">
 <div class="steps" style="gap:12px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Tab <b>Scripts</b> → <b>Passive Rules</b>, chuột phải → <b>New Script</b>: Chọn engine ECMAScript và template mẫu cho passive rule</div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Trong hàm <code>scan()</code>, đọc body của response và tạo alert khi thấy <code>"password"</code></div><pre style="font-size:17px;margin-top:4px">var body = msg.getResponseBody().toString();
