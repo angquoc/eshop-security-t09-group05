@@ -42,7 +42,7 @@ Mỗi người phải tự demo được cả phần của mình mà không cầ
 | --- | --- | --- | --- | --- | --- |
 | 0:00 đến 1:21 | Mở đầu | Ngọc | 1, 7 (slide 3 cũ chưa có bản thay, xem mục 7) | | |
 | 1:21 đến 3:49 | Lỗ hổng 1: Injection | An | 19, 20, rồi 32, 36 | Terminal có output ruleset OWASP và custom rule; VS Code `server.js:144` và file rule | Output đã lưu; slide 26, 28, 29 |
-| 3:49 đến 6:21 | Lỗ hổng 2: Broken Access Control | Hương | 33, 34, rồi 46, 49 | Report baseline trên trình duyệt; VS Code file plan và file CSV; terminal chạy plan trước và sau bản sửa | Output đã lưu `scripts/zap/out/before/`, `after/`; slide 37, 43, 44, 45, 47 |
+| 3:49 đến 6:21 | Lỗ hổng 2: Broken Access Control | Hương | 41, 42, rồi 51, 61, 64 | Report baseline trên trình duyệt; VS Code file plan và file CSV; terminal chạy plan trước và sau bản sửa | Output đã lưu `scripts/zap/out/before/`, `after/`; slide 45, 52, 54, 60, 62 |
 | 6:21 đến 8:45 | Lỗ hổng 3: Insecure Design | Ngọc | 68, 69, rồi 77, 79, 84 | Claude Code: Prompt D trên luật coupon FR-09 và câu trả lời; PowerShell 2 request | Câu trả lời đã lưu `scripts/ai_triage/promptD_fr09_claude_output.md`; slide 76, 77, 80 |
 | 8:45 đến 9:30 | Tổng kết | Ngọc | 90, 91 | | |
 | 9:30 đến 14:30 | Activity (Kahoot) | Ngọc điều phối | 93 | Kahoot ở màn hình người tổ chức | Bản in worksheet |
@@ -173,7 +173,9 @@ Dự phòng: Lệnh nào lỗi hoặc chưa chạy xong thì mở output đã l�
 
 ### 5.3 Lỗ hổng 2: Broken Access Control, công cụ ZAP (3:49 đến 6:21, Hương)
 
-**Trước khi nói slide 33:** Nhấn Enter ở Git Bash (thư mục gốc repo, backend đang chạy) để ZAP chạy trong lúc nói hai slide đầu:
+Demo trên lớp dùng script của nhóm (`run_a01.sh`) cho vừa giờ. Slide 50 đến 60 hướng dẫn làm từng bước không cần script (Record & Playback, plan có checkpoint, Fuzzer, rule) để lớp tự làm lại sau; trên lớp không chiếu, chỉ mở khi có câu hỏi.
+
+**Trước khi nói slide 41:** Nhấn Enter ở Git Bash (thư mục gốc repo, backend đang chạy) để ZAP chạy trong lúc nói hai slide đầu:
 
 ```bash
 scripts/zap/run_a01.sh eshop-sut /tmp/zap_before
@@ -181,11 +183,11 @@ scripts/zap/run_a01.sh eshop-sut /tmp/zap_before
 
 Kết quả phải thấy: Các dòng `Expected : 403 Received : 200`, `Expected : 401 Received : 200`, `Expected : 404 Received : 200`, `Expected : 400 Received : 200`; cuối cùng `data-driven BOLA: 10 rows, 4 checkpoint mismatches` và `role = admin`.
 
-**3:49 đến 4:08** Slide 33 "Công cụ cần có đặc điểm gì?".
+**3:49 đến 4:08** Slide 41 "Tiêu chí chọn công cụ".
 
-> "Lỗi thứ hai là lỗi phân quyền. Server biết người gọi là ai, nhưng không kiểm người đó có được phép hay không. Đọc từng dòng code thì không thấy gì lạ, và server vẫn trả lời bình thường. Vì vậy công cụ phải gửi lại được cùng một request bằng nhiều tài khoản khác nhau, và phải biết ai được làm gì."
+> "Lỗi thứ hai là lỗi phân quyền: Người dùng làm được việc không đúng quyền của mình, vì server không kiểm tra người gửi request có được phép hay không. Đọc từng dòng code thì không thấy gì lạ, và server vẫn trả lời bình thường. Vì vậy công cụ phải gửi lại được cùng một request bằng nhiều tài khoản khác nhau, và phải biết ai được làm gì."
 
-**4:08 đến 4:19** Slide 34 "Suy ra công cụ phù hợp với EShop".
+**4:08 đến 4:19** Slide 42 "Chọn công cụ cho EShop".
 
 > "Nhóm dùng ZAP vì nó đạt bốn trong năm tiêu chí và chạy lại được nhiều lần. Một số công cụ khác không hợp với EShop, ví dụ RestTestGen cần file OpenAPI mà EShop không có."
 
@@ -195,9 +197,9 @@ Kết quả phải thấy: Các dòng `Expected : 403 Received : 200`, `Expected
 
 **4:40 đến 5:06** VS Code, tab `scripts/zap/a01_access_control.yaml`, request STT1; rồi tab `a01_bola_orders.csv`.
 
-> "Vì vậy nhóm phải ghi sẵn kết quả đúng để ZAP so sánh. Request này dùng tài khoản thường để xem danh sách user của admin. Dòng `responseCode: 403` nghĩa là server phải từ chối. Nếu server trả mã khác thì ZAP báo. Cách này gọi là checkpoint."
+> "Vì vậy nhóm phải ghi sẵn kết quả mong đợi để ZAP so sánh. Request này dùng tài khoản thường để xem danh sách user của admin. Dòng `responseCode: 403` nghĩa là server phải từ chối. Nếu server trả mã khác thì ZAP báo. Cách này gọi là checkpoint."
 >
-> "File CSV này ghi mười mã đơn hàng và kết quả đúng của từng đơn. ZAP gửi cùng một request cho từng dòng, cách này gọi là data-driven."
+> "File CSV này ghi mười mã đơn hàng và kết quả mong đợi của từng đơn. ZAP gửi cùng một request cho từng dòng, cách này gọi là data-driven. Không có script thì làm bằng Fuzzer của ZAP, các bước ở slide 53."
 
 **5:06 đến 5:28** Git Bash, output lần chạy đầu. Chỉ một dòng `Difference` của `/api/admin/users`, rồi các dòng cuối.
 
@@ -205,7 +207,7 @@ Kết quả phải thấy: Các dòng `Expected : 403 Received : 200`, `Expected
 >
 > "Với các đơn hàng, tài khoản thường xem được 4 đơn của admin. Dòng `role = admin` nghĩa là tài khoản thường đã tự đổi vai trò của mình thành admin."
 
-**5:28 đến 5:45** Áp bản sửa, khởi động lại backend, chạy lại đúng lệnh, rồi chuyển sang slide 46 trong lúc chờ:
+**5:28 đến 5:45** Áp bản sửa, khởi động lại backend, chạy lại đúng lệnh, rồi chuyển sang deck, bấm lướt qua slide 51 tới slide 61 trong lúc chờ:
 
 ```bash
 git -C eshop-sut apply ../scripts/zap/fix_a01.patch
@@ -215,9 +217,9 @@ scripts/zap/run_a01.sh eshop-sut /tmp/zap_after
 
 > "Bây giờ mình áp bản sửa vào EShop, khởi động lại backend, rồi chạy lại đúng lệnh lúc nãy."
 
-**5:45 đến 5:59** Slide 46 "EShop có đủ ba dạng lỗi phân quyền" (bấm lướt qua slide 43).
+**5:45 đến 5:59** Slide 61 "Kết quả chạy ZAP trên EShop" (bấm lướt qua slide 51).
 
-> "Trong lúc chờ, mình tóm lại các lỗi vừa thấy. Tài khoản thường dùng được chức năng của admin, xem được dữ liệu của người khác, và sửa được thông tin không được phép sửa. Tổng cộng EShop có 5 lỗi phân quyền."
+> "Trong lúc chờ, đây là 5 lỗi vừa thấy, thuộc cả 3 dạng: Dùng được chức năng của admin, đọc được đơn hàng của người khác, và sửa hoặc xem được trường không được phép. Bốn lỗi đầu ZAP thấy nhờ checkpoint. Lỗi thứ năm, response trả cả mật khẩu, do rule nhóm tự viết báo."
 
 **5:59 đến 6:07** Git Bash, output lần chạy sau.
 
@@ -225,13 +227,13 @@ Kết quả phải thấy: `Automation plan succeeded!`, `data-driven BOLA: 10 r
 
 > "Sau khi sửa, ZAP báo `succeeded`, không còn chỗ nào sai, và vai trò vẫn là user."
 
-**6:07 đến 6:21** Slide 49 "Nhóm rút ra gì khi dùng ZAP".
+**6:07 đến 6:21** Slide 64 "Best practices khi dùng ZAP".
 
 > "Nhóm rút ra mấy điều chính. Baseline không báo lỗi không có nghĩa là app an toàn. Phải kiểm cùng một request bằng nhiều tài khoản khác nhau. Và sau khi gọi API, nên đọc lại dữ liệu xem server có lưu thay đổi hay không."
 
 Sau buổi (không làm trên lớp): Trả EShop về bản còn lỗi bằng `git -C eshop-sut apply -R ../scripts/zap/fix_a01.patch` rồi khởi động lại backend.
 
-Dự phòng: Mọi request đều ra 403 (token không được thay vào header) hoặc lệnh lỗi thì dừng, mở output đã lưu trong VS Code: `scripts/zap/out/before/zap_a01_run.txt`, `scripts/zap/out/after/zap_a01_run.txt`, và giải thích y như trên. Không mở được thì chiếu slide 43, 45, 47. Lần chạy sau chưa xong khi hết slide 46 thì mở output đã lưu `after/`.
+Dự phòng: Mọi request đều ra 403 (token không được thay vào header) hoặc lệnh lỗi thì dừng, mở output đã lưu trong VS Code: `scripts/zap/out/before/zap_a01_run.txt`, `scripts/zap/out/after/zap_a01_run.txt`, và giải thích y như trên. Không mở được thì chiếu slide 52, 54, 62. Lần chạy sau chưa xong khi hết slide 61 thì mở output đã lưu `after/`.
 
 ### 5.4 Lỗ hổng 3: Insecure Design, công cụ AI (6:21 đến 8:45, Ngọc)
 
@@ -338,7 +340,7 @@ Câu hỏi có thể gặp (gợi ý trả lời ngắn, người phụ trách t
 - "Nhóm đã chạy các công cụ khác trong bảng chưa?" (20, 42, 69): Chưa, chỉ chạy Semgrep, ZAP và AI. Nhận xét về các công cụ kia lấy từ tài liệu, README hoặc phần tóm tắt bài báo.
 - "Vì sao ruleset OWASP bỏ sót SQL injection?" (27, An): Semgrep chỉ báo những kiểu code đã có rule. Nhóm chạy 13 bộ rule công khai thì chỉ `p/expressjs` bắt được dòng 144, nên nhóm tự viết rule.
 - "Làm sao biết bắt đầu tìm từ đâu trên một app khác?" (21, 22, 47, 48, 70, 71): Với Injection, nhóm liệt kê mọi chỗ dữ liệu đi vào câu lệnh; trên EShop có 40 chỗ, lọc còn 6 chỗ cần xem kỹ. Với phân quyền, nhóm liệt kê các API; có 31 API, lọc còn 17. Với nghiệp vụ, nhóm liệt kê các yêu cầu; có 24 yêu cầu, lọc còn 5.
-- "ZAP có cần biết mật khẩu, tài khoản không?" (43, Hương): Có. Script đăng nhập bằng tài khoản mẫu của EShop để lấy token, rồi gửi cùng một request bằng nhiều danh tính khác nhau.
+- "ZAP có cần biết mật khẩu, tài khoản không?" (51, Hương): Có. Script đăng nhập bằng tài khoản mẫu của EShop để lấy token, rồi gửi cùng một request bằng nhiều danh tính khác nhau. Làm tay thì lấy token bằng lệnh curl ở slide 51 rồi dán vào plan.
 - "AI có thay được Semgrep, ZAP không?" (73, Ngọc): Không. AI chỉ biết những gì mình gửi cho nó, và mọi kết luận của nó vẫn phải kiểm bằng request thật.
 - "Đơn 1 đồng là do AI tìm ra trước hay nhóm biết trước?" (78, 79, Ngọc): Lỗi này có trong danh sách nhóm lập đầu tháng 10, khi đọc code cùng AI, nên không tách được là người hay AI thấy trước. Nhóm xác nhận bằng request thật ngày 23/10. Lượt Prompt D với FR-08 chạy 6/11 ở phiên mới, chỉ đưa yêu cầu và đoạn code thanh toán, để xem AI có tìm lại được không. Vì vậy kết quả này không chứng minh AI tự tìm ra lỗi trên một ứng dụng lạ.
 - "Sao đơn 1 đồng xếp vào A06?" (66, Ngọc): Việc tính tổng tiền phải do server làm, nhưng EShop lại để cho client. Lỗi kiểu này là CWE-602, và CWE-602 thuộc A06:2025.
@@ -348,7 +350,7 @@ Câu hỏi có thể gặp (gợi ý trả lời ngắn, người phụ trách t
 ## 6. Nếu trễ giờ thì cắt theo thứ tự
 
 1. Slide 20, 42, 69 (chọn công cụ): Chỉ nói câu về công cụ được chọn.
-2. Phần ZAP: Không chạy lại sau bản sửa, nói kết quả bằng slide 47.
+2. Phần ZAP: Không chạy lại sau bản sửa, nói kết quả bằng slide 62.
 3. Phần AI: Bỏ 2 request PowerShell, nói kết quả bằng slide 80.
 4. Phần Semgrep: Không mở file rule, chỉ nói "nhóm tự viết rule cho đúng mẫu này".
 5. Slide 36, 64, 84 (best practice): Mỗi slide nói hai ý đầu.
@@ -361,7 +363,7 @@ Không cắt: Phần giải thích 6 mục OWASP ở mở đầu; phần giải 
 - Deck đổi thứ tự hoặc thêm bớt slide thì sửa lại số slide trong file này.
 - ⏳ Kahoot: Kiểm số người chơi tối đa của tài khoản; chơi thử và bấm giờ cả 8 câu. Lố 5 phút thì bỏ câu 1 trước.
 - ⏳ An: Đo lại thời gian 2 lệnh quét trên máy demo, chọn chạy live hay dùng output chạy sẵn cho cửa sổ 2; sửa lời phần Semgrep nếu cần.
-- ⏳ Hương: Đo thời gian `run_a01.sh` (2 lần) và bước khởi động lại backend. Lần đầu phải xong trong khoảng 75 giây (từ slide 33 tới khi xem output), lần sau trong khoảng 15 giây (slide 46); không kịp thì dùng output đã lưu cho lần sau. Lệnh ZAP mới chạy trên Linux; demo trên Windows thì thử trước theo ghi chú Git Bash ở User_Guide §2.3.
+- ⏳ Hương: Đo thời gian `run_a01.sh` (2 lần) và bước khởi động lại backend. Lần đầu phải xong trong khoảng 75 giây (từ slide 41 tới khi xem output), lần sau trong khoảng 15 giây (slide 61); không kịp thì dùng output đã lưu cho lần sau. Lệnh ZAP mới chạy trên Linux; demo trên Windows thì thử trước theo ghi chú Git Bash ở User_Guide §2.3.
 - ⏳ Ngọc: Chạy thử Prompt D bằng mạng của phòng học, đo thời gian trả lời.
 - ⏳ Video dự phòng: Ghi tên video và timestamp cho từng phần (link playlist ở slide 92).
 - ⏳ Máy chiếu: Mỗi người một máy hay dùng chung một máy.
