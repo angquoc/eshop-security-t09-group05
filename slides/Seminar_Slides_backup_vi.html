@@ -767,7 +767,7 @@ order_id,placed_by,expected_code
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Sửa và kiểm lại</div>
-  <h2>Sửa xong, chạy lại đúng lệnh cũ</h2>
+  <h2>Sửa lỗi và chạy lại</h2>
   <div class="content">
 <div class="steps" style="gap:12px"><div class="step"><div class="n">1</div><div><div class="t">Áp bản sửa: Thêm <code>requireAdmin</code>, kiểm chủ đơn hàng, từ chối trường <code>role</code>, không trả <code>password</code></div><pre>git -C eshop-sut apply ../scripts/zap/fix_a01.patch</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Khởi động lại backend</div><pre>cd eshop-sut/backend && node server.js</pre></div></div><div class="step"><div class="n">3</div><div><div class="t">Chạy lại đúng plan cũ</div><pre>scripts/zap/run_a01.sh eshop-sut /tmp/zap_after</pre></div></div><div class="step"><div class="n">4</div><div><div class="t">Đọc kết quả: #1 đến #4 hết lệch, role vẫn là user, alert #5 không còn</div><img src="img_html/zap_a01_after_run.png" style="width:520px;display:block;margin-top:6px;border:1px solid var(--line)" alt="Automation plan succeeded, 10 rows, 0 checkpoint mismatches, role = user"></div></div></div>
   </div>
