@@ -605,6 +605,17 @@ Authorization: Bearer &lt;token của khách có hóa đơn 1001&gt;</pre><p sty
 </section>
 
 <section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Loại lỗ hổng</div>
+  <h2>BOPLA: Broken Object Property Level Authorization</h2>
+  <div class="content" style="gap:16px">
+<div class="bp"><div><b>Định nghĩa</b><span>Người dùng được truy cập một đối tượng, nhưng đọc hoặc sửa được trường (thuộc tính) không được phép của nó: Response trả thừa trường nhạy cảm, hoặc request ghi được trường bị cấm.</span></div><div><b>Câu hỏi cần trả lời</b><span>Tự đổi được vai trò của mình không? Response có trả trường nhạy cảm không?</span></div></div><div><p style="font-size:22px;margin-bottom:6px"><span class="tag">Ngoài EShop</span><b>Ví dụ</b></p><pre style="font-size:20px">PUT /api/profile
+{ "name": "An", "balance": 999999 }   <span class=c># trường không được sửa</span></pre><p style="font-size:22px;margin-top:6px">Server trả <b>200 OK</b> và lưu luôn số dư mới.</p></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Dấu hiệu</div>
   <h2>Dấu hiệu lỗi phân quyền trong code</h2>
   <div class="content">
