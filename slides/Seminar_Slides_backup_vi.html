@@ -706,14 +706,30 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 <section class="slide main">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 4: Checkpoints</div>
   <h2>Checkpoints</h2>
-  <div class="content">
-<p class="lead" style="font-size:23px"><b>Checkpoints:</b> Ghi sẵn kết quả mong đợi cho mỗi request (mã trạng thái). ZAP tự so với kết quả thật, lệch thì báo.</p><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết request vào plan, kèm <b>nhãn</b> <code>responseCode</code>: Mã server an toàn phải trả</div><pre># scripts/zap/a01_access_control.yaml
-- name: STT1 admin users list with user token
-  url: http://localhost:3000/api/admin/users
-  method: GET
-  headers:
-    - "Authorization:Bearer ${USER_TOKEN}"
-  <span class=h>responseCode: 403</span></pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy plan</div><pre>scripts/zap/run_a01.sh eshop-sut /tmp/zap_before</pre></div></div></div><div class="shot"><div class="cap">Mong đợi 403, nhận về 200: Lỗi #1 BFLA, user thường xem được danh sách user</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Mong đợi 403, nhận về 200: Lỗi #1 BFLA, user thường xem được danh sách user"></div>
+  <div class="content" style="gap:12px">
+<p class="lead" style="font-size:22px"><b>Checkpoints:</b> Ghi sẵn kết quả mong đợi cho mỗi request (mã trạng thái). ZAP tự so với kết quả thật, lệch thì báo.</p><div class="steps" style="gap:8px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Lấy token của user thường, sao chép giá trị <code>token</code> trong kết quả</div><pre style="font-size:18px;margin-top:4px">curl -s -X POST http://localhost:3000/api/login -H "Content-Type: application/json" \
+  -d '{"email":"test@eshop.com","password":"Test1234!"}'</pre></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Tạo file <code>plan.yaml</code>, dán token thật vào header, kèm <code>responseCode</code>: Mã server an toàn phải trả</div><pre style="font-size:17px;margin-top:4px">env:
+  contexts:
+    - name: eshop
+      urls: [http://localhost:3000]
+jobs:
+  - type: requestor
+    requests:
+      - url: http://localhost:3000/api/admin/users
+        method: GET
+        headers: ["Authorization:Bearer &lt;dán token&gt;"]
+        responseCode: 403</pre><div class="d" style="font-size:19px;margin-top:2px">Dán token thật: ZAP không tự thay <code>${...}</code> trong header</div></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 4: Checkpoints</div>
+  <h2>Checkpoints: Chạy plan</h2>
+  <div class="content" style="gap:14px">
+<div class="steps" style="gap:12px"><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Chạy plan ở thư mục chứa <code>plan.yaml</code></div><pre style="font-size:18px;margin-top:4px">docker run --rm --network host -v "$PWD":/zap/wrk ghcr.io/zaproxy/zaproxy:stable \
+  zap.sh -cmd -autorun /zap/wrk/plan.yaml</pre><div class="d" style="font-size:19px;margin-top:2px"><code>-autorun</code>: chạy plan rồi thoát · Windows, macOS: Bỏ <code>--network host</code>, thay <code>localhost</code> bằng <code>host.docker.internal</code></div></div></div><div class="step"><div class="n">4</div><div><div class="t" style="font-size:23px">Đọc output: Dòng <code>Expected … Received …</code> là chỗ lệch, tức là lỗi</div></div></div></div><div class="shot"><div class="cap" style="font-size:20px">Mong đợi 403, nhận về 200: Lỗi BFLA, user thường xem được danh sách user</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Expected : 403 Received : 200"></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
