@@ -1,7 +1,7 @@
 // Xuất một deck HTML trong slides/ ra PDF và PPTX (chữ sửa được, kèm speaker notes).
 // Cách chạy (từ thư mục gốc repo):
 //   npm install --no-save --no-package-lock puppeteer-core@24.10.0 pptxgenjs@3.12.0
-//   node slides/tools/export_deck.js slides/Seminar_Slides_backup_vi.html [--png <thư mục>] [--out <đường dẫn không đuôi>] [--no-notes]
+//   node slides/tools/export_deck.js slides/Seminar_Slides_vi.html [--png <thư mục>] [--out <đường dẫn không đuôi>] [--no-notes]
 // Repo không có package.json: npm sẽ gỡ mọi gói không có tên trong lệnh, nên lệnh cài phải
 // liệt kê lại các gói khác đang cần (vd react, react-dom, react-icons, sharp cho archive/).
 // Cần Chrome cài sẵn; đổi đường dẫn bằng biến CHROME nếu không nằm ở chỗ mặc định.
@@ -11,7 +11,7 @@ const puppeteer = require("puppeteer-core");
 const PptxGenJS = require("pptxgenjs");
 
 const args = process.argv.slice(2);
-const input = path.resolve(args[0] || "slides/Seminar_Slides_backup_vi.html");
+const input = path.resolve(args[0] || "slides/Seminar_Slides_vi.html");
 const pngDir = args.includes("--png") ? path.resolve(args[args.indexOf("--png") + 1]) : null;
 const base = args.includes("--out") ? path.resolve(args[args.indexOf("--out") + 1]) : input.replace(/\.html$/i, "");
 const noNotes = args.includes("--no-notes");
