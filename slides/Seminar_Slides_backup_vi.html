@@ -819,21 +819,6 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
-  <h2>Chạy rule trong plan</h2>
-  <div class="content" style="gap:14px">
-<p class="lead" style="font-size:22px">Chạy rule tự viết mà không cần mở ZAP Desktop, cùng lúc với các checkpoint:</p><div class="steps" style="gap:10px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Lưu rule thành file <code>password_in_response.js</code> cạnh <code>plan.yaml</code>, thêm hàm sau vào cuối file</div><pre style="font-size:17px;margin-top:4px">function appliesToHistoryType(historyType) { return true; }</pre><div class="d" style="font-size:19px;margin-top:2px">Để rule quét cả request do plan gửi, không chỉ request đi qua trình duyệt</div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Trong <code>plan.yaml</code>: Thêm job nạp rule vào đầu <code>jobs:</code>, thêm job chờ quét và xuất report vào cuối</div><pre style="font-size:17px;margin-top:4px">  - type: script          <span class=c># đầu jobs:</span>
-    parameters: { action: add, type: passive, engine: "ECMAScript : Graal.js",
-                  name: password-rule, file: /zap/wrk/password_in_response.js }
-  - type: passiveScan-wait <span class=c># cuối jobs:</span>
-  - type: report
-    parameters: { template: traditional-html, reportDir: /zap/wrk, reportFile: report.html }</pre></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Chạy lại lệnh docker ở slide "Checkpoints: Chạy plan", mở <code>report.html</code>, xem phần <b>Alerts</b></div></div></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Bằng chứng</div>
   <h2>Kết quả chạy ZAP trên EShop</h2>
   <div class="content">
