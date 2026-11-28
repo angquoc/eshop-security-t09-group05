@@ -99,6 +99,7 @@ th{color:var(--navy);border-bottom:1.5px solid var(--navy)}
 td.y,td.n,td.m{text-align:center;font-family:"DejaVu Sans",sans-serif;font-weight:700}
 td.y{color:var(--ok)} td.n{color:var(--bad)} td.m{color:var(--navy-2)}
 th.c{text-align:center}
+.tight th,.tight td{padding:4px 12px}
 
 .shot{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .shot .cap{font-size:23px;color:var(--muted)}
@@ -723,7 +724,7 @@ order_id,placed_by,expected_code
   <div class="kicker">Lỗ hổng 2: Phân quyền | Bằng chứng</div>
   <h2>Năm lỗi hiện ra nhờ rule nhóm viết cho ZAP</h2>
   <div class="content">
-<div class="shot"><div class="cap">Lỗi #1 đến #4: ZAP so với mã nhóm ghi trong plan. Dòng cuối do script in: User test đã thành admin</div><img src="deck/img/zap_a01_checkpoints.png" style="height:215px" alt="Lỗi #1 đến #4: ZAP so với mã nhóm ghi trong plan. Dòng cuối do script in: User test đã thành admin"></div><div class="shot"><div class="cap">Lỗi #5: ZAP chạy rule nhóm viết trên mọi response, tự báo khi thấy trường password</div><img src="deck/img/zap_a01_password_alert.png" style="height:115px" alt="Lỗi #5: ZAP chạy rule nhóm viết trên mọi response, tự báo khi thấy trường password"></div>
+<table style="font-size:18px" class="tight"><tr><th style=width:150px>Lỗi</th><th>Nghĩa là</th><th style=width:380px>ZAP thấy gì</th></tr><tr><td><b>#1</b> BFLA</td><td>User thường gọi được API admin (danh sách user, danh sách đơn)</td><td>Mong 403, nhận 200</td></tr><tr><td><b>#2</b> BFLA</td><td>Không đăng nhập vẫn tạo được sản phẩm</td><td>Mong 401, nhận 200</td></tr><tr><td><b>#3</b> BOLA</td><td>Đọc được đơn hàng của người khác, kể cả khi không đăng nhập</td><td>Mong 401 rồi 404, nhận 200</td></tr><tr><td><b>#4</b> BOPLA</td><td>User tự đổi vai trò của mình thành admin</td><td>Mong 400, nhận 200; role thành admin</td></tr><tr><td><b>#5</b> BOPLA</td><td>Response trả cả trường <code>password</code></td><td>Rule nhóm viết báo mức High</td></tr></table><div class="shot" style="gap:4px"><div class="cap" style="font-size:18px">#1 đến #4: ZAP so mã nhận được với mã ghi trong plan. #5: Dòng cảnh báo từ rule nhóm viết</div><img src="deck/img/zap_a01_checkpoints.png" style="height:172px" alt="#1 đến #4: ZAP so mã nhận được với mã ghi trong plan"><img src="img_html/zap_a01_password_alert_row.png" style="width:780px" alt="#5: Cảnh báo Password field exposed in API response, mức High"></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
