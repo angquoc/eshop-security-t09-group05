@@ -731,6 +731,18 @@ order_id,placed_by,expected_code
 </section>
 
 <section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Viết rule cho ZAP</div>
+  <h2>Rule có sẵn lấy ở đâu, chỉnh cho EShop thế nào?</h2>
+  <div class="content" style="gap:12px">
+<div class="cols c2" style="gap:32px"><div class="box"><h3>Lấy rule có sẵn</h3><ul style="font-size:21px;line-height:1.35"><li>Rule ZAP đã có: <a style="color:var(--navy-2)" href="https://www.zaproxy.org/docs/alerts/">zaproxy.org/docs/alerts</a>. Baseline đã chạy các passive rule này</li><li>Thêm gói rule: <b>Manage Add-ons → Marketplace</b> (gói rule beta, alpha)</li><li>Script mẫu: Template trong tab <b>Scripts</b>, hoặc thư mục <code>passive/</code> của <a style="color:var(--navy-2)" href="https://github.com/zaproxy/community-scripts">zaproxy/community-scripts</a></li></ul></div><div class="box"><h3>Chỉnh thành rule của EShop</h3><ul style="font-size:21px;line-height:1.35"><li>Tạo script mới từ template: <b>Scripts → Passive Rules → New Script</b></li><li>Sửa hàm <code>scan()</code>: Điều kiện khớp riêng của EShop</li><li>Điền <code>setName</code>, <code>setEvidence</code>, <code>setSolution</code> cho tester</li><li>Nạp vào plan, chạy lại. Sau khi sửa code, alert phải biến mất</li></ul></div></div><pre style="font-size:18px;line-height:1.35"><span class=c># scripts/zap/a01_access_control.yaml: Job nạp rule (rút gọn), đặt trước các checkpoint</span>
+- type: script
+  parameters: { action: add, type: passive, file: /zap/wrk/password_in_response.js }</pre><p style="font-size:21px;color:var(--muted)">Lỗi #1 đến #4 không cần script: "Rule" của chúng là request kèm nhãn <code>responseCode</code> trong cùng plan.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Bằng chứng</div>
   <h2>Năm lỗi hiện ra nhờ rule nhóm viết cho ZAP</h2>
   <div class="content">
