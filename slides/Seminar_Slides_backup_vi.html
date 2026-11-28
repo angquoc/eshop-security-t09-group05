@@ -737,13 +737,19 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 5: Data-driven</div>
-  <h2>Data-driven với file CSV</h2>
-  <div class="content">
-<p class="lead" style="font-size:22px"><b>Data-driven:</b> Tách dữ liệu test ra file riêng, cùng 1 request mẫu chạy lần lượt với từng dòng. Ví dụ: <code>GET /api/orders/{order_id}</code> chạy với 10 mã đơn trong CSV. Thêm ca kiểm chỉ cần thêm dòng, không sửa plan.</p><div class="steps" style="gap:12px"><div class="step"><div class="n">1</div><div><div class="t">Ghi mỗi ca kiểm thành một dòng CSV. Cột <code>expected_code</code> là <b>nhãn</b>: Mã server an toàn phải trả cho user <code>test</code></div><div style="display:flex;gap:24px;align-items:center;margin-top:6px"><pre style="font-size:19px"># scripts/zap/a01_bola_orders.csv
-order_id,placed_by,expected_code
-1,admin,404
-2,test,200
-7,none,404</pre><div style="font-size:21px;line-height:1.5"><b>1,admin,404</b>: Đơn của admin, user test không được đọc<br><b>2,test,200</b>: Đơn của chính mình, phải đọc được<br><b>7,none,404</b>: Đơn không tồn tại</div></div></div></div><div class="step"><div class="n">2</div><div><div class="t">Chạy <code>scripts/zap/run_a01.sh</code>, ZAP gửi 1 request cho mỗi dòng và so với nhãn</div></div></div></div><div class="shot" style="gap:4px"><div class="cap" style="font-size:19px">Trước khi sửa: 4/10 dòng lệch. Đây là lỗi #3 BOLA: User test đọc được đơn 1, 3, 4, 6 của admin. Sau khi sửa: 0/10</div><img src="img_html/zap_a01_bola_csv_run.png" style="width:1000px" alt="Output run_a01.sh: 4 dòng lệch cho đơn 1, 3, 4, 6"></div>
+  <h2>Data-driven với ZAP Fuzzer</h2>
+  <div class="content" style="gap:12px">
+<p class="lead" style="font-size:22px"><b>Data-driven:</b> Tách dữ liệu test ra file riêng, cùng 1 request chạy lần lượt với từng dòng. Thêm test case chỉ cần thêm dòng.</p><div class="steps" style="gap:10px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Chuẩn bị dữ liệu: Đăng nhập web shop <code>http://localhost:5173</code> bằng <code>test@eshop.com</code>, đặt 2 đến 3 đơn hàng</div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Tạo file <code>order_ids.txt</code>, mỗi dòng 1 mã đơn từ 1 đến 10. Mỗi dòng là 1 test case</div></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Mở <code>http://localhost:3000/api/orders/1</code> trong trình duyệt của ZAP (<b>Manual Explore</b>), không đăng nhập</div></div></div><div class="step"><div class="n">4</div><div><div class="t" style="font-size:23px">Tab History: Chuột phải request đó → <b>Attack → Fuzz…</b></div></div></div><div class="step"><div class="n">5</div><div><div class="t" style="font-size:23px">Bôi đen số <code>1</code> trong URL → <b>Add…</b> → <b>Add…</b> → Type: <b>File</b>, chọn <code>order_ids.txt</code> → <b>Add</b> → <b>OK</b> → <b>Start Fuzzer</b></div></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 5: Data-driven</div>
+  <h2>Kết quả Fuzzer</h2>
+  <div class="content" style="gap:12px">
+<div class="shot" style="gap:4px"><div class="cap" style="font-size:20px">Tab Fuzzer sau khi chạy: Mỗi dòng là 1 request, cột Code là mã server trả</div><img src="img_html/zap_a01_fuzzer_orders.png" style="width:760px" alt="Fuzzer: mã 1 đến 3 trả 200 OK, mã 4 đến 10 trả 404"></div><div class="bp" style="gap:8px"><div><b>Mong đợi</b><span>Request không đăng nhập, nên server an toàn phải trả 401 cho mọi dòng.</span></div><div><b>Thực tế</b><span>Đơn có thật (1 đến 3) trả 200, đơn không tồn tại trả 404: Ai cũng đọc được đơn hàng của người khác. Đây là lỗi BOLA.</span></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
