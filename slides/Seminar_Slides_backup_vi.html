@@ -629,7 +629,7 @@ Authorization: Bearer &lt;token của khách có hóa đơn 1001&gt;</pre><p sty
   <div class="kicker">Lỗ hổng 2: Phân quyền | Dấu hiệu</div>
   <h2>Dấu hiệu lỗi phân quyền trong code</h2>
   <div class="content">
-<img src="img_html/a01_code_344_494.png" alt="server.js dòng 344 đến 349 và 494 đến 499" style="width:100%;display:block;margin-bottom:6px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:20px;color:#555;margin:0 0 14px"><p>Đọc đơn hàng: Không kiểm tra đăng nhập, không kiểm tra chủ đơn</p><p>Xem danh sách user: Chỉ kiểm tra token, không kiểm tra vai trò admin</p></div><div class="cols c2"><div class="box"><h3>Trong code</h3><p>Không có dòng nào trông nguy hiểm. Lỗi là <b>thiếu</b> một bước kiểm tra.</p></div><div class="box"><h3>Khi chạy</h3><p>Server vẫn trả lời 200 OK như bình thường, chỉ <b>sai người nhận</b>.</p></div></div><p class="big">Muốn thấy lỗi, ta cần <b>ít nhất 2 danh tính</b> và <b>câu trả lời đúng</b> cho từng người.</p>
+<img src="img_html/a01_code_344_494.png" alt="server.js dòng 344 đến 349 và 494 đến 499" style="width:100%;display:block;margin-bottom:6px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:20px;color:#555;margin:0 0 14px"><p>Đọc đơn hàng: Không kiểm tra đăng nhập, không kiểm tra chủ đơn</p><p>Xem danh sách user: Chỉ kiểm tra token, không kiểm tra vai trò admin</p></div><div class="box"><h3>Trong code</h3><p>Không có dòng nào trông nguy hiểm. Lỗi là <b>thiếu</b> một bước kiểm tra.</p></div><p class="big">Muốn thấy lỗi, ta cần <b>ít nhất 2 danh tính</b> và <b>câu trả lời đúng</b> cho từng người.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
