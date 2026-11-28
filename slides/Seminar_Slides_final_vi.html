@@ -354,12 +354,12 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 1: Injection | Phân tích</div>
-  <h2>Vì sao ruleset OWASP không thấy lỗi SQL injection ở dòng 144?</h2>
+  <h2>Vì sao bộ rule OWASP không thấy lỗi ở dòng 144?</h2>
   <div class="content">
-<img src="img_html/a05_code_141_145.png" alt="server.js dòng 141 đến 145" style="width:860px;display:block"><p style="font-size:20px;color:#555;margin:-8px 0 0">Lỗi #23, SQL injection ở ô tìm kiếm: Dòng 142 lấy từ khóa tìm kiếm từ URL, dòng 144 ghép thẳng vào câu SQL, dòng 145 chạy câu đó.</p><p class="big">Semgrep chỉ báo những mẫu nó có rule. Đọc hết file không có nghĩa là hiểu hết lỗi.</p><div class="stats" style="gap:32px"><div><div class="v" style="font-size:44px">0 / 7</div><div class="l">Lỗi A05, A10 của EShop mà ruleset OWASP tìm ra</div></div><div><div class="v" style="font-size:44px">1 / 13</div><div class="l">Ruleset công khai bắt được dòng 144</div></div><div><div class="v" style="font-size:44px">0 / 13</div><div class="l">Ruleset báo 4 chỗ in HTML thô (XSS)</div></div></div><p class="small muted" style="font-size:18px">7 lỗi: #23 SQL injection ở ô tìm kiếm; #24, #25, #26 XSS qua từ khóa tìm kiếm, tên người dùng, địa chỉ giao hàng; #59 lộ thông báo lỗi SQL; #60 import sản phẩm không dùng transaction; #61 bỏ qua lỗi truy vấn.</p>
+<p class="lead">Semgrep chỉ báo những mẫu nó có rule. Đọc hết file không có nghĩa là hiểu hết lỗi.</p><div class="stats"><div><div class="v">0 / 7</div><div class="l">Lỗi A05 và A10 mà ruleset OWASP tìm ra</div></div><div><div class="v">1 / 13</div><div class="l">Ruleset công khai bắt được dòng 144</div></div><div><div class="v">0 / 13</div><div class="l">Ruleset báo 4 chỗ in HTML thô</div></div></div><p class="take">Tên bộ rule có chữ "OWASP" không có nghĩa nó bắt được mọi lỗi OWASP.</p>
   </div>
   <footer></footer>
-  <aside class="notes">Ảnh: eshop-sut/backend/server.js dòng 141 đến 145 (commit 85af3ba), dựng lại theo màu giao diện sáng của VS Code. Bảy lỗi A05, A10 lấy từ admin/weekly/W04/23120017/semgrep_triage.md mục 1. Ruleset duy nhất bắt được SQL injection là p/expressjs; p/owasp-top-ten và p/sql-injection đều không. Nguồn: User_Guide §5 dòng 1 và 3.</aside>
+  <aside class="notes">Ruleset duy nhất bắt được SQL injection là p/expressjs; p/owasp-top-ten và p/sql-injection đều không. Nguồn: User_Guide §5 dòng 1 và 3.</aside>
 </section>
 
 <section class="slide main">
