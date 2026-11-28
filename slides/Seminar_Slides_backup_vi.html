@@ -617,6 +617,16 @@ Authorization: Bearer &lt;token của khách có hóa đơn 1001&gt;</pre><p sty
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Dấu hiệu</div>
+  <h2>Dấu hiệu lỗi phân quyền ở đâu?</h2>
+  <div class="content" style="gap:14px">
+<table style="font-size:21px" class="tight"><tr><th style=width:200px>Nơi nhìn</th><th>Dấu hiệu</th><th style=width:400px>Ví dụ trên EShop</th></tr><tr><td><b>Đặc tả</b></td><td>Quy tắc "ai được làm gì". Đây là đáp án để so</td><td>SEC-03: Chỉ admin được xem danh sách user</td></tr><tr><td><b>Giao diện</b></td><td>Chức năng bị ẩn hoặc chặn theo vai trò. Chặn ở giao diện không có nghĩa là server chặn</td><td>Trang admin từ chối user thường lúc đăng nhập, nhưng API admin vẫn trả dữ liệu</td></tr><tr><td><b>Request, response</b></td><td>URL chứa mã đối tượng dễ đoán; body gửi được trường nhạy cảm; response trả thừa trường; đổi danh tính vẫn nhận 200</td><td><code>/api/orders/1</code>, trường <code>role</code>, trường <code>password</code></td></tr><tr><td><b>Code</b></td><td>Route thiếu bước kiểm tra quyền</td><td>Thiếu kiểm tra vai trò, thiếu điều kiện chủ đơn</td></tr></table><p class="big">Dấu hiệu khi chạy chỉ lộ ra khi so câu trả lời giữa <b>ít nhất 2 danh tính</b>, nên cần công cụ gửi lại request. Có mã nguồn thì đọc code để biết vì sao lỗi xảy ra.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Dấu hiệu</div>
   <h2>Dấu hiệu lỗi phân quyền trong code</h2>
   <div class="content">
 <img src="img_html/a01_code_344_494.png" alt="server.js dòng 344 đến 349 và 494 đến 499" style="width:100%;display:block;margin-bottom:6px"><p style="font-size:19px;color:#555;margin:0 0 14px">Dòng 344, 345: Không kiểm đăng nhập, không kiểm chủ đơn hàng. Dòng 494: Chỉ kiểm token, không kiểm vai trò.</p><div class="cols c2"><div class="box"><h3>Trong code</h3><p>Không có dòng nào trông nguy hiểm. Lỗi là <b>thiếu</b> một bước kiểm tra.</p></div><div class="box"><h3>Khi chạy</h3><p>Server vẫn trả lời 200 OK như bình thường, chỉ <b>sai người nhận</b>.</p></div></div><p class="big">Muốn thấy lỗi, ta cần <b>ít nhất 2 danh tính</b> và <b>câu trả lời đúng</b> cho từng người.</p>
