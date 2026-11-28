@@ -440,11 +440,31 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
   <aside class="notes"></aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <div class="kicker">Lỗ hổng 1: Injection | Công cụ</div>
   <h2>Semgrep so từng đoạn code với các mẫu nguy hiểm</h2>
   <div class="content">
 <div class="diag"><div class="node">Rule<small>mẫu code + lời khuyên</small></div><div class="arrow"></div><div class="node fill">Semgrep<small>đọc mã nguồn</small></div><div class="arrow"></div><div class="node">Finding<small>file, dòng, đoạn code</small></div></div><div class="cols c3"><div class="box "><h3>Rule</h3><p>Mô tả một mẫu code nguy hiểm và lời khuyên cách sửa.</p></div><div class="box "><h3>Ruleset</h3><p>Một nhóm rule có sẵn, ví dụ <code>p/owasp-top-ten</code>.</p></div><div class="box "><h3>Finding</h3><p>Một chỗ trong code khớp với rule.</p></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Lỗ hổng 1: Injection | Rule có sẵn</div>
+  <h2>Rule có sẵn: Là gì, lấy ở đâu, dùng thế nào?</h2>
+  <div class="content">
+<div class="cols c2" style="grid-template-columns:1fr 520px;align-items:start;gap:28px"><div><p style="font-size:20px"><b>Là gì:</b> Rule do Semgrep và cộng đồng viết sẵn, mỗi rule là một đoạn YAML (cùng dạng với rule nhóm tự viết). Nhiều rule gom lại thành <b>ruleset</b>.</p><p style="font-size:20px;margin-top:10px"><b>Lấy ở đâu:</b> Semgrep Registry (<a href="https://semgrep.dev/r">semgrep.dev/r</a>), tìm theo ngôn ngữ, framework, loại lỗi.</p><p style="font-size:20px;margin-top:10px"><b>Dùng thế nào:</b> Đưa vào <code>--config</code> theo một trong hai cách:</p><table style="font-size:18px;margin-top:4px"><tr><td style=width:250px><code>p/owasp-top-ten</code></td><td>Tên ruleset trên Registry</td></tr><tr><td><code>scripts/semgrep_eshop_rules.yaml</code></td><td>Đường dẫn tới file YAML trên máy</td></tr></table><p style="font-size:20px;margin-top:10px"><b>Cài đặt:</b> Không cần cài. Mỗi lần quét, Semgrep tải ruleset từ Registry nên cần có mạng. Bản miễn phí bỏ qua rule Pro: 2360 − 1800 = <b>560</b> rule, khớp dòng "560 Code rules" khi nhóm quét.</p></div><div class="shot" style="gap:4px"><img src="img_html/inj_registry_owasp.png" style="width:520px;border:1px solid #d5dae3" alt="Trang ruleset owasp-top-ten trên Semgrep Registry"><div class="cap" style="font-size:16px">Trang ruleset <code>owasp-top-ten</code> trên Registry: Lệnh dùng ruleset, 1800 trên 2360 rule là Pro.</div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Lỗ hổng 1: Injection | Cấu trúc rule</div>
+  <h2>Một rule gồm những phần nào?</h2>
+  <div class="content">
+<div class="cols c2" style="grid-template-columns:660px 1fr;gap:24px;align-items:start"><div class="shot" style="gap:2px"><img src="img_html/inj_rule_xss.png" style="width:660px" alt="Rule XSS của nhóm"><div class="cap" style="font-size:15px">Rule XSS của nhóm, <code>scripts/semgrep_eshop_rules.yaml</code> dòng 41–58</div></div><table style="font-size:17px"><tr><th style=width:175px>Phần</th><th>Ý nghĩa</th></tr><tr><td><code>id</code></td><td>Tên rule, hiện trong output</td></tr><tr><td><code>languages</code></td><td>Ngôn ngữ cần đọc</td></tr><tr><td><code>severity</code></td><td>Mức độ. <code>ERROR</code> hiện là <code>Blocking</code></td></tr><tr><td><code>message</code></td><td>Giải thích và cách sửa cho tester</td></tr><tr><td><code>pattern</code></td><td>Mẫu code cần tìm, viết giống code thật. <code>$X</code> khớp với bất kỳ giá trị nào, <code>...</code> bỏ qua phần ở giữa</td></tr><tr><td><code>pattern-either</code></td><td>Khớp một trong các mẫu</td></tr><tr><td><code>pattern-not</code></td><td>Loại trường hợp an toàn: <code>__html</code> là chuỗi cố định</td></tr></table></div><p class="small muted" style="font-size:16px;margin-top:10px">Bắt buộc: <code>id</code>, <code>message</code>, <code>severity</code>, <code>languages</code> và một mẫu. <code>metadata</code> (CWE, OWASP) không bắt buộc. Thử nhanh một rule trên <a href="https://semgrep.dev/playground">Semgrep Playground</a>.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -466,7 +486,7 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Vào thư mục gốc của repo, chạy Semgrep trên backend và hai frontend</div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
   semgrep scan --config p/owasp-top-ten \
-  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc khung <b>Scan Summary</b>: Số rule đã chạy, số file đã đọc, số finding</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Mở đúng file và dòng của từng finding để xem code</div></div></div></div><div class="shot"><div class="cap">Kết quả: 75 rule, 50 file, 3 finding. Cả ba là cùng một khóa JWT viết cứng</div><img src="deck/img/semgrep_owasp_summary.png" style="height:140px" alt="Kết quả: 75 rule, 50 file, 3 finding. Cả ba là cùng một khóa JWT viết cứng"></div>
+  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc khung <b>Scan Summary</b>: Số rule đã chạy, số file đã đọc, số finding</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Mở đúng file và dòng của từng finding để xem code</div></div></div></div><div class="shot"><div class="cap">Kết quả: 75 rule, 50 file, 3 finding. Cả ba là cùng một khóa JWT viết cứng</div><img src="deck/img/semgrep_owasp_summary.png" style="height:190px" alt="Kết quả: 75 rule, 50 file, 3 finding. Cả ba là cùng một khóa JWT viết cứng"></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -476,7 +496,7 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
   <div class="kicker">Lỗ hổng 1: Injection | Phân tích</div>
   <h2>Vì sao bộ rule OWASP không thấy lỗi ở dòng 144?</h2>
   <div class="content">
-<p class="lead">Semgrep chỉ báo những mẫu nó có rule. Đọc hết file không có nghĩa là hiểu hết lỗi.</p><div class="stats"><div><div class="v">0 / 7</div><div class="l">Lỗi A05 và A10 mà ruleset OWASP tìm ra</div></div><div><div class="v">1 / 13</div><div class="l">Ruleset công khai bắt được dòng 144</div></div><div><div class="v">0 / 13</div><div class="l">Ruleset báo 4 chỗ in HTML thô</div></div></div><p class="take">Tên bộ rule có chữ "OWASP" không có nghĩa nó bắt được mọi lỗi OWASP.</p>
+<p class="lead">Lỗi SQL injection ở ô tìm kiếm sản phẩm (<code>server.js:144</code>) không có trong 3 finding. Semgrep chỉ báo những mẫu nó có rule.</p><div class="shot" style="margin:4px 0 10px"><img src="img_html/inj_code_144.png" style="width:760px" alt="server.js dòng 142 đến 145"></div><div class="stats"><div><div class="v">0 / 7</div><div class="l">Lỗi A05 và A10 mà ruleset OWASP tìm ra</div></div><div><div class="v">1 / 13</div><div class="l">Ruleset công khai bắt được dòng 144 (chỉ <code>p/expressjs</code>)</div></div><div><div class="v">0 / 13</div><div class="l">Ruleset báo 4 chỗ in HTML thô</div></div></div><p class="take">Tên bộ rule có chữ "OWASP" không có nghĩa nó bắt được mọi lỗi OWASP.</p><p class="small muted" style="font-size:17px;margin-top:10px"><b>7 lỗi:</b> SQL injection ô tìm kiếm, 3 chỗ XSS (từ khóa tìm kiếm, tên người dùng, địa chỉ giao hàng) thuộc A05; lộ lỗi SQL, import dở dang, bỏ qua <code>err</code> thuộc A10.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -486,13 +506,17 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
   <div class="kicker">Lỗ hổng 1: Injection | Demo 3: Tự viết rule</div>
   <h2>Đặt ra rule để Semgrep nhận ra mẫu lỗi của EShop</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Viết mẫu nguy hiểm vào file rule: Câu SQL trong dấu backtick có <code>${...}</code></div><pre># scripts/semgrep_eshop_rules.yaml
-- id: eshop-sqli-template-string
-  severity: ERROR
-  patterns:
-    - pattern-regex: '`[^`]*\b(SELECT|INSERT|UPDATE|DELETE)\b[^`]*<span class=h>\$\{</span>[^`]*`'</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Quét lại với file rule đó</div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
-  semgrep scan --config scripts/semgrep_eshop_rules.yaml \
-  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin</pre></div></div></div><div class="stats"><div><div class="v">1</div><div class="l">SQL injection, dòng 144</div></div><div><div class="v">4</div><div class="l">Chỗ in HTML thô (XSS)</div></div><div><div class="v">15</div><div class="l">Chỗ gửi lỗi SQL về client</div></div></div>
+<p class="lead" style="font-size:20px">Rule SQL injection của nhóm: Tìm chuỗi trong dấu backtick có <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code> hoặc <code>DELETE</code> và có <code>${</code>.</p><div class="shot" style="gap:2px"><img src="img_html/inj_rule_sqli.png" style="width:700px" alt="Rule SQL injection của nhóm"><div class="cap" style="font-size:16px"><code>scripts/semgrep_eshop_rules.yaml</code> dòng 20–33. Dòng 24–26 là lời khuyên cho tester, dòng 33 là mẫu cần tìm.</div></div><p style="font-size:19px;margin-top:6px">Quét lại như Demo 2, chỉ đổi <code>--config p/owasp-top-ten</code> thành <code>--config scripts/semgrep_eshop_rules.yaml</code>. Kết quả 20 finding:</p><div class="stats" style="margin-top:2px"><div><div class="v">1</div><div class="l">SQL injection, dòng 144</div></div><div><div class="v">4</div><div class="l">Chỗ in HTML thô (XSS)</div></div><div><div class="v">15</div><div class="l">Chỗ gửi lỗi SQL về client (A10)</div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Tùy chỉnh rule</div>
+  <h2>Tùy chỉnh một rule có sẵn cho dự án</h2>
+  <div class="content">
+<p class="lead">Khi rule có sẵn bỏ sót hoặc báo nhầm, sửa lại cho khớp cách viết code của dự án:</p><div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Lấy YAML của rule gần đúng nhất trên Registry, lưu thành file trên máy</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Sửa mẫu cho đúng cách dự án gọi database hoặc in HTML, ví dụ <code>db.all</code>, <code>db.get</code>, <code>db.run</code> của EShop</div></div></div><div class="step"><div class="n">3</div><div><div class="t">Thêm <code>pattern-not</code> cho các trường hợp an toàn, để bớt báo nhầm</div></div></div><div class="step"><div class="n">4</div><div><div class="t">Sửa <code>severity</code> và <code>message</code> cho tester dễ hiểu</div></div></div><div class="step"><div class="n">5</div><div><div class="t">Viết file test có nhãn, chạy <code>semgrep --test</code> để chắc rule bắt đúng</div></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -502,32 +526,29 @@ grep -rn dangerouslySetInnerHTML eshop-sut/frontend-*/src</pre>
   <div class="kicker">Lỗ hổng 1: Injection | Output của Semgrep</div>
   <h2>Semgrep báo đúng dòng 144 của server.js</h2>
   <div class="content">
-<p class="lead">Trích output khi quét EShop bằng file rule của nhóm:</p><pre style="font-size:19px">│ 20 Code Findings │
-
-    eshop-sut\backend\server.js
-   ...
-   <span class=h>❯❯❱ scripts.eshop-sqli-template-string</span>
-          ❰❰ Blocking ❱❱
-          SQL query built with a template string that interpolates a variable (`${...}`).
-          User input reaches the query unparameterised -&gt; SQL injection.
-          Use a parameterised query with `?` placeholders and a bound-values array.
-
-          <span class=h>144┆</span> const query = `SELECT * FROM products WHERE name LIKE '%<span class=h>${searchQuery}</span>%'`;</pre><p class="take">Output cho biết: Rule nào bắt được, vì sao nguy hiểm, nên sửa thế nào, và dòng code cần xem.</p>
+<p class="lead">Quét EShop bằng file rule của nhóm ra 20 finding. Finding của dòng 144:</p><div class="shot"><img src="img_html/inj_finding_144_file.png" style="width:1000px;border:1px solid #d5dae3" alt="Finding của Semgrep ở server.js dòng 144"></div><p class="take">Output có đủ những gì tester cần: File và dòng, rule và mức độ, vì sao nguy hiểm, cách sửa.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 1: Injection | Demo 4: Record & Playback, Data-driven, Checkpoints</div>
+  <div class="kicker">Lỗ hổng 1: Injection | Demo 4: Data-driven</div>
   <h2>Rule cũng cần được kiểm thử</h2>
   <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t"><b>Record & Playback:</b> Lưu rule trong một file, lần nào cũng quét lại y hệt bằng file đó</div></div></div><div class="step"><div class="n">2</div><div><div class="t"><b>Data-driven:</b> Gắn nhãn cho từng dòng code mẫu, <code>semgrep --test</code> kiểm từng nhãn, kết quả <code>2/2: All tests passed</code></div><pre><span class=c>// ruleid: eshop-sqli-template-string   (phải bắt)</span>
-const bad = `SELECT * FROM products WHERE name LIKE '%${req.query.search}%'`;
-<span class=c>// ok: eshop-sqli-template-string       (không được bắt)</span>
-const safe = `SELECT * FROM products WHERE name LIKE '%' || ? || '%'`;</pre><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
-  semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js</pre></div></div><div class="step"><div class="n">3</div><div><div class="t"><b>Checkpoints:</b> Thêm <code>--error</code> khi quét: Có rule khớp thì mã thoát là 1, dùng để chặn merge</div><pre>docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
-  semgrep scan --error --config scripts/semgrep_eshop_rules.yaml eshop-sut/backend</pre></div></div></div>
+<p class="lead" style="font-size:20px">Viết file code mẫu, gắn <b>nhãn</b> ở dòng ngay trên mỗi dòng cần kiểm:</p><div class="shot" style="gap:2px"><img src="img_html/inj_test_labels.png" style="width:760px" alt="File test có nhãn"><div class="cap" style="font-size:16px"><code>scripts/tests/eshop_rules.test.js</code> dòng 11–17</div></div><table style="font-size:18px;margin-top:6px"><tr><td style=width:300px><code>// ruleid: &lt;tên rule&gt;</code></td><td>Dòng dưới <b>phải</b> bị rule bắt. Không bắt là bỏ sót (false negative).</td></tr><tr><td><code>// ok: &lt;tên rule&gt;</code></td><td>Dòng dưới <b>không được</b> bị bắt. Bắt là báo nhầm (false positive).</td></tr></table><div class="cols c2" style="grid-template-columns:auto 1fr;align-items:center;margin-top:8px"><img src="img_html/inj_test_2of2.png" style="width:470px" alt="semgrep --test ra 2/2"><p style="font-size:19px"><code>semgrep --test</code> chạy rule trên file mẫu rồi so với từng nhãn. Khớp cả 2 nhãn: <code>2/2: All tests passed</code>.</p></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 1: Injection | Demo 4: Record &amp; Playback, Checkpoints</div>
+  <h2>Chạy lại y hệt và chặn merge khi có lỗi</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t"><b>Record &amp; Playback:</b> Rule lưu trong một file. Lần nào cũng quét lại y hệt bằng cùng file, cùng phiên bản Semgrep <code>1.180.0</code></div></div></div><div class="step"><div class="n">2</div><div><div class="t"><b>Checkpoints:</b> Thêm <code>--error</code>: Có finding thì lệnh báo thất bại (exit code <code>1</code>), CI dùng để chặn merge</div><pre style="font-size:17px">docker run --rm -v "$PWD:/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep scan --error --config scripts/semgrep_eshop_rules.yaml \
+  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin</pre></div></div></div><div class="shot" style="gap:2px"><img src="img_html/inj_exit1.png" style="width:560px;border:1px solid #d5dae3" alt="20 finding, echo $? ra 1"><div class="cap" style="font-size:16px">Quét có <code>--error</code>: 20 finding, <code>echo $?</code> (exit code của lệnh vừa chạy) ra <code>1</code></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
