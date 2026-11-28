@@ -634,7 +634,7 @@ Total: 5/5 checkpoints passed</pre></div></div></div>
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 2: Baseline scan</div>
-  <h2>Bắt đầu bằng một lần quét an toàn</h2>
+  <h2>Baseline scan</h2>
   <div class="content">
 <div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét API: ZAP tìm URL rồi chỉ xem response, không gửi dữ liệu tấn công</div><pre>docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
   zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre><div class="d">Chạy ở thư mục gốc repo, khi backend đang chạy ở <code>:3000</code>. Report ghi vào thư mục đang đứng.</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc bảng <b>Alerts</b> trong <code>zap_baseline_api.html</code>, rồi kiểm lại header bằng request thật</div><pre>curl -I http://localhost:3000/api/products</pre></div></div></div><div class="shot"><div class="cap">Kết quả: 6 loại cảnh báo, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:110px" alt="Kết quả: 6 loại cảnh báo, đều về header HTTP"></div><p style="font-size:19px;color:var(--muted);margin-top:4px">Web shop <code>:5173</code> và trang admin <code>:5174</code> (thêm <code>-j</code>): 10 và 14 loại cảnh báo, 0 lỗi phân quyền.</p>
