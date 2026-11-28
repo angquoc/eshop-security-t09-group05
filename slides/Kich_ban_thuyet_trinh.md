@@ -1,6 +1,6 @@
 # Kịch bản thuyết trình (buổi T4 2/12/2026)
 
-Bản 24/11/2026, soạn theo deck HTML 84 slide `slides/Seminar_Slides_final_vi.html` (PR #35, commit `9e39955`). Số slide trong file này là số ở góc phải dưới của deck đó. An, Hương sửa lời và lệnh phần của mình; chốt sau buổi trình bày thử với GVTH (`admin/Roadmap_W06-W12.md` mục 1).
+Bản 29/11/2026, theo deck chính thức 99 slide `slides/Seminar_Slides_backup_vi.html` (commit `f1dbb5f`). Bản 24/11 soạn theo deck 84 slide `slides/Seminar_Slides_final_vi.html`, nay không dùng để trình bày. Số slide trong file này là số ở góc phải dưới của deck chính thức. An, Hương sửa lời và lệnh phần của mình; chốt sau buổi trình bày thử với GVTH (`admin/Roadmap_W06-W12.md` mục 1).
 
 - Lời nói bằng tiếng Việt, thuật ngữ của tool (finding, rule, checkpoint, triage) giữ tiếng Anh nhưng giải thích ngay lần đầu nói.
 - Mỗi lỗ hổng đi theo cùng một mạch với deck: Công cụ cần đặc điểm gì, chọn công cụ nào, demo trên máy, kết quả, best practice.
@@ -16,12 +16,13 @@ Bản 24/11/2026, soạn theo deck HTML 84 slide `slides/Seminar_Slides_final_vi
 
 ### Cách chiếu deck
 
-- Mở `slides/Seminar_Slides_final_vi.html` bằng Chrome, giữ nguyên thư mục `slides/` (deck cần `fonts/`, `img_html/`, `deck/img/`).
-- Nhấn `F` để toàn màn hình, nhấn `M` để chỉ chiếu slide chính. Mũi tên phải đi lần lượt qua 22 slide: 1, 2, 3, 12, 13, 21, 25, 29, 33, 34, 43, 46, 49, 53, 54, 62, 64, 69, 75, 76, 78, 84.
-- Slide 21 và 43 ghi các bước của demo. Nội dung này làm trên máy thật, nên chỉ bấm lướt qua khi quay lại deck; lệnh lỗi thì chiếu chúng làm dự phòng.
+- Mở `slides/Seminar_Slides_backup_vi.html` bằng Chrome, giữ nguyên thư mục `slides/` (deck cần `fonts/`, `img_html/`, `deck/img/`).
+- Nhấn `F` để toàn màn hình, nhấn `M` để chỉ chiếu slide chính. Mũi tên phải đi lần lượt qua 31 slide: 1 đến 14, 19, 20, 28, 32, 36, 41, 42, 51, 61, 64, 68, 69, 77, 79, 84, 90, 91, 93, 99.
+- Slide 2 đến 14 là phần lý thuyết chung, đang nằm trên đường chính nhưng khung 15 phút ở mục 1 chưa có lời cho phần này (xem mục 7).
+- Slide 28 và 51 ghi các bước của demo. Nội dung này làm trên máy thật, nên chỉ bấm lướt qua khi quay lại deck; lệnh lỗi thì chiếu chúng làm dự phòng.
 - Không nhấn `N` khi đang chiếu: Ghi chú người nói sẽ hiện lên màn hình.
-- Mở một slide ngoài đường chính (lúc Q&A): Thêm `#số` vào cuối địa chỉ, ví dụ `#71`, rồi nhấn F5. Trở lại đường chính thì nhấn `M`.
-- Không mở được HTML thì dùng `slides/Seminar_Slides_html_vi.pptx` hoặc `slides/Seminar_Slides_html_vi.pdf`, cùng số slide. Hai bản này không có phím `M`: Gõ số slide rồi Enter (PowerPoint) hoặc nhảy trang (PDF).
+- Mở một slide ngoài đường chính (lúc Q&A): Thêm `#số` vào cuối địa chỉ, ví dụ `#86`, rồi nhấn F5. Trở lại đường chính thì nhấn `M`.
+- Không mở được HTML thì dùng `slides/Seminar_Slides_backup_vi.pptx` hoặc `slides/Seminar_Slides_backup_vi.pdf`, cùng số slide. Hai bản này không có phím `M`: Gõ số slide rồi Enter (PowerPoint) hoặc nhảy trang (PDF).
 
 ## 2. Phân vai
 
