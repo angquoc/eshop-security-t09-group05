@@ -1,10 +1,11 @@
 # scripts/tests/ — `semgrep --test` cho custom Semgrep rule
 
-Kiểm thử 3 rule trong `../semgrep_eshop_rules.yaml` trên một bộ **ca mẫu có nhãn**
+Kiểm thử 5 rule trong `../semgrep_eshop_rules.yaml` trên một bộ **ca mẫu có nhãn**
 bằng chính `semgrep --test` (dùng cho clip demo `an_a05`, minh hoạ "Data-driven" ở phía SAST).
 
 ## File
-- `eshop_rules.test.js` — ca cho SQLi template string + lộ `err.message`.
+- `eshop_rules.test.js` — ca cho SQLi template string, lộ `err.message`, callback bỏ qua `err`
+  và vòng lặp ghi từng dòng không có transaction.
 - `eshop_xss.test.jsx` — ca cho `dangerouslySetInnerHTML`.
 - Nhãn: `// ruleid: <rule>` = dòng **ngay dưới** PHẢI bị bắt; `// ok: <rule>` = KHÔNG được bắt.
 - `test_output.txt` — kết quả lần chạy thật: cả hai file **✓ All tests passed**.
