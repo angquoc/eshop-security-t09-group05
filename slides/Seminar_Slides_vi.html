@@ -831,9 +831,9 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 
 <section class="slide main">
   <div class="kicker">Lỗ hổng 3: Insecure Design | Loại lỗ hổng</div>
-  <h2>Insecure Design là gì?</h2>
+  <h2>Khái niệm Insecure Design</h2>
   <div class="content">
-<p class="lead"><b>Insecure Design</b> (A06): Lỗi nằm ở thiết kế. Code chạy đúng như được viết, nhưng cho phép làm điều quy tắc nghiệp vụ cấm. Dạng hay gặp nhất là <b>business logic flaw</b> (lỗi nghiệp vụ), có ba kiểu:</p><table><tr><th style=width:200px>Kiểu</th><th style=width:430px>Nghĩa là</th><th>Câu hỏi cần trả lời</th></tr><tr><td><b>Giá trị</b></td><td>Tin hoặc tính sai con số quan trọng</td><td>Tự đặt được số tiền phải trả không?</td></tr><tr><td><b>Giới hạn</b></td><td>Bỏ qua điều kiện, số lượt được dùng</td><td>Dùng một mã giảm giá mãi được không?</td></tr><tr><td><b>Trình tự</b></td><td>Bỏ qua trạng thái hoặc bước bắt buộc</td><td>Hủy được đơn đang giao không?</td></tr></table>
+<p class="lead"><b>Insecure Design</b> (A06): Lỗi nằm ở thiết kế. Code chạy đúng như được viết, nhưng cho phép làm điều quy tắc nghiệp vụ cấm. Dạng hay gặp nhất là <b>business logic flaw</b> (lỗi nghiệp vụ), có ba kiểu:</p><table style="font-size:20px"><tr><th style="width:170px">Kiểu</th><th style="width:330px">Nghĩa là</th><th style="width:300px">Câu hỏi cần trả lời</th><th>Ví dụ trên EShop</th></tr><tr><td><b>Giá trị</b></td><td>Tin hoặc tính sai con số quan trọng</td><td>Tự đặt được số tiền phải trả không?</td><td>Gửi tổng tiền bằng 1, đơn được lưu với giá 1 đồng</td></tr><tr><td><b>Giới hạn</b></td><td>Bỏ qua điều kiện, số lượt được dùng</td><td>Dùng một mã giảm giá mãi được không?</td><td>Không gửi <code>user_id</code> thì mã đã hết lượt vẫn áp được</td></tr><tr><td><b>Trình tự</b></td><td>Bỏ qua trạng thái hoặc bước bắt buộc</td><td>Hủy được đơn đang giao không?</td><td>User tự hủy được đơn đang giao</td></tr></table>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -841,9 +841,9 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 
 <section class="slide main">
   <div class="kicker">Lỗ hổng 3: Insecure Design | Ví dụ</div>
-  <h2>Một lỗi nghiệp vụ trông như thế nào?</h2>
+  <h2>Output tester cần</h2>
   <div class="content">
-<p class="lead">Ví dụ lỗi đơn hàng 1 đồng trên EShop. Một kết quả kiểm thử có ích cần đủ bốn phần:</p><table style="font-size:20px"><tr><th style="width:200px">Phần</th><th>Lỗi đơn hàng 1 đồng</th></tr><tr><td><b>Yêu cầu bị vi phạm</b></td><td>FR-08 là yêu cầu về thanh toán, trong đó ghi: "Backend phải tự tính lại tổng tiền; không chấp nhận giá trị <code>total_amount</code> do client gửi lên."</td></tr><tr><td><b>Chỗ lỗi</b></td><td>Hàm xử lý thanh toán lấy tổng tiền từ request rồi lưu thẳng vào đơn hàng:<pre style="font-size:16px;margin:4px 0">app.post("/api/checkout", authenticateToken, (req, res) =&gt; {
+<p class="lead">Ví dụ lỗi đơn hàng 1 đồng trên EShop. Một kết quả kiểm thử có ích cần đủ bốn phần:</p><table style="font-size:20px"><tr><th style="width:200px">Phần</th><th>Lỗi đơn hàng 1 đồng</th></tr><tr><td><b>Yêu cầu bị vi phạm</b></td><td>FR-08: "Backend phải tự tính lại tổng tiền; không chấp nhận giá trị <code>total_amount</code> do client gửi lên."</td></tr><tr><td><b>Chỗ lỗi</b></td><td>Hàm xử lý thanh toán lấy tổng tiền từ request rồi lưu thẳng vào đơn hàng:<pre style="font-size:16px;margin:4px 0">app.post("/api/checkout", authenticateToken, (req, res) =&gt; {
   const { <span class=h>total_amount</span>, shipping_address } = req.body;
   db.run("INSERT INTO orders (user_id, total_amount, ...) VALUES (...)",
     [userId, <span class=h>total_amount</span>, "pending", shipping_address], ...</pre></td></tr><tr><td><b>Bằng chứng</b></td><td><div class="cols c2" style="gap:14px;align-items:center"><div>Gửi <code>"total_amount": 1</code>, đơn được lưu với tổng tiền 1</div><div class="shot" style=""><img src="deck/img/a06_order_stored.png" style="width:340px" alt="Đơn được lưu với tổng tiền 1"></div></div></td></tr><tr><td><b>Cách sửa</b></td><td>Server tự tính tổng từ giá sản phẩm trong database</td></tr></table>
@@ -852,11 +852,11 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Tiêu chí chọn công cụ</div>
-  <h2>Công cụ tìm lỗi nghiệp vụ cần có đặc điểm gì?</h2>
+<section class="slide">
+  <div class="kicker">Lỗ hổng 3: Insecure Design | Cách tiếp cận</div>
+  <h2>Chọn yêu cầu cần kiểm</h2>
   <div class="content">
-<p class="lead">Để ra đủ bốn phần ở trên, công cụ phải có:</p><table style="font-size:21px"><tr><th style=width:50px></th><th style=width:395px>Công cụ phải</th><th>Vì sao</th><th style=width:205px>Nguồn</th></tr><tr><td><b>1</b></td><td>Đọc được quy tắc nghiệp vụ</td><td>Phải biết quy tắc mới biết thế nào là sai</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/00-Introduction_to_Business_Logic/">WSTG 4.10</a></td></tr><tr><td><b>2</b></td><td>Hiểu ngữ cảnh, không chỉ so mẫu</td><td>Công cụ tự động khó hiểu ngữ cảnh</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/00-Introduction_to_Business_Logic/">WSTG 4.10</a></td></tr><tr><td><b>3</b></td><td>Đối chiếu cách tính với quy tắc</td><td>Định nghĩa thế nào là đúng rồi so với code</td><td><a href="https://doi.org/10.14722/ndss.2014.23351">[P11]</a></td></tr><tr><td><b>4</b></td><td>Gửi thẳng giá trị lạ tới server</td><td>Giao diện chặn chưa chắc server đã chặn</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/01-Test_Business_Logic_Data_Validation/">WSTG-BUSL-01</a><br><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/02-Test_Ability_to_Forge_Requests/">WSTG-BUSL-02</a></td></tr><tr><td><b>5</b></td><td>Đi qua nhiều bước liên tiếp</td><td>Lỗi nằm sâu trong luồng mua hàng</td><td><a href="https://doi.org/10.14722/ndss.2025.240388">[P5]</a>, <a href="https://doi.org/10.14722/ndss.2014.23021">[P12]</a></td></tr></table><p class="take" style="margin:6px 0 0">Semgrep, ZAP baseline không báo gì ở phần thanh toán. AI đọc được yêu cầu lẫn code nên nhóm chọn AI.</p><p class="small muted" style="font-size:16px;line-height:1.2;margin-top:4px">[P5] YuraScanner: Leveraging LLMs for Task-driven Web App Scanning (NDSS 2025)<br>[P11] Detecting Logic Vulnerabilities in E-commerce Applications (NDSS 2014)<br>[P12] Toward Black-Box Detection of Logic Flaws in Web Applications (NDSS 2014)</p>
+<p class="lead" style="font-size:22px">Đặc tả EShop có 24 yêu cầu chức năng. Chọn yêu cầu có quy tắc về tiền, số lượt hoặc trạng thái (khoanh đỏ):</p><div class="shot" style="gap:2px;"><img src="img_html/a06_fr_list_marked.png" style="width:1150px" alt="Danh sách 24 yêu cầu chức năng, khoanh FR-08, FR-09, FR-10, FR-19"></div><p class="small muted" style="font-size:18px">Nguồn: <a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/00-Introduction_to_Business_Logic/">OWASP Web Security Testing Guide 4.10, Business Logic Testing</a></p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -864,9 +864,19 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 3: Insecure Design | Cách tiếp cận</div>
-  <h2>Chọn yêu cầu cần kiểm, ghi trước kết quả đúng</h2>
+  <h2>Kết quả đúng theo đặc tả</h2>
   <div class="content">
-<p class="lead">Lỗi nghiệp vụ là code làm khác yêu cầu, nên phải có yêu cầu mới biết thế nào là sai. Không bộ rule có sẵn nào biết quy tắc riêng của EShop. Tài liệu đặc tả EShop có 24 yêu cầu chức năng (FR-01 đến FR-24). Nhóm chọn các yêu cầu có quy tắc về tiền, số lượt hoặc trạng thái, rồi ghi trước kết quả đúng:</p><table style="font-size:21px"><tr><th style="width:230px">Yêu cầu</th><th style="width:130px">Kiểu lỗi</th><th>Quy tắc</th><th style="width:400px">Server đúng phải</th></tr><tr><td>FR-08 Thanh toán</td><td>Giá trị</td><td>Không nhận tổng tiền từ client</td><td>Tự tính tổng từ giá trong database</td></tr><tr><td>FR-09 Mã giảm giá</td><td>Giới hạn</td><td>Tổng đơn <b>&gt;=</b> mức tối thiểu</td><td>Cho đơn đúng 300.000 dùng SAVE10</td></tr><tr><td>FR-09 Mã giảm giá</td><td>Giá trị</td><td>Giảm = tổng × 10 / 100</td><td>Giảm 50.000 cho đơn 500.000</td></tr><tr><td>FR-10 Trạng thái đơn</td><td>Trình tự</td><td>Không tự hủy đơn đang giao</td><td>Báo lỗi, giữ nguyên trạng thái đơn</td></tr><tr><td>FR-19 Quản lý user</td><td>Giới hạn</td><td>Admin không xóa chính mình</td><td>Báo lỗi, tài khoản vẫn còn</td></tr></table><p class="small muted" style="font-size:18px">Nguồn: <a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/00-Introduction_to_Business_Logic/">OWASP Web Security Testing Guide 4.10, Business Logic Testing</a></p>
+<p class="lead">Với mỗi yêu cầu được chọn, ghi trước kết quả đúng rồi mới kiểm:</p><table style="font-size:21px"><tr><th style="width:230px">Yêu cầu</th><th style="width:130px">Kiểu lỗi</th><th>Quy tắc</th><th style="width:400px">Server đúng phải</th></tr><tr><td>FR-08 Thanh toán</td><td>Giá trị</td><td>Không nhận tổng tiền từ client</td><td>Tự tính tổng từ giá trong database</td></tr><tr><td>FR-09 Mã giảm giá</td><td>Giới hạn</td><td>Tổng đơn <b>&gt;=</b> mức tối thiểu</td><td>Cho đơn đúng 300.000 dùng SAVE10</td></tr><tr><td>FR-09 Mã giảm giá</td><td>Giá trị</td><td>Giảm = tổng × 10 / 100</td><td>Giảm 50.000 cho đơn 500.000</td></tr><tr><td>FR-10 Trạng thái đơn</td><td>Trình tự</td><td>Không tự hủy đơn đang giao</td><td>Báo lỗi, giữ nguyên trạng thái đơn</td></tr><tr><td>FR-19 Quản lý user</td><td>Giới hạn</td><td>Admin không xóa chính mình</td><td>Báo lỗi, tài khoản vẫn còn</td></tr></table>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Lỗ hổng 3: Insecure Design | Tiêu chí chọn công cụ</div>
+  <h2>Tiêu chí chọn công cụ</h2>
+  <div class="content">
+<p class="lead">Để ra đủ bốn phần của một kết quả có ích, công cụ phải có:</p><table style="font-size:21px"><tr><th style=width:50px></th><th style=width:395px>Công cụ phải</th><th>Vì sao</th><th style=width:205px>Nguồn</th></tr><tr><td><b>1</b></td><td>Đọc được quy tắc nghiệp vụ</td><td>Phải biết quy tắc mới biết thế nào là sai</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/00-Introduction_to_Business_Logic/">WSTG 4.10</a></td></tr><tr><td><b>2</b></td><td>Hiểu ngữ cảnh, không chỉ so mẫu</td><td>Công cụ tự động khó hiểu ngữ cảnh</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/00-Introduction_to_Business_Logic/">WSTG 4.10</a></td></tr><tr><td><b>3</b></td><td>Đối chiếu cách tính với quy tắc</td><td>Định nghĩa thế nào là đúng rồi so với code</td><td><a href="https://doi.org/10.14722/ndss.2014.23351">[P11]</a></td></tr><tr><td><b>4</b></td><td>Gửi thẳng giá trị lạ tới server</td><td>Giao diện chặn chưa chắc server đã chặn</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/01-Test_Business_Logic_Data_Validation/">WSTG-BUSL-01</a><br><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/02-Test_Ability_to_Forge_Requests/">WSTG-BUSL-02</a></td></tr><tr><td><b>5</b></td><td>Đi qua nhiều bước liên tiếp</td><td>Lỗi nằm sâu trong luồng mua hàng</td><td><a href="https://doi.org/10.14722/ndss.2025.240388">[P5]</a>, <a href="https://doi.org/10.14722/ndss.2014.23021">[P12]</a></td></tr></table><p class="take" style="margin:6px 0 0">Semgrep, ZAP baseline không báo gì ở phần thanh toán. AI đọc được yêu cầu lẫn code nên nhóm chọn AI.</p><p class="small muted" style="font-size:16px;line-height:1.2;margin-top:4px">[P5] YuraScanner: Leveraging LLMs for Task-driven Web App Scanning (NDSS 2025)<br>[P11] Detecting Logic Vulnerabilities in E-commerce Applications (NDSS 2014)<br>[P12] Toward Black-Box Detection of Logic Flaws in Web Applications (NDSS 2014)</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -874,9 +884,9 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 3: Insecure Design | Công cụ</div>
-  <h2>AI giúp được gì và không làm thay được gì</h2>
+  <h2>Vai trò của AI</h2>
   <div class="content">
-<div class="cols c2"><div class="box ok"><h3>AI giúp được</h3><ul><li>So từng quy tắc với code, trích đúng dòng</li><li>Gán nhãn cho cảnh báo của công cụ khác</li><li>Soạn nháp request thử và bản sửa</li></ul></div><div class="box bad"><h3>AI không làm thay</h3><ul><li>Không thấy code ta không đưa vào</li><li>Không chứng minh được lỗi có thật</li><li>Không thay Semgrep và ZAP</li></ul></div></div>
+<div class="cols c2"><div class="box ok"><h3>AI giúp được</h3><ul><li>So từng quy tắc với code, trích đúng dòng</li><li>Gán nhãn cho cảnh báo của công cụ khác</li><li>Viết test case và bản sửa</li></ul></div><div class="box bad"><h3>AI không làm thay</h3><ul><li>Thấy code ngoài phạm vi được đưa, hay dữ liệu lúc ứng dụng chạy</li><li>Kết luận cuối cùng: Người phải chạy test case, gửi request thật để xác nhận</li><li>Semgrep và ZAP</li></ul></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -884,7 +894,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 3: Insecure Design | Công cụ: Skill</div>
-  <h2>Skill là prompt được đóng gói, gọi bằng một lệnh</h2>
+  <h2>Khái niệm skill</h2>
   <div class="content">
 <p class="lead">Skill là một file hướng dẫn (<code>SKILL.md</code>). Gõ <code>/tên-skill</code> trong Claude Code là AI làm đúng các bước trong file, lần nào cũng như nhau.</p><div class="cols c2" style="gap:24px"><div class="shot" style="margin-top:6px"><div class="cap">Đầu file: Tên, mô tả, quyền chỉ đọc (Read, Grep, Glob)</div><img src="deck/img/skill_file_header.png" style="width:400px" alt="Đầu file: Tên, mô tả, quyền chỉ đọc (Read, Grep, Glob)"></div><div class="box" style="font-size:21px"><h3>Thân file ghi các bước</h3><p>1. Đọc yêu cầu, tách thành từng quy tắc kiểm được.</p><p>2. Tìm hàm xử lý liên quan, đọc trọn hàm đó.</p><p>3. Mỗi quy tắc kết luận: Sai, Một phần, Đúng hay Chưa đủ thông tin.</p><p>4. Mỗi kết luận phải trích dòng code. Kết luận chỉ là giả thuyết.</p><p>5. Chỉ đọc file: Không sửa file, không chạy lệnh, không gửi request.</p></div></div>
   </div>
@@ -894,49 +904,19 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 
 <section class="slide main">
   <div class="kicker">Lỗ hổng 3: Insecure Design | Công cụ: Skill</div>
-  <h2>Bốn skill, mỗi skill làm một bước</h2>
+  <h2>Bốn skill của nhóm</h2>
   <div class="content">
-<table><tr><th style="width:330px">Lệnh</th><th>Đầu vào</th><th>Đầu ra</th></tr><tr><td><code>/phan-loai-canh-bao</code></td><td>Cảnh báo của Semgrep hoặc ZAP, thư mục code</td><td>Nhãn lỗi thật, báo nhầm hay chưa đủ thông tin, kèm dòng code</td></tr><tr><td><code>/doi-chieu-yeu-cau</code></td><td>Mã yêu cầu, file đặc tả, thư mục code</td><td>Quy tắc nào code làm sai, kèm dòng code làm bằng chứng</td></tr><tr><td><code>/viet-poc</code></td><td>Kết quả của <code>/doi-chieu-yeu-cau</code></td><td>File ca kiểm (JSON), người chạy bằng <code>chay_poc.py</code></td></tr><tr><td><code>/de-xuat-sua</code></td><td>Các ca kiểm không đạt</td><td>File sửa code (diff)</td></tr></table><p class="take">AI chỉ đọc code, viết file ca kiểm và file sửa. Người chạy ca kiểm, áp bản sửa và kết luận.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill 1: Đầu vào</div>
-  <h2>Cho AI đủ dữ liệu, và chỉ đúng dữ liệu cần</h2>
-  <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét EShop bằng 13 ruleset Semgrep, mỗi ruleset ra một file JSON</div></div></div><div class="step"><div class="n">2</div><div><div class="t">Gộp, bỏ trùng và chép đoạn code thật vào từng cảnh báo: Còn 13 cảnh báo</div><div class="shot" style="margin-top:8px"><img src="deck/img/a06_ai_input_merge.png" style="width:960px" alt="Script gộp báo 13 findings from 13 files"></div></div></div><div class="step"><div class="n">3</div><div><div class="t">Người gán nhãn tham chiếu trước để có đáp án chấm AI</div></div></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill 1: Phân loại cảnh báo</div>
-  <h2>Skill 1 phân loại 13 cảnh báo của Semgrep</h2>
-  <div class="content">
-<pre>/phan-loai-canh-bao semgrep/13_canh_bao.md eshop</pre><div class="cols" style="grid-template-columns:1fr 280px;gap:24px;align-items:center"><div class="shot" style="margin-top:6px"><div class="cap">Skill tự đọc code quanh từng cảnh báo, gắn nhãn kèm dòng code làm bằng chứng</div><img src="deck/img/skill1_phan_loai.png" style="width:100%" alt="Skill tự đọc code quanh từng cảnh báo, gắn nhãn kèm dòng code làm bằng chứng"></div><div class="stats" style="display:flex;flex-direction:column;gap:14px"><div><div class="v">11/11</div><div class="l">Nhãn khớp với nhãn người gán</div></div><div><div class="v">35 đến 38 giây</div><div class="l">Cho cả 13 cảnh báo</div></div><div><div class="v">3</div><div class="l">Gốc lỗi phải sửa</div></div></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill 2: Đối chiếu yêu cầu</div>
-  <h2>Skill 2 so từng quy tắc của FR-09 với code</h2>
-  <div class="content">
-<p class="lead">FR-09 là yêu cầu về mã giảm giá: Năm điều kiện áp mã và công thức tính tiền giảm.</p><pre>/doi-chieu-yeu-cau FR-09 eshop/README.md eshop/backend</pre><div class="shot" style="margin-top:6px"><div class="cap">Mỗi dòng một quy tắc: Kết luận Sai, Một phần hay Đúng, và dòng code làm bằng chứng</div><img src="deck/img/skill2_doi_chieu_fr09.png" style="width:780px" alt="Mỗi dòng một quy tắc: Kết luận Sai, Một phần hay Đúng, và dòng code làm bằng chứng"></div>
+<table style="font-size:21px"><tr><th style="width:190px">Dùng để</th><th style="width:290px">Lệnh</th><th>Đầu vào</th><th>Đầu ra</th></tr><tr><td rowspan="3" style="vertical-align:middle"><b>Tìm lỗi nghiệp vụ</b></td><td><code>/doi-chieu-yeu-cau</code></td><td>Mã yêu cầu, file đặc tả, thư mục code</td><td>Quy tắc nào code làm sai, kèm dòng code làm bằng chứng</td></tr><tr><td><code>/viet-poc</code></td><td>Kết quả của <code>/doi-chieu-yeu-cau</code></td><td>File test case (JSON), người chạy bằng <code>chay_poc.py</code></td></tr><tr><td><code>/de-xuat-sua</code></td><td>Các test case không đạt</td><td>File sửa code (diff)</td></tr><tr><td style="vertical-align:middle"><b>Bổ trợ Semgrep, ZAP</b></td><td><code>/phan-loai-canh-bao</code></td><td>Cảnh báo của Semgrep hoặc ZAP, thư mục code</td><td>Nhãn lỗi thật, báo nhầm hay chưa đủ thông tin, kèm dòng code</td></tr></table>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Kết quả của skill</div>
-  <h2>AI chỉ ra năm chỗ code lệch yêu cầu</h2>
-  <div class="content">
-<table><tr><th>Yêu cầu nói</th><th>Code làm</th></tr><tr><td>Tổng đơn <b>&gt;=</b> mức tối thiểu</td><td>Dùng <code>&gt;</code>: Đơn đúng 300.000 bị từ chối</td></tr><tr><td>Giảm = tổng × 10 / 100</td><td>Tính tổng × (1 - 10): Giảm âm</td></tr><tr><td>Phải đăng nhập mới áp được mã</td><td>Không kiểm token đăng nhập</td></tr><tr><td>Mỗi người dùng mã trong giới hạn lượt</td><td>Chỉ đếm lượt khi client gửi <code>user_id</code></td></tr><tr><td>Server tự tính tổng tiền khi thanh toán</td><td>Lưu thẳng tổng tiền client gửi</td></tr></table><p class="big">Semgrep và ZAP baseline không báo lỗi nào trong năm lỗi này.</p><p class="take">Đây mới là giả thuyết của AI. Các slide sau kiểm bằng request thật.</p>
+  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill: Đối chiếu yêu cầu</div>
+  <h2>Skill đối chiếu yêu cầu với code</h2>
+  <div class="content" style="gap:10px">
+<p class="lead" style="font-size:21px;margin:0">FR-09 là yêu cầu về mã giảm giá: Năm điều kiện áp mã và công thức tính tiền giảm.</p><pre style="flex-shrink:0;padding:8px 18px;margin:0">/doi-chieu-yeu-cau FR-09 eshop/README.md eshop/backend</pre><div class="shot" style="gap:2px"><img src="deck/img/skill2_doi_chieu_fr09.png" style="width:900px;border:1px solid #d5dae3;display:block" alt="Output của skill: Bảng kết luận 5 quy tắc của FR-09"></div><p class="take" style="font-size:20px;margin:0">Semgrep, ZAP baseline không báo 5 lỗi này. Đây mới là giả thuyết của AI.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -944,7 +924,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 
 <section class="slide main">
   <div class="kicker">Lỗ hổng 3: Insecure Design | Kết quả</div>
-  <h2>Người mua tự quyết định số tiền phải trả</h2>
+  <h2>Kết quả: Đơn hàng 1 đồng</h2>
   <div class="content">
 <p class="lead">Nhóm gửi request thanh toán với tổng tiền tự đặt là 1:</p><div class="shot"><div class="cap">Request gửi đi</div><img src="deck/img/a06_checkout_request.png" style="width:100%" alt="Request gửi đi"></div><div class="cols c2"><div class="shot"><div class="cap">Server báo thành công</div><img src="deck/img/a06_checkout_response.png" style="width:430px" alt="Server báo thành công"></div><div class="shot"><div class="cap">Đơn được lưu với tổng tiền 1</div><img src="deck/img/a06_order_stored.png" style="width:500px" alt="Đơn được lưu với tổng tiền 1"></div></div><p class="take">Code không hề "hỏng". Nó chạy đúng như được viết, chỉ là viết khác yêu cầu.</p>
   </div>
@@ -954,27 +934,27 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 3: Insecure Design | Bằng chứng</div>
-  <h2>Kiểm lại lời AI bằng request thật</h2>
+  <h2>Kiểm lại bằng request thật</h2>
   <div class="content">
-<div class="shot"><div class="cap">Áp mã SAVE10 cho đơn 500.000, không đăng nhập</div><img src="deck/img/a06_coupon_request.png" style="width:100%" alt="Áp mã SAVE10 cho đơn 500.000, không đăng nhập"></div><div class="cols c2"><div class="shot"><div class="cap">Được "giảm" âm 4,5 triệu, phải trả 5 triệu</div><img src="deck/img/a06_coupon_response.png" style="width:100%" alt="Được "giảm" âm 4,5 triệu, phải trả 5 triệu"></div><div style="align-self:center"><p class="big">Xác nhận hai lỗi: Công thức phần trăm sai, và không cần đăng nhập.</p></div></div><div class="shot"><div class="cap">Đơn đúng 300.000 bị từ chối: Xác nhận lỗi so sánh mức tối thiểu</div><img src="deck/img/a06_coupon_threshold.png" style="width:100%" alt="Đơn đúng 300.000 bị từ chối: Xác nhận lỗi so sánh mức tối thiểu"></div>
+<div class="shot"><div class="cap">Request: Áp mã SAVE10 cho đơn 500.000, không đăng nhập</div><img src="deck/img/a06_coupon_request.png" style="width:100%" alt="Áp mã SAVE10 cho đơn 500.000, không đăng nhập"></div><div class="shot" style="margin-top:6px"><div class="cap">Response: Được "giảm" âm 4,5 triệu, phải trả 5 triệu</div><img src="deck/img/a06_coupon_response.png" style="width:560px" alt="Giảm âm 4,5 triệu"></div><div class="shot" style="margin-top:6px"><div class="cap">Đơn đúng 300.000 bị từ chối</div><img src="deck/img/a06_coupon_threshold.png" style="width:100%" alt="Đơn đúng 300.000 bị từ chối"></div><p class="take">Xác nhận ba lỗi: Không cần đăng nhập, công thức phần trăm sai, so sánh mức tối thiểu sai.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill 3: Viết ca kiểm</div>
-  <h2>Skill 3 viết ca kiểm từ các quy tắc bị vi phạm</h2>
+  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill: Viết test case</div>
+  <h2>Skill viết test case</h2>
   <div class="content">
-<pre>/viet-poc FR-09</pre><div class="cols c2" style="grid-template-columns:1.5fr 1fr;gap:20px"><div class="shot" style="margin-top:6px"><div class="cap">Một ca kiểm: Các request cần gửi và kết quả mong đợi</div><img src="deck/img/skill3_ca_kiem_json.png" style="width:100%" alt="Một ca kiểm: Các request cần gửi và kết quả mong đợi"></div><table style="font-size:19px"><tr><th style="width:150px">Kỹ thuật</th><th>Trong file ca kiểm</th></tr><tr><td><b>Record &amp; Playback</b></td><td>Chạy lại đúng file này sau khi sửa code</td></tr><tr><td><b>Data-driven</b></td><td>Thêm một mục trong <code>"ca"</code> là thêm một ca kiểm</td></tr><tr><td><b>Checkpoints</b></td><td><code>"mong_doi"</code> của từng bước, tính từ yêu cầu</td></tr></table></div><p class="take">Có một ca đối chứng: Ca này phải đạt trên code đang lỗi, để biết bộ kiểm chạy đúng.</p>
+<pre style="flex-shrink:0">/viet-poc FR-09</pre><div class="shot" style="gap:2px;margin-top:4px"><img src="deck/img/skill3_ca_kiem_json_callout.png" style="width:1000px;border:1px solid #d5dae3;display:block" alt="Một test case trong file JSON, chú thích Data-driven và Checkpoint"><div class="cap" style="font-size:17px">Một test case trong file JSON do skill viết: Các request cần gửi và kết quả mong đợi</div></div><p class="take" style="font-size:20px">Có một test case đối chứng: Test case này phải đạt trên code đang lỗi, để biết bộ test chạy đúng.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill 3: Chạy ca kiểm</div>
-  <h2>Người chạy ca kiểm: 1 đạt, 5 không đạt</h2>
+  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill: Chạy test case</div>
+  <h2>Chạy test case do skill viết</h2>
   <div class="content">
 <pre>python .claude/skills/viet-poc/chay_poc.py poc/FR-09.json --cho-phep-doi-du-lieu</pre><div class="shot" style="margin-top:6px"><div class="cap">Chạy trên EShop chưa sửa, máy của người kiểm, địa chỉ localhost</div><img src="deck/img/skill3_chay_poc_ban_loi.png" style="width:860px" alt="Chạy trên EShop chưa sửa, máy của người kiểm, địa chỉ localhost"></div><p class="take">KHÔNG ĐẠT nghĩa là code lệch yêu cầu: Cả năm lỗi AI báo đều có thật.</p>
   </div>
@@ -983,8 +963,8 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill 4: Đề xuất sửa</div>
-  <h2>Đừng tin con số do client gửi lên</h2>
+  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill: Đề xuất sửa</div>
+  <h2>Skill đề xuất sửa</h2>
   <div class="content">
 <pre>/de-xuat-sua FR-09</pre><div class="shot" style="margin-top:6px"><div class="cap">Skill ghi gốc lỗi và cách sửa từng lỗi, kèm file diff để áp vào code</div><img src="deck/img/skill4_cach_sua.png" style="width:800px" alt="Skill ghi gốc lỗi và cách sửa từng lỗi, kèm file diff để áp vào code"></div><p class="take">Nguyên tắc chung: Giá trị nào ảnh hưởng tới tiền hoặc quyền thì server phải tự tính.</p>
   </div>
@@ -993,30 +973,40 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill 4: Kiểm bản sửa</div>
-  <h2>Sau khi sửa, cả 6 ca kiểm đều đạt</h2>
+  <div class="kicker">Lỗ hổng 3: Insecure Design | Skill: Kiểm bản sửa</div>
+  <h2>Kiểm bản sửa</h2>
   <div class="content">
-<div class="shot" style="margin-top:6px"><div class="cap">Áp bản sửa vào một bản sao EShop, chạy lại đúng file ca kiểm cũ</div><img src="deck/img/skill4_chay_lai_ban_sua.png" style="width:920px" alt="Áp bản sửa vào một bản sao EShop, chạy lại đúng file ca kiểm cũ"></div><p class="take">Cùng một file ca kiểm, chạy trước và sau khi sửa (Record &amp; Playback). AI đọc và viết; người chạy, áp bản sửa và kết luận.</p>
+<div class="shot" style="margin-top:6px"><div class="cap">Áp bản sửa vào một bản sao EShop, chạy lại đúng file test case cũ</div><img src="deck/img/skill4_chay_lai_ban_sua.png" style="width:920px" alt="Áp bản sửa vào một bản sao EShop, chạy lại đúng file test case cũ"></div><p class="take">Cùng một file test case, chạy trước và sau khi sửa (Record &amp; Playback). AI đọc và viết; người chạy, áp bản sửa và kết luận.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Giới hạn</div>
-  <h2>Khi nào AI khiến ta hiểu sai</h2>
+  <div class="kicker">Lỗ hổng 3: Insecure Design | AI bổ trợ Semgrep, ZAP</div>
+  <h2>Chuẩn bị cảnh báo cho AI phân loại</h2>
   <div class="content">
-<p class="lead">Nhóm gửi cùng một prompt phân loại cho 6 cách chạy (Claude, ChatGPT, Gemini): 10 đến 11 trên 11 nhãn khớp nhãn người gán. Mỗi cách chỉ chạy một lần, nên không xếp hạng được model. Các chỗ vẫn dễ hiểu sai:</p><table><tr><th>Dễ hiểu sai</th><th>Chuyện thật trên EShop</th></tr><tr><td>AI nói chắc là đúng</td><td>4 trên 6 cách chạy gọi một lệnh HTTP cục bộ là "an toàn" tuyệt đối</td></tr><tr><td>Mã OWASP, CWE AI ghi là chuẩn</td><td>Cả 5 cách chạy có ghi mã đều có cặp sai</td></tr><tr><td>AI không nhắc nghĩa là không có</td><td>Race condition ở bộ đếm đăng nhập bị bỏ sót vì input thiếu dòng đó</td></tr><tr><td>Chạy lại sẽ ra như cũ</td><td>Cùng skill, quy tắc mức tối thiểu có lượt ghi Sai, có lượt ghi Một phần</td></tr><tr><td>AI tự tìm ra</td><td>Ở lỗi tự hủy đơn đang giao, một comment trong code đã nói sẵn quy tắc</td></tr></table>
+<p class="lead" style="font-size:23px;margin:0">Ngoài tìm lỗi nghiệp vụ, AI còn giúp việc thứ hai: Phân loại cảnh báo của Semgrep, ZAP, xem cảnh báo nào là lỗi thật.</p><div class="steps" style="gap:6px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:22px">Quét EShop bằng 13 ruleset Semgrep công khai (cùng 13 ruleset ở phần Lý do rule có sẵn bỏ sót), mỗi ruleset ra một file JSON</div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:22px">Gộp, bỏ trùng và chép đoạn code thật vào từng cảnh báo: Còn 13 cảnh báo</div><div class="shot" style="margin-top:8px"><img src="deck/img/a06_ai_input_merge.png" style="width:720px" alt="Script gộp báo 13 findings from 13 files"></div></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:22px">Trước khi chạy AI, người đọc code và gắn nhãn cho từng cảnh báo, làm đáp án để chấm AI. Ví dụ:</div><table style="font-size:19px;margin-top:4px"><tr><th style="width:60px">Mã</th><th style="width:280px">Cảnh báo</th><th style="width:190px">Nhãn</th><th>Dựa vào</th></tr><tr><td>F4</td><td>Khóa ký JWT viết trong code</td><td>REAL</td><td>Khóa thật nằm ngay trong code: <code>SECRET_KEY = "super_secret_key..."</code>. Ai có mã nguồn đều ký được token</td></tr><tr><td>F3</td><td>Thiếu chống CSRF</td><td>FALSE POSITIVE</td><td>Token gửi qua header <code>Authorization</code>, EShop không dùng cookie nên không bị CSRF</td></tr></table></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 3: Insecure Design | AI bổ trợ Semgrep, ZAP</div>
+  <h2>Skill phân loại cảnh báo</h2>
+  <div class="content">
+<pre style="flex-shrink:0">/phan-loai-canh-bao semgrep/13_canh_bao.md eshop</pre><div class="shot" style="gap:2px;margin-top:4px"><img src="deck/img/skill1_phan_loai.png" style="width:860px;border:1px solid #d5dae3;display:block" alt="Kết quả phân loại 13 cảnh báo"><div class="cap" style="font-size:17px">Skill tự đọc code quanh từng cảnh báo, gắn nhãn kèm dòng code làm bằng chứng</div></div><div class="stats" style="margin-top:6px"><div><div class="v">11/11</div><div class="l">Nhãn khớp với nhãn người gán</div></div><div><div class="v">35 đến 38 giây</div><div class="l">Cho cả 13 cảnh báo</div></div><div><div class="v">3</div><div class="l">Gốc lỗi phải sửa</div></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 3: Insecure Design | Best practice</div>
-  <h2>Nhóm rút ra gì khi dùng AI</h2>
+  <div class="kicker">Lỗ hổng 3: Insecure Design | Giới hạn và best practice</div>
+  <h2>Giới hạn và best practice khi dùng AI</h2>
   <div class="content">
-<div class="bp"><div><b>1. Đưa yêu cầu và nguyên hàm code</b><span>Thiếu handler thanh toán, AI bỏ sót ngay lỗi đơn 1 đồng.</span></div><div><b>2. Cho phép AI trả lời "chưa đủ thông tin"</b><span>Và bắt buộc trích đúng dòng code làm bằng chứng.</span></div><div><b>3. Người gán nhãn trước khi chấm AI</b><span>Không có đáp án thì không biết AI đúng hay sai.</span></div><div><b>4. Kiểm lại bằng request, tự tra mã OWASP và CWE</b><span>Kết luận của AI là giả thuyết cho tới khi chạy thật.</span></div><div><b>5. Không gửi secret, token, MSSV; lưu lại nguyên văn</b><span>Mỗi prompt tối đa khoảng 20 cảnh báo.</span></div></div>
+<table style="font-size:21px"><tr><th style="width:560px">Dễ hiểu sai</th><th>Nên làm</th></tr><tr><td><b>AI nói chắc là đúng</b><div class="muted" style="font-size:17px;margin-top:2px">EShop: 4 trên 6 cách chạy gọi một lệnh HTTP cục bộ là an toàn tuyệt đối</div></td><td>Kiểm lại bằng request thật</td></tr><tr><td><b>Mã OWASP, CWE AI ghi là chuẩn</b><div class="muted" style="font-size:17px;margin-top:2px">EShop: Cả 5 cách chạy có ghi mã đều có cặp sai</div></td><td>Tự tra mã OWASP và CWE</td></tr><tr><td><b>AI không nhắc là không có</b><div class="muted" style="font-size:17px;margin-top:2px">EShop: Thiếu code thanh toán thì bỏ sót lỗi đơn 1 đồng</div></td><td>Đưa đủ yêu cầu và code; cho AI trả lời "chưa đủ thông tin"</td></tr><tr><td><b>Chạy lại sẽ ra như cũ</b><div class="muted" style="font-size:17px;margin-top:2px">EShop: Cùng quy tắc, có lượt ghi Sai, có lượt ghi Một phần</div></td><td>Lưu nguyên văn kết quả, so giữa các lượt</td></tr><tr><td><b>AI tự tìm ra</b><div class="muted" style="font-size:17px;margin-top:2px">EShop: Một comment trong code đã nói sẵn quy tắc</div></td><td>Người gán nhãn trước, rồi mới chấm AI</td></tr></table>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
