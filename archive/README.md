@@ -4,9 +4,10 @@ Giữ lại làm bản ghi và để đối chiếu. Không lấy file ở đây
 
 | Trong `archive/` | Trước đây ở | Là gì | Bản thay thế |
 | --- | --- | --- | --- |
-| `slides/Seminar_Slides.*`, `slides/Seminar_Slides_vi.*`, `slides/build_deck.js` | `slides/` | Deck 15 slide nộp Lần 2 và script dựng | `slides/Seminar_Slides_final_vi.html` |
-| `slides/Seminar_Slides_final.*`, `slides/Seminar_Slides_final_vi.*`, `slides/deck/` | `slides/`, `slides/deck/` | Deck 46 slide EN + VI (duyệt 13/11) và nguồn dựng | `slides/Seminar_Slides_final_vi.html` |
-| `slides/Khung_deck.md` | `slides/` | Khung và khuôn chương của các deck cũ | `slides/Seminar_Slides_final_vi.html` |
+| `slides/Seminar_Slides.*`, `slides/Seminar_Slides_vi.*`, `slides/build_deck.js` | `slides/` | Deck 15 slide nộp Lần 2 và script dựng | `slides/Seminar_Slides_vi.html` |
+| `slides/Seminar_Slides_final.*`, `slides/Seminar_Slides_final_vi.*`, `slides/deck/` | `slides/`, `slides/deck/` | Deck 46 slide EN + VI (duyệt 13/11) và nguồn dựng | `slides/Seminar_Slides_vi.html` |
+| `slides/Khung_deck.md` | `slides/` | Khung và khuôn chương của các deck cũ | `slides/Seminar_Slides_vi.html` |
+| `slides/deck84/Seminar_Slides_final_vi.html`, `slides/deck84/Seminar_Slides_html_vi.*` | `slides/` | Deck HTML 84 slide (chưa có phần lý thuyết), notes ghi nguồn từng slide; đường dẫn ảnh và font đã sửa để mở được từ chỗ mới | `slides/Seminar_Slides_vi.html` |
 | `activity-web/` | `activity/web/` | Bản web của False-Positive Triage Sprint | Quiz Kahoot (`activity/README.md`) |
 
 - Tài liệu khác (`admin/`, `demo/`) có thể còn ghi đường dẫn cũ, tra theo cột "Trước đây ở".
