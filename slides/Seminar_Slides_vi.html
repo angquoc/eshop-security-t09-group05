@@ -551,9 +551,19 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Loại lỗ hổng</div>
-  <h2>Lỗi phân quyền là gì?</h2>
+  <h2>Khái niệm lỗi phân quyền</h2>
   <div class="content">
-<p class="lead">Người dùng làm được việc không đúng quyền của mình, vì server không kiểm tra người gửi request có được phép làm việc đó hay không. Có 3 dạng:</p><div class="bp" style="gap:16px"><div><b>BFLA (Broken Function Level Authorization)</b><span style="display:block">Người dùng gọi được chức năng dành cho vai trò khác.</span><span style="display:block;font-size:21px;color:var(--muted);margin-top:2px"><span class="tag" style="font-size:17px">Ngoài EShop</span>Ví dụ: Khách hàng gọi API hoàn tiền của nhân viên, tự hoàn tiền cho mình.</span></div><div><b>BOLA (Broken Object Level Authorization)</b><span style="display:block">Người dùng đọc, sửa hoặc xóa được dữ liệu của người khác bằng cách đổi mã đối tượng.</span><span style="display:block;font-size:21px;color:var(--muted);margin-top:2px"><span class="tag" style="font-size:17px">Ngoài EShop</span>Ví dụ: Đổi <code>/api/invoices/1001</code> thành <code>1002</code>, xem được hóa đơn của khách khác.</span></div><div><b>BOPLA (Broken Object Property Level Authorization)</b><span style="display:block">Người dùng đọc hoặc sửa được trường không được phép: Response trả thừa trường, hoặc request ghi được trường bị cấm.</span><span style="display:block;font-size:21px;color:var(--muted);margin-top:2px"><span class="tag" style="font-size:17px">Ngoài EShop</span>Ví dụ: Gửi thêm <code>"balance": 999999</code> khi sửa hồ sơ, server lưu luôn.</span></div></div>
+<p class="lead">Người dùng làm được việc không đúng quyền của mình, vì server không kiểm tra người gửi request có được phép làm việc đó hay không. Có 3 dạng:</p><table style="font-size:20px"><tr><th style="width:330px">Dạng</th><th>Nghĩa là</th><th style="width:420px">Ví dụ trên EShop</th></tr><tr><td><b>BFLA</b> (Broken Function Level Authorization)</td><td>Gọi được chức năng dành cho vai trò khác</td><td>User thường gọi <code>GET /api/admin/users</code>, server trả danh sách user</td></tr><tr><td><b>BOLA</b> (Broken Object Level Authorization)</td><td>Đọc, sửa, xóa được dữ liệu của người khác bằng cách đổi mã đối tượng</td><td>Gọi <code>GET /api/orders/1</code> bằng tài khoản khác, vẫn đọc được đơn đó</td></tr><tr><td><b>BOPLA</b> (Broken Object Property Level Authorization)</td><td>Đọc hoặc sửa được trường không được phép</td><td>Gửi thêm <code>"role": "admin"</code> khi sửa hồ sơ, user tự thành admin</td></tr></table>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Output tester cần</div>
+  <h2>Output tester cần</h2>
+  <div class="content">
+<p class="lead">Ví dụ một output của ZAP: User thường xem được danh sách user của admin.</p><div class="shot" style="gap:2px;"><div class="cap" style="font-size:17px">Dòng output của ZAP trong file kết quả đã lưu</div><img src="img_html/zap_output_admin_users_marked.png" style="width:100%" alt="Output ZAP: GET /api/admin/users Expected 403 Received 200"></div><table style="font-size:20px;margin-top:6px"><tr><th style="width:40px"></th><th style="width:380px">Output phải có</th><th>Trong ví dụ trên</th></tr><tr><td><span class="nb c1">1</span></td><td>Request nào</td><td><code>GET /api/admin/users</code></td></tr><tr><td><span class="nb c0">2</span></td><td>Gửi bằng danh tính nào</td><td>Token của user thường</td></tr><tr><td><span class="nb c3">3</span></td><td>Kết quả mong đợi theo quy định</td><td><code>403</code> (SEC-03: API admin phải kiểm vai trò admin)</td></tr><tr><td><span class="nb c4">4</span></td><td>Kết quả thực tế</td><td><code>200</code>: Server trả danh sách user</td></tr><tr><td><span class="nb c0">5</span></td><td>Chạy lại được sau khi sửa</td><td>Chạy lại đúng plan đó; nhận <code>403</code> là đã hết lỗi</td></tr></table>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -561,7 +571,7 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Dấu hiệu</div>
-  <h2>Dấu hiệu lỗi phân quyền ở đâu?</h2>
+  <h2>Dấu hiệu lỗi phân quyền</h2>
   <div class="content" style="gap:14px">
 <table style="font-size:21px" class="tight"><tr><th style=width:200px>Nơi nhìn</th><th>Dấu hiệu</th><th style=width:400px>Ví dụ trên EShop</th></tr><tr><td><b>Đặc tả</b></td><td>Quy định vai trò nào được dùng chức năng nào, được xem dữ liệu của ai. Hệ thống làm khác quy định là lỗi</td><td>SEC-03: Chỉ admin được xem danh sách user</td></tr><tr><td><b>Giao diện</b></td><td>Chức năng bị ẩn hoặc chặn theo vai trò. Chặn ở giao diện không có nghĩa là server cũng chặn</td><td>Trang admin từ chối user thường lúc đăng nhập, nhưng API admin vẫn trả dữ liệu</td></tr><tr><td><b>Request, response</b></td><td>URL chứa mã đối tượng dễ đoán; body gửi được trường nhạy cảm; response trả thừa trường; đổi danh tính vẫn nhận 200</td><td><code>GET /api/orders/1</code>: Đổi 1 thành 2 vẫn đọc được đơn của người khác</td></tr><tr><td><b>Code</b></td><td>Route thiếu bước kiểm tra quyền</td><td>Thiếu kiểm tra vai trò, thiếu điều kiện chủ đơn</td></tr></table><p class="big">Lỗi phân quyền lộ ra khi <b>so sánh</b>: Cùng một request, đổi <b>người gửi</b> hoặc đổi <b>dữ liệu được hỏi</b>, rồi xem server có trả lời khác đi không.<br>Đáp án để so là <b>đặc tả</b>: Ai được làm gì, với dữ liệu nào.</p>
   </div>
@@ -579,72 +589,11 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Tiêu chí chọn công cụ</div>
-  <h2>Tiêu chí chọn công cụ</h2>
-  <div class="content">
-<p class="lead">Lấy từ hướng dẫn kiểm thử của OWASP và các bài báo về loại lỗi này:</p><table style="font-size:22px"><tr><th style=width:50px></th><th style=width:420px>Công cụ phải</th><th>Vì sao</th><th style=width:245px>Nguồn</th></tr><tr><td><b>1</b></td><td>Gửi lại cùng request bằng danh tính khác</td><td>Lỗi chỉ lộ khi so câu trả lời giữa các người dùng</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/02-Testing_for_Bypassing_Authorization_Schema/">WSTG-ATHZ-02</a></td></tr><tr><td><b>2</b></td><td>Đổi mã đối tượng trong request</td><td>Thử đọc dữ liệu của người khác</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/04-Testing_for_Insecure_Direct_Object_References/">WSTG-ATHZ-04</a></td></tr><tr><td><b>3</b></td><td>Thêm, sửa trường trong request</td><td>Thử ghi trường chỉ được đọc</td><td><a href="https://arxiv.org/abs/2301.01261">[P4] Mass Assignment</a></td></tr><tr><td><b>4</b></td><td>Kiểm cả thao tác sửa dữ liệu</td><td>Chỉ so nội dung trả về thì bỏ sót thao tác ghi</td><td><a href="https://doi.org/10.1145/3719027.3744825">[P2] BACScan</a></td></tr><tr><td><b>5</b></td><td>Biết ai được làm gì với đối tượng nào</td><td>Phải có quy tắc đúng mới kết luận được</td><td><a href="https://doi.org/10.1145/3658644.3690227">[P3] BolaRay</a></td></tr></table><p class="small muted" style="font-size:18px">[P2] BACScan: Dò lỗi phân quyền từ bên ngoài, cả thao tác đọc lẫn sửa (CCS 2025). [P3] BolaRay: Tìm chỗ đọc đối tượng thiếu kiểm chủ sở hữu (CCS 2024). [P4] Mass Assignment: Thử ghi trường chỉ được đọc trong REST API (ICSE 2023).</p>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide main">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Chọn công cụ</div>
-  <h2>Chọn công cụ cho EShop</h2>
-  <div class="content">
-<table><tr><th style=width:230px>Công cụ</th><th style=width:390px>Cách tìm lỗi</th><th>Với EShop</th></tr><tr><td><b>OWASP ZAP</b></td><td>Gửi request tùy ý, so mã mong đợi</td><td><b>Phù hợp:</b> Đủ tiêu chí 1, 2, 3, 5; chạy lại được</td></tr><tr><td><a href="https://portswigger.net/bappstore/f9bbac8c4acf4aefa4d7dc92a991af2f">Burp + Autorize</a></td><td>Phát lại request bằng quyền thấp hơn</td><td>Được, nhưng bản miễn phí không lưu project</td></tr><tr><td><a href="https://github.com/SeUniVr/RestTestGen">RestTestGen</a> <a href="https://arxiv.org/abs/2301.01261">[P4]</a></td><td>Sinh test từ đặc tả OpenAPI</td><td>EShop không có file OpenAPI</td></tr><tr><td><a href="https://github.com/LFYSec/BACScan">BACScan</a> <a href="https://doi.org/10.1145/3719027.3744825">[P2]</a></td><td>Tự dò thao tác đọc, sửa trái phép</td><td>Cần dựng Elasticsearch, nhóm chưa chạy thử</td></tr><tr><td><a href="https://github.com/BolaRay-d/BolaRay">BolaRay</a> <a href="https://doi.org/10.1145/3658644.3690227">[P3]</a></td><td>Phân tích tĩnh SQL và code</td><td>Chỉ dùng cho PHP, EShop viết bằng Node.js</td></tr><tr><td>Semgrep</td><td>So code với mẫu</td><td>13 ruleset không báo lỗi nào trong 5 lỗi</td></tr></table><p class="take">Tiêu chí 4 ZAP chưa có: Nhóm bổ sung bằng cách đọc lại dữ liệu sau khi gọi.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Công cụ</div>
-  <h2>OWASP ZAP hoạt động thế nào?</h2>
-  <div class="content">
-<p class="lead" style="font-size:23px">ZAP đứng giữa trình duyệt và EShop: Ghi, xem, sửa và gửi lại mọi request.</p><style>.zov .box h3{font-size:24px;margin-bottom:2px}.zov .box p{font-size:22px}.zov .box p.d{font-size:20px}</style><div class="diag" style="margin-bottom:0"><div class="node">Trình duyệt<small>hoặc script</small></div><div style="position:relative;width:150px;height:76px;margin:0 4px"><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:0">request</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:27px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;right:-3px;top:21px">▶</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:47px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;left:-3px;top:41px">◀</div><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:54px">response</div></div><div class="node fill">ZAP<small>ghi, xem, sửa, gửi lại</small></div><div style="position:relative;width:150px;height:76px;margin:0 4px"><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:0">request</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:27px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;right:-3px;top:21px">▶</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:47px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;left:-3px;top:41px">◀</div><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:54px">response</div></div><div class="node">EShop<small>đang chạy</small></div></div><div class="cols c2 zov" style="gap:10px 28px"><div class="box "><h3>Spider</h3><p>Đi tìm các URL của app.</p><p class="d">Ví dụ: Từ <code>:3000</code> chỉ tìm ra <code>/</code>, <code>/api</code>, <code>/api/products</code></p></div><div class="box "><h3>Passive scan</h3><p>Chỉ xem response, không tấn công.</p><p class="d">Ví dụ: Thấy response của <code>/api/products</code> thiếu header <code>X-Content-Type-Options</code></p></div><div class="box "><h3>Active scan</h3><p>Gửi dữ liệu tấn công vào app.</p><p class="d"><span class="tag">Ngoài EShop</span>Ví dụ: Gửi <code>' OR '1'='1</code> vào tham số để thử SQL injection. Nhóm không dùng cho A01</p></div><div class="box "><h3>Alert</h3><p>Cảnh báo, kèm mức rủi ro và evidence.</p><p class="d">Ví dụ: "Password field exposed in API response", mức High, evidence <code>"password"</code></p></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 1: Cài đặt</div>
-  <h2>Cài OWASP ZAP</h2>
-  <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Tải image ZAP về máy</div><pre>docker pull ghcr.io/zaproxy/zaproxy:stable</pre></div></div><div class="step"><div class="n">2</div><div><div class="t">Kiểm tra phiên bản</div><pre>docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre><img src="img_html/zap_version.png" style="width:760px;display:block;margin-top:6px" alt="Output: 2.17.0"></div></div><div class="step"><div class="n">3</div><div><div class="t">Cài ZAP Desktop để thao tác bằng giao diện</div><div class="d">Tải tại <a href="https://www.zaproxy.org/download/">zaproxy.org/download</a></div></div></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 2: Baseline scan</div>
-  <h2>Baseline scan</h2>
-  <div class="content">
-<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét API: ZAP tìm URL rồi chỉ xem response, không gửi dữ liệu tấn công</div><pre>docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
-  zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre><div class="d"><code>-t</code>: URL cần quét · <code>-r</code>: file report · <code>-I</code>: không báo lỗi khi chỉ có cảnh báo</div><div class="d">Chạy ở thư mục gốc repo, khi backend đang chạy ở <code>:3000</code>. Report ghi vào thư mục đang đứng.</div><div class="d" style="font-size:19px;margin-top:2px">Windows, macOS: Bỏ <code>--network host</code>, thay <code>localhost</code> bằng <code>host.docker.internal</code></div></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc bảng <b>Alerts</b> trong <code>zap_baseline_api.html</code>, rồi kiểm lại header bằng request thật</div><pre>curl -I http://localhost:3000/api/products</pre></div></div></div><div class="shot"><div class="cap">Kết quả: 6 loại cảnh báo, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:110px" alt="Kết quả: 6 loại cảnh báo, đều về header HTTP"></div><p style="font-size:19px;color:var(--muted);margin-top:4px">Web shop <code>:5173</code> và trang admin <code>:5174</code> (thêm <code>-j</code>): 10 và 14 loại cảnh báo, 0 lỗi phân quyền.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Baseline scan</div>
-  <h2>Giới hạn của baseline scan</h2>
-  <div class="content">
-<style>.bl .side{width:250px;min-width:0}.bl .tree{display:block;width:100%;height:46px}.bl .kid{border:1.5px solid var(--navy);padding:10px 18px 12px}.bl .kid b{display:block;font-size:26px;color:var(--navy)}.bl .kid .do{font-size:21px;color:var(--muted)}.bl .kid .miss{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:21px;line-height:1.4;color:var(--bad)}.bl .kid code{font-size:18px}</style><p class="lead" style="font-size:23px;margin-bottom:6px">Vì sao baseline không thấy lỗi phân quyền nào?</p><div class="bl"><div class="diag"><div class="node side">EShop<small>API, web, admin</small></div><div class="arrow"></div><div class="node fill">Baseline scan<small>không đăng nhập, không tấn công</small></div><div class="arrow"></div><div class="node side">Report<small>0/5 lỗi phân quyền</small></div></div><div class="tree" aria-hidden="true" style="position:relative"><div style="position:absolute;background:#1f2d4d;left:50%;top:0;width:1.5px;height:18px"></div><div style="position:absolute;background:#1f2d4d;left:24.4%;top:17px;width:51.2%;height:1.5px"></div><div style="position:absolute;background:#1f2d4d;left:24.4%;top:17px;width:1.5px;height:18px"></div><div style="position:absolute;background:#1f2d4d;left:75.6%;top:17px;width:1.5px;height:18px"></div><div style="position:absolute;top:31px;width:16px;margin-left:-7.25px;text-align:center;font-size:15px;line-height:15px;color:#1f2d4d;left:24.4%">▼</div><div style="position:absolute;top:31px;width:16px;margin-left:-7.25px;text-align:center;font-size:15px;line-height:15px;color:#1f2d4d;left:75.6%">▼</div></div><div class="cols c2"><div class="kid"><b>1. Spider</b><div class="do">Đi theo link để tìm URL của app.</div><div class="miss">Thiếu: API trả JSON, không có link, EShop không có OpenAPI. Chỉ tới <code>/</code>, <code>/api</code>, <code>/api/products</code>. Trang admin: Chưa đăng nhập, chỉ thấy form đăng nhập.</div></div><div class="kid"><b>2. Passive scan</b><div class="do">Chỉ đọc từng response, không gửi tấn công.</div><div class="miss">Thiếu: Không thử user khác, không biết ai được xem gì. "200 OK" trông hoàn toàn bình thường.</div></div></div></div><p class="big" style="margin-top:2px;font-size:23px">Muốn ZAP tìm ra, ta phải cho nó <b>2 thứ</b>: Thêm 1 danh tính, và câu trả lời mà server an toàn phải đưa ra.</p><p class="take">Report không báo lỗi liên quan đến phân quyền không có nghĩa là app không có lỗi phân quyền.</p>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
-  <h2>Liệt kê API của EShop</h2>
+  <h2>Liệt kê API</h2>
   <div class="content">
-<p class="lead">Bắt đầu từ danh sách API của backend, vì 3 lý do:</p><div class="bp"><div><b>1. Mọi thao tác đều đi qua đây</b><span>Web shop và trang admin gọi chung một backend. Giao diện giấu nút không chặn được người gọi thẳng API.</span></div><div><b>2. Lỗi cần tìm là một bước kiểm tra bị thiếu</b><span>Muốn biết chỗ nào thiếu, trước hết phải có đủ danh sách những chỗ cần kiểm.</span></div><div><b>3. Đúng hướng dẫn của OWASP</b><span>Liệt kê entry point trước khi kiểm thử để biết vùng nào có thể yếu (<a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/01-Information_Gathering/06-Identify_Application_Entry_Points/">WSTG-INFO-06</a>).</span></div></div><p class="big">Lệnh liệt kê entry point, kết quả <b>31 route</b>:</p><pre>grep -nE '^app\.(get|post|put|delete)' eshop-sut/backend/server.js</pre>
+<p class="lead" style="font-size:21px;margin:0">Bước đầu là <b>liệt kê</b> mọi API của backend, vì:</p><ul style="font-size:20px;line-height:1.35;margin:2px 0 6px 22px"><li>Web shop và trang admin đều gọi chung một backend. Giấu nút trên giao diện không chặn được người gọi thẳng API.</li><li>Lỗi cần tìm là một bước kiểm tra bị thiếu, nên phải có đủ danh sách chỗ cần kiểm.</li><li>OWASP hướng dẫn liệt kê entry point trước khi kiểm thử (<a href="https://owasp.org/www-project-web-security-testing-guide/v42/4-Web_Application_Security_Testing/01-Information_Gathering/06-Identify_Application_Entry_Points">WSTG-INFO-06</a>).</li></ul><div class="shot" style="gap:2px"><div class="cap" style="font-size:17px">Lệnh liệt kê và kết quả: 31 route</div><img src="img_html/a01_routes_31.png" style="width:760px;border:1px solid #d5dae3;display:block" alt="Kết quả liệt kê 31 route của backend"></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -654,7 +603,7 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
   <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
   <h2>Chọn route cần kiểm</h2>
   <div class="content">
-<p class="lead">Phân loại 31 route vào 3 dạng lỗi:</p><table style="font-size:22px"><tr><th style=width:430px>Route có đặc điểm</th><th style=width:260px>Dạng lỗi cần kiểm</th><th>Ví dụ</th><th style=width:130px>Số route</th></tr><tr><td>Chức năng dành cho admin</td><td><b>Chức năng</b> (BFLA)</td><td><code>GET /api/admin/users</code></td><td><b>13</b></td></tr><tr><td>Có mã đơn hàng của người dùng</td><td><b>Đối tượng</b> (BOLA)</td><td><code>GET /api/orders/:id</code></td><td><b>2</b></td></tr><tr><td>Đọc, sửa hồ sơ của chính mình</td><td><b>Thuộc tính</b> (BOPLA)</td><td><code>PUT /api/users/me</code></td><td><b>2</b></td></tr></table><p class="big"><b>Vì sao cần kiểm 17 route này:</b> Cả 17 route đều liên quan đến phân quyền (chức năng admin, đơn hàng, hồ sơ). Kiểm tra sai quyền ở đây có thể làm lộ hoặc sửa dữ liệu của người dùng.</p>
+<p class="lead" style="font-size:21px;margin:0">Phân loại 31 route vào 3 dạng lỗi, chọn 17 route liên quan đến quyền:</p><div class="cols c2" style="grid-template-columns:400px 1fr;gap:22px;align-items:start"><table style="font-size:18px"><tr><th style="width:44px"></th><th>Route có đặc điểm</th><th style="width:70px">Số</th></tr><tr><td><span class="nb c1">1</span></td><td>Chức năng dành cho admin: <b>BFLA</b></td><td><b>13</b></td></tr><tr><td><span class="nb c2">2</span></td><td>Có mã đơn hàng của người dùng: <b>BOLA</b></td><td><b>2</b></td></tr><tr><td><span class="nb c3">3</span></td><td>Đọc, sửa hồ sơ của chính mình: <b>BOPLA</b></td><td><b>2</b></td></tr></table><div class="shot" style="gap:2px"><img src="img_html/a01_routes_17_marked.png" style="width:100%" alt="17 route được chọn, đánh số theo dạng lỗi"></div></div><p class="small muted" style="font-size:18px;margin-top:4px">Kiểm sai quyền ở 17 route này có thể làm lộ hoặc sửa dữ liệu của người dùng.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -662,7 +611,7 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Cách tiếp cận</div>
-  <h2>Kết quả mong đợi cho từng route</h2>
+  <h2>Kết quả đúng theo đặc tả</h2>
   <div class="content">
 <p class="lead">Với mỗi route, kiểm tra đặc tả liên quan:</p><table><tr><th style=width:300px>Route</th><th>Đặc tả EShop</th><th style=width:330px>Server an toàn phải trả</th></tr><tr><td><code>GET /api/admin/users</code></td><td>SEC-03: Phải kiểm vai trò admin</td><td>User thường: <b>403</b></td></tr><tr><td><code>POST /api/products</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Không đăng nhập: <b>401</b></td></tr><tr><td><code>GET /api/orders/:id</code></td><td>SEC-02: Phải có token hợp lệ</td><td>Đơn của người khác: <b>404</b></td></tr><tr><td><code>PUT /api/users/me</code></td><td>SEC-06: Không được đổi <code>role</code></td><td>Gửi kèm <code>role</code>: <b>400</b></td></tr></table>
   </div>
@@ -670,63 +619,119 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
   <aside class="notes"></aside>
 </section>
 
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 3: Record & Playback</div>
-  <h2>Record &amp; Playback</h2>
+<section class="slide main">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Tiêu chí chọn công cụ</div>
+  <h2>Tiêu chí chọn công cụ</h2>
   <div class="content">
-<div class="cols c2" style="gap:24px"><div class="box"><p style="font-size:21px"><b>Record:</b> ZAP ghi lại mọi request trình duyệt gửi qua nó (tab History). Ví dụ: Admin mở danh sách user, ZAP ghi lại <code>GET /api/admin/users</code>.</p></div><div class="box"><p style="font-size:21px"><b>Playback:</b> Gửi lại đúng request đã ghi, có thể đổi một phần. Ví dụ: Gửi lại request trên nhưng dùng token của user thường.</p></div></div><div class="steps" style="gap:6px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Mở trang admin <code>http://localhost:5174</code> qua ZAP Desktop: <b>Quick Start → Manual Explore</b></div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px"><b>Record:</b> Đăng nhập admin, mở danh sách user</div></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Đăng nhập user thường. Tab History: chọn dòng <code>POST /api/login</code> → tab <b>Response</b> → sao chép giá trị <code>token</code></div></div></div><div class="step"><div class="n">4</div><div><div class="t" style="font-size:23px"><b>Playback:</b> Chuột phải request của admin → <b>Open in Requester Tab</b>, xóa <code>If-None-Match</code>, thay token rồi bấm <b>Send</b>. Server trả 200 OK, đúng ra phải là 403: Lỗi BFLA (lỗi chức năng)</div></div></div></div><div class="shot" style="gap:4px"><div class="cap" style="font-size:19px">Tab History sau bước 2: Request của trang admin đã được ghi lại (dòng 451)</div><img src="img_html/zap_a01_history_admin_users.png" style="width:900px" alt="ZAP History: GET /api/admin/users 200 OK, dòng 451"></div>
+<p class="lead">Lấy từ hướng dẫn kiểm thử của OWASP và các bài báo về loại lỗi này:</p><table style="font-size:20px"><tr><th style=width:50px></th><th style=width:420px>Công cụ phải</th><th>Vì sao</th><th style=width:245px>Nguồn</th></tr><tr><td><b>1</b></td><td>Gửi lại cùng request bằng danh tính khác</td><td>Lỗi chỉ lộ khi so câu trả lời giữa các người dùng</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/02-Testing_for_Bypassing_Authorization_Schema/">WSTG-ATHZ-02</a></td></tr><tr><td><b>2</b></td><td>Đổi mã đối tượng trong request</td><td>Thử đọc dữ liệu của người khác</td><td><a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/04-Testing_for_Insecure_Direct_Object_References/">WSTG-ATHZ-04</a></td></tr><tr><td><b>3</b></td><td>Thêm, sửa trường trong request</td><td>Thử ghi trường chỉ được đọc</td><td><a href="https://arxiv.org/abs/2301.01261">[P4] Mass Assignment</a></td></tr><tr><td><b>4</b></td><td>Kiểm cả thao tác sửa dữ liệu</td><td>Chỉ so nội dung trả về thì bỏ sót thao tác ghi</td><td><a href="https://doi.org/10.1145/3719027.3744825">[P2] BACScan</a></td></tr><tr><td><b>5</b></td><td>Biết ai được làm gì với đối tượng nào</td><td>Phải có quy tắc đúng mới kết luận được</td><td><a href="https://doi.org/10.1145/3658644.3690227">[P3] BolaRay</a></td></tr></table><p class="take" style="margin:8px 0 0">ZAP đạt bốn trong năm tiêu chí và chạy lại được nhiều lần, nên nhóm chọn ZAP.</p><p class="small muted" style="font-size:16px">[P2] BACScan: Dò lỗi phân quyền từ bên ngoài, cả thao tác đọc lẫn sửa (CCS 2025)<br>[P3] BolaRay: Tìm chỗ đọc đối tượng thiếu kiểm chủ sở hữu (CCS 2024)<br>[P4] Mass Assignment: Thử ghi trường chỉ được đọc trong REST API (ICSE 2023)</p>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Công cụ</div>
+  <h2>Cách ZAP hoạt động</h2>
+  <div class="content">
+<p class="lead" style="font-size:23px">ZAP đứng giữa trình duyệt và EShop: Ghi, xem, sửa và gửi lại mọi request.</p><style>.zov .box h3{font-size:24px;margin-bottom:2px}.zov .box p{font-size:22px}.zov .box p.d{font-size:20px}</style><div class="diag" style="margin-bottom:0"><div class="node">Trình duyệt<small>hoặc script</small></div><div style="position:relative;width:150px;height:76px;margin:0 4px"><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:0">request</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:27px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;right:-3px;top:21px">▶</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:47px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;left:-3px;top:41px">◀</div><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:54px">response</div></div><div class="node fill">ZAP<small>ghi, xem, sửa, gửi lại</small></div><div style="position:relative;width:150px;height:76px;margin:0 4px"><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:0">request</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:27px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;right:-3px;top:21px">▶</div><div style="position:absolute;left:0;right:0;height:1.5px;background:#1f2d4d;top:47px"></div><div style="position:absolute;font-size:14px;line-height:14px;color:#1f2d4d;left:-3px;top:41px">◀</div><div style="position:absolute;left:0;right:0;text-align:center;font-size:18px;line-height:20px;color:var(--muted);top:54px">response</div></div><div class="node">EShop<small>đang chạy</small></div></div><div class="cols c2 zov" style="gap:10px 28px"><div class="box "><h3>Spider</h3><p>Đi tìm các URL của app.</p><p class="d">Ví dụ: Từ <code>:3000</code> chỉ tìm ra <code>/</code>, <code>/api</code>, <code>/api/products</code></p></div><div class="box "><h3>Passive scan</h3><p>Chỉ xem response, không tấn công.</p><p class="d">Ví dụ: Thấy response của <code>/api/products</code> thiếu header <code>X-Content-Type-Options</code></p></div><div class="box "><h3>Active scan</h3><p>Gửi dữ liệu tấn công vào app.</p><p class="d"><span class="tag">Ngoài EShop</span>Ví dụ: Gửi <code>' OR '1'='1</code> vào tham số để thử SQL injection. Nhóm không dùng cho A01</p></div><div class="box "><h3>Alert</h3><p>Cảnh báo, kèm mức rủi ro và evidence.</p><p class="d">Ví dụ: "Password field exposed in API response", mức High, evidence <code>"password"</code></p></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 1: Baseline scan</div>
+  <h2>Quét baseline</h2>
+  <div class="content">
+<div class="steps"><div class="step"><div class="n">1</div><div><div class="t">Quét API: ZAP tìm URL rồi chỉ xem response, không gửi dữ liệu tấn công</div><pre>docker run --rm --network host -v "$PWD":/zap/wrk:rw ghcr.io/zaproxy/zaproxy:stable \
+  zap-baseline.py -t http://localhost:3000/api/products -I -r zap_baseline_api.html</pre><div class="d"><code>-t</code>: URL cần quét. <code>-r</code>: file report. <code>-I</code>: không báo lỗi khi chỉ có cảnh báo</div><div class="d">Chạy ở thư mục gốc repo, khi backend đang chạy ở <code>:3000</code>. Report ghi vào thư mục đang đứng.</div><div class="d" style="font-size:19px;margin-top:2px">Windows, macOS: Bỏ <code>--network host</code>, thay <code>localhost</code> bằng <code>host.docker.internal</code></div></div></div><div class="step"><div class="n">2</div><div><div class="t">Đọc bảng <b>Alerts</b> trong <code>zap_baseline_api.html</code>, rồi kiểm lại header bằng request thật</div><pre>curl -I http://localhost:3000/api/products</pre></div></div></div><div class="shot"><div class="cap">Kết quả: 6 loại cảnh báo, đều về header HTTP</div><img src="deck/img/zap_api_alerts.png" style="height:110px" alt="Kết quả: 6 loại cảnh báo, đều về header HTTP"></div><p style="font-size:19px;color:var(--muted);margin-top:4px">Web shop <code>:5173</code> và trang admin <code>:5174</code> (thêm <code>-j</code>): 10 và 14 loại cảnh báo, 0 lỗi phân quyền.</p>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Baseline scan</div>
+  <h2>Giới hạn của quét baseline</h2>
+  <div class="content">
+<style>.bl .side{width:250px;min-width:0}.bl .tree{display:block;width:100%;height:46px}.bl .kid{border:1.5px solid var(--navy);padding:10px 18px 12px}.bl .kid b{display:block;font-size:26px;color:var(--navy)}.bl .kid .do{font-size:21px;color:var(--muted)}.bl .kid .miss{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:21px;line-height:1.4;color:var(--bad)}.bl .kid code{font-size:18px}</style><p class="lead" style="font-size:23px;margin-bottom:6px">Vì sao baseline không thấy lỗi phân quyền nào?</p><div class="bl"><div class="diag"><div class="node side">EShop<small>API, web, admin</small></div><div class="arrow"></div><div class="node fill">Baseline scan<small>không đăng nhập, không tấn công</small></div><div class="arrow"></div><div class="node side">Report<small>0/5 lỗi phân quyền</small></div></div><div class="tree" aria-hidden="true" style="position:relative"><div style="position:absolute;background:#1f2d4d;left:50%;top:0;width:1.5px;height:18px"></div><div style="position:absolute;background:#1f2d4d;left:24.4%;top:17px;width:51.2%;height:1.5px"></div><div style="position:absolute;background:#1f2d4d;left:24.4%;top:17px;width:1.5px;height:18px"></div><div style="position:absolute;background:#1f2d4d;left:75.6%;top:17px;width:1.5px;height:18px"></div><div style="position:absolute;top:31px;width:16px;margin-left:-7.25px;text-align:center;font-size:15px;line-height:15px;color:#1f2d4d;left:24.4%">▼</div><div style="position:absolute;top:31px;width:16px;margin-left:-7.25px;text-align:center;font-size:15px;line-height:15px;color:#1f2d4d;left:75.6%">▼</div></div><div class="cols c2"><div class="kid"><b>1. Spider</b><div class="do">Đi theo link để tìm URL của app.</div><div class="miss">Thiếu: API trả JSON, không có link, EShop không có OpenAPI. Chỉ tới <code>/</code>, <code>/api</code>, <code>/api/products</code>. Trang admin: Chưa đăng nhập, chỉ thấy form đăng nhập.</div></div><div class="kid"><b>2. Passive scan</b><div class="do">Chỉ đọc từng response, không gửi tấn công.</div><div class="miss">Thiếu: Không thử user khác, không biết ai được xem gì. "200 OK" trông hoàn toàn bình thường.</div></div></div></div><p class="big" style="margin-top:2px;font-size:23px">Muốn ZAP tìm ra, ta phải cho nó <b>2 thứ</b>: Thêm 1 danh tính, và câu trả lời mà server an toàn phải đưa ra.</p><p class="take">Report không báo lỗi liên quan đến phân quyền không có nghĩa là app không có lỗi phân quyền.</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 4: Checkpoints</div>
-  <h2>Checkpoints</h2>
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 2: Record & Playback</div>
+  <h2>Record &amp; Playback: Ghi lại request</h2>
+  <div class="content">
+<div class="cols c2" style="gap:24px"><div class="box"><p style="font-size:20px"><b>Record:</b> ZAP ghi lại mọi request trình duyệt gửi qua nó (tab History).</p></div><div class="box"><p style="font-size:20px"><b>Playback:</b> Gửi lại đúng request đã ghi, có thể đổi một phần, ví dụ đổi token.</p></div></div><div class="steps" style="gap:6px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:21px">Mở trang admin <code>http://localhost:5174</code> qua ZAP Desktop: <b>Quick Start → Manual Explore</b> → <b>Launch Browser</b></div><img src="img_html/zap_manual_explore_marked.png" style="width:760px;border:1px solid #d5dae3;display:block" alt="Manual Explore trong ZAP Desktop"></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:21px"><b>Record:</b> Đăng nhập admin, mở danh sách user. Tab History ghi lại request (dòng 451)</div><img src="img_html/zap_a01_history_admin_users_marked.png" style="width:100%;border:1px solid #d5dae3;display:block" alt="ZAP History: GET /api/admin/users 200 OK, dòng 451"></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 2: Record & Playback</div>
+  <h2>Record &amp; Playback: Gửi lại request</h2>
+  <div class="content">
+<div class="steps" style="gap:8px"><div class="step"><div class="n">3</div><div><div class="t" style="font-size:21px">Đăng nhập user thường. Tab History: Chọn dòng <code>POST /api/login</code> → tab <b>Response</b> → sao chép giá trị <code>token</code></div></div></div><div class="step"><div class="n">4</div><div><div class="t" style="font-size:21px"><b>Playback:</b> Chuột phải request của admin → <b>Open in Requester Tab</b>, xóa <code>If-None-Match</code>, thay token rồi bấm <b>Send</b></div><div class="cols c2" style="grid-template-columns:720px 1fr;gap:20px;align-items:center;margin-top:4px"><img src="img_html/zap_requester_send_marked.png" style="width:720px;border:1px solid #d5dae3;display:block" alt="Hộp thoại gửi lại request, nút Send"><p style="font-size:20px">Server trả <b>200 OK</b>, đúng ra phải là <b>403</b>: Lỗi BFLA (lỗi chức năng)</p></div></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide main">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 3: Checkpoints</div>
+  <h2>Checkpoints: Viết plan</h2>
   <div class="content" style="gap:6px">
-<p class="lead" style="font-size:20px;margin:0"><b>Checkpoints:</b> Ghi sẵn mã trạng thái mong đợi cho mỗi request. Server trả mã khác thì ZAP đánh dấu request đó là lỗi và in mã mong đợi cạnh mã nhận được.</p><p class="lead" style="font-size:20px;margin:0"><b>Công cụ:</b> Automation Framework có sẵn trong ZAP. File <code>plan.yaml</code> liệt kê các việc ZAP cần làm; việc <code>requestor</code> gửi request và so mã trả về với <code>responseCode</code>.</p><div class="steps" style="gap:4px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:21px">Lấy token của user thường, sao chép giá trị <code>token</code> trong kết quả</div><pre style="font-size:15px;margin-top:4px">curl -s -X POST http://localhost:3000/api/login -H "Content-Type: application/json" \
-  -d '{"email":"test@eshop.com","password":"Test1234!"}'</pre></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:21px">Tạo file <code>plan.yaml</code>, dán token thật vào header, kèm <code>responseCode</code>: Mã server an toàn phải trả</div><pre style="font-size:14px;margin-top:4px;line-height:1.2;padding-top:6px;padding-bottom:6px">env:
-  contexts:
-    - name: eshop
-      urls: [http://localhost:3000]
-jobs:
+<p class="lead" style="font-size:21px;margin:0"><b>Checkpoints:</b> Ghi sẵn mã trạng thái mong đợi cho mỗi request. Server trả mã khác thì ZAP báo lỗi. Công cụ: Automation Framework có sẵn trong ZAP, đọc file <code>plan.yaml</code>.</p><div class="steps" style="gap:6px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:22px">Lấy token của user thường, sao chép giá trị <code>token</code> trong kết quả</div><div class="shot" style="gap:2px;margin-top:4px"><img src="img_html/zap_login_token_marked.png" style="width:1000px" alt="Kết quả đăng nhập, khoanh giá trị token"></div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:22px">Tạo file <code>plan.yaml</code>, dán token thật vào header (ZAP không tự thay <code>${...}</code>)</div><div class="cols c2" style="grid-template-columns:1.15fr 1fr;gap:18px;margin-top:4px"><pre style="font-size:18px;line-height:1.3;margin:0">jobs:
   - type: requestor
     requests:
-      - url: http://localhost:3000/api/admin/users
+      - url: <span class="hlb c1">http://localhost:3000/api/admin/users</span> <span class="nb c1">1</span>
         method: GET
-        headers: ["Authorization:Bearer &lt;dán token&gt;"]
-        responseCode: 403</pre><div class="d" style="font-size:19px;margin-top:2px">Dán token thật: ZAP không tự thay <code>${...}</code> trong header</div></div></div></div>
+        headers: [<span class="hlb">"Authorization:Bearer &lt;dán token&gt;"</span>] <span class="nb c2">2</span>
+        <span class="hlb c3">responseCode: 403</span> <span class="nb c3">3</span></pre><div style="font-size:22px;line-height:1.45"><p><span class="nb c1">1</span>Request cần kiểm</p><p><span class="nb c2">2</span>Gửi bằng token của user thường</p><p><span class="nb c3">3</span><b>Checkpoint:</b> Mã server an toàn phải trả. Nhận mã khác thì ZAP báo lỗi</p></div></div></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 4: Checkpoints</div>
-  <h2>Checkpoints: Chạy plan trên ZAP</h2>
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 3: Checkpoints</div>
+  <h2>Checkpoints: Chạy plan</h2>
   <div class="content" style="gap:14px">
-<div class="steps" style="gap:12px"><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Chạy plan ở thư mục chứa <code>plan.yaml</code></div><pre style="font-size:18px;margin-top:4px">docker run --rm --network host -v "$PWD":/zap/wrk ghcr.io/zaproxy/zaproxy:stable \
-  zap.sh -cmd -autorun /zap/wrk/plan.yaml</pre><div class="d" style="font-size:19px;margin-top:2px"><code>-autorun</code>: chạy plan rồi thoát · Windows, macOS: Bỏ <code>--network host</code>, thay <code>localhost</code> bằng <code>host.docker.internal</code></div></div></div><div class="step"><div class="n">4</div><div><div class="t" style="font-size:23px">Đọc output: Dòng <code>Expected … Received …</code> là chỗ lệch, tức là lỗi</div></div></div></div><div class="shot"><div class="cap" style="font-size:20px">Mong đợi 403, nhận về 200: Lỗi BFLA (lỗi chức năng), user thường xem được danh sách user</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Expected : 403 Received : 200"></div>
+<div class="steps" style="gap:26px"><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Chạy plan ở thư mục chứa <code>plan.yaml</code></div><pre style="font-size:18px;margin-top:4px">docker run --rm --network host -v "$PWD":/zap/wrk ghcr.io/zaproxy/zaproxy:stable \
+  zap.sh -cmd -autorun /zap/wrk/plan.yaml</pre><div class="d" style="font-size:19px;margin-top:2px"><code>-autorun</code>: chạy plan rồi thoát. Windows, macOS: Bỏ <code>--network host</code>, thay <code>localhost</code> bằng <code>host.docker.internal</code></div></div></div><div class="step"><div class="n">4</div><div><div class="t" style="font-size:23px">Đọc output: Dòng <code>Expected … Received …</code> là chỗ lệch, tức là lỗi</div></div></div></div><div class="shot"><div class="cap" style="font-size:20px">Mong đợi 403, nhận về 200: Lỗi BFLA (lỗi chức năng), user thường xem được danh sách user</div><img src="deck/img/zap_a01_checkpoint_one.png" style="width:100%" alt="Expected : 403 Received : 200"></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 5: Data-driven</div>
-  <h2>Data-driven với ZAP Fuzzer</h2>
-  <div class="content" style="gap:12px">
-<p class="lead" style="font-size:22px"><b>Data-driven:</b> Tách dữ liệu test ra file riêng, cùng 1 request chạy lần lượt với từng dòng. Thêm test case chỉ cần thêm dòng.</p><p class="lead" style="font-size:22px"><b>Fuzzer:</b> Chức năng của ZAP gửi lại 1 request nhiều lần, mỗi lần thay một vị trí trong request (ví dụ mã đơn) bằng 1 giá trị lấy từ file, rồi liệt kê response của từng lần.</p><div class="steps" style="gap:10px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Chuẩn bị dữ liệu: Đăng nhập web shop <code>http://localhost:5173</code> bằng <code>test@eshop.com</code>, đặt 2 đến 3 đơn hàng</div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Tạo file <code>order_ids.txt</code>, mỗi dòng 1 mã đơn từ 1 đến 10. Mỗi dòng là 1 test case</div></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Mở <code>http://localhost:3000/api/orders/1</code> trong trình duyệt của ZAP (<b>Manual Explore</b>), không đăng nhập</div></div></div><div class="step"><div class="n">4</div><div><div class="t" style="font-size:23px">Tab History: Chuột phải request đó → <b>Attack → Fuzz…</b></div></div></div><div class="step"><div class="n">5</div><div><div class="t" style="font-size:23px">Bôi đen số <code>1</code> trong URL → <b>Add…</b> → <b>Add…</b> → Type: <b>File</b>, chọn <code>order_ids.txt</code> → <b>Add</b> → <b>OK</b> → <b>Start Fuzzer</b></div></div></div></div>
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 4: Data-driven</div>
+  <h2>Data-driven với Fuzzer: Chuẩn bị</h2>
+  <div class="content">
+<p class="lead" style="font-size:22px"><b>Data-driven:</b> Tách dữ liệu test ra file riêng, cùng 1 request chạy lần lượt với từng dòng. Thêm test case chỉ cần thêm dòng.</p><p class="lead" style="font-size:22px"><b>Fuzzer:</b> Chức năng của ZAP gửi lại 1 request nhiều lần, mỗi lần thay một vị trí trong request (ví dụ mã đơn) bằng 1 giá trị lấy từ file, rồi liệt kê response của từng lần.</p><div class="steps" style="gap:10px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Chuẩn bị dữ liệu: Đăng nhập web shop <code>http://localhost:5173</code> bằng <code>test@eshop.com</code>, đặt 2 đến 3 đơn hàng</div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Tạo file <code>order_ids.txt</code>, mỗi dòng 1 mã đơn từ 1 đến 10. Mỗi dòng là 1 test case</div></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Mở <code>http://localhost:3000/api/orders/1</code> trong trình duyệt của ZAP (<b>Manual Explore</b>), không đăng nhập</div></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 5: Data-driven</div>
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 4: Data-driven</div>
+  <h2>Data-driven với Fuzzer: Chạy</h2>
+  <div class="content">
+<div class="steps" style="gap:10px"><div class="step"><div class="n">4</div><div><div class="t" style="font-size:23px">Tab History: Chuột phải request đó → <b>Attack → Fuzz…</b></div></div></div><div class="step"><div class="n">5</div><div><div class="t" style="font-size:23px">Bôi đen số <code>1</code> trong URL → <b>Add…</b> → <b>Add…</b> → Type: <b>File</b>, chọn <code>order_ids.txt</code> → <b>Add</b> → <b>OK</b> → <b>Start Fuzzer</b></div><img src="img_html/zap_fuzz_location_marked.png" style="width:560px;border:1px solid #d5dae3;display:block" alt="Fuzzer: bôi đen số 1 trong URL, bấm Add"></div></div></div>
+  </div>
+  <footer></footer>
+  <aside class="notes"></aside>
+</section>
+
+<section class="slide">
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Demo 4: Data-driven</div>
   <h2>Kết quả Fuzzer</h2>
   <div class="content" style="gap:12px">
-<div class="shot" style="gap:4px"><div class="cap" style="font-size:20px">Tab Fuzzer sau khi chạy: Mỗi dòng là 1 request, cột Code là mã server trả</div><img src="img_html/zap_a01_fuzzer_orders.png" style="width:760px" alt="Fuzzer: mã 1 đến 3 trả 200 OK, mã 4 đến 10 trả 404"></div><div class="bp" style="gap:8px"><div><b>Mong đợi</b><span>Request không đăng nhập, nên server an toàn phải trả 401 cho mọi dòng.</span></div><div><b>Thực tế</b><span>Đơn có thật (1 đến 3) trả 200, đơn không tồn tại trả 404: Ai cũng đọc được đơn hàng của người khác. Đây là lỗi BOLA (lỗi đối tượng).</span></div></div>
+<div class="shot" style="gap:4px"><div class="cap" style="font-size:20px">Tab Fuzzer sau khi chạy: Mỗi dòng là 1 request, cột Code là mã server trả</div><img src="img_html/zap_a01_fuzzer_orders_marked.png" style="width:760px" alt="Fuzzer: mã 1 đến 3 trả 200 OK, mã 4 đến 10 trả 404"></div><div class="bp" style="gap:8px"><div><b>Mong đợi</b><span>Request không đăng nhập, nên server an toàn phải trả 401 cho mọi dòng.</span></div><div><b>Thực tế</b><span>Đơn có thật (1 đến 3) trả 200, đơn không tồn tại trả 404: Ai cũng đọc được đơn hàng của người khác. Đây là lỗi BOLA (lỗi đối tượng).</span></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -734,9 +739,9 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
-  <h2>Rule trong ZAP là gì?</h2>
+  <h2>Khái niệm rule trong ZAP</h2>
   <div class="content" style="gap:16px">
-<div class="bp" style="gap:14px"><div><b>Rule (scan rule)</b><span>Một đoạn code thể hiện quy tắc mà request hoặc response phải tuân theo. ZAP chạy code đó trên từng request, response; vi phạm quy tắc thì ZAP tạo 1 alert (cảnh báo). Có 2 loại:</span></div><ul style="margin:-6px 0 0 22px;padding-left:1.2em;font-size:22px;line-height:1.45"><li><b style="display:inline;font-size:inherit;color:var(--navy)">Passive rule:</b> Chỉ đọc request, response đi qua ZAP.<br>Ví dụ: Rule báo response thiếu header <code>X-Content-Type-Options</code>, baseline scan đã báo trên EShop.</li><li><b style="display:inline;font-size:inherit;color:var(--navy)">Active rule:</b> Gửi request đã sửa để thử tấn công.<br><span class="tag" style="font-size:17px">Ngoài EShop</span>Ví dụ: Gửi <code>' OR '1'='1</code> để thử SQL injection.</li></ul><div><b>Rule có sẵn hoặc tự viết</b><span>Rule có sẵn là code Java trong các add-on của ZAP, chỉ bật, tắt hoặc chỉnh mức được. Rule tự viết là script (thường là JavaScript) chạy ngay trong ZAP.</span></div></div>
+<div class="bp" style="gap:14px"><div><b>Rule (scan rule)</b><span>Quy tắc công cụ dùng để quyết định khi nào báo cảnh báo. Với ZAP: Một đoạn code kiểm tra từng request, response; vi phạm quy tắc thì ZAP tạo 1 alert (cảnh báo). Có 2 loại:</span></div><ul style="margin:-6px 0 0 22px;padding-left:1.2em;font-size:22px;line-height:1.45"><li><b style="display:inline;font-size:inherit;color:var(--navy)">Passive rule:</b> Chỉ đọc request, response đi qua ZAP.<br>Ví dụ: Rule báo response thiếu header <code>X-Content-Type-Options</code>, baseline scan đã báo trên EShop.</li><li><b style="display:inline;font-size:inherit;color:var(--navy)">Active rule:</b> Gửi request đã sửa để thử tấn công.<br><span class="tag" style="font-size:17px">Ngoài EShop</span>Ví dụ: Gửi <code>' OR '1'='1</code> để thử SQL injection.</li></ul><div><b>Rule có sẵn hoặc tự viết</b><span>Rule có sẵn là code Java trong các add-on của ZAP, chỉ bật, tắt hoặc chỉnh mức được. Rule tự viết là script (thường là JavaScript) chạy ngay trong ZAP.</span></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -744,9 +749,9 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
-  <h2>Nguồn rule có sẵn</h2>
+  <h2>Rule có sẵn của ZAP</h2>
   <div class="content" style="gap:12px">
-<div class="box" style="border-left:0;padding-left:0"><h3>4 cách dùng rule có sẵn</h3><ul style="font-size:23px;line-height:1.45"><li><b>Tra cứu rule có sẵn:</b><br>Trang <a style="color:var(--navy-2)" href="https://www.zaproxy.org/docs/alerts/">zaproxy.org/docs/alerts</a> liệt kê mọi rule và rule đó kiểm tra gì. Baseline đã chạy các passive rule này</li><li><b>Bật, tắt rule:</b><br>Trong ZAP Desktop, menu <b>Tools → Options → Passive Scan Rules</b> (passive rule) hoặc <b>Analyse → Scan Policy Manager</b> (active rule); chọn Threshold <b>OFF</b> để tắt</li><li><b>Cài thêm gói rule:</b><br>Trong ZAP Desktop, menu <b>Help → Check for Updates</b> → tab <b>Marketplace</b>, chọn gói "scanner rules (beta)" → <b>Install Selected</b></li><li><b>Dùng script mẫu làm điểm bắt đầu khi tự viết rule:</b><br>Trong ZAP Desktop, tab <b>Scripts → Templates → Passive Rules</b>; hoặc thư mục <code>passive/</code> của <a style="color:var(--navy-2)" href="https://github.com/zaproxy/community-scripts">zaproxy/community-scripts</a></li></ul></div>
+<div class="cols c2" style="grid-template-columns:1fr 450px;gap:22px;align-items:start"><div class="box" style="border-left:0;padding-left:0"><h3>4 cách dùng rule có sẵn</h3><ul style="font-size:19px;line-height:1.35"><li><b>Tra cứu:</b> Trang <a style="color:var(--navy-2)" href="https://www.zaproxy.org/docs/alerts/">zaproxy.org/docs/alerts</a> liệt kê mọi rule. Baseline đã chạy các passive rule này</li><li><b>Bật, tắt:</b> <b>Tools → Options → Passive Scan Rules</b> (passive) hoặc <b>Analyse → Scan Policy Manager</b> (active); Threshold <b>OFF</b> để tắt</li><li><b>Cài thêm:</b> <b>Help → Check for Updates</b> → tab <b>Marketplace</b>, chọn gói "scanner rules" → <b>Install Selected</b></li><li><b>Script mẫu khi tự viết:</b> Tab <b>Scripts → Templates → Passive Rules</b>, hoặc <a style="color:var(--navy-2)" href="https://github.com/zaproxy/community-scripts">zaproxy/community-scripts</a></li></ul></div><div class="shot" style="gap:2px"><img src="img_html/zap_addons_marked.png" style="width:450px;border:1px solid #d5dae3;display:block" alt="Manage Add-ons: tab Marketplace, gói Active scanner rules"><div class="cap" style="font-size:15px">Help → Manage Add-ons: Tab Marketplace để cài thêm, gói Active scanner rules đã cài</div></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -754,9 +759,9 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
-  <h2>Khi nào cần rule riêng?</h2>
+  <h2>Khi nào cần tự viết rule</h2>
   <div class="content" style="gap:6px">
-<p class="lead" style="font-size:21px;margin:0"><b>Rule chạy trong chức năng nào của ZAP</b> (viết rule theo lỗi cần tìm, không theo chức năng):</p><table style="font-size:18px" class="tight"><tr><th style=width:330px>Chức năng của ZAP</th><th>Có dùng rule không</th></tr><tr><td>Passive scan (baseline)</td><td>Có: Passive rule có sẵn tự chạy trên mọi response đi qua ZAP, không cần bấm quét</td></tr><tr><td>Active scan</td><td>Có: Active rule có sẵn</td></tr><tr><td>Checkpoint (plan)</td><td>Không: So mã trạng thái với <code>responseCode</code></td></tr><tr><td>Requester, Fuzzer</td><td>Không: Tester tự đọc kết quả</td></tr></table><div class="bp" style="gap:6px;margin-top:0"><div><b>Cần rule riêng khi</b></div><ul style="margin:-4px 0 0 22px;padding-left:1.2em;font-size:20px;line-height:1.35"><li><b style="display:inline;font-size:inherit;color:var(--navy)">Checkpoint không bắt được lỗi:</b> Checkpoint chỉ xem mã trạng thái, không đọc nội dung response.<br>Ví dụ: Xem hồ sơ (<code>GET /api/users/me</code>) trả 200, đúng như mong đợi, nhưng nội dung trả về có cả mật khẩu.</li><li><b style="display:inline;font-size:inherit;color:var(--navy)">Rule có sẵn cũng không bắt được:</b> Rule có sẵn chỉ kiểm tra những lỗi mà app nào cũng có thể mắc.<br>Ví dụ: Response thiếu header bảo mật thì rule có sẵn báo. Còn "không được trả mật khẩu" là đặc tả riêng của EShop (SEC-01), nên rule có sẵn không biết.</li></ul></div><p class="take" style="font-size:22px">Trên EShop: Lỗi BFLA (lỗi chức năng), BOLA (lỗi đối tượng) và lỗi đổi role đã có checkpoint; chỉ lỗi trả <code>password</code> cần rule riêng.</p>
+<table style="font-size:20px"><tr><th style="width:360px">Chức năng của ZAP</th><th>Có dùng rule không</th></tr><tr><td>Passive scan (baseline)</td><td>Có: Rule có sẵn tự chạy trên mọi response</td></tr><tr><td>Active scan</td><td>Có: Rule có sẵn gửi dữ liệu tấn công</td></tr><tr><td>Checkpoint (plan)</td><td>Không: Chỉ so mã trạng thái</td></tr><tr><td>Requester, Fuzzer</td><td>Không: Tester tự đọc kết quả</td></tr></table><div class="box" style="margin-top:10px"><h3>Cần tự viết rule khi</h3><ul style="font-size:21px;line-height:1.4"><li>Checkpoint chỉ xem mã trạng thái: <code>GET /api/users/me</code> trả 200 đúng mong đợi, nhưng nội dung có cả mật khẩu.</li><li>Rule có sẵn không biết đặc tả riêng: "Không được trả mật khẩu" là quy định của EShop (SEC-01).</li></ul></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -764,12 +769,12 @@ jobs:
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Rule cho ZAP</div>
-  <h2>Set up rule cho ZAP</h2>
+  <h2>Tự viết rule cho ZAP</h2>
   <div class="content" style="gap:12px">
 <div class="steps" style="gap:12px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Tab <b>Scripts</b> → <b>Passive Rules</b>, chuột phải → <b>New Script</b>: Chọn engine ECMAScript và template mẫu cho passive rule</div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Trong hàm <code>scan()</code>, đọc body của response và tạo alert khi thấy <code>"password"</code></div><pre style="font-size:17px;margin-top:4px">var body = msg.getResponseBody().toString();
 if (!body.match(/"password"\s*:/)) return;
 ps.newAlert().setRisk(3).setName("Password field exposed in API response")
-  .setEvidence('"password"').setSolution("Không trả trường password").raise();</pre><div class="d" style="font-size:19px;margin-top:2px"><code>setName</code>: lỗi gì · <code>setRisk</code>: mức độ · <code>setEvidence</code>: bằng chứng · <code>setSolution</code>: cách sửa</div></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Bấm <b>Save</b> và bật script</div></div></div></div>
+  .setEvidence('"password"').setSolution("Không trả trường password").raise();</pre><div class="d" style="font-size:19px;margin-top:2px"><code>setName</code>: lỗi gì. <code>setRisk</code>: mức độ. <code>setEvidence</code>: bằng chứng. <code>setSolution</code>: cách sửa</div></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Bấm <b>Save</b> và bật script</div></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -787,7 +792,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 
 <section class="slide main">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Bằng chứng</div>
-  <h2>Kết quả chạy ZAP trên EShop</h2>
+  <h2>Kết quả chạy ZAP</h2>
   <div class="content">
 <div class="shot" style="gap:4px"><div class="cap" style="font-size:18px">Output của ZAP. Số bên trái ứng với lỗi cùng số trong bảng; #1 đến #4 từ checkpoint, #5 từ rule nhóm viết</div><img src="img_html/zap_a01_results_numbered.png" style="width:100%" alt="Output ZAP đánh số #1 đến #5"></div><table style="font-size:16px" class="tight"><tr><th style=width:280px>Lỗi</th><th>Nghĩa là</th><th style=width:330px>ZAP thấy gì</th></tr><tr><td><b>#1</b> BFLA (lỗi chức năng)</td><td>User thường gọi được API admin (danh sách user, danh sách đơn)</td><td>Mong 403, nhận 200</td></tr><tr><td><b>#2</b> BFLA (lỗi chức năng)</td><td>Không đăng nhập vẫn tạo được sản phẩm</td><td>Mong 401, nhận 200</td></tr><tr><td><b>#3</b> BOLA (lỗi đối tượng)</td><td>Đọc được đơn hàng của người khác, kể cả khi không đăng nhập</td><td>Mong 401 rồi 404, nhận 200</td></tr><tr><td><b>#4</b> BOPLA (lỗi thuộc tính)</td><td>User tự đổi vai trò của mình thành admin</td><td>Mong 400, nhận 200; role thành admin</td></tr><tr><td><b>#5</b> BOPLA (lỗi thuộc tính)</td><td>Response trả cả trường <code>password</code></td><td>Rule nhóm viết báo mức High</td></tr></table>
   </div>
@@ -797,32 +802,22 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
 
 <section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Sửa và kiểm lại</div>
-  <h2>Sửa lỗi và chạy lại</h2>
+  <h2>Sửa lỗi và kiểm lại</h2>
   <div class="content" style="gap:12px">
 <div class="steps" style="gap:10px"><div class="step"><div class="n">1</div><div><div class="t" style="font-size:23px">Sửa code: Thêm bước kiểm tra vai trò cho các route admin</div><pre style="font-size:17px;margin-top:4px">const requireAdmin = (req, res, next) => {
   if (req.user.role !== "admin") return res.status(403).json({ error: "Admin only" });
   next();
-};</pre><div class="d" style="font-size:19px;margin-top:2px">Tương tự: Đọc đơn hàng thêm điều kiện <code>AND user_id = ?</code>; từ chối trường <code>role</code>; không trả <code>password</code></div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Khởi động lại backend</div><pre style="font-size:18px;margin-top:4px">cd eshop-sut/backend &amp;&amp; node server.js</pre></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Chạy lại đúng plan ở slide Checkpoints, Fuzzer ở slide Data-driven, và gửi lại request ở slide "Chạy rule và xem alert"</div></div></div><div class="step"><div class="n">4</div><div><div class="t" style="font-size:23px">Kết quả: Không còn dòng <code>Expected … Received …</code>, Fuzzer trả 401 cho mọi dòng, alert password không còn</div><img src="img_html/zap_a01_plan_succeeded.png" style="width:440px;display:block;margin-top:6px" alt="Automation plan succeeded!"></div></div></div>
-  </div>
-  <footer></footer>
-  <aside class="notes"></aside>
-</section>
-
-<section class="slide">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Giới hạn</div>
-  <h2>Giới hạn của ZAP</h2>
-  <div class="content">
-<table style="font-size:20px" class="tight"><tr><th style=width:360px>Dễ hiểu sai</th><th>Thực tế trên EShop</th></tr><tr><td>Baseline không báo lỗi phân quyền thì app an toàn</td><td>Baseline báo 0 lỗi phân quyền, nhưng EShop có 5 lỗi phân quyền khai thác được</td></tr><tr><td>ZAP tự biết user nào được làm gì</td><td>ZAP chỉ báo khi mã trả về khác mã mong đợi ghi trong plan, hoặc khi rule nhóm viết phát hiện lỗi. Plan ghi sai mã mong đợi thì ZAP so theo mã sai đó</td></tr><tr><td>Server trả 403 nghĩa là đã chặn đúng</td><td>Lần chạy đầu, ZAP gửi nguyên chữ <code>${USER_TOKEN}</code> thay vì token thật, nên mọi request đều bị 403 vì token sai, không phải vì server chặn đúng</td></tr><tr><td>Xem mã trạng thái là đủ biết kết quả</td><td>Request đổi <code>role</code> nhận 200, nhưng phải gọi lại <code>GET /api/users/me</code> xem <code>role</code> mới biết server có lưu thay đổi hay không</td></tr><tr><td>Cảnh báo nào của ZAP cũng là lỗi thật</td><td>6 trên 30 loại cảnh báo là báo nhầm. Ví dụ: ZAP báo token lộ trong URL, nhưng <code style="white-space:nowrap">?token=</code> đó là của Vite (công cụ chạy frontend lúc phát triển), không phải token đăng nhập</td></tr></table>
+};</pre><div class="d" style="font-size:19px;margin-top:2px">Tương tự: Đọc đơn hàng thêm điều kiện <code>AND user_id = ?</code>; từ chối trường <code>role</code>; không trả <code>password</code></div></div></div><div class="step"><div class="n">2</div><div><div class="t" style="font-size:23px">Khởi động lại backend</div><pre style="font-size:18px;margin-top:4px">cd eshop-sut/backend &amp;&amp; node server.js</pre></div></div><div class="step"><div class="n">3</div><div><div class="t" style="font-size:23px">Chạy lại đúng plan ở slide Checkpoints, Fuzzer ở slide Data-driven, và gửi lại request ở slide "Chạy rule và xem alert"</div></div></div><div class="step"><div class="n">4</div><div><div class="t" style="font-size:23px">Kết quả: Không còn dòng <code>Expected … Received …</code>, Fuzzer trả 401 cho mọi dòng, alert password không còn</div><div class="shot" style="gap:2px;margin-top:6px"><img src="img_html/zap_after_fix_marked.png" style="width:700px;border:1px solid #d5dae3" alt="Automation plan succeeded, 0 checkpoint mismatches, role = user"><div class="cap" style="font-size:17px">Output ZAP sau khi sửa (file kết quả đã lưu): Không còn dòng Expected, plan chạy đạt</div></div></div></div></div>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
 <section class="slide main">
-  <div class="kicker">Lỗ hổng 2: Phân quyền | Best practice</div>
-  <h2>Best practices khi dùng ZAP</h2>
+  <div class="kicker">Lỗ hổng 2: Phân quyền | Giới hạn và best practice</div>
+  <h2>Giới hạn và best practice khi dùng ZAP</h2>
   <div class="content">
-<div class="bp" style="gap:9px"><div><b style="font-size:21px">1. Chạy baseline scan trước, nhưng không dừng ở đó <span style="font-size:16px;font-weight:400;color:var(--muted)">(<a href="https://www.zaproxy.org/docs/docker/baseline-scan/">ZAP Docs: Baseline Scan</a>)</span></b><span style="font-size:18px;line-height:1.35">Baseline nhanh và không gửi tấn công, nhưng chỉ đọc response và không thử user khác, nên không thấy lỗi phân quyền.<br>Ví dụ: Baseline trên EShop báo 6 loại cảnh báo về header, 0 trên 5 lỗi phân quyền.</span></div><div><b style="font-size:21px">2. Gửi cùng một request bằng nhiều danh tính <span style="font-size:16px;font-weight:400;color:var(--muted)">(<a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/02-Testing_for_Bypassing_Authorization_Schema/">OWASP WSTG-ATHZ-02</a>)</span></b><span style="font-size:18px;line-height:1.35">Không đăng nhập, user thường, admin: So response giữa các danh tính với đặc tả quyền.<br>Ví dụ: <code>GET /api/admin/users</code> bằng token user thường phải bị 403, thực tế nhận 200.</span></div><div><b style="font-size:21px">3. Có ít nhất 1 request hợp lệ phải nhận 200 <span style="font-size:16px;font-weight:400;color:var(--muted)">(<a href="https://www.zaproxy.org/docs/getting-further/authentication/finding-a-verification-url/">ZAP Docs: Finding a Verification URL</a>)</span></b><span style="font-size:18px;line-height:1.35">Request hợp lệ nhận 200 chứng tỏ ZAP đang gửi đúng token. Mọi request đều bị từ chối thì kết quả "an toàn" là giả.<br>Ví dụ: Plan đầu tiên gửi nguyên chữ <code>${USER_TOKEN}</code>, request nào cũng bị 403, trông như server chặn đúng.</span></div><div><b style="font-size:21px">4. Đọc lại dữ liệu sau khi gọi API <span style="font-size:16px;font-weight:400;color:var(--muted)">(<a href="https://doi.org/10.1145/3719027.3744825">[P2] BACScan, CCS 2025</a>)</span></b><span style="font-size:18px;line-height:1.35">Mã 200 không cho biết server có thật sự ghi thay đổi hay không.<br>Ví dụ: Gửi <code>PUT /api/users/me</code> kèm <code>"role":"admin"</code>, rồi gọi <code>GET /api/users/me</code> thấy <code>role = admin</code>.</span></div><div><b style="font-size:21px">5. Tạo lại dữ liệu trước mỗi lần chạy <span style="font-size:16px;font-weight:400;color:var(--muted)">(<a href="http://xunitpatterns.com/">Meszaros, xUnit Test Patterns, 2007: Fresh Fixture</a>)</span></b><span style="font-size:18px;line-height:1.35">Mỗi lần chạy bắt đầu từ cùng một bộ dữ liệu, để kết quả lần sau không bị lần trước làm sai.<br>Ví dụ: Lần trước user test đã bị đổi thành admin. Không tạo lại dữ liệu thì lần sau <code>GET /api/admin/users</code> vẫn trả 200, dù server đã sửa lỗi.</span></div></div>
+<table style="font-size:21px"><tr><th style="width:560px">Dễ hiểu sai</th><th>Nên làm</th></tr><tr><td><b>Baseline không báo gì là an toàn</b><div class="muted" style="font-size:17px;margin-top:2px">EShop: 0 trên 5 lỗi phân quyền</div></td><td>Gửi cùng request bằng nhiều tài khoản</td></tr><tr><td><b>ZAP tự biết ai được làm gì</b><div class="muted" style="font-size:17px;margin-top:2px">EShop: Chỉ báo khi mã trả về khác mã ghi trong plan</div></td><td>Ghi mã mong đợi theo đặc tả cho từng request</td></tr><tr><td><b>Nhận 403 là đã chặn đúng</b><div class="muted" style="font-size:17px;margin-top:2px">EShop: Plan đầu gửi sai token, request nào cũng 403</div></td><td>Có ít nhất 1 request hợp lệ phải nhận 200</td></tr><tr><td><b>Nhận 200 là đủ biết kết quả</b><div class="muted" style="font-size:17px;margin-top:2px">EShop: Đổi <code>role</code> nhận 200, phải đọc lại mới biết đã lưu</div></td><td>Đọc lại dữ liệu sau khi gọi API</td></tr><tr><td><b>Cảnh báo nào cũng là lỗi thật</b><div class="muted" style="font-size:17px;margin-top:2px">EShop: 6 trên 30 loại cảnh báo là báo nhầm</div></td><td>Phân loại từng cảnh báo trước khi báo lỗi</td></tr></table><p class="small muted" style="font-size:15px;margin-top:6px">Nguồn: <a href="https://www.zaproxy.org/docs/docker/baseline-scan/">ZAP Docs: Baseline Scan</a>, <a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/05-Authorization_Testing/02-Testing_for_Bypassing_Authorization_Schema/">WSTG-ATHZ-02</a>, <a href="https://www.zaproxy.org/docs/getting-further/authentication/finding-a-verification-url/">ZAP Docs: Verification URL</a>, [P2] BACScan (CCS 2025).</p>
   </div>
   <footer></footer>
   <aside class="notes"></aside>
