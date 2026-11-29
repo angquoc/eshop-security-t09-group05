@@ -1,6 +1,6 @@
 # Kịch bản thuyết trình (buổi T4 2/12/2026)
 
-Bản 29/11/2026, soạn theo deck HTML 91 slide `slides/Seminar_Slides_vi.html`. Số slide trong file này là số ở góc phải dưới của deck đó. An, Hương sửa lời và lệnh phần của mình.
+Bản 29/11/2026, soạn theo deck HTML 105 slide `slides/Seminar_Slides_vi.html`, gồm chương Injection mới của An (PR #46) và chương ZAP mới của Hương (PR #48). Số slide trong file này là số ở góc phải dưới của deck đó. An, Hương sửa lời và lệnh phần của mình.
 
 - Lời nói bằng tiếng Việt, thuật ngữ của tool (finding, rule, checkpoint, triage) giữ tiếng Anh nhưng giải thích ngay lần đầu nói.
 - Mỗi lỗ hổng đi theo cùng một mạch với deck: Công cụ cần đặc điểm gì, chọn công cụ nào, demo trên máy, kết quả, best practice.
@@ -17,10 +17,10 @@ Bản 29/11/2026, soạn theo deck HTML 91 slide `slides/Seminar_Slides_vi.html`
 ### Cách chiếu deck
 
 - Mở `slides/Seminar_Slides_vi.html` bằng Chrome, giữ nguyên thư mục `slides/` (deck cần `fonts/`, `img_html/`, `deck/img/`).
-- Nhấn `F` để toàn màn hình, nhấn `M` để chỉ chiếu slide chính. Mũi tên phải đi lần lượt qua 39 slide: 1 đến 14, 19, 20, 28, 32, 36, 40, 41, 50, 53, 56, 58, 59, 60, 64, 68, 69, 76 đến 80, 82, 83, 85, 91.
-- Slide 28 và 50 ghi các bước của demo. Nội dung này làm trên máy thật, nên chỉ bấm lướt qua khi quay lại deck; lệnh lỗi thì chiếu chúng làm dự phòng.
+- Nhấn `F` để toàn màn hình, nhấn `M` để chỉ chiếu slide chính. Mũi tên phải đi lần lượt qua 44 slide: 1 đến 14, 17, 24 đến 29, 33, 39, 43, 48, 49, 58, 67, 70, 72, 73, 74, 78, 82, 83, 90 đến 94, 96, 97, 99, 105.
+- Slide 33 và 58 ghi các bước của demo. Nội dung này làm trên máy thật, nên chỉ bấm lướt qua khi quay lại deck; lệnh lỗi thì chiếu chúng làm dự phòng.
 - Không nhấn `N` khi đang chiếu: Ghi chú người nói sẽ hiện lên màn hình.
-- Mở một slide ngoài đường chính: Thêm `#số` vào cuối địa chỉ, ví dụ `#73`, rồi nhấn F5. Trở lại đường chính thì nhấn `M`.
+- Mở một slide ngoài đường chính: Thêm `#số` vào cuối địa chỉ, ví dụ `#87`, rồi nhấn F5. Trở lại đường chính thì nhấn `M`.
 - Không mở được HTML thì dùng `slides/Seminar_Slides_vi.pptx` hoặc `slides/Seminar_Slides_vi.pdf`, cùng số slide. Hai bản này không có phím `M`: Gõ số slide rồi Enter (PowerPoint) hoặc nhảy trang (PDF).
 
 ## 2. Phân vai
@@ -40,28 +40,29 @@ Mỗi người phải tự demo được cả phần của mình mà không cầ
 | Thời gian | Phần | Người | Slide chiếu | Màn hình demo | Dự phòng |
 | --- | --- | --- | --- | --- | --- |
 | 0:00 đến 7:25 | Lý thuyết | Ngọc | 1 đến 14 | | |
-| 7:25 đến 9:53 | Lỗ hổng 1: Injection | An | 19, 20, rồi 32, 36 | Terminal có output ruleset OWASP và custom rule; VS Code `server.js:144` và file rule | Output đã lưu; slide 26, 28, 29 |
-| 9:53 đến 12:25 | Lỗ hổng 2: Broken Access Control | Hương | 40, 41, rồi 53, 56 | Report baseline trên trình duyệt; VS Code file plan và file CSV; terminal chạy plan trước và sau bản sửa | Output đã lưu `scripts/zap/out/before/`, `after/`; slide 44, 50, 51, 52, 54 |
-| 12:25 đến 21:45 | Lỗ hổng 3: Insecure Design | Ngọc | 58, 59, 60, 64, demo, 68, rồi 76 | Claude Code chạy 4 skill; terminal chạy ca kiểm trước và sau bản sửa | Kết quả skill đã lưu; slide 66, 67, 72, 73, 74 |
-| 21:45 đến 22:45 | A10, A09, SSRF | Ngọc | 77 đến 80 | | Cắt đầu tiên khi trễ giờ (mục 6) |
-| 22:45 đến 23:30 | Tổng kết | Ngọc | 82, 83 | | |
-| 23:30 đến 28:30 | Activity (Kahoot) | Ngọc điều phối | 85 | Kahoot ở màn hình người tổ chức | Bản in worksheet |
-| 28:30 đến 30:00 | Q&A | Cả nhóm | 91 | | Phần lố dồn vào đây |
+| 7:25 đến 9:53 | Lỗ hổng 1: Injection | An | 25, 26, rồi 39, 43 | Terminal có output ruleset OWASP và custom rule; VS Code `server.js:144` và file rule | Output đã lưu; slide 31, 33, 35 |
+| 9:53 đến 12:25 | Lỗ hổng 2: Broken Access Control | Hương | 48, 49, rồi 67, 70 | Report baseline trên trình duyệt; VS Code file plan và file CSV; terminal chạy plan trước và sau bản sửa | Output đã lưu `scripts/zap/out/before/`, `after/`; slide 52, 59, 61, 66, 68 |
+| 12:25 đến 21:45 | Lỗ hổng 3: Insecure Design | Ngọc | 72, 73, 74, 78, demo, 82, rồi 90 | Claude Code chạy 4 skill; terminal chạy ca kiểm trước và sau bản sửa | Kết quả skill đã lưu; slide 80, 81, 86, 87, 88 |
+| 21:45 đến 22:45 | A10, A09, SSRF | Ngọc | 91 đến 94 | | Cắt đầu tiên khi trễ giờ (mục 6) |
+| 22:45 đến 23:30 | Tổng kết | Ngọc | 96, 97 | | |
+| 23:30 đến 28:30 | Activity (Kahoot) | Ngọc điều phối | 99 | Kahoot ở màn hình người tổ chức | Bản in worksheet |
+| 28:30 đến 30:00 | Q&A | Cả nhóm | 105 | | Phần lố dồn vào đây |
 
 Không chiếu, để GV và lớp tự đọc, mở ra khi có câu hỏi:
 
 - Không phải cảnh báo nào cũng là lỗi: Slide 15.
-- Loại lỗ hổng, dấu hiệu, cách tiếp cận của từng lỗi: Slide 16 đến 18 và 21 đến 24; 37 đến 39 và 46 đến 48; 57, 61, 62.
+- Loại lỗ hổng, dấu hiệu, cách tiếp cận của từng lỗi: Slide 16, 18 đến 23; 44 đến 47 và 50 đến 57; 71, 75, 76.
 - Cài đặt, các demo còn lại, cách sửa, giới hạn của từng công cụ.
-- Từng bước của 4 skill: Slide 63 đến 74.
-- Video demo: Slide 84. Tài liệu tham khảo: Slide 86 đến 90.
+- Cách làm ZAP từng bước không cần script: Slide 57 đến 66.
+- Từng bước của 4 skill: Slide 77 đến 88.
+- Video demo: Slide 98. Tài liệu tham khảo: Slide 100 đến 104.
 
 ## 4. Chuẩn bị trước buổi
 
 Làm xong trước khi Group05 lên (buổi trình bày thật: T3 1/12 kiểm thiết bị theo Roadmap).
 
-- [ ] Máy chiếu và máy demo: ⏳ Chốt mỗi người demo trên máy mình (đổi dây HDMI giữa các phần) hay dùng chung một máy. Đổi máy thì mỗi máy đều mở sẵn deck ở slide đầu phần mình (`#19`, `#40`, `#58`) và đã nhấn `M`.
-- [ ] Deck: Đã thử `F`, `M` và cả 39 slide trên máy chiếu thật.
+- [ ] Máy chiếu và máy demo: ⏳ Chốt mỗi người demo trên máy mình (đổi dây HDMI giữa các phần) hay dùng chung một máy. Đổi máy thì mỗi máy đều mở sẵn deck ở slide đầu phần mình (`#17`, `#48`, `#72`) và đã nhấn `M`.
+- [ ] Deck: Đã thử `F`, `M` và cả 44 slide trên máy chiếu thật.
 - [ ] Terminal, VS Code, trình duyệt phóng chữ to (Ctrl + dấu cộng) để cuối phòng đọc được output.
 - [ ] Mạng ổn định (Claude cần mạng; Semgrep ruleset OWASP tải từ registry).
 - [ ] Docker Desktop đang chạy, đã tải sẵn image: `semgrep/semgrep:1.180.0`, `ghcr.io/zaproxy/zaproxy:stable`.
@@ -126,13 +127,13 @@ MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1
 
 Kết quả phải thấy ở cuối: `Ran 3 rules on 25 files: 20 findings.`
 
-Thời gian đã đo, chạy hai lệnh cùng lúc: Khoảng 30 giây mỗi lệnh (24/11, máy Ngọc). Số đo cũ là 2,5 đến 3 phút mỗi lệnh. Máy demo chạy dưới 60 giây thì gõ Enter lại ở cửa sổ 2 ngay khi bắt đầu slide 19 để lớp thấy lệnh chạy thật; lâu hơn thì dùng output chạy sẵn.
+Thời gian đã đo, chạy hai lệnh cùng lúc: Khoảng 30 giây mỗi lệnh (24/11, máy Ngọc). Số đo cũ là 2,5 đến 3 phút mỗi lệnh. Máy demo chạy dưới 60 giây thì gõ Enter lại ở cửa sổ 2 ngay khi bắt đầu slide 25 để lớp thấy lệnh chạy thật; lâu hơn thì dùng output chạy sẵn.
 
-**7:25 đến 7:47** Slide 19 "Công cụ tìm Injection cần có đặc điểm gì?".
+**7:25 đến 7:47** Slide 25 "Công cụ tìm Injection cần có đặc điểm gì?".
 
 > "Lỗi đầu tiên là Injection. Nhóm đọc tài liệu OWASP và các bài báo để rút ra năm tiêu chí chọn công cụ. Hai tiêu chí đầu là công cụ phải đọc được mã nguồn để chỉ ra dòng cần xem, và phải soát được mọi chỗ gọi database. Lý do là khi dùng app bình thường thì khó thấy lỗi này, còn đọc code thì nhìn một dòng là nhận ra."
 
-**7:47 đến 7:59** Slide 20 "Chọn công cụ tìm Injection cho EShop".
+**7:47 đến 7:59** Slide 26 "Chọn công cụ tìm Injection cho EShop".
 
 > "Trong sáu công cụ ở đây, nhóm dùng Semgrep vì nó đạt tiêu chí 1, 2, 5 và chạy được ngay trên máy mình. Một số công cụ khác không hợp với EShop, ví dụ Splendor chỉ dùng cho PHP."
 
@@ -154,19 +155,21 @@ Thời gian đã đo, chạy hai lệnh cùng lúc: Khoảng 30 giây mỗi lệ
 >
 > "Tất cả có 20 finding: 1 chỗ bị SQL injection, 4 chỗ in thẳng HTML nên có thể bị chèn script, và 15 chỗ gửi lỗi SQL về cho người dùng, thuộc mục A10."
 
-**9:19 đến 9:38** Slide 32 "Một dấu nháy biến ô tìm kiếm thành cửa vào database" (bấm lướt qua slide 28).
+**9:19 đến 9:38** Slide 39 "Một dấu nháy biến ô tìm kiếm thành cửa vào database" (bấm lướt qua slide 33).
 
 > "Semgrep chỉ cho biết chỗ nghi ngờ, nên nhóm gửi request thật để kiểm. Gõ iPhone thì ra đúng 1 sản phẩm. Gõ một dấu nháy kèm điều kiện luôn đúng thì ra cả 5 sản phẩm. Ghép thêm bảng người dùng vào câu SQL thì lấy được email, mật khẩu và vai trò của họ."
 
-**9:38 đến 9:53** Slide 36 "Nhóm rút ra gì khi dùng Semgrep".
+**9:38 đến 9:53** Slide 43 "Nhóm rút ra gì khi dùng Semgrep".
 
 > "Từ đó nhóm rút ra mấy điều chính. Semgrep không báo gì không có nghĩa là app an toàn, vì bộ rule có thể thiếu. Nên tự viết rule cho lỗi của dự án mình và test rule đó. Và phải thử khai thác thật rồi mới kết luận."
 
-Dự phòng: Lệnh nào lỗi hoặc chưa chạy xong thì mở output đã lưu trong VS Code: `admin/weekly/W08/23120017/semgrep_rerun_13-11.txt` (ruleset OWASP), `admin/weekly/W08/23120017/semgrep_custom_rules_13-11.txt` (custom rule), và giải thích y như trên. Không mở được file thì chiếu slide 26, 28, 29.
+Dự phòng: Lệnh nào lỗi hoặc chưa chạy xong thì mở output đã lưu trong VS Code: `admin/weekly/W08/23120017/semgrep_rerun_13-11.txt` (ruleset OWASP), `admin/weekly/W08/23120017/semgrep_custom_rules_13-11.txt` (custom rule), và giải thích y như trên. Không mở được file thì chiếu slide 31, 33, 35.
 
 ### 5.3 Lỗ hổng 2: Broken Access Control, công cụ ZAP (9:53 đến 12:25, Hương)
 
-**Trước khi nói slide 40:** Nhấn Enter ở Git Bash (thư mục gốc repo, backend đang chạy) để ZAP chạy trong lúc nói hai slide đầu:
+Demo trên lớp dùng script của nhóm (`run_a01.sh`) cho vừa giờ. Slide 57 đến 66 hướng dẫn làm từng bước không cần script (Record & Playback, plan có checkpoint, Fuzzer, rule) để lớp tự làm lại sau; trên lớp không chiếu, chỉ mở khi có câu hỏi.
+
+**Trước khi nói slide 48:** Nhấn Enter ở Git Bash (thư mục gốc repo, backend đang chạy) để ZAP chạy trong lúc nói hai slide đầu:
 
 ```bash
 scripts/zap/run_a01.sh eshop-sut /tmp/zap_before
@@ -174,11 +177,11 @@ scripts/zap/run_a01.sh eshop-sut /tmp/zap_before
 
 Kết quả phải thấy: Các dòng `Expected : 403 Received : 200`, `Expected : 401 Received : 200`, `Expected : 404 Received : 200`, `Expected : 400 Received : 200`; cuối cùng `data-driven BOLA: 10 rows, 4 checkpoint mismatches` và `role = admin`.
 
-**9:53 đến 10:12** Slide 40 "Công cụ cần có đặc điểm gì?".
+**9:53 đến 10:12** Slide 48 "Tiêu chí chọn công cụ".
 
-> "Lỗi thứ hai là lỗi phân quyền. Server biết người gọi là ai, nhưng không kiểm người đó có được phép hay không. Đọc từng dòng code thì không thấy gì lạ, và server vẫn trả lời bình thường. Vì vậy công cụ phải gửi lại được cùng một request bằng nhiều tài khoản khác nhau, và phải biết ai được làm gì."
+> "Lỗi thứ hai là lỗi phân quyền: Người dùng làm được việc không đúng quyền của mình, vì server không kiểm tra người gửi request có được phép hay không. Đọc từng dòng code thì không thấy gì lạ, và server vẫn trả lời bình thường. Vì vậy công cụ phải gửi lại được cùng một request bằng nhiều tài khoản khác nhau, và phải biết ai được làm gì."
 
-**10:12 đến 10:23** Slide 41 "Suy ra công cụ phù hợp với EShop".
+**10:12 đến 10:23** Slide 49 "Chọn công cụ cho EShop".
 
 > "Nhóm dùng ZAP vì nó đạt bốn trong năm tiêu chí và chạy lại được nhiều lần. Một số công cụ khác không hợp với EShop, ví dụ RestTestGen cần file OpenAPI mà EShop không có."
 
@@ -188,9 +191,9 @@ Kết quả phải thấy: Các dòng `Expected : 403 Received : 200`, `Expected
 
 **10:44 đến 11:10** VS Code, tab `scripts/zap/a01_access_control.yaml`, request STT1; rồi tab `a01_bola_orders.csv`.
 
-> "Vì vậy nhóm phải ghi sẵn kết quả đúng để ZAP so sánh. Request này dùng tài khoản thường để xem danh sách user của admin. Dòng `responseCode: 403` nghĩa là server phải từ chối. Nếu server trả mã khác thì ZAP báo. Cách này gọi là checkpoint."
+> "Vì vậy nhóm phải ghi sẵn kết quả mong đợi để ZAP so sánh. Request này dùng tài khoản thường để xem danh sách user của admin. Dòng `responseCode: 403` nghĩa là server phải từ chối. Nếu server trả mã khác thì ZAP báo. Cách này gọi là checkpoint."
 >
-> "File CSV này ghi mười mã đơn hàng và kết quả đúng của từng đơn. ZAP gửi cùng một request cho từng dòng, cách này gọi là data-driven."
+> "File CSV này ghi mười mã đơn hàng và kết quả mong đợi của từng đơn. ZAP gửi cùng một request cho từng dòng, cách này gọi là data-driven. Không có script thì làm bằng Fuzzer của ZAP, các bước ở slide 60."
 
 **11:10 đến 11:32** Git Bash, output lần chạy đầu. Chỉ một dòng `Difference` của `/api/admin/users`, rồi các dòng cuối.
 
@@ -198,7 +201,7 @@ Kết quả phải thấy: Các dòng `Expected : 403 Received : 200`, `Expected
 >
 > "Với các đơn hàng, tài khoản thường xem được 4 đơn của admin. Dòng `role = admin` nghĩa là tài khoản thường đã tự đổi vai trò của mình thành admin."
 
-**11:32 đến 11:49** Áp bản sửa, khởi động lại backend, chạy lại đúng lệnh, rồi chuyển sang slide 53 trong lúc chờ:
+**11:32 đến 11:49** Áp bản sửa, khởi động lại backend, chạy lại đúng lệnh, rồi chuyển sang deck, bấm lướt qua slide 58 tới slide 67 trong lúc chờ:
 
 ```bash
 git -C eshop-sut apply ../scripts/zap/fix_a01.patch
@@ -208,9 +211,9 @@ scripts/zap/run_a01.sh eshop-sut /tmp/zap_after
 
 > "Bây giờ mình áp bản sửa vào EShop, khởi động lại backend, rồi chạy lại đúng lệnh lúc nãy."
 
-**11:49 đến 12:03** Slide 53 "EShop có đủ ba dạng lỗi phân quyền" (bấm lướt qua slide 50).
+**11:49 đến 12:03** Slide 67 "Kết quả chạy ZAP trên EShop" (bấm lướt qua slide 58).
 
-> "Trong lúc chờ, mình tóm lại các lỗi vừa thấy. Tài khoản thường dùng được chức năng của admin, xem được dữ liệu của người khác, và sửa được thông tin không được phép sửa. Tổng cộng EShop có 5 lỗi phân quyền."
+> "Trong lúc chờ, đây là 5 lỗi vừa thấy, thuộc cả 3 dạng: Dùng được chức năng của admin, đọc được đơn hàng của người khác, và sửa hoặc xem được trường không được phép. Bốn lỗi đầu ZAP thấy nhờ checkpoint. Lỗi thứ năm, response trả cả mật khẩu, do rule nhóm tự viết báo."
 
 **12:03 đến 12:11** Git Bash, output lần chạy sau.
 
@@ -218,37 +221,37 @@ Kết quả phải thấy: `Automation plan succeeded!`, `data-driven BOLA: 10 r
 
 > "Sau khi sửa, ZAP báo `succeeded`, không còn chỗ nào sai, và vai trò vẫn là user."
 
-**12:11 đến 12:25** Slide 56 "Nhóm rút ra gì khi dùng ZAP".
+**12:11 đến 12:25** Slide 70 "Best practices khi dùng ZAP".
 
 > "Nhóm rút ra mấy điều chính. Baseline không báo lỗi không có nghĩa là app an toàn. Phải kiểm cùng một request bằng nhiều tài khoản khác nhau. Và sau khi gọi API, nên đọc lại dữ liệu xem server có lưu thay đổi hay không."
 
 Sau buổi (không làm trên lớp): Trả EShop về bản còn lỗi bằng `git -C eshop-sut apply -R ../scripts/zap/fix_a01.patch` rồi khởi động lại backend.
 
-Dự phòng: Mọi request đều ra 403 (token không được thay vào header) hoặc lệnh lỗi thì dừng, mở output đã lưu trong VS Code: `scripts/zap/out/before/zap_a01_run.txt`, `scripts/zap/out/after/zap_a01_run.txt`, và giải thích y như trên. Không mở được thì chiếu slide 50, 52, 54. Lần chạy sau chưa xong khi hết slide 53 thì mở output đã lưu `after/`.
+Dự phòng: Mọi request đều ra 403 (token không được thay vào header) hoặc lệnh lỗi thì dừng, mở output đã lưu trong VS Code: `scripts/zap/out/before/zap_a01_run.txt`, `scripts/zap/out/after/zap_a01_run.txt`, và giải thích y như trên. Không mở được thì chiếu slide 59, 61, 68. Lần chạy sau chưa xong khi hết slide 67 thì mở output đã lưu `after/`.
 
 ### 5.4 Lỗ hổng 3: Insecure Design, công cụ AI (12:25 đến 21:45, Ngọc)
 
 Demo chạy 4 skill trong `scripts/skills/`, trên thư mục thử riêng (mục 4). Lời nói đầy đủ ở kịch bản riêng của Ngọc; dưới đây là thứ tự, lệnh và ý chính.
 
-**Trước khi nói slide 58:** Chuyển sang Claude Code phiên 1, nhấn Enter cho lệnh đã dán sẵn (chạy khoảng 35 giây), rồi quay lại Chrome:
+**Trước khi nói slide 72:** Chuyển sang Claude Code phiên 1, nhấn Enter cho lệnh đã dán sẵn (chạy khoảng 35 giây), rồi quay lại Chrome:
 
 ```text
 /phan-loai-canh-bao semgrep/13_canh_bao.md eshop
 ```
 
-**12:25 đến 12:45** Slide 58 "Insecure Design là gì?".
+**12:25 đến 12:45** Slide 72 "Insecure Design là gì?".
 
 > "Lỗi thứ ba là Insecure Design. Code chạy đúng như được viết, nhưng thiết kế cho phép làm điều quy tắc nghiệp vụ cấm. Dạng hay gặp nhất là lỗi nghiệp vụ, có ba kiểu: Giá trị, giới hạn và trình tự."
 
-**12:45 đến 13:15** Slide 59 "Một lỗi nghiệp vụ trông như thế nào?".
+**12:45 đến 13:15** Slide 73 "Một lỗi nghiệp vụ trông như thế nào?".
 
 > "Lấy lỗi đơn hàng 1 đồng. FR-08 nói backend phải tự tính tổng tiền. Hàm thanh toán lại lấy tổng tiền từ request rồi lưu thẳng. Gửi tổng tiền bằng 1 thì đơn lưu 1 đồng. Cách sửa là server tự tính tổng từ giá trong database."
 
-**13:15 đến 13:30** Slide 60 "Công cụ tìm lỗi nghiệp vụ cần có đặc điểm gì?".
+**13:15 đến 13:30** Slide 74 "Công cụ tìm lỗi nghiệp vụ cần có đặc điểm gì?".
 
 > "Công cụ phải đọc được quy tắc nghiệp vụ và so được với code. Semgrep và ZAP baseline không báo gì ở phần thanh toán, nên nhóm chọn AI."
 
-**13:30 đến 13:50** Slide 64 "Bốn skill, mỗi skill làm một bước".
+**13:30 đến 13:50** Slide 78 "Bốn skill, mỗi skill làm một bước".
 
 > "Nhóm đóng các prompt đã thử thành bốn skill, mỗi skill gọi bằng một lệnh. Skill đầu phân loại cảnh báo của Semgrep và ZAP. Ba skill sau tìm lỗi nghiệp vụ: So yêu cầu với code, viết ca kiểm, đề xuất bản sửa. AI chỉ đọc và viết file; người chạy và kết luận."
 
@@ -271,7 +274,7 @@ Demo chạy 4 skill trong `scripts/skills/`, trên thư mục thử riêng (mụ
 - Kết quả: Mỗi dòng một quy tắc, có kết luận và dòng code làm bằng chứng. Đọc năm lỗi: Ngưỡng dùng `>` thay `>=`; thiếu kiểm đăng nhập; công thức phần trăm ra số âm; lượt dùng chỉ đếm khi client gửi `user_id`; checkout lưu thẳng tổng tiền client gửi.
 - Chỉ phần "Phạm vi đã đọc": Skill tự nói phần nào đã đọc, phần nào chưa. Tất cả mới là giả thuyết.
 
-**17:20 đến 17:35** Slide 68 "AI chỉ ra năm chỗ code lệch yêu cầu".
+**17:20 đến 17:35** Slide 82 "AI chỉ ra năm chỗ code lệch yêu cầu".
 
 > "Semgrep và ZAP baseline không báo lỗi nào trong năm lỗi này. Nhưng đây mới là giả thuyết của AI, phải kiểm bằng request thật."
 
@@ -309,51 +312,51 @@ Kết quả phải thấy: `6 đạt, 0 không đạt`.
 
 > "Cùng file ca kiểm lúc nãy, chạy trên bản đã sửa: Cả sáu ca đạt."
 
-**21:25 đến 21:45** Slide 76 "Nhóm rút ra gì khi dùng AI" (thêm `#76` vào địa chỉ, F5; từ đây mũi tên phải đi tiếp đường chính).
+**21:25 đến 21:45** Slide 90 "Nhóm rút ra gì khi dùng AI" (thêm `#90` vào địa chỉ, F5; từ đây mũi tên phải đi tiếp đường chính).
 
 > "Tóm lại, phải đưa đủ yêu cầu và code, cho phép AI nói chưa đủ thông tin, và kết luận nào cũng phải kiểm lại bằng request thật."
 
-Slide 69 nằm trên đường chính, nhưng DEMO 4 đã cho thấy lỗi thanh toán nên đi thẳng tới slide 76.
+Slide 83 nằm trên đường chính, nhưng DEMO 4 đã cho thấy lỗi thanh toán nên đi thẳng tới slide 90.
 
-Dự phòng: Skill chạy quá 60 giây hoặc mất mạng thì mở kết quả đã lưu (phân loại, đối chiếu, đề xuất sửa), nói rõ đây là kết quả đã lưu. Không mở được thì chiếu slide 66, 67, 72, 73, 74 (ảnh chụp từ lần chạy thật).
+Dự phòng: Skill chạy quá 60 giây hoặc mất mạng thì mở kết quả đã lưu (phân loại, đối chiếu, đề xuất sửa), nói rõ đây là kết quả đã lưu. Không mở được thì chiếu slide 80, 81, 86, 87, 88 (ảnh chụp từ lần chạy thật).
 
 ### 5.5 A10, A09, SSRF (21:45 đến 22:45, Ngọc)
 
 Phần này cắt đầu tiên khi trễ giờ (mục 6).
 
-**21:45 đến 21:52** Slide 77 "A10, A09 và SSRF".
+**21:45 đến 21:52** Slide 91 "A10, A09 và SSRF".
 
 > "Ngoài ba lỗ hổng chính, nhóm còn kiểm ba mục nữa."
 
-**21:52 đến 22:07** Slide 78 "A10: Khi app xử lý lỗi sai cách".
+**21:52 đến 22:07** Slide 92 "A10: Khi app xử lý lỗi sai cách".
 
 > "A10 là xử lý lỗi sai. Kẻ tấn công cố tình làm app lỗi để xem nó lộ ra gì. Gửi một dấu nháy vào ô tìm kiếm thì EShop trả nguyên thông báo lỗi SQLite. Nhóm còn tìm thấy 14 chỗ nhận lỗi rồi bỏ qua, và phần import CSV không có transaction."
 
-**22:07 đến 22:27** Slide 79 "A09: Bị tấn công mà không ai biết".
+**22:07 đến 22:27** Slide 93 "A09: Bị tấn công mà không ai biết".
 
 > "A09 là không ghi log, không cảnh báo. Server chỉ có một dòng log lúc khởi động. Chạy PoC của lỗ hổng 3 xong, console vẫn chỉ có 3 dòng khởi động. Công cụ quét chỉ báo code đang có, không báo code bị thiếu."
 
-**22:27 đến 22:45** Slide 80 "SSRF: Mượn server gọi vào mạng nội bộ".
+**22:27 đến 22:45** Slide 94 "SSRF: Mượn server gọi vào mạng nội bộ".
 
 > "SSRF là kẻ tấn công mượn server gọi vào địa chỉ nội bộ. Tìm mọi lệnh gọi HTTP trong backend chỉ ra một file test chạy tay, nên EShop không có SSRF. Không có cảnh báo chưa chắc là không có lỗi, phải kiểm bằng tay mới phân biệt được."
 
-Trễ giờ: Ở slide 77 nói "Nhóm còn kiểm A10, A09 và SSRF, các bước và kết quả nằm trong slide và báo cáo", rồi bấm mũi tên qua nhanh slide 78, 79, 80 tới slide 82.
+Trễ giờ: Ở slide 91 nói "Nhóm còn kiểm A10, A09 và SSRF, các bước và kết quả nằm trong slide và báo cáo", rồi bấm mũi tên qua nhanh slide 92, 93, 94 tới slide 96.
 
 ### 5.6 Tổng kết (22:45 đến 23:30, Ngọc)
 
-**22:45 đến 23:03** Slide 82 "Không công cụ nào là hoàn hảo".
+**22:45 đến 23:03** Slide 96 "Không công cụ nào là hoàn hảo".
 
 > "Bảng này cho biết gặp loại lỗi nào thì nên dùng công cụ nào. Với A05 và lỗi lộ thông báo SQL ở A10, Semgrep tìm được nếu mình tự viết rule. Với A01, ZAP tìm được nếu mình ghi sẵn kết quả đúng. Với A06 và A09, Semgrep và ZAP đều không thấy, nên phải đọc code và dùng AI."
 
-**23:03 đến 23:30** Slide 83 "Năm thói quen nhóm giữ cho mọi công cụ".
+**23:03 đến 23:30** Slide 97 "Năm thói quen nhóm giữ cho mọi công cụ".
 
 > "Dù dùng công cụ nào, nhóm cũng đọc yêu cầu trước để biết thế nào là đúng, rồi dùng ít nhất hai cách kiểm khác nhau. Có bằng chứng thì nhóm mới báo lỗi. Sửa xong thì chạy lại đúng bài kiểm cũ, và ghi lại lệnh, kết quả để người khác làm lại được."
 
 ### 5.7 Activity: Kahoot (23:30 đến 28:30, Ngọc điều phối)
 
-Slide 85 "Đến lượt bạn: Quiz về kiểm thử bảo mật", rồi chuyển sang tab Kahoot. Chơi cá nhân, 8 câu, mỗi câu 20 giây.
+Slide 99 "Đến lượt bạn: Quiz về kiểm thử bảo mật", rồi chuyển sang tab Kahoot. Chơi cá nhân, 8 câu, mỗi câu 20 giây.
 
-**23:30 đến 24:15** Slide 85, rồi bắt đầu ván để hiện mã PIN và mã QR.
+**23:30 đến 24:15** Slide 99, rồi bắt đầu ván để hiện mã PIN và mã QR.
 
 > "Bây giờ mời các bạn chơi Kahoot. Các bạn quét mã QR, hoặc vào kahoot.it và nhập mã PIN trên màn hình, rồi nhập tên của mình. Có 8 câu hỏi, mỗi câu 20 giây, mỗi người tự chơi, trả lời đúng và nhanh thì được nhiều điểm."
 >
@@ -384,34 +387,34 @@ Dự phòng: Kahoot lỗi hoặc mất mạng thì phát bản in worksheet, là
 
 ### 5.8 Q&A (28:30 đến 30:00, cả nhóm)
 
-Slide 91 "Hỏi đáp".
+Slide 105 "Hỏi đáp".
 
 > "Phần trình bày của nhóm đến đây là hết. Nhóm xin nhận câu hỏi của mọi người."
 
 Câu hỏi có thể gặp (gợi ý trả lời ngắn, người phụ trách tool trả lời; số trong ngoặc là slide mở kèm):
 
-- "Nhóm lập tiêu chí trước hay chọn công cụ trước?" (19, 40, 60): Nhóm chọn Semgrep, ZAP và AI từ proposal 2/10. Bảng tiêu chí rút ra sau, từ OWASP và phần tóm tắt các bài báo (đọc 24/11), để giải thích vì sao lựa chọn đó hợp với EShop.
-- "Nhóm đã chạy các công cụ khác trong bảng chưa?" (20, 41): Chưa, chỉ chạy Semgrep, ZAP và AI. Nhận xét về các công cụ kia lấy từ tài liệu, README hoặc phần tóm tắt bài báo.
-- "Vì sao ruleset OWASP bỏ sót SQL injection?" (27, An): Semgrep chỉ báo những kiểu code đã có rule. Nhóm chạy 13 bộ rule công khai thì chỉ `p/expressjs` bắt được dòng 144, nên nhóm tự viết rule.
-- "Làm sao biết bắt đầu tìm từ đâu trên một app khác?" (21 đến 23, 46 đến 48, 61): Với Injection, nhóm liệt kê mọi chỗ dữ liệu đi vào câu lệnh; trên EShop có 40 chỗ, lọc còn 6 chỗ cần xem kỹ. Với phân quyền, nhóm liệt kê các API; có 31 API, lọc còn 17. Với nghiệp vụ, nhóm đọc 24 yêu cầu, chọn các yêu cầu có quy tắc về tiền, số lượt, trạng thái.
-- "ZAP có cần biết mật khẩu, tài khoản không?" (50, Hương): Có. Script đăng nhập bằng tài khoản mẫu của EShop để lấy token, rồi gửi cùng một request bằng nhiều danh tính khác nhau.
-- "AI có thay được Semgrep, ZAP không?" (62, Ngọc): Không. AI chỉ biết những gì mình gửi cho nó, và mọi kết luận của nó vẫn phải kiểm bằng request thật.
-- "Skill khác prompt ở chỗ nào?" (63, Ngọc): Skill là prompt đã thử, đóng thành file hướng dẫn cố định, gọi bằng một lệnh, nên ai gọi cũng ra cùng các bước. Skill chỉ được đọc file; người chạy ca kiểm và áp bản sửa.
-- "Đơn 1 đồng là do AI tìm ra trước hay nhóm biết trước?" (59, 69, Ngọc): Lỗi này có trong danh sách nhóm lập đầu tháng 10, khi đọc code cùng AI, nên không tách được là người hay AI thấy trước. Nhóm xác nhận bằng request thật ngày 23/10. Skill chạy trên thư mục thử không có danh sách lỗi và vẫn tìm ra, nhưng EShop là app nhóm đã biết lỗi, nên kết quả này không chứng minh skill tự tìm ra lỗi trên một ứng dụng lạ.
-- "Sao đơn 1 đồng xếp vào A06?" (58, Ngọc): Việc tính tổng tiền phải do server làm, nhưng EShop lại để cho client. Lỗi kiểu này là CWE-602, và CWE-602 thuộc A06:2025.
-- "A10, A09, SSRF thì sao?" (78, 79, 80; An phần A10, Ngọc phần A09 và SSRF): Với A10, EShop có 15 chỗ gửi lỗi SQL về cho người dùng. Với A09, backend chỉ ghi một dòng log lúc khởi động. Với SSRF, nhóm không tìm thấy lỗi nào.
-- "Nhóm đã chạy lại bài báo nào chưa?" (87 đến 89): Chưa, kế hoạch làm sau buổi trình bày.
+- "Nhóm lập tiêu chí trước hay chọn công cụ trước?" (25, 48, 74): Nhóm chọn Semgrep, ZAP và AI từ proposal 2/10. Bảng tiêu chí rút ra sau, từ OWASP và phần tóm tắt các bài báo (đọc 24/11), để giải thích vì sao lựa chọn đó hợp với EShop.
+- "Nhóm đã chạy các công cụ khác trong bảng chưa?" (26, 49): Chưa, chỉ chạy Semgrep, ZAP và AI. Nhận xét về các công cụ kia lấy từ tài liệu, README hoặc phần tóm tắt bài báo.
+- "Vì sao ruleset OWASP bỏ sót SQL injection?" (32, An): Semgrep chỉ báo những kiểu code đã có rule. Nhóm chạy 13 bộ rule công khai thì chỉ `p/expressjs` bắt được dòng 144, nên nhóm tự viết rule.
+- "Làm sao biết bắt đầu tìm từ đâu trên một app khác?" (19, 20, 54, 55, 75): Với Injection, nhóm liệt kê mọi chỗ dữ liệu đi vào câu lệnh; trên EShop có 40 chỗ, lọc còn 6 chỗ cần xem kỹ. Với phân quyền, nhóm liệt kê các API; có 31 API, lọc còn 17. Với nghiệp vụ, nhóm đọc 24 yêu cầu, chọn các yêu cầu có quy tắc về tiền, số lượt, trạng thái.
+- "ZAP có cần biết mật khẩu, tài khoản không?" (58, Hương): Có. Script đăng nhập bằng tài khoản mẫu của EShop để lấy token, rồi gửi cùng một request bằng nhiều danh tính khác nhau. Làm tay thì lấy token bằng lệnh curl ở slide 58 rồi dán vào plan.
+- "AI có thay được Semgrep, ZAP không?" (76, Ngọc): Không. AI chỉ biết những gì mình gửi cho nó, và mọi kết luận của nó vẫn phải kiểm bằng request thật.
+- "Skill khác prompt ở chỗ nào?" (77, Ngọc): Skill là prompt đã thử, đóng thành file hướng dẫn cố định, gọi bằng một lệnh, nên ai gọi cũng ra cùng các bước. Skill chỉ được đọc file; người chạy ca kiểm và áp bản sửa.
+- "Đơn 1 đồng là do AI tìm ra trước hay nhóm biết trước?" (73, 83, Ngọc): Lỗi này có trong danh sách nhóm lập đầu tháng 10, khi đọc code cùng AI, nên không tách được là người hay AI thấy trước. Nhóm xác nhận bằng request thật ngày 23/10. Skill chạy trên thư mục thử không có danh sách lỗi và vẫn tìm ra, nhưng EShop là app nhóm đã biết lỗi, nên kết quả này không chứng minh skill tự tìm ra lỗi trên một ứng dụng lạ.
+- "Sao đơn 1 đồng xếp vào A06?" (72, Ngọc): Việc tính tổng tiền phải do server làm, nhưng EShop lại để cho client. Lỗi kiểu này là CWE-602, và CWE-602 thuộc A06:2025.
+- "A10, A09, SSRF thì sao?" (92, 93, 94; An phần A10, Ngọc phần A09 và SSRF): Với A10, EShop có 15 chỗ gửi lỗi SQL về cho người dùng. Với A09, backend chỉ ghi một dòng log lúc khởi động. Với SSRF, nhóm không tìm thấy lỗi nào.
+- "Nhóm đã chạy lại bài báo nào chưa?" (101 đến 103): Chưa, kế hoạch làm sau buổi trình bày.
 
 ## 6. Nếu trễ giờ thì cắt theo thứ tự
 
-1. A10, A09, SSRF: Chỉ nói một câu ở slide 77 rồi qua slide 82 (mục 5.5).
+1. A10, A09, SSRF: Chỉ nói một câu ở slide 91 rồi qua slide 96 (mục 5.5).
 2. Phần AI: DEMO 1 không chạy live, mở kết quả phân loại đã lưu.
-3. Phần AI: Bỏ DEMO 6, nói "Nhóm đã áp bản sửa vào bản sao và chạy lại, cả sáu ca đạt" (slide 74).
-4. Slide 20, 41 (chọn công cụ): Chỉ nói câu về công cụ được chọn.
-5. Phần ZAP: Không chạy lại sau bản sửa, nói kết quả bằng slide 54.
+3. Phần AI: Bỏ DEMO 6, nói "Nhóm đã áp bản sửa vào bản sao và chạy lại, cả sáu ca đạt" (slide 88).
+4. Slide 26, 49 (chọn công cụ): Chỉ nói câu về công cụ được chọn.
+5. Phần ZAP: Không chạy lại sau bản sửa, nói kết quả bằng slide 68.
 6. Phần Semgrep: Không mở file rule, chỉ nói "nhóm tự viết rule cho đúng mẫu này".
 7. Lý thuyết: Slide 11, 13 chỉ nói câu cuối.
-8. Slide 36, 56, 76 (best practice): Mỗi slide nói hai ý đầu.
+8. Slide 43, 70, 90 (best practice): Mỗi slide nói hai ý đầu.
 9. Activity: Bỏ câu 1, rồi câu 5 của Kahoot. Giữ đủ ba câu gắn nhãn 6, 7, 8.
 
 Không cắt: Phần giải thích màn hình tool; câu nói phân loại cảnh báo là bổ trợ cho Semgrep và ZAP; DEMO 4 (bước người kiểm lại AI); ít nhất 1 tính năng truyền thống + 1 tính năng AI chạy live; phần tổng kết (tiêu chí 8 của phiếu đánh giá).
@@ -420,9 +423,10 @@ Không cắt: Phần giải thích màn hình tool; câu nói phân loại cản
 
 - Deck đổi thứ tự hoặc thêm bớt slide thì sửa lại số slide trong file này.
 - ⏳ Kahoot: Kiểm số người chơi tối đa của tài khoản; chơi thử và bấm giờ cả 8 câu. Lố 5 phút thì bỏ câu 1 trước.
+- ⏳ An: Chương Injection mới có thêm slide chính 17, 24, 27, 28, 29 mà mục 5.2 chưa có lời; mục 5.2 vẫn theo lời cũ (đã đổi số slide). An bổ sung lời hoặc bỏ bớt slide khỏi đường chính cho vừa khung 2 phút 28 giây.
 - ⏳ An: Đo lại thời gian 2 lệnh quét trên máy demo, chọn chạy live hay dùng output chạy sẵn cho cửa sổ 2; sửa lời phần Semgrep nếu cần.
-- ⏳ Hương: Đo thời gian `run_a01.sh` (2 lần) và bước khởi động lại backend. Lần đầu phải xong trong khoảng 75 giây (từ slide 40 tới khi xem output), lần sau trong khoảng 15 giây (slide 53); không kịp thì dùng output đã lưu cho lần sau. Lệnh ZAP mới chạy trên Linux; demo trên Windows thì thử trước theo ghi chú Git Bash ở User_Guide §2.3.
+- ⏳ Hương: Đo thời gian `run_a01.sh` (2 lần) và bước khởi động lại backend. Lần đầu phải xong trong khoảng 75 giây (từ slide 48 tới khi xem output), lần sau trong khoảng 15 giây (slide 67); không kịp thì dùng output đã lưu cho lần sau. Lệnh ZAP mới chạy trên Linux; demo trên Windows thì thử trước theo ghi chú Git Bash ở User_Guide §2.3.
 - ⏳ Ngọc: Chạy thử 4 skill bằng mạng của phòng học, đo thời gian từng skill.
-- ⏳ Video dự phòng: Ghi tên video và timestamp cho từng phần (link playlist ở slide 84).
+- ⏳ Video dự phòng: Ghi tên video và timestamp cho từng phần (link playlist ở slide 98).
 - ⏳ Máy chiếu: Mỗi người một máy hay dùng chung một máy.
 - ⏳ Bấm giờ thật ở buổi demo nội bộ, chấm bằng phiếu của lớp (8 tiêu chí + điểm 1 đến 10).
