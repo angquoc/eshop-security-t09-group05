@@ -1,9 +1,10 @@
-# Custom Semgrep rules for EShop — A05 Injection + A10 error leak
+# Custom Semgrep rules for EShop — A05 Injection + A10 error handling
 # Author: Trần Thanh An (23120017).
 #
 # Why: the public ruleset `p/owasp-top-ten` found 0/7 of our in-scope A05/A10
-# bugs (see admin/weekly/W04/23120017/semgrep_triage.md). These three rules
-# target the exact sinks that ruleset missed, so SAST catches them too.
+# bugs (see admin/weekly/W04/23120017/semgrep_triage.md). The first three
+# rules target the exact sinks that ruleset missed (#23-#26, #59); the last
+# two cover the A10 logic bugs #60 and #61, which were found by grep at first.
 #
 # Run (from repo root, Docker, same version as the baseline scan):
 #   MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src \
@@ -82,3 +83,106 @@ rules:
           - pattern: "$RES.json({ ..., error: $E.message, ... })"
           # bare res.send(err.message)
           - pattern: "$RES.send($E.message)"
+
+  # ---------------------------------------------------------------------------
+  # #61 — callback receives err but never checks it (CWE-754)
+  # Catches: 18 callbacks in backend/server.js, e.g. :113
+  #   db.get("SELECT * FROM users WHERE id = ?", [req.user.id], (err, user) => {
+  #     res.json(user);
+  # The pattern-not lines match on the err *variable*, so a nested callback that
+  # checks its own err does not hide an outer callback that ignores its err.
+  # ---------------------------------------------------------------------------
+  - id: eshop-ignored-callback-err
+    languages: [javascript]
+    severity: WARNING
+    message: >
+      Callback receives an error argument but never checks it. If the query
+      fails, the handler carries on with undefined data, reports success, or
+      crashes. Check err first and return a generic error response.
+    metadata:
+      cwe: "CWE-754: Improper Check for Unusual or Exceptional Conditions"
+      owasp: "A10:2025 Mishandling of Exceptional Conditions"
+      references:
+        - https://cwe.mitre.org/data/definitions/754.html
+    patterns:
+      - pattern-either:
+          - pattern: "($ERR, ...) => { ... }"
+          - pattern: "function ($ERR, ...) { ... }"
+      - metavariable-regex:
+          metavariable: $ERR
+          regex: ^err$
+      - pattern-not: |
+          ($ERR, ...) => {
+            ...
+            if (<... $ERR ...>) { ... }
+            ...
+          }
+      - pattern-not: |
+          ($ERR, ...) => {
+            ...
+            if (<... $ERR ...>) { ... } else { ... }
+            ...
+          }
+      - pattern-not: |
+          ($ERR, ...) => {
+            ...
+            if (<... $ERR ...>) return ...;
+            ...
+          }
+      - pattern-not: |
+          function ($ERR, ...) {
+            ...
+            if (<... $ERR ...>) { ... }
+            ...
+          }
+      - pattern-not: |
+          function ($ERR, ...) {
+            ...
+            if (<... $ERR ...>) { ... } else { ... }
+            ...
+          }
+      - pattern-not: |
+          function ($ERR, ...) {
+            ...
+            if (<... $ERR ...>) return ...;
+            ...
+          }
+      - pattern-not: |
+          ($ERR, ...) => {
+            ...
+            $F(..., <... $ERR ...>, ...);
+            ...
+          }
+      - pattern-not: |
+          function ($ERR, ...) {
+            ...
+            $F(..., <... $ERR ...>, ...);
+            ...
+          }
+
+  # ---------------------------------------------------------------------------
+  # #60 — rows written one by one in a loop, no transaction (CWE-460)
+  # Catches: backend/server.js:213 (POST /api/admin/import-products)
+  #   rows.forEach((row, index) => { ... stmt.run(...) ... });
+  # A failing row leaves the earlier rows in the database: the import is not
+  # all-or-nothing. A loop inside db.serialize() with BEGIN is not reported.
+  # ---------------------------------------------------------------------------
+  - id: eshop-loop-insert-without-transaction
+    languages: [javascript]
+    severity: WARNING
+    message: >
+      Rows are written one by one inside a loop with no transaction. If one
+      row fails, the earlier rows stay in the database and the import is left
+      half done. Wrap the loop in BEGIN ... COMMIT and ROLLBACK on error.
+    metadata:
+      cwe: "CWE-460: Improper Cleanup on Thrown Exception"
+      owasp: "A10:2025 Mishandling of Exceptional Conditions"
+      references:
+        - https://cwe.mitre.org/data/definitions/460.html
+    patterns:
+      - pattern: |
+          $ROWS.forEach((...) => { ... $STMT.run(...); ... })
+      - pattern-not-inside: |
+          $DB.serialize(() => { ... $DB.run("BEGIN"); ... })
+      - pattern-not-inside: |
+          $DB.serialize(() => { ... $DB.exec("BEGIN"); ... })
