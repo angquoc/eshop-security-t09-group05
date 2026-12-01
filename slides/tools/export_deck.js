@@ -31,6 +31,9 @@ function extract() {
     const S = sec.getBoundingClientRect();
     const rel = (r) => ({ x: r.left - S.left, y: r.top - S.top, w: r.width, h: r.height });
     const shapes = [], texts = [], images = [];
+    // Nhãn (.tag) và số (.nb) nằm giữa dòng chữ: Đưa chữ của chúng vào dòng, không vẽ ô riêng.
+    // Vẽ ô riêng thì PowerPoint ngắt dòng khác trình duyệt, ô bị lệch hoặc đè lên chữ.
+    const absorbed = new Set();
     const visible = (el) => {
       for (let e = el; e && e !== sec; e = e.parentElement) {
         const cs = getComputedStyle(e);
@@ -40,6 +43,7 @@ function extract() {
     };
     for (const el of sec.querySelectorAll("*")) {
       if (el.closest("aside")) continue;
+      if (absorbed.has(el)) continue;
       if (!visible(el)) continue;
       const cs = getComputedStyle(el);
       const r = el.getBoundingClientRect();
@@ -82,6 +86,14 @@ function extract() {
             const c = getComputedStyle(n);
             if (c.display === "none") continue;
             if (n.tagName === "BR") { runs.push({ br: true }); continue; }
+            if (!pre && c.display === "inline-block" && (n.classList.contains("tag") || n.classList.contains("nb")) && n.textContent.trim() && el.textContent.trim() !== n.textContent.trim()) {
+              absorbed.add(n); n.querySelectorAll("*").forEach((d) => absorbed.add(d));
+              runs.push({ t: " " + n.textContent.trim() + " ", size: parseFloat(c.fontSize), bold: +c.fontWeight >= 600, italic: false,
+                color: rgb(c.color), mono: false, upper: false, href: null, hl: rgb(c.backgroundColor) || "E3E8F0" });
+              runs.push({ t: " ", ...st });
+              tnodes.push(n.firstChild);
+              continue;
+            }
             if (c.display !== "inline" || n.tagName === "IMG") continue;
             walk(n, {
               size: parseFloat(c.fontSize), bold: +c.fontWeight >= 600, italic: c.fontStyle === "italic",
