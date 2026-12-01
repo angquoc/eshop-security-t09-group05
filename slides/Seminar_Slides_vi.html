@@ -249,7 +249,7 @@ aside.notes{display:none}
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Lý thuyết 3: Công cụ</div>
   <h2>So sánh SAST, DAST và AI</h2>
   <div class="content">
@@ -259,7 +259,7 @@ aside.notes{display:none}
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Lý thuyết 3: Công cụ</div>
   <h2>Ví dụ: Một lỗi qua SAST và DAST</h2>
   <div class="content">
@@ -292,7 +292,7 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Lý thuyết 3: Công cụ</div>
   <h2>Vai trò của từng thành viên trong team</h2>
   <div class="content">
@@ -333,7 +333,7 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
   <aside class="notes"></aside>
 </section>
 
-<section class="slide divider">
+<section class="slide divider main">
   <div class="inner"><div class="num">Lỗ hổng 1</div><h2>Injection</h2><p><b>Injection</b> (A05): Dữ liệu người dùng nhập bị ghép vào câu lệnh, rồi được chạy như một phần của lệnh. Trên EShop có hai dạng: SQL injection và XSS.</p><div class="rule"></div><div class="dl"><div><b>Trang thông tin</b><span><a href="https://top10.owasp.org/2025/A05_2025-Injection/">OWASP A05:2025 Injection</a>, <a href="https://cwe.mitre.org/data/definitions/89.html">CWE-89</a>, <a href="https://cwe.mitre.org/data/definitions/79.html">CWE-79</a></span></div><div><b>Lỗ hổng thực tế</b><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2023-34362">CVE-2023-34362</a> (MOVEit, SQL injection), <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-4439">CVE-2024-4439</a> (WordPress, XSS)</span></div><div><b>Bài báo</b><span>[P1] Splendor: Static Detection of Stored XSS in Modern Web Applications, ISSTA 2023, <a href="https://doi.org/10.1145/3597926.3598116">doi:10.1145/3597926.3598116</a></span></div></div></div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -533,7 +533,7 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Lỗ hổng 1: Injection | Giới hạn và best practice</div>
   <h2>Giới hạn và best practice khi dùng Semgrep</h2>
   <div class="content">
@@ -543,13 +543,13 @@ docker run --rm ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -version</pre></div><
   <aside class="notes"></aside>
 </section>
 
-<section class="slide divider">
+<section class="slide divider main">
   <div class="inner"><div class="num">Lỗ hổng 2</div><h2>Broken Access Control</h2><p>A01: Người dùng làm được việc mình không được phép</p><div class="rule"></div><div class="dl"><div><b>Trang thông tin</b><span><a href="https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/">OWASP A01:2025 Broken Access Control</a>, <a href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/">API Security Top 10</a>, <a href="https://cwe.mitre.org/data/definitions/285.html">CWE-285</a>, <a href="https://cwe.mitre.org/data/definitions/200.html">CWE-200</a></span></div><div><b>Lỗ hổng thực tế</b><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-29927">CVE-2025-29927</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2024-51479">CVE-2024-51479</a> (Next.js)</span></div><div><b>Bài báo</b><span>[P2] BACScan, CCS 2025, <a href="https://doi.org/10.1145/3719027.3744825">doi:10.1145/3719027.3744825</a><br>[P3] BolaRay, CCS 2024, <a href="https://doi.org/10.1145/3658644.3690227">doi:10.1145/3658644.3690227</a><br>[P4] Mass Assignment in RESTful APIs, ICSE 2023, <a href="https://arxiv.org/abs/2301.01261">arXiv:2301.01261</a></span></div></div></div>
   <footer></footer>
   <aside class="notes"></aside>
 </section>
 
-<section class="slide">
+<section class="slide main">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Loại lỗ hổng</div>
   <h2>Khái niệm lỗi phân quyền</h2>
   <div class="content">
@@ -813,7 +813,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Lỗ hổng 2: Phân quyền | Giới hạn và best practice</div>
   <h2>Giới hạn và best practice khi dùng ZAP</h2>
   <div class="content">
@@ -823,7 +823,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <aside class="notes"></aside>
 </section>
 
-<section class="slide divider">
+<section class="slide divider main">
   <div class="inner"><div class="num">Lỗ hổng 3</div><h2>Insecure Design</h2><p>A06: Ứng dụng cho phép làm điều mà quy tắc nghiệp vụ cấm</p><div class="rule"></div><div class="dl"><div><b>Trang thông tin</b><span><a href="https://top10.owasp.org/2025/A06_2025-Insecure_Design/">OWASP A06:2025 Insecure Design</a>, <a href="https://cwe.mitre.org/data/definitions/602.html">CWE-602</a></span></div><div><b>Lỗ hổng thực tế</b><span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-6025">CVE-2025-6025</a> (Order Tip for WooCommerce)</span></div><div><b>Bài báo</b><span>[P5] YuraScanner: Leveraging LLMs for Task-driven Web App Scanning, NDSS 2025, <a href="https://doi.org/10.14722/ndss.2025.240388">doi:10.14722/ndss.2025.240388</a></span></div></div></div>
   <footer></footer>
   <aside class="notes"></aside>
@@ -1002,7 +1002,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Lỗ hổng 3: Insecure Design | Giới hạn và best practice</div>
   <h2>Giới hạn và best practice khi dùng AI</h2>
   <div class="content">
@@ -1018,7 +1018,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Lỗ hổng khác | A10 Mishandling of Exceptional Conditions | Công cụ: Semgrep (rule tự viết), curl, grep</div>
   <h2>A10 Mishandling of Exceptional Conditions (1/2)</h2>
   <div class="content">
@@ -1028,7 +1028,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Lỗ hổng khác | A10 Mishandling of Exceptional Conditions | Công cụ: Semgrep (rule tự viết), curl, grep</div>
   <h2>A10 Mishandling of Exceptional Conditions (2/2)</h2>
   <div class="content">
@@ -1038,7 +1038,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Lỗ hổng khác | A09 Security Logging and Alerting Failures | Công cụ: grep, AI (Claude Opus 5.5)</div>
   <h2>A09 Security Logging and Alerting Failures</h2>
   <div class="content">
@@ -1048,7 +1048,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Lỗ hổng khác | SSRF | Công cụ: grep</div>
   <h2>SSRF (Server-Side Request Forgery)</h2>
   <div class="content">
@@ -1064,7 +1064,7 @@ ps.newAlert().setRisk(3).setName("Password field exposed in API response")
   <aside class="notes"></aside>
 </section>
 
-<section class="slide main">
+<section class="slide">
   <div class="kicker">Tổng kết | Chọn công cụ</div>
   <h2>Chọn công cụ theo loại lỗi</h2>
   <div class="content">
