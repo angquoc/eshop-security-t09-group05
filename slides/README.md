@@ -2,7 +2,7 @@
 
 Seminar_Slides: **nền trắng chữ đen, chữ to** (phòng chiếu sáng mạnh). Nộp cả Markdown nguồn + PPTX/PDF.
 
-**Deck trình bày (tiếng Việt, 98 slide):** `Seminar_Slides_vi.html`, xuất ra `Seminar_Slides_vi.pdf` và `.pptx`. Chỉ sửa file HTML rồi xuất lại. Nhóm T09 kia không trình bày nên Group05 tự nói phần lý thuyết chung: Bìa, mục lục, 12 slide lý thuyết (kiểm thử bảo mật là gì, OWASP Top 10, công cụ và cách cài, năm bước kiểm thử bảo mật một ứng dụng web), sau đó là ba lỗ hổng, các lỗ hổng khác, tổng kết, activity và Q&A. Phím `M` đi qua 45 slide chính. HTML và PPTX trong repo không có thoại (để gửi GV và lớp). Bản có thoại (lời nói trong speaker notes) chỉ để trên máy người trình bày, trong `draft/` (không commit). Lý thuyết lấy từ bài giảng S11.1, playlist bài giảng S17 và trang OWASP Top 10:2025.
+**Deck trình bày (tiếng Việt, 98 slide):** `Seminar_Slides_vi.html`, xuất ra `Seminar_Slides_vi.pdf` và `.pptx`. Chỉ sửa file HTML rồi xuất lại. Nhóm T09 kia không trình bày nên Group05 tự nói phần lý thuyết chung: Bìa, mục lục, 12 slide lý thuyết (kiểm thử bảo mật là gì, OWASP Top 10, công cụ và cách cài, năm bước kiểm thử bảo mật một ứng dụng web), sau đó là ba lỗ hổng, các lỗ hổng khác, tổng kết, activity và Q&A. Phím `M` đi qua 38 slide chính. HTML và PPTX trong repo không có thoại (để gửi GV và lớp). Bản có thoại (lời nói trong speaker notes) chỉ để trên máy người trình bày, trong `draft/` (không commit). Lý thuyết lấy từ bài giảng S11.1, playlist bài giảng S17 và trang OWASP Top 10:2025.
 
 Deck 84 slide trước đây (không có phần lý thuyết, notes ghi nguồn từng slide) đã chuyển vào `archive/slides/deck84/`. Các deck cũ hơn (bản 15 slide nộp Lần 2 và bản 46 slide EN + VI) ở `archive/slides/`.
 
