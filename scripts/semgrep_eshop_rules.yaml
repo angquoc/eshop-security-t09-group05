@@ -2,9 +2,8 @@
 # Author: Trần Thanh An (23120017).
 #
 # Why: the public ruleset `p/owasp-top-ten` found 0/7 of our in-scope A05/A10
-# bugs (see admin/weekly/W04/23120017/semgrep_triage.md). The first three
-# rules target the exact sinks that ruleset missed (#23-#26, #59); the last
-# two cover the A10 logic bugs #60 and #61, which were found by grep at first.
+# bugs (admin/weekly/W04/23120017/semgrep_triage.md). Rules 1-3 target the sinks it
+# missed (#23-#26, #59); rules 4-5 cover the A10 logic bugs #60, #61 (first found by grep).
 #
 # Run (from repo root, Docker, same version as the baseline scan):
 #   MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src \
