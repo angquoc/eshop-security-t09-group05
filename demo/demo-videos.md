@@ -1,29 +1,27 @@
-# Demo video: T09 Security Testing (SAST / DAST) on EShop
+# Demo videos: T09 Security Testing (SAST / DAST) on EShop
 
 Group05, CS423/CSC13003 Software Testing (AI-First 2026).
 
-| Name | Link | Length | Format |
+| Name | Link | Format |
+| --- | --- | --- |
+| Group05 - T09 Security Testing Videos (playlist) | https://www.youtube.com/playlist?list=PLHFjf_dr87Y0 | YouTube playlist: one theory video and the demo videos of Semgrep, OWASP ZAP and AI (Claude), real screen recordings on EShop, Vietnamese subtitles |
+
+The same link is on the "Video demo" slide of the deck (`slides/Seminar_Slides_vi.pdf`, summary section).
+
+## What the demo videos show
+
+Summary taken from the "Video demo" slide. Each tool is shown at the same levels: setup, a simple demo, a complex demo and data-driven testing.
+
+| Part | Semgrep (SAST) | OWASP ZAP (DAST) | AI (Claude) |
 | --- | --- | --- | --- |
-| Group05-SecurityTesting demo video | https://www.youtube.com/watch?v=3zcaJJuI9Fg | 7:23 | YouTube (Unlisted: anyone with the link can watch), 1920×1080, English narration, white background |
+| Setup | Pull the Docker image, check the version | Docker image 2.17.0, ZAP Desktop | 13 rulesets merged into 13 alerts |
+| Simple demo | OWASP ruleset: 3 findings, all on one key | Baseline scan: 6 alerts, 0 access control bugs | Prompt A: 11/11 labels match the reference |
+| Complex demo | Three custom rules: 20 findings, confirmed with a PoC | Checkpoint, custom rule, fix the code and run again | Prompt D: 4 coupon bugs; 3 confirmed with real requests (#39 to #41), 1 by reading the code (#42) |
+| Skills | | | 4 skills: triage, compare requirement with code, write test cases, propose a fix; after the fix the test cases pass 6/6 |
+| Data-driven | `semgrep --test`, `--error` | CSV of 10 rows: 4 mismatches down to 0; Fuzzer | One prompt, many inputs |
 
-**Summary:** Theory animations alternate with real screen recordings made by each member on EShop. Semgrep (SAST) finds the injection bugs only with custom rules. OWASP ZAP (DAST) misses broken access control in a baseline scan but catches all five issues with authenticated checkpoints. Claude triages both tools' output with one prompt template and is scored against human-reviewed reference labels. Every tool is paired with a real run: 1 traditional feature + 1 AI feature.
+The Semgrep numbers are the result at recording time (three custom rules, 20 findings). The rule file now has five rules and finds 39 findings on EShop (`scripts/semgrep_eshop_rules.yaml`, `admin/weekly/W11/23120017/semgrep_5_rules_scan.txt`).
 
-## Sections
+## Theory video
 
-| # | Section | Owner | What it shows |
-| --- | --- | --- | --- |
-| 1 | Introduction | Ngọc | Security testing goal, the six security principles with an EShop example each, SAST vs DAST vs IAST vs SCA vs AI |
-| 2 | Semgrep (SAST): A05 Injection, A10 | An | Install; `p/owasp-top-ten` misses the injection bugs; custom EShop rules; Record & Playback (saved rule file), Data-driven (`semgrep --test`), Checkpoint (`--error` exit code); PoC: SQL injection and stored XSS |
-| 3 | OWASP ZAP (DAST): A01 Broken Access Control | Hương | Install; baseline scan misses A01; manual check with `curl`; Record & Playback in ZAP Desktop; Automation Framework checkpoints before and after the fix; Data-driven order checks from a CSV and with the Fuzzer; custom passive rule for the password in the response |
-| 4 | Claude (AI) | Ngọc | The shared prompt template; Prompt A triages 13 Semgrep findings; six AI setups scored against reference labels; AI fix vs real fix for the SQL injection; the same Prompt A on ZAP alerts; business-logic review of the coupon rules |
-| 5 | Summary | All | How each tool misled us (failure modes); pair every tool with a real run |
-
-## Sources and raw clips
-
-- Video source code, scene plan and narration script: `demo/video/` (built by Hồ Thùy Hương with Remotion; voice by Edge TTS, `en-US-AndrewNeural`).
-- Recording script for each member: `demo/recording-script-round2.md`.
-- Ngọc's raw AI clips and their descriptions: `demo/recording-script-round2.md` §4.3; saved Claude answers: `scripts/ai_triage/demo_n02_*.md`, `demo_n04_*.md`, `demo_n05_*.md`.
-
-## Correction
-
-In section 4 (scene `t32_ai_logic`), the narration says the four coupon flaws found by Claude were each confirmed with real requests. Only three of them (#39 to #41) were confirmed with requests; #42 was confirmed by reading the code (`docs/audit/A06_A09_SSRF.md` §1.6). The narration will be fixed in the final version.
+The playlist also has a theory video (9 chapters, Vietnamese subtitles). It gives the background for the whole seminar without repeating the demos, and ends with how the traces a bug leaves lead to the choice of tool.

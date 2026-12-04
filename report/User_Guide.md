@@ -258,7 +258,7 @@ How each of the 3 parts required by the course is shown with each tool:
 
 | Part | Semgrep | OWASP ZAP | AI |
 | --- | --- | --- | --- |
-| Record & Playback | The rules are saved in `scripts/semgrep_eshop_rules.yaml` and run with the pinned image `semgrep/semgrep:1.180.0`, so every run gives the same 20 findings (§4.2) | The Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`, §4.3) | The prompt is saved verbatim (`scripts/ai_triage/promptA_sent_verbatim.txt`) and sent unchanged to the other agents (§2.4, §4.4) |
+| Record & Playback | The rules are saved in `scripts/semgrep_eshop_rules.yaml` and run with the pinned image `semgrep/semgrep:1.180.0`, so every run gives the same 39 findings (§4.2) | The Automation Framework `requestor` job replays 7 recorded A01 requests (`scripts/zap/a01_access_control.yaml`, §4.3) | The prompt is saved verbatim (`scripts/ai_triage/promptA_sent_verbatim.txt`) and sent unchanged to the other agents (§2.4, §4.4) |
 | Data-driven | `semgrep --test` on the test files in `scripts/tests/`: a line labelled `ruleid:` must match, a line labelled `ok:` must not; 2/2 and 1/1 passed (§4.2) | A second `requestor` job generated from `scripts/zap/a01_bola_orders.csv`: one `GET /api/orders/{id}` per row, expected code taken from the row (§4.3) | One prompt, many inputs: Prompt A on the 13 Semgrep findings (`scripts/ai_triage/semgrep_13_findings_input.md`), then on ZAP alerts (`scripts/ai_triage/promptA_zap_filled.txt`) (§4.4) |
 | Checkpoints | `--error` on the custom-rule scan: exit code 1 when a rule matches, so a CI job can block the merge (§4.2). It only says whether any rule matched; the expected result of each labelled line is checked by `semgrep --test` | `responseCode` expected per request; mismatch = finding; positive controls `GET /api/users/me` → 200 and the test user's own orders → 200 (§4.3, §4.5.2) | Each answer is scored against the human-reviewed reference labels (`scripts/ai_triage/reference_labels.md`, §4.4) |
 
@@ -266,7 +266,8 @@ The PoC script `scripts/poc_injection.py` (§4.5.1) uses the same two ideas outs
 
 ### 4.2 Custom Semgrep rules
 Because `p/owasp-top-ten` missed every in-scope bug, we wrote three rules aimed
-at the exact sinks: [`scripts/semgrep_eshop_rules.yaml`](../scripts/semgrep_eshop_rules.yaml).
+at the exact sinks, then two more for the A10 logic bugs #60 and #61, which were first
+found with `grep` (§4.5.3): [`scripts/semgrep_eshop_rules.yaml`](../scripts/semgrep_eshop_rules.yaml).
 
 ```bash
 # Docker (same image as §2.2), from the repo root in Git Bash
@@ -285,6 +286,8 @@ semgrep scan --config scripts/semgrep_eshop_rules.yaml \
 | `eshop-sqli-template-string` | SQL built with an interpolated template string (CWE-89) | 1 — `server.js:144` |
 | `eshop-xss-dangerously-set-innerhtml` | `dangerouslySetInnerHTML` with a non-constant value (CWE-79); a constant string is excluded via `pattern-not` | 4 — `App.jsx:27`, `Home.jsx:64`, `Home.jsx:71`, admin `App.jsx:801` |
 | `eshop-sql-error-leak` | `err.message` sent to the client, via `.send(`…`)` or `res.json({ error: err.message })` (CWE-209) | 15 — `server.js:26,36,77,132,149,…,485` |
+| `eshop-ignored-callback-err` | A callback receives `err` but never checks it (CWE-754, #61) | 18 (`server.js:70,92,113,…,562`) |
+| `eshop-loop-insert-without-transaction` | Rows inserted one by one in a loop with no transaction, so a failure leaves half the data (CWE-460, #60) | 1 (`server.js:213`) |
 
 **Before / after:** in An's A05/A10 scope `p/owasp-top-ten` found **0** (it does
 report 3 out-of-scope `hardcoded-jwt-secret` hits); the custom rules find
@@ -292,7 +295,9 @@ report 3 out-of-scope `hardcoded-jwt-secret` hits); the custom rules find
 rule's AST match beats a plain `grep`, which cannot distinguish a safe constant
 from attacker-controlled data. Evidence:
 `admin/weekly/W05/23120017/semgrep_custom_rules.txt` / `.json` and
-`semgrep_custom_rules_triage.md`.
+`semgrep_custom_rules_triage.md`. With the two A10 rules the file has five rules
+and finds **39** (the 20 above + 18 ignored-`err` callbacks + 1 loop insert
+without a transaction); evidence: `admin/weekly/W11/23120017/semgrep_5_rules_scan.txt`.
 
 **Test the rules (data-driven + checkpoint).** Each test file under
 `scripts/tests/` labels code lines: a line under `// ruleid: <rule>` must match,
@@ -303,7 +308,7 @@ with `IndexError: tuple index out of range` (1.180.0 and 1.182.1).
 ```bash
 MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 \
   semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js
-# -> 2/2: ✓ All tests passed   (SQLi + error-leak rules)
+# -> 4/4: ✓ All tests passed   (SQLi, error-leak and the two A10 rules)
 MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 \
   semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_xss.test.jsx
 # -> 1/1: ✓ All tests passed   (XSS rule)
@@ -546,10 +551,14 @@ The fix (`scripts/zap/fix_a01.patch`, 51 added/removed lines in `server.js`):
    ```
 
    The `awk` part matches the whole word `err`; a looser `/err/` also matches
-   `error:` and finds only 10 of 14 (§5 row 2).
+   `error:` and finds only 10 of 14 (§5 row 2). The `grep` in step 2 misses
+   callbacks written as `function (err, ...)`; the rule `eshop-ignored-callback-err`
+   (§4.2) finds all 18.
 
 4. **Tool detection (1 traditional + 1 AI).** *Traditional:* custom rule
    `eshop-sql-error-leak` flags the `err.message` send at `server.js:149`;
+   `eshop-ignored-callback-err` flags the 18 ignored-`err` callbacks (#61) and
+   `eshop-loop-insert-without-transaction` the CSV import at `server.js:213` (#60);
    `p/owasp-top-ten` flagged none of A10. *AI:* the prompt template labels the
    error leak *real* and the ignored-`err` callbacks *need-more-info* (can't prove
    a security impact without a reproducer) — a useful, honest split.

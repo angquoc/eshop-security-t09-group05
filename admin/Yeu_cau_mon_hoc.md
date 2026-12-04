@@ -33,6 +33,9 @@ Hệ quả: Mọi sản phẩm (slide, video, User_Guide, activity) phải cho n
 - **Tên file nén:** `GroupID_ZipTool` (vd `Group05_7-Zip.zip`), ZipTool = công cụ nén để GV giải nén được.
 - **File > 20 MB:** Dùng công cụ split and compress để chia file.
 - **Chỉ nén đúng các file nộp**, xếp theo thứ tự danh sách trên, tên rõ ràng (vd `1_Slides/`, `2_Report/`…), không nén cả repo.
+- **Link nộp bản cuối 100%** (Ngọc chép 4/12/2026): Tối đa **20 file**, mỗi file **≤ 20 MB**, tổng ≤ 400 MB; **không nộp Google Drive**. File > 20 MB thì dùng tool split and compress để chia, ghi rõ ZipTool trong tên file để GV giải nén được. Seminar contribution dùng template Google Sheet của môn (cùng mẫu `2022-2023-HK2-GroupXX-Project Contribution`: sheet Summary + Tasks). Slide PDF + PPTX đã khoảng 19 MB nên zip bản cuối phải chia nhiều phần (7-Zip, `Group05_7-Zip.zip.001`, `.002`...).
+- **S8 không có mục nộp riêng** (Ngọc 4/12/2026): [AI-02], [AI-03], [AI-04], `Final_Reflection.md` đi chung gói bản cuối, trong hạng mục 7 (AI usage declaration).
+- **Quyết định 4/12/2026 (Ngọc), cho bản cuối:** Không chạy lại paper (M1) và bỏ phần 10% tự đặt hồi Lần 2 (M2), vì không nằm trong các lỗi bị trừ tự động. Seminar contribution điền như Lần 2 (task của cả 3 người từ đầu dự án tới W12, hash commit làm minh chứng, giờ tính như Lần 2).
 
 **Mốc và điểm trừ** (`docs/de-bai/FITHCMUS-SoftwareTesting-SeminarRequirements.md`):
 - Nộp bài chấm điểm (Lần 2) không đạt 90% nội dung chính thức: **−3/10**.
