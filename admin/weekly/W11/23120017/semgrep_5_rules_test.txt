@@ -1,0 +1,6 @@
+$ semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_rules.test.js
+4/4: ✓ All tests passed
+
+$ semgrep --test --config scripts/semgrep_eshop_rules.yaml scripts/tests/eshop_xss.test.jsx
+1/1: ✓ All tests passed
+

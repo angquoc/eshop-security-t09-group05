@@ -1,0 +1,322 @@
+$ semgrep scan --metrics=off --config scripts/semgrep_eshop_rules.yaml eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 50 files tracked by git with 5 Code rules:
+  Scanning 25 files with 5 js rules.
+                    
+                    
+┌──────────────────┐
+│ 39 Code Findings │
+└──────────────────┘
+                               
+    eshop-sut/backend/server.js
+    ❯❱ scripts.eshop-sql-error-leak
+          ❰❰ Blocking ❱❱
+          Internal error detail (err.message) is sent in the HTTP response. This leaks database/stack      
+          internals (CWE-209) and, when rendered as HTML, can compound into XSS. Log the detail server-side
+          and return a generic message.                                                                    
+                                                                                                           
+           26┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+           36┆ if (err) return res.status(500).json({ error: err.message });
+   
+    ❯❱ scripts.eshop-ignored-callback-err
+          ❰❰ Blocking ❱❱
+          Callback receives an error argument but never checks it. If the query fails, the handler carries on
+          with undefined data, reports success, or crashes. Check err first and return a generic error       
+          response.                                                                                          
+                                                                                                             
+           70┆ db.get("SELECT * FROM users WHERE email = ?", [email], (err, user) => {
+           71┆   if (!user) return res.status(404).json({ error: "User not found" });
+           72┆   const resetToken = Math.floor(1000 + Math.random() * 9000).toString();
+           73┆   db.run(
+           74┆     "UPDATE users SET reset_token = ? WHERE id = ?",
+           75┆     [resetToken, user.id],
+           76┆     (err) => {
+           77┆       if (err) return res.status(500).json({ error: err.message });
+           78┆       res.json({
+           79┆         message: "Mã đặt lại mật khẩu đã được tạo",
+             [hid 5 additional lines, adjust with --max-lines-per-finding] 
+   
+    ❯❱ scripts.eshop-sql-error-leak
+          ❰❰ Blocking ❱❱
+          Internal error detail (err.message) is sent in the HTTP response. This leaks database/stack      
+          internals (CWE-209) and, when rendered as HTML, can compound into XSS. Log the detail server-side
+          and return a generic message.                                                                    
+                                                                                                           
+           77┆ if (err) return res.status(500).json({ error: err.message });
+   
+    ❯❱ scripts.eshop-ignored-callback-err
+          ❰❰ Blocking ❱❱
+          Callback receives an error argument but never checks it. If the query fails, the handler carries on
+          with undefined data, reports success, or crashes. Check err first and return a generic error       
+          response.                                                                                          
+                                                                                                             
+           92┆ function (err) {
+           93┆   if (this.changes === 0)
+           94┆     return res.status(400).json({ error: "Invalid token or email" });
+           95┆   res.json({ message: "Password reset successfully" });
+           96┆ },
+            ⋮┆----------------------------------------
+          113┆ db.get("SELECT * FROM users WHERE id = ?", [req.user.id], (err, user) => {
+          114┆   res.json(user);
+          115┆ });
+   
+    ❯❱ scripts.eshop-sql-error-leak
+          ❰❰ Blocking ❱❱
+          Internal error detail (err.message) is sent in the HTTP response. This leaks database/stack      
+          internals (CWE-209) and, when rendered as HTML, can compound into XSS. Log the detail server-side
+          and return a generic message.                                                                    
+                                                                                                           
+          132┆ if (err) return res.status(500).json({ error: err.message });
+   
+   ❯❯❱ scripts.eshop-sqli-template-string
+          ❰❰ Blocking ❱❱
+          SQL query built with a template string that interpolates a variable (`${...}`). User input reaches
+          the query unparameterised -> SQL injection. Use a parameterised query with `?` placeholders and a 
+          bound-values array.                                                                               
+                                                                                                            
+          144┆ const query = `SELECT * FROM products WHERE name LIKE '%${searchQuery}%'`;
+   
+    ❯❱ scripts.eshop-sql-error-leak
+          ❰❰ Blocking ❱❱
+          Internal error detail (err.message) is sent in the HTTP response. This leaks database/stack      
+          internals (CWE-209) and, when rendered as HTML, can compound into XSS. Log the detail server-side
+          and return a generic message.                                                                    
+                                                                                                           
+          149┆ .send(`<h1>Database Error</h1><p>${err.message}</p>`);
+   
+    ❯❱ scripts.eshop-ignored-callback-err
+          ❰❰ Blocking ❱❱
+          Callback receives an error argument but never checks it. If the query fails, the handler carries on
+          with undefined data, reports success, or crashes. Check err first and return a generic error       
+          response.                                                                                          
+                                                                                                             
+          153┆ db.all("SELECT * FROM products", [], (err, rows) => {
+          154┆   res.json(rows);
+          155┆ });
+            ⋮┆----------------------------------------
+          160┆ db.get("SELECT * FROM products WHERE id = ?", [req.params.id], (err, row) => {
+          161┆   if (!row) return res.status(200).json({});
+          162┆   if (row.id % 2 === 0) row.price = row.price.toString();
+          163┆   res.json(row);
+          164┆ });
+   
+    ❯❱ scripts.eshop-sql-error-leak
+          ❰❰ Blocking ❱❱
+          Internal error detail (err.message) is sent in the HTTP response. This leaks database/stack      
+          internals (CWE-209) and, when rendered as HTML, can compound into XSS. Log the detail server-side
+          and return a generic message.                                                                    
+                                                                                                           
+          173┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          185┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          193┆ if (err) return res.status(500).json({ error: err.message });
+   
+    ❯❱ scripts.eshop-loop-insert-without-transaction
+          ❰❰ Blocking ❱❱
+          Rows are written one by one inside a loop with no transaction. If one row fails, the earlier rows
+          stay in the database and the import is left half done. Wrap the loop in BEGIN ... COMMIT and     
+          ROLLBACK on error.                                                                               
+                                                                                                           
+          213┆ rows.forEach((row, index) => {
+          214┆   if (!row.name) {
+          215┆     errors.push(`Hàng ${index + 2}: Thiếu tên sản phẩm`);
+          216┆     return;
+          217┆   }
+          218┆   stmt.run(
+          219┆     row.name,
+          220┆     row.price,
+          221┆     row.description || "",
+          222┆     row.imageUrl || "",
+             [hid 10 additional lines, adjust with --max-lines-per-finding] 
+   
+    ❯❱ scripts.eshop-ignored-callback-err
+          ❰❰ Blocking ❱❱
+          Callback receives an error argument but never checks it. If the query fails, the handler carries on
+          with undefined data, reports success, or crashes. Check err first and return a generic error       
+          response.                                                                                          
+                                                                                                             
+          244┆ db.all("SELECT * FROM categories", [], (err, rows) => {
+          245┆   res.json(rows);
+          246┆ });
+   
+    ❯❱ scripts.eshop-sql-error-leak
+          ❰❰ Blocking ❱❱
+          Internal error detail (err.message) is sent in the HTTP response. This leaks database/stack      
+          internals (CWE-209) and, when rendered as HTML, can compound into XSS. Log the detail server-side
+          and return a generic message.                                                                    
+                                                                                                           
+          252┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          263┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          274┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          305┆ if (err) return res.status(500).json({ error: err.message });
+   
+    ❯❱ scripts.eshop-ignored-callback-err
+          ❰❰ Blocking ❱❱
+          Callback receives an error argument but never checks it. If the query fails, the handler carries on
+          with undefined data, reports success, or crashes. Check err first and return a generic error       
+          response.                                                                                          
+                                                                                                             
+          315┆ (err, orders) => {
+          316┆   res.json(orders);
+          317┆ },
+            ⋮┆----------------------------------------
+          325┆ (err, order) => {
+          326┆   if (!order) return res.status(404).json({ error: "Order not found" });
+          327┆
+          328┆   // Lẽ ra phải là: if (order.status !== 'pending' && order.status !== 'confirmed')
+          329┆   if (order.status === "delivered" || order.status === "canceled") {
+          330┆     return res.status(400).json({ error: "Cannot cancel this order." });
+          331┆   }
+          332┆
+          333┆   db.run(
+          334┆     "UPDATE orders SET status = ? WHERE id = ?",
+             [hid 6 additional lines, adjust with --max-lines-per-finding] 
+          336┆ function (err) {
+          337┆   res.json({ message: "Order canceled successfully" });
+          338┆ },
+            ⋮┆----------------------------------------
+          345┆ db.get("SELECT * FROM orders WHERE id = ?", [req.params.id], (err, order) => {
+          346┆   if (!order) return res.status(404).json({ error: "Order not found" });
+          347┆   res.json(order);
+          348┆ });
+            ⋮┆----------------------------------------
+          357┆ db.all("SELECT * FROM coupons", [], (err, rows) => {
+          358┆   res.json(rows);
+          359┆ });
+            ⋮┆----------------------------------------
+          372┆ (err, coupon) => {
+          373┆   if (!coupon) {
+          374┆     return res
+          375┆       .status(404)
+          376┆       .json({ error: "Mã giảm giá không tồn tại hoặc đã bị vô hiệu hóa" });
+          377┆   }
+          378┆
+          379┆   if (total_amount > coupon.min_order_amount) {
+          380┆     const now = new Date();
+          381┆     const expiry = new Date(coupon.expired_at);
+             [hid 58 additional lines, adjust with --max-lines-per-finding] 
+          390┆ (err, result) => {
+          391┆   if (result.usage_count >= coupon.max_uses_per_user) {
+          392┆     return res.status(400).json({
+          393┆       error: `Bạn đã sử dụng mã này ${coupon.max_uses_per_user} lần (đã đạt giới hạn)`,
+          394┆     });
+          395┆   }
+          396┆
+          397┆   let discount_amount = 0;
+          398┆   if (coupon.type === "percent") {
+          399┆     discount_amount = Math.floor(
+             [hid 15 additional lines, adjust with --max-lines-per-finding] 
+   
+    ❯❱ scripts.eshop-sql-error-leak
+          ❰❰ Blocking ❱❱
+          Internal error detail (err.message) is sent in the HTTP response. This leaks database/stack      
+          internals (CWE-209) and, when rendered as HTML, can compound into XSS. Log the detail server-side
+          and return a generic message.                                                                    
+                                                                                                           
+          450┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          477┆ if (err) return res.status(500).json({ error: err.message });
+            ⋮┆----------------------------------------
+          485┆ if (err) return res.status(500).json({ error: err.message });
+   
+    ❯❱ scripts.eshop-ignored-callback-err
+          ❰❰ Blocking ❱❱
+          Callback receives an error argument but never checks it. If the query fails, the handler carries on
+          with undefined data, reports success, or crashes. Check err first and return a generic error       
+          response.                                                                                          
+                                                                                                             
+          498┆ (err, users) => {
+          499┆   res.json(users);
+          500┆ },
+            ⋮┆----------------------------------------
+          505┆ db.run("DELETE FROM users WHERE id = ?", [req.params.id], function (err) {
+          506┆   res.json({ message: "User deleted" });
+          507┆ });
+            ⋮┆----------------------------------------
+          519┆ (err, orders) => {
+          520┆   res.json(orders);
+          521┆ },
+            ⋮┆----------------------------------------
+          531┆ (err, order) => {
+          532┆   if (!order) return res.status(404).json({ error: "Order not found" });
+          533┆
+          534┆   const currentStatus = order.status;
+          535┆   let isValidTransition = false;
+          536┆
+          537┆   if (
+          538┆     currentStatus === "pending" &&
+          539┆     (status === "confirmed" || status === "canceled")
+          540┆   )
+             [hid 26 additional lines, adjust with --max-lines-per-finding] 
+          562┆ function (err) {
+          563┆   res.json({ message: "Order status updated" });
+          564┆ },
+                                        
+    eshop-sut/frontend-admin/src/App.jsx
+   ❯❯❱ scripts.eshop-xss-dangerously-set-innerhtml
+          ❰❰ Blocking ❱❱
+          dangerouslySetInnerHTML renders a non-constant value as raw HTML. If that value derives from user  
+          input it is stored/reflected XSS. Render as text ({value}) or sanitise with a vetted library before
+          injecting HTML.                                                                                    
+                                                                                                             
+          799┆ <td
+          800┆   className="p-3 font-mono text-sm"
+          801┆   dangerouslySetInnerHTML={{
+          802┆     __html: o.shipping_address || "Chưa cập nhật",
+          803┆   }}
+          804┆ />
+                                      
+    eshop-sut/frontend-web/src/App.jsx
+   ❯❯❱ scripts.eshop-xss-dangerously-set-innerhtml
+          ❰❰ Blocking ❱❱
+          dangerouslySetInnerHTML renders a non-constant value as raw HTML. If that value derives from user  
+          input it is stored/reflected XSS. Render as text ({value}) or sanitise with a vetted library before
+          injecting HTML.                                                                                    
+                                                                                                             
+           27┆ <span dangerouslySetInnerHTML={{ __html: `Chào, ${user.name}` }} />
+                                             
+    eshop-sut/frontend-web/src/pages/Home.jsx
+   ❯❯❱ scripts.eshop-xss-dangerously-set-innerhtml
+          ❰❰ Blocking ❱❱
+          dangerouslySetInnerHTML renders a non-constant value as raw HTML. If that value derives from user  
+          input it is stored/reflected XSS. Render as text ({value}) or sanitise with a vetted library before
+          injecting HTML.                                                                                    
+                                                                                                             
+           64┆ <span dangerouslySetInnerHTML={{ __html: search }} />
+            ⋮┆----------------------------------------
+           68┆ {errorHtml ? (
+           69┆   <div
+           70┆     className="bg-red-100 p-4 rounded overflow-auto"
+           71┆     dangerouslySetInnerHTML={{ __html: errorHtml }}
+           72┆   />
+           73┆ ) : (
+
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 39 (39 blocking)
+ • Rules run: 5
+ • Targets scanned: 25
+ • Parsed lines: ~100.0%
+ • Scan skipped: 
+   ◦ Files matching .semgrepignore patterns: 1794
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 5 rules on 25 files: 39 findings.
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+📢 Too many findings? Try Semgrep Pro for more powerful queries and less noise.
+   See https://sg.run/false-positives.
