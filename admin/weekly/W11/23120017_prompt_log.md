@@ -2497,3 +2497,680 @@ Mình làm theo thứ tự: (1) commit các thay đổi slide trên nhánh hiệ
 Bước 1: xuất lại PDF và PPTX rồi commit:
 
 Bước 1 xong: nhánh đi trước remote 2 commit, chưa push. Bước 2: tạo nhánh tuần 11 từ `origin/main`, đặt tên theo kiểu `an/w10` trước đây:
+
+Không có email, token hay mật khẩu nào lộ trong log. Tên máy chỉ xuất hiện dạng rút gọn `ASUS@LAPTOP-…`. Ghi file kèm phần đầu giống log W10:
+
+Bước 4: thêm 2 rule và case test. Trước hết xem phần cuối file rule và README của thư mục test để viết theo đúng kiểu cũ:
+
+Giờ thêm 2 rule vào cuối `scripts/semgrep_eshop_rules.yaml`, viết theo đúng kiểu ghi chú của 3 rule cũ. Đây là bản 2 của rule #61 (hiểu theo biến, đã kiểm trên EShop):
+
+Cả 2 file test đều đạt: `4/4` (4 rule có nhãn trong file JS) và `1/1` (rule XSS). Quét toàn bộ EShop với 5 rule để chốt số finding:
+
+Kết quả: **39 finding**, 0 lỗi (20 cũ, cộng 18 callback bỏ qua `err`, cộng 1 chỗ import). Cập nhật README và file kết quả test cho khớp:
+
+Commit về rule trước đây dùng tiền tố `[semgrep]`. Mình chia làm 3 commit, không push:
+
+Mình đã làm xong 4 việc. **Không push nhánh nào.** Không commit nào có Claude (tác giả và message đều đã kiểm).
+
+## 1. Nhánh `an/slides-injection`: 2 commit mới, chưa push
+```
+d4c2f65 [slides] walk through the customisation steps with the XSS rule and drop the 0/7 count in the backup deck
+5c111cc [slides] re-export the backup deck to PDF and PPTX
+```
+- Gồm các thay đổi slide 30, 33, 36, 42 và ảnh `inj_test_xss.png`.
+- PDF và PPTX đã xuất lại, script báo "Không slide nào tràn khung".
+- Nhánh đang đi trước remote 2 commit. Khi push, PR #46 sẽ tự cập nhật.
+
+## 2. Nhánh mới `an/w11`: tạo từ `origin/main` mới nhất (sau khi merge PR #48), 3 commit
+```
+070f20d [semgrep] add rules for ignored callback errors and the import without a transaction
+7d582d9 [semgrep] add test cases for the two new A10 rules
+d9a75a2 [admin] add An week-11 prompt log
+```
+Tiền tố `[semgrep]` giống các commit rule trước đây.
+
+## 3. Prompt log tuần 11
+- File: `admin/weekly/W11/23120017_prompt_log.md`.
+- Gồm 52 prompt, từ 14:53 28/11 đến 15:12 29/11. Tuần 11 tính từ thứ Bảy 28/11 nên không lấy prompt của tuần 10.
+- Đã quét: không có email, token, mật khẩu. Tên máy chỉ xuất hiện dạng rút gọn `ASUS@LAPTOP-…`.
+- **Lưu ý:** tuần chưa hết (đến thứ Sáu 4/12). Cuối tuần cần xuất lại để có đủ prompt.
+
+## 4. Hai rule mới và case test
+
+**Rule mới trong `scripts/semgrep_eshop_rules.yaml`:**
+
+| Rule | Lỗi | Bắt trên EShop |
+| --- | --- | --- |
+| `eshop-ignored-callback-err` | #61 bỏ qua `err` | 18 callback |
+| `eshop-loop-insert-without-transaction` | #60 import không có transaction | `server.js:213` |
+
+- Ghi chú đầu file cũng sửa lại: 3 rule đầu cho #23–#26, #59; 2 rule sau cho #60, #61.
+
+**Case test thêm vào `scripts/tests/eshop_rules.test.js`:**
+- Rule #61 có 4 case, gồm cả case callback ngoài bỏ qua `err` trong khi callback lồng bên trong kiểm tra `err` của nó.
+- Rule #60 có 2 case.
+
+**Kết quả chạy thật bằng Semgrep `1.180.0`:**
+- `eshop_rules.test.js`: `4/4: ✓ All tests passed`. `eshop_xss.test.jsx`: `1/1: ✓ All tests passed`.
+- Quét toàn bộ EShop: **39 finding** (1 SQLi, 4 XSS, 15 lộ lỗi, 18 bỏ qua `err`, 1 import), 0 lỗi. Cả 7 lỗi đều được bắt.
+- `scripts/tests/README.md` (5 rule) và `test_output.txt` (`4/4`) đã cập nhật theo.
+
+## Cần lưu ý
+Repo bây giờ khác slide và clip:
+- Slide và clip vẫn ghi **3 rule, 20 finding**, và slide A10 ghi **14 chỗ**.
+- Khi `an/w11` được merge, ai chạy file rule sẽ ra **5 rule, 39 finding**.
+
+Vì An quyết định không sửa slide nữa, khi trình bày An nên nói rõ: "Lúc quay demo nhóm có 3 rule. Sau đó viết thêm 2 rule cho #60, #61 nên giờ ra 39 finding."
+
+Ghi chú tuần (`admin/weekly/W11/23120017.md`) chưa có. Nếu An cần, mình soạn ghi chú này để An duyệt trước khi commit.
+
+## Prompt 53 — 15:57 29/11/2026
+
+```text
+đây là bị gì:
+
+<pasted_content id="757b">
+$ git checkout main
+Unlink of file 'slides/Seminar_Slides_backup_vi.pptx' failed. Should I try again? (y/n) n
+error: unable to unlink old 'slides/Seminar_Slides_backup_vi.pptx': Invalid argument
+Updating files: 100% (91/91), done.
+M       slides/Seminar_Slides_backup_vi.pptx
+Switched to branch 'main'
+Your branch is behind 'origin/main' by 268 commits, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+</pasted_content id="757b">
+```
+
+**Claude:**
+
+Có một điểm quan trọng: `origin/main` **không còn file** `slides/Seminar_Slides_backup_vi.pptx`. Mình kiểm xem deck dự phòng trên `main` mới bị đổi tên hay bị xóa:
+
+## Lỗi này là gì
+File `slides/Seminar_Slides_backup_vi.pptx` **đang bị một chương trình mở**, nhiều khả năng là PowerPoint (lúc nãy mình xuất file này, có thể An đã mở ra xem). Windows không cho xóa hay ghi đè file đang mở, nên:
+- Git đã chuyển sang `main`, nhưng **không thay được file `.pptx`** đó.
+- File trên máy vẫn là bản của nhánh `an/slides-injection`, nên git báo `M` (đã sửa).
+
+**Không mất gì:** bản `.pptx` đó đã nằm trong commit `5c111cc` của nhánh `an/slides-injection`.
+
+**Cách sửa:**
+1. Đóng PowerPoint (hoặc chương trình nào đang mở file `.pptx` đó).
+2. Chạy:
+   ```bash
+   git restore slides/Seminar_Slides_backup_vi.pptx   # trả file về đúng bản của main
+   git pull                                           # main trên máy đang chậm 268 commit
+   ```
+
+## Có một việc quan trọng hơn: deck dự phòng đã đổi tên trên `main`
+Mình kiểm `origin/main` và thấy:
+- **PR #46 đã được merge** lúc 09:52 sáng nay. Cả 28 slide chương Injection trên `main` giống hệt bản trong PR.
+- Cũng hôm nay, commit `52fc525` (angquoc) **đổi tên deck dự phòng thành deck thuyết trình chính**:
+  `Seminar_Slides_backup_vi.html` → `Seminar_Slides_vi.html` (cả PDF và PPTX cũng đổi theo).
+- Sau đó các bạn tiếp tục sửa file mới. Deck giờ có 101 slide, có thêm các slide ZAP và AI skill.
+
+**Hệ quả với 2 commit chưa push trên `an/slides-injection`** (slide 30, 33, 36, 42, ảnh `inj_test_xss.png`):
+- 2 commit này sửa file **tên cũ**, mà trên `main` file đó không còn nữa.
+- PR #46 đã đóng, nên push lên nhánh cũ cũng không vào PR nào.
+
+## Đề xuất
+Tạo nhánh mới từ `origin/main`, rồi **chuyển nguyên các thay đổi đó sang file mới** `slides/Seminar_Slides_vi.html`. Chỉ thay đúng 4 slide của An, không đụng slide của bạn khác. Sau đó xuất lại PDF/PPTX của deck mới, commit, và **chờ An cho phép mới push và mở PR**.
+
+Nhánh `an/w11` (2 rule mới, case test, prompt log) **không bị ảnh hưởng**, vì nhánh này tạo từ `origin/main` mới nhất và không đụng tới slide.
+
+An đóng PowerPoint và chạy 2 lệnh trên trước nhé. Sau đó An có muốn mình chuyển các thay đổi slide sang file mới như đề xuất không?
+
+## Prompt 54 — 18:18 01/12/2026
+
+```text
+đã có bản slide cuối cùng trong main. Giờ cập nhật an/w11 theo main rồi push lên. không mở PR
+```
+
+**Claude:**
+
+Cây làm việc sạch. Trước khi đưa `an/w11` lên `main` mới, mình kiểm xem từ lúc tạo nhánh, `main` có ai sửa các file mà nhánh này cũng sửa không:
+
+`main` có thêm 7 commit nhưng không đụng tới các file của nhánh này. Nhánh chưa push bao giờ, nên mình **rebase** lên `origin/main` cho lịch sử thẳng, rồi push:
+
+Nhánh `an/w11` đã được cập nhật theo `main` và push lên GitHub. **Mình không mở PR.**
+
+- **Cập nhật:** nhánh đã được rebase lên `origin/main` mới nhất (`586f208`, sau khi merge PR #49). `main` có thêm 7 commit nhưng không ai sửa file rule, file test hay `admin/weekly/W11/`, nên không có xung đột.
+- **3 commit trên nhánh** (mã commit đổi do rebase, nội dung giữ nguyên):
+  ```
+  4a0f0cb [semgrep] add rules for ignored callback errors and the import without a transaction
+  8173805 [semgrep] add test cases for the two new A10 rules
+  5c789de [admin] add An week-11 prompt log
+  ```
+- **Push:** `origin/an/w11` đã tạo, nhánh trên máy khớp với remote.
+
+Lưu ý:
+- **Prompt log W11** mới có prompt đến 15:12 29/11. Hôm nay đã 1/12 và tuần 11 kéo dài tới thứ Sáu 4/12, nên cuối tuần cần xuất lại cho đủ trước khi mở PR.
+- **Nhánh `an/slides-injection`** vẫn còn 2 commit chưa push (slide 30, 33, 36, 42). Hai commit đó sửa file tên cũ. Nếu An đã chốt bản slide cuối trên `main` thì có thể bỏ 2 commit này. Mình chưa xóa gì.
+
+## Prompt 55 — 18:20 01/12/2026
+
+```text
+Lập lại kịch bản thuyết trình và thao tác chi tiết phần của mình. Sao cho đầy đủ và dễ hiểu, vừa đủ thời gian
+```
+
+**Claude:**
+
+Mình đọc bản slide cuối trên `main` và kịch bản chung của nhóm trước, để kịch bản của An khớp đúng số slide và khung thời gian:
+
+Mình kiểm số slide và các slide thuộc đường chính trong bản deck cuối trên `main`:
+
+Kiểm lại cột "Mở slide" trong phần hỏi đáp: bản deck cuối đã bỏ slide có dòng 160 và câu về Semgrep bản miễn phí. Mình sửa 2 dòng đó cho khớp:
+
+Mình đã soạn kịch bản phần của An theo **bản deck cuối trên `main`** (98 slide). File nằm ở `draft/Kich_ban_An_Semgrep.md`; thư mục `draft/` bị gitignore nên file không vào repo.
+
+## Cần biết trước
+1. **Số slide trong kịch bản chung đã cũ.** File `slides/Kich_ban_thuyet_trinh.md` (bản 29/11) vẫn ghi "25, 26, rồi 39, 43" của deck 105 slide. Sau đó nhóm đã sắp lại chương Injection (commit `e435a9a`). Đường chính phần An bây giờ là **17, 18, 22, 23, 24, 25, 28, 33, 36**, và phần của Hương bắt đầu ở slide 39. Nên báo nhóm sửa lại kịch bản chung.
+2. **Hôm demo, repo phải ở nhánh `main`, không ở `an/w11`.** `an/w11` có 5 rule, quét ra **39 finding**, trong khi slide 28 ghi **20 finding**.
+
+## Kịch bản tóm tắt (7:25 đến 9:53, tổng 2 phút 28 giây)
+
+| Giờ | Màn hình | Ý chính |
+| --- | --- | --- |
+| 7:25 | Slide 17 Khái niệm | SQL injection ở ô tìm kiếm; Reflected và Stored XSS |
+| 7:43 | Slide 18 Output tester cần | File, dòng, loại lỗi, vì sao nguy hiểm, cách sửa, chạy lại được |
+| 7:57 | Slide 22 Tiêu chí | Đạt tiêu chí 1, 2, 5 nên chọn Semgrep |
+| 8:08 | Slide 23 Cách Semgrep hoạt động | Rule, ruleset, finding |
+| 8:17 | Slide 24 Rule có sẵn | Registry, `--config` nhận tên ruleset hoặc file |
+| 8:28 | Slide 25 Cấu trúc rule | `pattern`, `$X`, `pattern-not` |
+| 8:41 | **Git Bash 1** | Ruleset OWASP: 75 rule, 3 finding, không có dòng 144 |
+| 8:55 | Slide 28 Tự viết rule | Dòng 33 là mẫu, dòng 24–26 là lời khuyên |
+| 9:06 | **Git Bash 2** | Chỉ từng phần của finding dòng 144; tổng 20 finding |
+| 9:20 | Slide 33 Kết quả SQLi | iPhone ra 1, `' OR '1'='1` ra 5, UNION lộ tài khoản |
+| 9:36 | Slide 36 Giới hạn và best practice | 3 bài học |
+
+Mỗi bước trong file đều có **lời nói đầy đủ** (đếm theo 210 tiếng một phút), **thao tác cụ thể** (phím `→`, `Alt + Tab`, chỉ vào chỗ nào trên màn hình) và **câu chuyển lời** cho Hương.
+
+## File còn có
+- **Chuẩn bị:** 2 lệnh quét chạy sẵn, kèm kết quả phải thấy (`3 findings`, `20 findings`), cách mở deck, và các file output dự phòng.
+- **Nếu lệnh lỗi hoặc trễ giờ:** dùng file dự phòng nào, và 4 chỗ cắt theo thứ tự. Không cắt phần chỉ vào terminal và slide 33.
+- **Hỏi đáp:** 14 câu thầy dễ hỏi (dòng 144, 6 chỗ, rule có sẵn, 13 ruleset, nhãn và `2/2`, PoC, self-XSS, A10…). Mỗi câu có trả lời ngắn và số slide để mở kèm.
+- **Tự kiểm trước buổi:** bấm giờ khi đọc to, chạy thử lệnh trên máy demo, kiểm ra đúng 20 finding.
+
+Mốc giờ trong file là ước tính theo tốc độ nói, **chưa bấm giờ thật**. An nên đọc to một lần và bấm giờ. Nếu dư hơn 15 giây thì cắt theo mục 3 trong file.
+
+## Prompt 56 — 18:30 01/12/2026
+
+```text
+tôi lỡ checkout trong backend của eshop, có ảnh hưởng gì không:
+
+<pasted_content id="757b">
+ASUS@LAPTOP-… MINGW64 /d/codeStudy/test/Homeworks/eshop-security-t09-group05/eshop-sut/backend (main)
+$ git checkout main
+M       README.md
+M       api_specification.md
+M       backend/database.js
+M       backend/database.sqlite
+M       backend/package-lock.json
+M       backend/package.json
+M       backend/server.js
+M       backend/test_profile.js
+M       frontend-admin/.gitignore
+M       frontend-admin/README.md
+M       frontend-admin/eslint.config.js
+M       frontend-admin/index.html
+M       frontend-admin/package-lock.json
+M       frontend-admin/package.json
+M       frontend-admin/postcss.config.js
+M       frontend-admin/public/icons.svg
+M       frontend-admin/src/App.css
+M       frontend-admin/src/App.jsx
+M       frontend-admin/src/assets/vite.svg
+M       frontend-admin/src/index.css
+M       frontend-admin/src/main.jsx
+M       frontend-admin/tailwind.config.js
+M       frontend-admin/vite.config.js
+M       frontend-mobile/.gitignore
+M       frontend-mobile/App.js
+M       frontend-mobile/app.json
+M       frontend-mobile/index.js
+M       frontend-mobile/package-lock.json
+M       frontend-mobile/package.json
+M       frontend-web/.gitignore
+M       frontend-web/README.md
+M       frontend-web/eslint.config.js
+M       frontend-web/index.html
+M       frontend-web/package-lock.json
+M       frontend-web/package.json
+M       frontend-web/postcss.config.js
+M       frontend-web/public/icons.svg
+M       frontend-web/src/App.css
+M       frontend-web/src/App.jsx
+M       frontend-web/src/assets/vite.svg
+M       frontend-web/src/context/AuthContext.jsx
+M       frontend-web/src/context/CartContext.jsx
+M       frontend-web/src/index.css
+M       frontend-web/src/main.jsx
+M       frontend-web/src/pages/Cart.jsx
+M       frontend-web/src/pages/Checkout.jsx
+M       frontend-web/src/pages/ForgotPassword.jsx
+M       frontend-web/src/pages/Home.jsx
+M       frontend-web/src/pages/Login.jsx
+M       frontend-web/src/pages/ProductDetail.jsx
+M       frontend-web/src/pages/Profile.jsx
+M       frontend-web/src/pages/Register.jsx
+M       frontend-web/tailwind.config.js
+M       frontend-web/vite.config.js
+M       run_servers.sh
+M       setup_guide.md
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+
+ASUS@LAPTOP-… MINGW64 /d/codeStudy/test/Homeworks/eshop-security-t09-group05/eshop-sut/backend (main)
+$ git diff --stat
+git diff README.md
+ README.md                                 |   576 +-
+ api_specification.md                      |   428 +-
+ backend/database.js                       |   238 +-
+ backend/database.sqlite                   |   Bin 36864 -> 36864 bytes
+ backend/package-lock.json                 |  3326 +++---
+ backend/package.json                      |    40 +-
+ backend/server.js                         |  1144 +-
+ backend/test_profile.js                   |    16 +-
+ frontend-admin/.gitignore                 |    48 +-
+ frontend-admin/README.md                  |    32 +-
+ frontend-admin/eslint.config.js           |    42 +-
+ frontend-admin/index.html                 |    26 +-
+ frontend-admin/package-lock.json          |  7362 ++++++------
+ frontend-admin/package.json               |    64 +-
+ frontend-admin/postcss.config.js          |    12 +-
+ frontend-admin/public/icons.svg           |    48 +-
+ frontend-admin/src/App.css                |   368 +-
+ frontend-admin/src/App.jsx                |  1844 +--
+ frontend-admin/src/assets/vite.svg        |     2 +-
+ frontend-admin/src/index.css              |    16 +-
+ frontend-admin/src/main.jsx               |    20 +-
+ frontend-admin/tailwind.config.js         |    22 +-
+fatal: ambiguous argument 'README.md': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+ASUS@LAPTOP-… MINGW64 /d/codeStudy/test/Homeworks/eshop-security-t09-group05/eshop-sut/backend (main)
+$
+</pasted_content id="757b">
+```
+
+**Claude:**
+
+Mình kiểm repo `eshop-sut` (chỉ đọc, không sửa gì):
+
+**Không ảnh hưởng gì.** Code EShop vẫn giữ nguyên bản còn lỗi, demo chạy bình thường.
+
+## Lệnh vừa chạy không làm gì cả
+- `eshop-sut` là một repo git riêng, nằm trong repo nhóm. Repo nhóm bỏ qua thư mục này bằng `.gitignore`.
+- Repo đó **đang ở sẵn nhánh `main`**. Vì vậy `git checkout main` chỉ báo `Already on 'main'` rồi thôi, không đổi file nào.
+- Danh sách `M` là trạng thái **có từ trước**, không phải do lệnh vừa rồi.
+
+## Vì sao gần như file nào cũng báo `M`
+Mình so lại nhưng **bỏ qua khác biệt ký tự xuống dòng**: chỉ còn **1 file** khác thật là `backend/database.sqlite`.
+- **Các file code:** git lưu với ký tự xuống dòng kiểu Linux (`LF`), còn file trên máy là kiểu Windows (`CRLF`). Ví dụ `server.js` hiện là `i/lf w/crlf`. Git coi mỗi dòng là "đã sửa", nên mới ra con số lớn như `server.js | 1144 +-`, nhưng **nội dung code giống hệt bản gốc**.
+- **`database.sqlite`:** dữ liệu thay đổi do lúc trước chạy `node database.js` và PoC (ví dụ PoC đăng ký thêm user). Đây là chuyện bình thường, và trước buổi demo vẫn phải tạo lại dữ liệu:
+  ```bash
+  cd eshop-sut/backend && node database.js
+  ```
+
+## Một điều cần lưu ý cho buổi demo
+Danh sách chuẩn bị trong kịch bản chung có bước *"`git -C eshop-sut status` không có thay đổi"*. Trên máy An, lệnh này sẽ **luôn báo `M` khắp nơi** vì lý do xuống dòng ở trên, dễ làm tưởng code đã bị sửa. Để kiểm đúng "code chưa bị sửa (chưa áp bản fix)", dùng lệnh này thay thế:
+```bash
+git -C eshop-sut diff --ignore-cr-at-eol --stat
+```
+Nếu chỉ hiện `backend/database.sqlite` thì code vẫn là bản còn lỗi.
+
+Lưu ý thêm: lệnh `git diff README.md` của An bị lỗi vì đang đứng trong thư mục `backend/`, nên git không tìm thấy `README.md`. Muốn xem file đó thì chạy `git diff -- ../README.md`. Nhưng như trên, nó chỉ khác ký tự xuống dòng.
+
+## Prompt 57 — 18:32 01/12/2026
+
+```text
+2 lần chạy lệnh vừa rồi không làm thay đổi gì đúng không
+```
+
+**Claude:**
+
+Đúng, **không thay đổi gì.**
+
+| Lệnh | Kết quả |
+| --- | --- |
+| `git checkout main` | Repo đang ở sẵn `main` nên git chỉ báo `Already on 'main'`, không đụng file nào |
+| `git diff --stat` | Lệnh chỉ đọc, chỉ in ra danh sách khác biệt |
+| `git diff README.md` | Bị lỗi ngay (không tìm thấy file từ thư mục `backend/`), không chạy gì |
+
+Các lệnh mình chạy để kiểm (`git status`, `git log`, `git diff`, `git ls-files`, `git config`) cũng **chỉ đọc**.
+
+Trạng thái `M` của các file là có từ trước, do khác ký tự xuống dòng và database thay đổi khi chạy app. Code EShop vẫn là bản còn lỗi như ban đầu.
+
+## Prompt 58 — 18:34 01/12/2026
+
+```text
+chỉ cần chạy node server.js là database tự dựng lại đúng không
+```
+
+**Claude:**
+
+**Đúng.** Chỉ cần chạy `node server.js` là database được dựng lại từ đầu.
+
+**Vì sao:**
+- Dòng 4 của `server.js` có `const db = require("./database");`, tức là mỗi lần khởi động, server nạp file `database.js`.
+- Cuối `database.js` có lệnh gọi `initDatabase();`. Hàm này chạy ngay khi file được nạp:
+  - `DROP TABLE IF EXISTS ...`: xóa hết các bảng cũ (users, products, orders, coupons…);
+  - `CREATE TABLE ...`: tạo lại các bảng;
+  - chèn lại dữ liệu mẫu (5 sản phẩm, tài khoản admin và test…).
+
+Vì vậy lệnh `node database.js && node server.js` trong kịch bản là **thừa một bước**: dữ liệu bị dựng lại 2 lần. Chạy vậy không sai, chỉ là không cần.
+
+**Cần lưu ý:**
+- **Mỗi lần khởi động lại server là mất hết dữ liệu mới.** Ví dụ tài khoản XSS đăng ký lúc demo, đơn hàng vừa đặt hay sản phẩm vừa import đều biến mất.
+  - Với phần của An thì đây là điều tốt: lần nào demo cũng bắt đầu từ đúng 5 sản phẩm, nên `' OR '1'='1` luôn ra đúng 5.
+  - Phần của Hương có bước khởi động lại backend sau khi áp bản sửa, nên dữ liệu cũng sẽ được dựng lại. Bạn ấy nên biết điều này.
+- **File `database.sqlite` vẫn báo `M` trong git** sau mỗi lần chạy, vì dữ liệu được ghi lại. Chuyện này bình thường, không ảnh hưởng gì.
+
+## Prompt 59 — 11:13 02/12/2026
+
+```text
+Giờ tôi sẽ ôn vấn đáp phần của tôi. Hãy trả lời nhanh ngắn gọn. Ghi ra file:
+- Giải thích ví dụ của Reflected và Stored XSS trong slide 17
+```
+
+**Claude:**
+
+Mình đã ghi câu 1 vào `draft/On_van_dap_An.md`. Các câu sau mình ghi tiếp vào cùng file.
+
+**Reflected XSS** (ví dụ ngoài EShop, nguồn PortSwigger)
+- Trang tìm kiếm in lại nguyên văn chữ trên URL.
+- Kẻ tấn công gửi link `/search?term=<script>...</script>`. Ai bấm vào thì trang in lại `<script>`, và script chạy trên máy người đó.
+- Mã độc nằm **trong link**, không được lưu ở đâu.
+
+**Stored XSS** (EShop, `App.jsx:27`)
+- Trang in tên người dùng như HTML.
+- Đăng ký tên chứa script thì tên **lưu vào database**, mỗi lần trang in lời chào là script chạy.
+- `App.jsx:801` (địa chỉ giao hàng) cũng vậy, và script chạy trên máy admin.
+
+**Khác nhau một câu:** Reflected đi theo link, phải bấm mới bị. Stored nằm sẵn trong database, ai mở trang cũng bị.
+
+Trong file có thêm 3 câu hỏi phụ:
+- Vì sao EShop không có ví dụ Reflected XSS?
+- Vì sao dùng `<img onerror>` chứ không dùng `<script>`?
+- Self-XSS là gì?
+
+## Prompt 60 — 11:21 02/12/2026
+
+```text
+Tại sao Semgrep không đạt tiêu chí 3 và 4 trong slide 22
+```
+
+**Claude:**
+
+Mình đã ghi câu 2 vào `draft/On_van_dap_An.md`.
+
+**Tiêu chí 3 (theo dữ liệu từ ô nhập tới câu lệnh):**
+- Bản miễn phí của Semgrep chỉ phân tích **trong một hàm**, theo đúng tài liệu Semgrep. Muốn lần theo dữ liệu qua nhiều hàm hay nhiều file thì phải dùng bản Pro.
+- Rule của nhóm cũng chỉ nhìn **cách viết** (chuỗi SQL có `${`). Rule không biết biến đó đến từ người dùng hay là một hằng số.
+
+**Tiêu chí 4 (nối chỗ lưu với chỗ hiển thị):**
+- Với Stored XSS, chỗ lưu và chỗ in nằm ở 2 nơi khác nhau: tên được lưu ở API backend (`server.js`), rồi được in ở frontend (`App.jsx:27`).
+- Semgrep không nối được 2 chỗ này. Vì vậy rule chỉ báo "chỗ này in HTML thô", không biết nội dung đó có phải do người dùng nhập vào hay không.
+
+**Bù bằng gì:** đọc code để nối chỗ lưu với chỗ in, rồi chạy PoC (đăng ký tên có script, đăng nhập thấy script chạy).
+
+**Vì sao vẫn chọn Semgrep:** các công cụ đạt tiêu chí 3 và 4 đều có điểm vướng.
+- CodeQL phải học ngôn ngữ truy vấn riêng.
+- Splendor chỉ dùng cho PHP.
+- Graph.js không tìm SQL injection và XSS.
+
+Semgrep đạt tiêu chí 1, 2, 5 và chạy ngay trên máy.
+
+## Prompt 61 — 11:27 02/12/2026
+
+```text
+severerity trong slide 25 có phải mức độ nghiêm trọng không
+```
+
+**Claude:**
+
+Có, nhưng mình phát hiện **chú thích số 3 trên ảnh slide 25 ("ERROR hiện là Blocking") chưa đúng**. Mình ghi cả hai ý vào file ôn tập:
+
+Đúng, `severity` là **mức độ nghiêm trọng**. Mình đã ghi câu 3 vào `draft/On_van_dap_An.md`.
+
+- **Người viết rule tự gán**, Semgrep không tự tính.
+- **Các mức:** `INFO` (thấp), `WARNING` (trung bình), `ERROR` (cao).
+- Rule SQL injection và XSS của nhóm là `ERROR`. Rule gửi lỗi SQL về client là `WARNING`.
+- **Dùng để** sắp xếp và lọc finding (ví dụ `--severity ERROR`). Trên terminal, severity hiện bằng **số mũi tên** trước tên rule: `❯❯❱` là ERROR, `❯❯` là WARNING.
+
+**Lưu ý: chú thích trên ảnh slide 25 ghi "ERROR hiện là Blocking" là chưa đúng.**
+- Bằng chứng: trong output thật, rule `eshop-sql-error-leak` có severity `WARNING` nhưng vẫn hiện `Blocking`. Scan Summary ghi `20 (20 blocking)`, trong khi 15 finding là WARNING.
+- "Blocking" nghĩa là finding sẽ **chặn merge** trong CI. Chạy trên máy không đăng nhập thì mọi finding đều là blocking, không phụ thuộc severity.
+- Slide 18 ("mức `Blocking`") và slide 29 ("Mức `Blocking`") cũng dùng cách nói này. Câu sai là do mình giải thích sai ở bước trước.
+
+Vì An đã chốt không sửa slide, nếu thầy hỏi thì trả lời:
+> "Blocking là finding sẽ chặn merge khi chạy trong CI. Mức độ nghiêm trọng là severity, hiện bằng số mũi tên: 3 mũi tên là ERROR, 2 là WARNING."
+
+## Prompt 62 — 11:31 02/12/2026
+
+```text
+tại sao trong output không hiện severity
+```
+
+**Claude:**
+
+Mình đã ghi câu 4 vào `draft/On_van_dap_An.md`.
+
+- **Output trên terminal được làm gọn cho người đọc.** Semgrep không in chữ `ERROR` hay `WARNING`, mà thể hiện bằng **số mũi tên** trước tên rule: `❯❯❱` là ERROR, `❯❯` là WARNING.
+- **Muốn thấy chữ severity** thì xuất định dạng cho máy đọc:
+  - `--json`: mỗi finding có trường `extra.severity`. Mình vừa chạy thử trên EShop: finding dòng 144 có `severity = ERROR`, còn `eshop-sql-error-leak` có `severity = WARNING`.
+  - `--sarif`: định dạng chuẩn mà GitHub Code Scanning đọc được.
+- **Chỉ muốn xem lỗi nặng:** thêm `--severity ERROR`.
+
+**Trả lời ngắn khi bị hỏi:**
+> "Terminal thể hiện severity bằng số mũi tên: 3 mũi tên là ERROR, 2 là WARNING. Muốn thấy chữ thì xuất `--json` hoặc `--sarif`."
+
+## Prompt 63 — 11:35 02/12/2026
+
+```text
+giải thích các thành phần trong lệnh chạy
+```
+
+**Claude:**
+
+Mình đã ghi câu 5 vào `draft/On_van_dap_An.md`.
+
+```bash
+MSYS_NO_PATHCONV=1 docker run --rm -v "$(pwd -W):/src" -w /src semgrep/semgrep:1.180.0 \
+  semgrep scan --metrics=off --config p/owasp-top-ten \
+  eshop-sut/backend eshop-sut/frontend-web eshop-sut/frontend-admin
+```
+
+| Thành phần | Ý nghĩa |
+| --- | --- |
+| `MSYS_NO_PATHCONV=1` | Chỉ cần trên Git Bash của Windows: không cho Git Bash tự đổi `/src` thành đường dẫn Windows |
+| `docker run` | Chạy Semgrep trong container, máy không cần cài Semgrep |
+| `--rm` | Xóa container khi chạy xong |
+| `-v "$(pwd -W):/src"` | Gắn thư mục repo vào container ở `/src` để Semgrep đọc được code |
+| `-w /src` | Lấy `/src` làm thư mục làm việc, nên các đường dẫn phía sau viết tương đối được |
+| `semgrep/semgrep:1.180.0` | Image và **phiên bản cố định**, để lần nào chạy lại cũng ra cùng kết quả |
+| `semgrep scan` | Lệnh quét |
+| `--metrics=off` | Không gửi số liệu sử dụng về Semgrep |
+| `--config p/owasp-top-ten` | Bộ rule dùng để quét. Đổi thành `scripts/semgrep_eshop_rules.yaml` để dùng rule của nhóm |
+| `eshop-sut/backend ...` | 3 thư mục cần quét. Semgrep chỉ quét file được git theo dõi |
+
+**Các tùy chọn khác đã dùng:**
+- `--error`: có finding thì exit code là `1`, CI dựa vào đó để chặn merge.
+- `semgrep --test`: chạy rule trên file mẫu có nhãn.
+- `--json`: xuất kết quả có trường `severity`.
+
+**Trả lời ngắn khi bị hỏi:**
+> "Docker chạy Semgrep phiên bản cố định 1.180.0, gắn thư mục repo vào container, rồi `semgrep scan` quét 3 thư mục bằng bộ rule ghi sau `--config`."
+
+## Prompt 64 — 11:41 02/12/2026
+
+```text
+mục metadata trong rule là gì
+```
+
+**Claude:**
+
+Mình đã ghi câu 6 vào `draft/On_van_dap_An.md`.
+
+**`metadata` là thông tin đi kèm rule, dùng để phân loại và tra cứu.**
+- Mục này **không bắt buộc**.
+- Nó **không ảnh hưởng** tới việc rule bắt được chỗ nào: bỏ đi thì rule vẫn báo đúng như cũ.
+
+Ví dụ trong rule XSS của nhóm (dòng 48 đến 52):
+
+| Trường | Ý nghĩa |
+| --- | --- |
+| `cwe` | Mã lỗi CWE, ví dụ CWE-79 là XSS, CWE-89 là SQL injection |
+| `owasp` | Mục tương ứng trong OWASP Top 10:2025, ví dụ A05 Injection |
+| `references` | Link tài liệu để đọc thêm |
+
+**Dùng để làm gì:**
+- Nhóm và phân loại finding trong báo cáo.
+- Đi kèm vào output `--json` và `--sarif`, để công cụ khác (như GitHub) hiện nhãn CWE.
+- Trên Registry, đây là thông tin để lọc rule theo OWASP hay Category. Rule ở đó thường có thêm `confidence`, `likelihood`, `impact`.
+
+Output trên terminal **không in** phần `metadata`.
+
+**Trả lời ngắn khi bị hỏi:**
+> "metadata là thông tin phân loại như mã CWE, mục OWASP, link tham khảo. Không bắt buộc, không ảnh hưởng việc rule bắt lỗi."
+
+## Prompt 65 — 11:43 02/12/2026
+
+```text
+danh sách 13 ruleset công khai nhóm đã thử
+```
+
+**Claude:**
+
+Mình đã ghi câu 7 vào `draft/On_van_dap_An.md`. Nguồn là file triage W05 của Ngọc. Các lần quét dùng Semgrep 1.180.0, không đăng nhập, cùng 3 thư mục, và mỗi ruleset chạy riêng.
+
+| Nhóm | Ruleset (số finding) |
+| --- | --- |
+| **Chung** | `p/default` (5), `p/security-audit` (3), `p/owasp-top-ten` (3) |
+| **Ngôn ngữ, framework** | `p/javascript` (3), `p/nodejsscan` (7), `p/expressjs` (4, **có dòng 144**), `p/react` (0) |
+| **Loại lỗi** | `p/sql-injection` (**0**), `p/xss` (**0**), `p/jwt` (3), `p/secrets` (3), `p/insecure-transport` (1), `p/eslint-plugin-security` (0) |
+
+- **1 / 13:** chỉ `p/expressjs` bắt được dòng 144.
+- **0 / 13:** không ruleset nào báo 4 chỗ `dangerouslySetInnerHTML`.
+- `p/sql-injection` và `p/xss` ra 0 finding, vì phần lớn rule của chúng là bản Pro, phải đăng nhập mới chạy.
+- Bỏ trùng thì còn 13 finding, trong đó 7 finding là cùng một khóa JWT.
+
+**Trả lời ngắn khi bị hỏi:**
+> "13 ruleset gồm 3 bộ chung, 4 bộ theo ngôn ngữ và framework, 6 bộ theo loại lỗi. Chỉ expressjs bắt được dòng 144."
+
+## Prompt 66 — 11:44 02/12/2026
+
+```text
+pattern-regex là gì
+```
+
+**Claude:**
+
+Mình đã ghi câu 8 vào `draft/On_van_dap_An.md`.
+
+**`pattern-regex` là mẫu viết bằng regex (biểu thức chính quy).** Semgrep tìm theo **chữ** trong file, giống grep. Còn `pattern` thì khớp theo **cấu trúc code**: Semgrep hiểu đâu là hàm, đâu là biến.
+
+Rule SQL của nhóm (dòng 33):
+```
+'`[^`]*\b(SELECT|INSERT|UPDATE|DELETE)\b[^`]*\$\{[^`]*`'
+```
+
+| Phần | Nghĩa |
+| --- | --- |
+| `` ` `` ở đầu và cuối | Một chuỗi backtick của JavaScript |
+| `` [^`]* `` | Ký tự bất kỳ, nhưng vẫn ở trong chuỗi đó |
+| `\b(SELECT\|INSERT\|UPDATE\|DELETE)\b` | Có từ khóa SQL |
+| `\$\{` | Có `${`, tức là có biến được ghép vào |
+
+Cả mẫu đọc là: **"chuỗi backtick có từ khóa SQL và có `${`"**, đúng kiểu dòng 144.
+
+**Vì sao dùng regex:** câu SQL nằm trong một chuỗi. Với `pattern`, Semgrep coi cả chuỗi là một giá trị nên khó viết mẫu khớp vào nội dung bên trong.
+
+**Nhược điểm:**
+- Không biết biến có đến từ người dùng hay không, nên có thể báo nhầm.
+- Khớp cả trong comment.
+- Bỏ sót cách nối chuỗi bằng `+`.
+- Dự án lớn nên dùng **taint mode** (theo dữ liệu từ `req.query` tới `db.all`).
+
+**Trả lời ngắn khi bị hỏi:**
+> "pattern-regex là mẫu bằng regex, tìm theo chữ như grep. Rule tìm chuỗi có SELECT và `${`. Dùng regex vì câu SQL nằm trong chuỗi, khó viết mẫu theo cấu trúc."
+
+## Prompt 67 — 11:48 02/12/2026
+
+```text
+giải thích cách rule XSS phân biết được lỗi
+```
+
+**Claude:**
+
+Mình đã ghi câu 9 vào `draft/On_van_dap_An.md`.
+
+**Rule XSS phân biệt chỗ có lỗi qua 2 bước.**
+
+**Bước 1: tìm mọi chỗ in HTML thô** (`pattern-either`)
+- `dangerouslySetInnerHTML` là cách duy nhất để React in một chuỗi như HTML mà không escape. Vì vậy đây là dấu hiệu của XSS.
+- Trong mẫu: `$EL` là thẻ bất kỳ, `...` bỏ qua các thuộc tính khác, `$X` là nội dung bất kỳ.
+- Có 2 mẫu cho 2 kiểu thẻ: thẻ tự đóng `<span ... />` và thẻ có thẻ đóng `<td>...</td>`.
+
+**Bước 2: loại chỗ an toàn** (`pattern-not`)
+- Nếu `__html` là **chuỗi viết sẵn** (`"..."`) thì người dùng không sửa được, nên rule không báo.
+- Những chỗ còn lại lấy nội dung từ **biến** (`user.name`, `search`, `errorHtml`, `o.shipping_address`), nên bị báo. Đó chính là 4 finding.
+
+**Kiểm chứng:**
+- File test có case `__html: "static safe text"` với nhãn `ok`, và rule không báo case đó.
+- Bản sửa `<span>Chào, {user.name}</span>` không dùng `dangerouslySetInnerHTML`, nên rule cũng không báo.
+
+**Giới hạn:**
+- Rule không biết biến có thật sự đến từ người dùng hay không. Vì vậy vẫn phải đọc code và chạy PoC để xác nhận.
+- `pattern-not` chỉ viết cho kiểu thẻ tự đóng. EShop không có trường hợp thẻ có thẻ đóng chứa chuỗi cố định, nên không ảnh hưởng.
+
+**Trả lời ngắn khi bị hỏi:**
+> "Rule tìm mọi chỗ dùng dangerouslySetInnerHTML, rồi loại chỗ nội dung là chuỗi viết sẵn. Chỗ còn lại lấy từ biến, có thể là dữ liệu người dùng, nên bị báo."
+
+## Prompt 68 — 11:51 02/12/2026
+
+```text
+giải thích cách sửa lỗi XSS
+```
+
+**Claude:**
+
+Mình đã ghi câu 10 vào `draft/On_van_dap_An.md`.
+
+**Nguyên tắc:** nội dung người dùng phải được in ra **như chữ**, không phải như HTML.
+
+**Cách sửa trong React:** bỏ `dangerouslySetInnerHTML`, in bằng `{...}`. React sẽ tự **escape**, tức là đổi `<` thành `&lt;`. Vì vậy `<img onerror=...>` chỉ hiện ra thành chữ, script không chạy.
+
+| Chỗ | Sau khi sửa |
+| --- | --- |
+| `App.jsx:27` | `<span>Chào, {user.name}</span>` |
+| `Home.jsx:64` | `<span>{search}</span>` |
+| admin `App.jsx:801` | `<td>{o.shipping_address \|\| "Chưa cập nhật"}</td>` |
+| `Home.jsx:71` | Chỉ in thông báo chung. Server cũng không gửi `err.message` về nữa (đây là phần sửa lỗi A10) |
+
+- **Nếu thật sự cần hiện HTML:** làm sạch bằng DOMPurify trước khi in. EShop không cần, vì tên, từ khóa, địa chỉ đều là chữ thường.
+- **Phòng thủ thêm:** kiểm tra dữ liệu khi lưu, và đặt CSP để chặn script lạ. Hai việc này chỉ là bổ sung, không thay được bước in như chữ.
+- **Kiểm lại sau khi sửa:**
+  1. Quét lại bằng rule XSS, phải ra 0 finding.
+  2. Chạy lại PoC: lời chào hiện nguyên văn chữ, không còn banner đỏ.
+- **Lưu ý:** nhóm giữ EShop ở bản còn lỗi để demo. Bản sửa XSS mới ghi trên slide 35 và trong file `poc_fix_comparison.md`, **chưa áp vào app**.
+
+**Trả lời ngắn khi bị hỏi:**
+> "Bỏ dangerouslySetInnerHTML, in bằng ngoặc nhọn để React tự escape, script hiện thành chữ. Sửa xong thì quét lại rule và chạy lại PoC."
+
+## Prompt 69 — 21:46 04/12/2026
+
+```text
+kiểm tra xem còn công việc weekly nào nữa không, phần mình còn thêm sửa gì nữa không. Rồi hoàn thành w11 và push. Soạn PR để tôi duyệt
+```
+
+**Claude:**
+
+Mình kiểm yêu cầu weekly và xem file W11 của các bạn khác trên `main` trước:
+
+Mình đang rà các file còn ghi "3 rule". `scripts/README.md` (file của An) vẫn ghi 3 rule, nên sẽ sửa trên nhánh `an/w11`. Kiểm thêm User_Guide (bản tiếng Anh):
+
+Bắt đầu hoàn thiện W11: chuyển sang `an/w11`, cập nhật theo `main` mới (vừa có thêm PR #50), rồi sửa `scripts/README.md`:
+
+Giờ tạo minh chứng cho phần rule mới: chạy lại test và lần quét với 5 rule, lưu output vào thư mục minh chứng W11:
+
+Minh chứng đã lưu: `Ran 5 rules on 25 files: 39 findings.`, test `4/4` và `1/1`, không có MSSV hay tên máy. Giờ xuất lại prompt log cho đủ tuần (28/11 đến hôm nay):
