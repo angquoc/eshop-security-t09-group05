@@ -495,6 +495,9 @@ Scope: items **#1–#5** of `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md` (STT
 - [P1] **BACScan** (CCS 2025) — black-box BAC detection; unlike older scanners that only check unauthorized *reads*, it also detects unauthorized *modifications* by watching pages that depend on an operation. Matches our #2 and #4 (writes), which a read-only check would miss.
 - [P2] **BolaRay** (CCS 2024) — infers object-level authorization models from relations between database tables to find object accesses with no ownership check, i.e. our #3 (`SELECT * FROM orders WHERE id = ?` with no `user_id` condition).
 - [P3] **Automated black-box testing of mass assignment in REST APIs** (ICSE 2023) — derives tests from the OpenAPI spec, finds read-only fields and tries to overwrite them; exactly #4 (`role`). EShop has no OpenAPI file, which is also why ZAP's spider could not find these routes.
+- **How the papers were chosen (16/10 to 24/10/2026).** We looked for papers on detecting broken access control in web applications and kept those at a CORE A\* venue from the last 5 years. Authors, venue, pages and DOI were checked on the publisher pages; ranks were read from the ICORE portal [13]. On 24/10 we checked which papers publish code: [P3] has RestTestGen (GitHub `SeUniVr/RestTestGen`, Java 11, Docker image) and [P1] has code that needs Elasticsearch.
+- **Presented in the talk (02/12/2026).** Slide 37 introduces A01 with BACScan and BolaRay. Slide 45 (tool criteria) cites one paper for each of criteria 3 to 5: add or change fields in the request (mass assignment), check write operations and not only the response (BACScan), know who may do what with which object (BolaRay). Both are main slides of the deck (key `M`); the full references are on slide 95. The deck numbers these papers [P2] to [P4].
+- **Not re-run.** The papers' tools were not installed or run on EShop: the group left the paper re-run out of the final version on 04/12/2026 (`admin/Yeu_cau_mon_hoc.md`). Our ZAP setup applies the criteria the papers gave: checkpoints on write operations (#2, #4), one order id per row to check ownership (#3), and a request that adds `role` (#4).
 
 **6. PoC on EShop + fix.** `scripts/zap/run_a01.sh` (DB reseeded before and after).
 
@@ -718,6 +721,8 @@ A01 (Hương):
 - [P1] F. Liu, Y. Zhang, E. Li, W. Meng, Y. Shi, Q. Wang, C. Wang, Z. Lin, and M. Yang, "BACScan: Automatic black-box detection of broken-access-control vulnerabilities in web applications," in *Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS '25)*, Taipei, Taiwan, 2025, pp. 1320–1333, doi: 10.1145/3719027.3744825. **CCS: CORE A\*, CCF A**
 - [P2] Y. Huang, C. Shi, J. Lu, H. Li, H. Meng, and L. Li, "Detecting broken object-level authorization vulnerabilities in database-backed applications," in *Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS '24)*, 2024, pp. 2934–2948, doi: 10.1145/3658644.3690227. **CCS: CORE A\*, CCF A**
 - [P3] D. Corradini, M. Pasqua, and M. Ceccato, "Automated black-box testing of mass assignment vulnerabilities in RESTful APIs," in *Proc. IEEE/ACM 45th Int. Conf. Software Engineering (ICSE)*, 2023. Preprint: arXiv:2301.01261. **ICSE: CORE A\*, CCF A**
+
+The 3 A01 papers were researched and presented in the talk (slides 37, 45 and 95 of the deck, numbered [P2] to [P4] there); their tools were not re-run. Details in §4.5.2, step 5.
 
 ### 7.2 CVE examples (step 2 of the audit frame)
 
