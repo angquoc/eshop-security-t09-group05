@@ -77,12 +77,12 @@ db.all(query, [searchQuery], (err, rows) => {
 });
 ```
 
-**Fix AI thường đề xuất** (dán finding Semgrep + code vào Claude/ChatGPT):
-- Gần như luôn ra đúng ý chính: **parameterized query với `?`**. Đây là phần AI làm tốt.
-- Khác biệt thường gặp phải tự sửa lại:
-  1. Nhiều AI chỉ sửa dòng `query` mà **quên luôn phần lộ lỗi SQL** ở dòng 148 (lỗi #59) — vì prompt chỉ hỏi về SQLi. → Phải nhắc riêng.
-  2. Có AI đề xuất **escape thủ công** (thay `'` bằng `''`) hoặc **whitelist ký tự** thay vì tham số hóa — chạy được nhưng yếu hơn và dễ sót. Tham số hóa mới là cách chuẩn.
-  3. Có AI viết `LIKE '%?%'` → **sai âm thầm**: dấu `?` nằm trong chuỗi literal nên **không được bind** (không báo lỗi, chỉ trả kết quả sai). Phải dùng `'%' || ? || '%'` (hoặc truyền `%${q}%` vào mảng tham số).
+**Fix AI (lần chạy có ghi lại):** Prompt C chạy một lần cho lỗi này, ngày 23/10/2026, Claude Opus 4.8 trong Claude Code (clip `ngoc_n04_ai_fix.mp4`, output: [`ai_triage/demo_n04_promptC_sqli_output.md`](ai_triage/demo_n04_promptC_sqli_output.md)).
+- AI dùng `LIKE ?` và truyền `` `%${searchQuery}%` `` vào mảng tham số: cũng đúng gốc lỗi như fix thật.
+- AI sửa luôn lỗi lộ thông báo SQL (#59), trả `{"error": "Database error"}`. Lần chạy này đọc được repo (nó gọi lỗi là "finding #59"), nên không phải kết quả độc lập.
+- Khác fix thật: AI không ghi log phía server; phần "chạy lại PoC sẽ FAIL" chỉ là dự đoán, chưa chạy.
+
+> Bản trước của mục này có liệt kê "fix AI thường đề xuất" (quên lỗi #59, escape thủ công, viết `LIKE '%?%'` sai âm thầm). Các ý đó không có lần chạy AI nào làm bằng chứng nên đã bỏ (xem AI-02 của An, Artifact #5). Riêng `LIKE '%?%'`: chạy thử bằng node-sqlite3 (06/12/2026), dấu `?` nằm trong chuỗi nên không phải tham số, và khi truyền giá trị vào thì lệnh **báo lỗi** `SQLITE_RANGE: column index out of range`, không im lặng. Vì vậy fix thật dùng `'%' || ? || '%'`.
 
 **Kiểm chứng fix thật (chạy trên chính `database.sqlite`, 23/10/2026):** thay câu query bằng bản tham số hóa rồi gọi `db.all(q, [searchQuery], ...)`:
 
@@ -94,7 +94,7 @@ fixed + UNION payload        -> 0 rows    (injection bị vô hiệu hóa)
 
 → Bản tham số hóa giữ đúng chức năng tìm kiếm nhưng vô hiệu hóa cả boolean lẫn UNION. (Đây là kiểm chứng tay trên DB; chưa gắn thành checkpoint tự động trong `poc_injection.py` — bước sau có thể thêm ca "scan bản đã fix phải trả 0 dòng".)
 
-**Kết luận:** hướng fix của AI đúng, nhưng phải người kiểm: (a) nhắc nó xử lý luôn lỗi lộ thông báo, (b) loại các biến thể escape/whitelist, (c) bắt lỗi cú pháp placeholder trong `LIKE`.
+**Kết luận:** lần chạy có ghi lại cho ra cùng cách sửa gốc lỗi với fix thật. Fix chỉ được tính khi đã chạy kiểm chứng (bảng trên); dự đoán của AI về kết quả PoC chưa được tính.
 
 ### 3.2 Stored XSS — `frontend-web/src/App.jsx:27` (và `Home.jsx:64`)
 
@@ -109,11 +109,11 @@ fixed + UNION payload        -> 0 rows    (injection bị vô hiệu hóa)
 ```
 Tương tự `Home.jsx:64` đổi thành `Kết quả tìm kiếm cho: {search}`. Phòng thủ nhiều lớp: backend cũng nên kiểm tra/lọc `name` lúc đăng ký, nhưng sửa ở sink là bắt buộc.
 
-**Fix AI thường đề xuất:**
-- Hay gợi ý **DOMPurify**: `dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(user.name) }}`. Đúng về mặt an toàn **nhưng thừa**: ở đây `user.name` là text thuần, không cần HTML, nên cách gọn và đúng nhất là **bỏ hẳn `dangerouslySetInnerHTML`**, render `{user.name}`. Thêm thư viện sanitize chỉ hợp lý khi thật sự cần hiển thị HTML.
-- Có AI chỉ sửa 1 trong các điểm sink (ví dụ chỉ `App.jsx`) mà bỏ sót `Home.jsx:64`, `frontend-admin/App.jsx:801`. → Phải đưa cả danh sách 4 sink (từ `grep dangerouslySetInnerHTML`) cho nó.
+**Fix AI:** nhóm chưa chạy AI để đề xuất fix cho lỗi XSS, nên mục này không so sánh. (Bản trước có liệt kê "fix AI thường đề xuất" như DOMPurify, sót sink; các ý đó không có lần chạy nào làm bằng chứng nên đã bỏ.)
 
-**Kết luận:** AI an toàn nhưng hay "fix thừa" (kéo DOMPurify vào) và dễ sót sink. Người phải chốt: ở đâu là text thì render text, và sửa **đủ cả 4 vị trí**.
+**Lưu ý khi sửa:**
+- Ở đây `name` và `search` là text thuần, không cần HTML, nên bỏ hẳn `dangerouslySetInnerHTML` và render như text. Chỉ dùng thư viện lọc HTML (ví dụ DOMPurify) khi thật sự cần hiển thị HTML.
+- Phải sửa **đủ cả 4 sink** mà rule `eshop-xss-dangerously-set-innerhtml` báo: `frontend-web/src/App.jsx:27`, `Home.jsx:64`, `Home.jsx:71`, `frontend-admin/src/App.jsx:801` (dòng có `dangerouslySetInnerHTML`; Semgrep báo ở dòng mở thẻ nên có thể lệch 2–3 dòng).
 
 ---
 
