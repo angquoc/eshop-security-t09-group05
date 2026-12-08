@@ -7,6 +7,7 @@ Seminar_Slides: **nền trắng chữ đen, chữ to** (phòng chiếu sáng m�
 Deck 84 slide trước đây (không có phần lý thuyết, notes ghi nguồn từng slide) đã chuyển vào `archive/slides/deck84/`. Các deck cũ hơn (bản 15 slide nộp Lần 2 và bản 46 slide EN + VI) ở `archive/slides/`.
 
 - **Xuất PDF và PPTX:** `node slides/tools/export_deck.js slides/<deck>.html`, cần Chrome và hai gói npm ghi ở đầu script. Thêm `--no-notes` để ra PPTX không có speaker notes, `--out <đường dẫn>` để ghi ra chỗ khác. PDF in bằng Chrome; PPTX dựng lại từng khối chữ, khung, ảnh theo vị trí trên trang, chữ sửa được, kèm speaker notes. PowerPoint dùng Arial và Courier New thay font của deck. Script in ra slide nào có chữ tràn khung.
+- **Xuất Markdown:** `python slides/tools/export_md.py slides/Seminar_Slides_vi.html slides/Seminar_Slides_vi.md`, cần `beautifulsoup4` và `lxml`. Môn yêu cầu slide có cả bản chữ (Markdown); chạy lại sau mỗi lần sửa HTML, không sửa tay file md.
 - **Cách viết slide:** Slide để trình chiếu: ít chữ, tiêu đề là câu kết luận, kết quả dùng ảnh thật (có ảnh thì ưu tiên ảnh); lệnh đầy đủ, số liệu chi tiết và nguồn để trong speaker notes. Phần lỗ hổng dạy **cách tìm** (dấu hiệu → lệnh tìm → PoC), không liệt kê lỗi. Bỏ giới hạn 15 trang (quyết định 29/10).
 - **File deck cần:** `fonts/`, `img_html/` và `deck/img/`. Không đổi tên, không chuyển các thư mục này vì HTML trỏ tới chúng theo đường dẫn tương đối.
 - **Kịch bản thuyết trình:** `Kich_ban_thuyet_trinh.md`.
