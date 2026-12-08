@@ -396,7 +396,7 @@ Every disagreement was NEED MORE INFO caused by missing code in the input, not a
 
 **Step 4: Confirm with a real request.** AI abuse requests are hypotheses. A team member replayed the requests for #38 to #41 against a local EShop, and every result matched (§4.5.4, screenshots in `admin/weekly/W05/23120061/`). #42 was confirmed by reading the code; #43 and #44 have not been run.
 
-**Step 5: AI fix vs real fix.** Prompt C was run once, for the SQL injection at `server.js:144`, during the demo recording, with Claude Opus 4.8 (`scripts/ai_triage/demo_n04_promptC_sqli_output.md`). The AI fix binds the search term as a parameter and replaces the SQL error message with a generic one, the same root-cause fix as An's real fix (`scripts/poc_fix_comparison.md` §3.1). Difference: The AI fix logs nothing on the server, while the real fix keeps a server-side log; the AI's claim that the PoC checkpoints would now fail was a prediction, not a run. This run had access to the repository, so it is not isolated and is not used in the agent comparison above. That access likely explains why it also fixed the error leak, which AI fixes often miss (§4.5.1): The answer calls the leak "finding #59", the number from our group list. For A06, A09 and SSRF, the fix directions written by the team are in `docs/audit/A06_A09_SSRF.md` §1.6.
+**Step 5: AI fix vs real fix.** Prompt C was run once, for the SQL injection at `server.js:144`, during the demo recording, with Claude Opus 4.8 (`scripts/ai_triage/demo_n04_promptC_sqli_output.md`). The AI fix binds the search term as a parameter and replaces the SQL error message with a generic one, the same root-cause fix as An's real fix (`scripts/poc_fix_comparison.md` §3.1). Difference: The AI fix logs nothing on the server, while the real fix keeps a server-side log; the AI's claim that the PoC checkpoints would now fail was a prediction, not a run. This run had access to the repository, so it is not isolated and is not used in the agent comparison above. That access may explain why it also fixed the error leak: The answer calls the leak "finding #59", the number from our group list. For A06, A09 and SSRF, the fix directions written by the team are in `docs/audit/A06_A09_SSRF.md` §1.6.
 
 ### 4.5 Vulnerability walkthroughs
 Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
@@ -441,8 +441,8 @@ Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
 4. **Tool detection (1 traditional + 1 AI).** *Traditional:* `p/owasp-top-ten`
    found 0; our custom rule (§4.2) found the SQLi, the error leak and all 4 XSS
    sinks. *AI:* feeding the finding + code into the prompt template (§4.4)
-   classifies each as *real* and proposes a parameterised query — correct, but it
-   must be reminded about the error leak and about fixing all 4 XSS sinks.
+   labels the SQL injection at line 144 as *real*; the one recorded fix run
+   (Prompt C, §4.4 Step 5) proposes a parameterised query.
 
 5. **Research paper.** H. Su et al., "Splendor: Static Detection of Stored XSS in
    Modern Web Applications," **ISSTA 2023** (CORE A), DOI 10.1145/3597926.3598116 —
@@ -455,9 +455,10 @@ Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
    cross-victim case is #26, shipping address → admin page). **Real fix:**
    parameterised `LIKE '%' || ? || '%'` with a bound value (verified to return 0
    rows for the payloads) + generic error message; render `{user.name}` as text
-   instead of `dangerouslySetInnerHTML`. **AI fix:** right idea (parameterise /
-   drop innerHTML) but tends to miss the error leak, propose needless DOMPurify,
-   or write `LIKE '%?%'` (silently unbound). Details: `scripts/poc_fix_comparison.md`.
+   instead of `dangerouslySetInnerHTML`. **AI fix:** the one recorded run (§4.4
+   Step 5) gives the same root-cause fix for the SQL injection and also hides the
+   error, but logs nothing on the server; no AI fix was run for the XSS sinks.
+   Details: `scripts/poc_fix_comparison.md`.
 
 7. **Failure modes.** See §5 rows 1–2.
 
@@ -495,6 +496,9 @@ Scope: items **#1–#5** of `docs/khao-sat/EShop_Danh_sach_loi_gop_nhom.md` (STT
 - [P1] **BACScan** (CCS 2025) — black-box BAC detection; unlike older scanners that only check unauthorized *reads*, it also detects unauthorized *modifications* by watching pages that depend on an operation. Matches our #2 and #4 (writes), which a read-only check would miss.
 - [P2] **BolaRay** (CCS 2024) — infers object-level authorization models from relations between database tables to find object accesses with no ownership check, i.e. our #3 (`SELECT * FROM orders WHERE id = ?` with no `user_id` condition).
 - [P3] **Automated black-box testing of mass assignment in REST APIs** (ICSE 2023) — derives tests from the OpenAPI spec, finds read-only fields and tries to overwrite them; exactly #4 (`role`). EShop has no OpenAPI file, which is also why ZAP's spider could not find these routes.
+- **How the papers were chosen (16/10 to 24/10/2026).** We looked for papers on detecting broken access control in web applications and kept those at a CORE A\* venue from the last 5 years. Authors, venue, pages and DOI were checked on the publisher pages; ranks were read from the ICORE portal [13]. On 24/10 we checked which papers publish code: [P3] has RestTestGen (GitHub `SeUniVr/RestTestGen`, Java 11, Docker image) and [P1] has code that needs Elasticsearch.
+- **Presented in the talk (02/12/2026).** Slide 37 introduces A01 with BACScan and BolaRay. Slide 45 (tool criteria) cites one paper for each of criteria 3 to 5: add or change fields in the request (mass assignment), check write operations and not only the response (BACScan), know who may do what with which object (BolaRay). Both are main slides of the deck (key `M`); the full references are on slide 95. The deck numbers these papers [P2] to [P4].
+- **Not re-run.** The papers' tools were not installed or run on EShop: the group left the paper re-run out of the final version on 04/12/2026 (`admin/Yeu_cau_mon_hoc.md`). Our ZAP setup applies the criteria the papers gave: checkpoints on write operations (#2, #4), one order id per row to check ownership (#3), and a request that adds `role` (#4).
 
 **6. PoC on EShop + fix.** `scripts/zap/run_a01.sh` (DB reseeded before and after).
 
@@ -718,6 +722,8 @@ A01 (Hương):
 - [P1] F. Liu, Y. Zhang, E. Li, W. Meng, Y. Shi, Q. Wang, C. Wang, Z. Lin, and M. Yang, "BACScan: Automatic black-box detection of broken-access-control vulnerabilities in web applications," in *Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS '25)*, Taipei, Taiwan, 2025, pp. 1320–1333, doi: 10.1145/3719027.3744825. **CCS: CORE A\*, CCF A**
 - [P2] Y. Huang, C. Shi, J. Lu, H. Li, H. Meng, and L. Li, "Detecting broken object-level authorization vulnerabilities in database-backed applications," in *Proc. ACM SIGSAC Conf. Computer and Communications Security (CCS '24)*, 2024, pp. 2934–2948, doi: 10.1145/3658644.3690227. **CCS: CORE A\*, CCF A**
 - [P3] D. Corradini, M. Pasqua, and M. Ceccato, "Automated black-box testing of mass assignment vulnerabilities in RESTful APIs," in *Proc. IEEE/ACM 45th Int. Conf. Software Engineering (ICSE)*, 2023. Preprint: arXiv:2301.01261. **ICSE: CORE A\*, CCF A**
+
+The 3 A01 papers were researched and presented in the talk (slides 37, 45 and 95 of the deck, numbered [P2] to [P4] there); their tools were not re-run. Details in §4.5.2, step 5.
 
 ### 7.2 CVE examples (step 2 of the audit frame)
 
