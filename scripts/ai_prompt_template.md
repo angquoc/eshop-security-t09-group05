@@ -127,7 +127,7 @@ Then fill the comparison:
 
 | Finding | AI fix | Real fix | Same root cause fixed? | Side effects | Verdict |
 | --- | --- | --- | --- | --- | --- |
-| SQLi and XSS (A05) | See `scripts/poc_fix_comparison.md` §3 (An) | See the same file | Compared there | Compared there | AI right idea, but tends to miss the error leak (details in that file) |
+| SQLi (A05, `server.js:144`) | Prompt C run of 23/10/2026 (`scripts/ai_triage/demo_n04_promptC_sqli_output.md`) | `scripts/poc_fix_comparison.md` §3.1 (An) | Yes | AI fix logs nothing on the server; its PoC result was a prediction, not a run | Same root-cause fix; not isolated (it read the repo) |
 
 ---
 

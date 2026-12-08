@@ -396,7 +396,7 @@ Every disagreement was NEED MORE INFO caused by missing code in the input, not a
 
 **Step 4: Confirm with a real request.** AI abuse requests are hypotheses. A team member replayed the requests for #38 to #41 against a local EShop, and every result matched (§4.5.4, screenshots in `admin/weekly/W05/23120061/`). #42 was confirmed by reading the code; #43 and #44 have not been run.
 
-**Step 5: AI fix vs real fix.** Prompt C was run once, for the SQL injection at `server.js:144`, during the demo recording, with Claude Opus 4.8 (`scripts/ai_triage/demo_n04_promptC_sqli_output.md`). The AI fix binds the search term as a parameter and replaces the SQL error message with a generic one, the same root-cause fix as An's real fix (`scripts/poc_fix_comparison.md` §3.1). Difference: The AI fix logs nothing on the server, while the real fix keeps a server-side log; the AI's claim that the PoC checkpoints would now fail was a prediction, not a run. This run had access to the repository, so it is not isolated and is not used in the agent comparison above. That access likely explains why it also fixed the error leak, which AI fixes often miss (§4.5.1): The answer calls the leak "finding #59", the number from our group list. For A06, A09 and SSRF, the fix directions written by the team are in `docs/audit/A06_A09_SSRF.md` §1.6.
+**Step 5: AI fix vs real fix.** Prompt C was run once, for the SQL injection at `server.js:144`, during the demo recording, with Claude Opus 4.8 (`scripts/ai_triage/demo_n04_promptC_sqli_output.md`). The AI fix binds the search term as a parameter and replaces the SQL error message with a generic one, the same root-cause fix as An's real fix (`scripts/poc_fix_comparison.md` §3.1). Difference: The AI fix logs nothing on the server, while the real fix keeps a server-side log; the AI's claim that the PoC checkpoints would now fail was a prediction, not a run. This run had access to the repository, so it is not isolated and is not used in the agent comparison above. That access may explain why it also fixed the error leak: The answer calls the leak "finding #59", the number from our group list. For A06, A09 and SSRF, the fix directions written by the team are in `docs/audit/A06_A09_SSRF.md` §1.6.
 
 ### 4.5 Vulnerability walkthroughs
 Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
@@ -441,8 +441,8 @@ Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
 4. **Tool detection (1 traditional + 1 AI).** *Traditional:* `p/owasp-top-ten`
    found 0; our custom rule (§4.2) found the SQLi, the error leak and all 4 XSS
    sinks. *AI:* feeding the finding + code into the prompt template (§4.4)
-   classifies each as *real* and proposes a parameterised query — correct, but it
-   must be reminded about the error leak and about fixing all 4 XSS sinks.
+   labels the SQL injection at line 144 as *real*; the one recorded fix run
+   (Prompt C, §4.4 Step 5) proposes a parameterised query.
 
 5. **Research paper.** H. Su et al., "Splendor: Static Detection of Stored XSS in
    Modern Web Applications," **ISSTA 2023** (CORE A), DOI 10.1145/3597926.3598116 —
@@ -455,9 +455,10 @@ Each vulnerability uses the same 7-step audit frame (see `admin/Phan_cong.md`):
    cross-victim case is #26, shipping address → admin page). **Real fix:**
    parameterised `LIKE '%' || ? || '%'` with a bound value (verified to return 0
    rows for the payloads) + generic error message; render `{user.name}` as text
-   instead of `dangerouslySetInnerHTML`. **AI fix:** right idea (parameterise /
-   drop innerHTML) but tends to miss the error leak, propose needless DOMPurify,
-   or write `LIKE '%?%'` (silently unbound). Details: `scripts/poc_fix_comparison.md`.
+   instead of `dangerouslySetInnerHTML`. **AI fix:** the one recorded run (§4.4
+   Step 5) gives the same root-cause fix for the SQL injection and also hides the
+   error, but logs nothing on the server; no AI fix was run for the XSS sinks.
+   Details: `scripts/poc_fix_comparison.md`.
 
 7. **Failure modes.** See §5 rows 1–2.
 
