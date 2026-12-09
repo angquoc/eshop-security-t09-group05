@@ -15,13 +15,13 @@ Viết bằng tiếng Anh, điền thẳng vào template, không đổi cấu tr
 
 | MSSV | Người | Trạng thái |
 | --- | --- | --- |
-| 23120061 | Ngọc | Đã điền đủ 4 file, chờ Ngọc đọc lại, ghi ô Class, ngày và ký |
+| 23120061 | Ngọc | Đã điền đủ 4 file, đã ký (08/12), có PDF |
 | 23120017 | An | Đã điền đủ 4 file, đã ký (08/12) |
 | 23120046 | Hương | Đã điền đủ 4 file, đã ký (09/12), có bản Markdown và PDF |
 
 ## Còn trống trong mọi bộ
 
-- Class / Cohort: Nhóm chưa có tên lớp chính thức (file contribution Lần 2 cũng để trống ô này).
+- Class / Cohort đã điền "Kiểm thử phần mềm - CQ2023/3" ở cả 9 file, giống các bài HW.
 - Date và Signature: Người ký tự ghi ngày và ký.
 
 ## Gợi ý nguồn cho An và Hương

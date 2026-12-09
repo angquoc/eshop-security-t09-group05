@@ -16,7 +16,7 @@
 |---|---|
 | Student name (printed): | Hồ Thùy Hương |
 | Student ID: | 23120046 |
-| Class / Cohort: |   |
+| Class / Cohort: | Kiểm thử phần mềm - CQ2023/3 |
 | Assignment ID (e.g., HW#00, HW#02): | Seminar T09 (Group05) |
 | Assignment date: | 02/12/2026 (in-class presentation) |
 | AI tool(s) used: | Claude (Anthropic) in Claude Code, model claude-opus-5-5: Main AI for the whole seminar (W04 to W11).<br>Edge TTS (Microsoft), voice en-US-AndrewNeural: English narration of the Lần 2 demo video (W05).<br>VieNeu-TTS (voice "Hải Đăng") and faster-whisper, both run locally: Vietnamese narration of the theory video and a listening check for misread words (W10). |
@@ -77,7 +77,7 @@ My recommendation: Use AI to draft plans, scripts and slide text, keep its scope
 |---|---|
 | Student name (printed): | Hồ Thùy Hương |
 | Student ID: | 23120046 |
-| Class / Cohort: |   |
+| Class / Cohort: | Kiểm thử phần mềm - CQ2023/3 |
 | Course: | CS423 / CSC13003 – Software Testing |
 | Instructor: | Lâm Quang Vũ |
 | Date: | 09/12/2026 |
