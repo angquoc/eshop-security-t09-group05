@@ -21,7 +21,7 @@ Viết bằng tiếng Anh, điền thẳng vào template, không đổi cấu tr
 
 ## Còn trống trong mọi bộ
 
-- Class / Cohort: Nhóm chưa có tên lớp chính thức (file contribution Lần 2 cũng để trống ô này).
+- Class / Cohort đã điền "Kiểm thử phần mềm - CQ2023/3" ở cả 9 file, giống các bài HW.
 - Date và Signature: Người ký tự ghi ngày và ký.
 
 ## Gợi ý nguồn cho An và Hương

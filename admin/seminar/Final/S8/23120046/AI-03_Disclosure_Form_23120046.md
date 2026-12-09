@@ -98,7 +98,7 @@ Scan numbers came only from real runs; I reverted AI changes I had not approved 
 |---|---|
 | Student name (printed): | Hồ Thùy Hương |
 | Student ID: | 23120046 |
-| Class / Cohort: |   |
+| Class / Cohort: | Kiểm thử phần mềm - CQ2023/3 |
 | Course: | CS423 / CSC13003 – Software Testing |
 | Instructor: | Lâm Quang Vũ |
 | Date: | 09/12/2026 |
