@@ -16,7 +16,7 @@ Viết bằng tiếng Anh, điền thẳng vào template, không đổi cấu tr
 | MSSV | Người | Trạng thái |
 | --- | --- | --- |
 | 23120061 | Ngọc | Đã điền đủ 4 file, chờ Ngọc đọc lại, ghi ô Class, ngày và ký |
-| 23120017 | An | Đã điền đủ 4 file và ngày, chờ An ký và xuất PDF |
+| 23120017 | An | Đã điền đủ 4 file, đã ký (08/12) |
 | 23120046 | Hương | Đã điền đủ 4 file, đã ký (09/12), có bản Markdown và PDF |
 
 ## Còn trống trong mọi bộ
