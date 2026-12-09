@@ -6,7 +6,7 @@
 
 ## 0. Trên lớp (5 phút): Quiz Kahoot, và bản in dự phòng
 
-**Quiz Kahoot:** 8 câu, đáp án và lời giải thích từng câu ở `slides/Kich_ban_thuyet_trinh.md` mục 5.6. Ba câu gắn nhãn lấy từ thẻ của phiếu, nhưng mỗi câu chỉ có một đáp án vì ảnh cho lượng bằng chứng khác với thẻ:
+**Quiz Kahoot:** 8 câu, đề, đáp án và lời giải thích từng câu ở `Quiz_Kahoot.md`. Ba câu gắn nhãn lấy từ thẻ của phiếu, nhưng mỗi câu chỉ có một đáp án vì ảnh cho lượng bằng chứng khác với thẻ:
 
 | Câu | Thẻ | Đáp án quiz | Vì sao khác tập nhãn của thẻ |
 | --- | --- | --- | --- |

@@ -5,8 +5,8 @@
 - **Team:** Group05
 - **SUT:** [EShop](https://github.com/ttbhanh/eshop-sut), commit `85af3ba` (Node + Express + SQLite / React + Vite)
 - **Scope:** Group A: A01, A05, A06, A10, A09, SSRF (split agreed with the other T09 team on 06/10/2026)
-- **Version:** Draft 0.4 (review fixes before the Moodle upload)
-- **Last updated:** 2026-11-27
+- **Version:** Final (100% submission)
+- **Last updated:** 2026-12-09
 
 | Student ID | Name | Owns |
 | --- | --- | --- |
@@ -14,7 +14,7 @@
 | 23120046 | Hồ Thùy Hương | OWASP ZAP / Burp (DAST), A01 Access Control |
 | 23120061 | Nguyễn Thị Ánh Ngọc | AI triage, A06, A09, SSRF, editing |
 
-> **Status of this draft:** All sections are written. Every claim can be reproduced (command, file:line or screenshot). Sources are the original documents (OWASP, NIST, NVD, papers, tool docs), not the AI.
+> **Status:** Final version. Every claim can be reproduced (command, file:line or screenshot). Sources are the original documents (OWASP, NIST, NVD, papers, tool docs), not the AI.
 
 ## 1. Introduction
 
@@ -747,11 +747,12 @@ Every member used AI. Each row says who used it, for what, and how the output wa
 | --- | --- | --- | --- |
 | Trần Thanh An | Claude Code (Anthropic) | Running EShop locally; running Semgrep and the manual grep checks; writing and running the data-driven PoC (SQLi + stored XSS) and the 3 custom Semgrep rules; drafting §4.5.1 and §4.5.3; finding CVEs and papers; two subagents to review the PoC | Re-ran the PoC (5/5 PASS) and the custom rules (20 findings, 0 parse errors); tested the real fix by hand (payloads return 0 rows, a normal keyword returns 1); every file:line was opened in `eshop-sut/` (this caught a wrong line number for #26); a loose grep (10/14 matches) was fixed by hand |
 | Hồ Thùy Hương | Claude Code (Anthropic), `claude-opus-5-5` | Running EShop locally (Node version errors); explaining why the ZAP baseline missed A01; mapping each route to #1 to #5; drafting the ZAP Automation Framework plan (checkpoints, data-driven BOLA job), the passive rule and the A01 fix | Every claim was checked by running ZAP against the live app, which exposed the AI's first plan bug (`${USER_TOKEN}` not expanded, §6); ZAP alerts re-checked with `curl -I`; route positions opened in `server.js`; the fix was accepted only after the "after" run passed all checkpoints |
+| Hồ Thùy Hương | Edge TTS, voice `en-US-AndrewNeural` (Microsoft); VieNeu-TTS and faster-whisper, run locally | English narration of the Lần 2 demo video; Vietnamese narration of the theory video, and a listening check for misread words | Reviewed the whole narration script; checked the Vietnamese voice with faster-whisper |
 | Nguyễn Thị Ánh Ngọc | Claude Code (Anthropic), `claude-opus-5-5`; Claude Opus 4.8 for the Prompt C demo run (§4.4 step 5) | Drafting the sections listed for Ngọc in Appendix B, the audit document, the activity worksheet and the prompt template; running Semgrep and helper scripts; drafting reference labels; triage experiments (Prompt A, Prompt D); building the slide deck | Every file:line was opened in the EShop source; CVEs were checked through the NVD API; paper venues and ranks on the publisher pages and the ICORE portal; reference labels were reviewed one by one by a team member; the timing claim for one finding was measured instead of assumed (`scripts/ai_triage/timing_signal_bench.js`) |
 | Nguyễn Thị Ánh Ngọc | Trail of Bits skill `vulnerability-triage-brocards` (in Claude Code) | One triage run, used as a comparison method | Scored against the reviewed reference labels; the plugin was read before installation |
 | Nguyễn Thị Ánh Ngọc | ChatGPT (Plus and Free), Gemini (3.1 Pro Plus and 4 Argon Pro) | Triage runs with the same prompt, for comparison only | Scored against the reference labels; OWASP/CWE codes checked on top10.owasp.org |
 
-The AI did not decide labels, scope or tool choices; team members did. Full declaration: `admin/seminar/Lan2/AI_Usage_Declaration.md`.
+The AI did not decide labels, scope or tool choices; team members did. Full declaration: `admin/seminar/Final/AI_Usage_Declaration.md` (in the submission package: `7_AI_Usage_Declaration/`).
 
 ## Appendix B: Team contribution
 
@@ -761,4 +762,4 @@ The AI did not decide labels, scope or tool choices; team members did. Full decl
 | §2.2, §3.1, §4.2, §4.5.1, §4.5.3, §5 rows 1–2, §4.1 (Semgrep column, PoC note) | Trần Thanh An |
 | §2.1, §2.3, §3.2, §4.3, §4.5.2, §6 (ZAP and frontend rows), §4.1 (ZAP column) | Hồ Thùy Hương |
 
-Commit history: `admin/seminar/Lan2/Git_Commit_Log_Total.md`.
+Commit history: `6_Git_Commit_Log.md` in the submission package.
